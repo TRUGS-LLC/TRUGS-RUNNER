@@ -1,0 +1,202 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "run",
+      "<CASE>/faq-answer/faq-answer.trug.json",
+      "--word",
+      "How do I reset my password?",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "the step budget of 1 is exhausted\n",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "faq_answer_control_surface",
+          "path": "<CASE>/faq-answer/faq-answer.trug.json",
+          "install_root": "<CASE>/faq-answer",
+          "source_sha256": "sha256:953122abc538a3e882a9ce60c385bb2f46ed382e903a26a370dbccfd43f8df01"
+        },
+        "word": "How do I reset my password?",
+        "state": {
+          "answer": "reset_password"
+        },
+        "cursor": "check_answer",
+        "phase": "halted",
+        "steps": 1,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "choose_answer",
+            "outcome": "answer_proposed",
+            "to": "check_answer",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:79cf260eb0a809cdb84e8a000608f8acb2d9c3351c2f3d4280cc35e3a8d8b3af"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "choose_answer": 1
+        },
+        "started_at": "<TIME>",
+        "halt_reason": "step_budget_exceeded",
+        "halt_node": "check_answer"
+      }
+    }
+  },
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "resume",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 21,
+    "stdout": {
+      "protocol_version": 1,
+      "run_id": "<RUN:run.json>",
+      "phase": "halted",
+      "cursor": "check_answer",
+      "kind": "observation",
+      "operation": "VALIDATE",
+      "capability": {
+        "id": "oracle",
+        "path": "audit/oracle.py",
+        "digest": "sha256:81b405bf0bd46ed174be052f8b662274f4d0e2782e3e2eecf7898c71fcf72746"
+      },
+      "allowed_outcomes": [
+        "audit_failed",
+        "audit_passed",
+        "audit_unavailable"
+      ],
+      "observed_outcome": null,
+      "steps": 1,
+      "halt_reason": "step_budget_exceeded",
+      "halt_node": "check_answer",
+      "intent": null,
+      "word": "How do I reset my password?",
+      "programme_state": {
+        "answer": "reset_password"
+      }
+    },
+    "stderr": "",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "faq_answer_control_surface",
+          "path": "<CASE>/faq-answer/faq-answer.trug.json",
+          "install_root": "<CASE>/faq-answer",
+          "source_sha256": "sha256:953122abc538a3e882a9ce60c385bb2f46ed382e903a26a370dbccfd43f8df01"
+        },
+        "word": "How do I reset my password?",
+        "state": {
+          "answer": "reset_password"
+        },
+        "cursor": "check_answer",
+        "phase": "halted",
+        "steps": 1,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "choose_answer",
+            "outcome": "answer_proposed",
+            "to": "check_answer",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:79cf260eb0a809cdb84e8a000608f8acb2d9c3351c2f3d4280cc35e3a8d8b3af"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "choose_answer": 1
+        },
+        "started_at": "<TIME>",
+        "halt_reason": "step_budget_exceeded",
+        "halt_node": "check_answer"
+      }
+    }
+  },
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "execute",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "the run is halted\n",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "faq_answer_control_surface",
+          "path": "<CASE>/faq-answer/faq-answer.trug.json",
+          "install_root": "<CASE>/faq-answer",
+          "source_sha256": "sha256:953122abc538a3e882a9ce60c385bb2f46ed382e903a26a370dbccfd43f8df01"
+        },
+        "word": "How do I reset my password?",
+        "state": {
+          "answer": "reset_password"
+        },
+        "cursor": "check_answer",
+        "phase": "halted",
+        "steps": 1,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "choose_answer",
+            "outcome": "answer_proposed",
+            "to": "check_answer",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:79cf260eb0a809cdb84e8a000608f8acb2d9c3351c2f3d4280cc35e3a8d8b3af"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "choose_answer": 1
+        },
+        "started_at": "<TIME>",
+        "halt_reason": "step_budget_exceeded",
+        "halt_node": "check_answer"
+      }
+    },
+    "oracle_probe": {
+      "exit_code": 0,
+      "stdout": {
+        "outcome": "audit_passed",
+        "evidence": {
+          "integrity": [],
+          "completion": [],
+          "answer": "reset_password",
+          "expected": [
+            "reset_password"
+          ]
+        }
+      },
+      "stderr": ""
+    }
+  }
+]

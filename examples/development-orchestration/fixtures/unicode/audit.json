@@ -1,0 +1,78 @@
+{
+  "request_id": "sha256:6ec26c960c1a6fd1588b489cd592f002a794edf0e1bd4a38343963a221e15cd8",
+  "protocol": "executable-trug.role.v1",
+  "role": "audit",
+  "subject": "public-greeting-example",
+  "task": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+  "context": [
+    {
+      "id": "unicode-policy",
+      "kind": "json",
+      "value": {
+        "ascii": "plain",
+        "bmp": "caf\u00e9 \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac",
+        "non_bmp": "\ud83d\ude00 \ud834\udd1e",
+        "combining": "e\u0301",
+        "literal_backslash_u": "\\ud800 \\udfff \\ud83d\\ude00",
+        "nested": [
+          {
+            "\u043a\u043b\u044e\u0447": "\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435"
+          }
+        ]
+      }
+    }
+  ],
+  "limits": {
+    "max_output_bytes": 1048576
+  },
+  "input": {
+    "obligations": [
+      {
+        "id": "S1",
+        "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+        "check": {
+          "kind": "file_text_equals",
+          "path": "src/hello.py",
+          "expected": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n"
+        },
+        "requires": {
+          "frozen_inputs": [
+            "objective"
+          ],
+          "environment": [
+            "python>=3.11"
+          ],
+          "capabilities": [
+            "propose_text_change"
+          ],
+          "authority": [
+            "local_fixture_candidate"
+          ]
+        }
+      },
+      {
+        "id": "S2",
+        "proposition": "The proposed module defines greet.",
+        "check": {
+          "kind": "file_contains",
+          "path": "src/hello.py",
+          "expected": "def greet"
+        },
+        "requires": {
+          "frozen_inputs": [],
+          "environment": [],
+          "capabilities": [],
+          "authority": []
+        }
+      }
+    ],
+    "candidate_changes": [
+      {
+        "path": "src/hello.py",
+        "operation": "create",
+        "content": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n"
+      }
+    ],
+    "independence_asserted": true
+  }
+}

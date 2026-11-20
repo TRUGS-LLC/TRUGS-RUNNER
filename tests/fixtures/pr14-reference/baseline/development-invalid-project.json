@@ -1,0 +1,23 @@
+[
+  {
+    "module": "development_orchestration",
+    "arguments": [
+      "orchestrate",
+      "--input",
+      "<CASE>/project.json",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 2,
+    "stdout": {
+      "error": {
+        "kind": "invalid_request",
+        "message": "project.objective must be a non-empty NUL-free string"
+      },
+      "protocol": "executable-trug.error.v1",
+      "status": "failed"
+    },
+    "stderr": "",
+    "files": {}
+  }
+]

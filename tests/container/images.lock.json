@@ -1,0 +1,975 @@
+{
+  "version": 1,
+  "platform": "linux/amd64",
+  "artifacts": [
+    {
+      "package": "annotated-types",
+      "version": "0.8.0",
+      "filename": "annotated_types-0.8.0-py3-none-any.whl",
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "attrs",
+      "version": "26.1.0",
+      "filename": "attrs-26.1.0-py3-none-any.whl",
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "certifi",
+      "version": "2026.7.22",
+      "filename": "certifi-2026.7.22-py3-none-any.whl",
+      "sha256": "62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "charset-normalizer",
+      "version": "3.5.2",
+      "filename": "charset_normalizer-3.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "211d5a3eb6af8f513b8d4ca19a8c1b7accab1b5f0d3175f9826b03c1a920dc1f",
+      "wheel_tags": [
+        "cp311-cp311-manylinux_2_17_x86_64",
+        "cp311-cp311-manylinux2014_x86_64",
+        "cp311-cp311-manylinux_2_28_x86_64"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "idna",
+      "version": "3.20",
+      "filename": "idna-3.20-py3-none-any.whl",
+      "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "iniconfig",
+      "version": "2.3.0",
+      "filename": "iniconfig-2.3.0-py3-none-any.whl",
+      "sha256": "f631c04d2c48c52b84d0d0549c99ff3859c98df65b3101406327ecc7d53fbf12",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "jsonschema",
+      "version": "4.26.0",
+      "filename": "jsonschema-4.26.0-py3-none-any.whl",
+      "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "filename": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "packaging",
+      "version": "26.3",
+      "filename": "packaging-26.3-py3-none-any.whl",
+      "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pip",
+      "version": "25.1.1",
+      "filename": "pip-25.1.1-py3-none-any.whl",
+      "sha256": "2913a38a2abf4ea6b64ab507bd9e967f3b53dc1ede74b01b0931e1ce548751af",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pluggy",
+      "version": "1.6.0",
+      "filename": "pluggy-1.6.0-py3-none-any.whl",
+      "sha256": "e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pydantic",
+      "version": "2.13.5",
+      "filename": "pydantic-2.13.5-py3-none-any.whl",
+      "sha256": "346a034f080da3755d8e9cb5e00e8b07de1d39e4f6e2c87d8ab7cafa0b269a73",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pydantic-core",
+      "version": "2.46.5",
+      "filename": "pydantic_core-2.46.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "49776eab08766a08dfff7012f8b422dcd7e25e43b316eedf0477c24fcfa84b7c",
+      "wheel_tags": [
+        "cp311-cp311-manylinux_2_17_x86_64",
+        "cp311-cp311-manylinux2014_x86_64"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pygments",
+      "version": "2.21.0",
+      "filename": "pygments-2.21.0-py3-none-any.whl",
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pytest",
+      "version": "9.1.1",
+      "filename": "pytest-9.1.1-py3-none-any.whl",
+      "sha256": "37a86b45efb9a47a61a36449063e8e18d0cab3161329fc099eb21783169c4f0c",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pyyaml",
+      "version": "6.0.3",
+      "filename": "pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "b8bb0864c5a28024fac8a632c443c87c5aa6f215c0b126c449ae1a150412f31d",
+      "wheel_tags": [
+        "cp311-cp311-manylinux_2_17_x86_64",
+        "cp311-cp311-manylinux2014_x86_64",
+        "cp311-cp311-manylinux_2_28_x86_64"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "referencing",
+      "version": "0.37.0",
+      "filename": "referencing-0.37.0-py3-none-any.whl",
+      "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "requests",
+      "version": "2.34.2",
+      "filename": "requests-2.34.2-py3-none-any.whl",
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "rpds-py",
+      "version": "2026.6.3",
+      "filename": "rpds_py-2026.6.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "9c1255b302953c86a486b81d330d5ee1d5bd937691ce271b6be0ef0e299eaab7",
+      "wheel_tags": [
+        "cp311-cp311-manylinux_2_17_x86_64",
+        "cp311-cp311-manylinux2014_x86_64"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "ruff",
+      "version": "0.16.5",
+      "filename": "ruff-0.16.5-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "ef0f69e191a13a3c9816f63163c88790cb12cd157bbbb384e9c44745702ab105",
+      "wheel_tags": [
+        "py3-none-manylinux_2_17_x86_64",
+        "py3-none-manylinux2014_x86_64"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "setuptools",
+      "version": "84.0.0",
+      "filename": "setuptools-84.0.0-py3-none-any.whl",
+      "sha256": "51a52592b3b99e102b609654876bd65f19f999935166d1352678931132b0c670",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "trugs-store",
+      "version": "2.1.0",
+      "filename": "trugs_store-2.1.0-py3-none-any.whl",
+      "sha256": "d2636a8b4ba33ac67930c40d5045005a39e7e115da7cd923ef6508dcfc46cfe1",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "trugs-tools",
+      "version": "2.2.0",
+      "filename": "trugs_tools-2.2.0-py3-none-any.whl",
+      "sha256": "387d4f0186c986831df47dc45aeb086a70df6e3b1ef486af0ce1f67ecdcb1618",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "typing-extensions",
+      "version": "4.16.0",
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "typing-inspection",
+      "version": "0.4.4",
+      "filename": "typing_inspection-0.4.4-py3-none-any.whl",
+      "sha256": "65b8397ba37ccbce054456aaccddfc91e6e3083c92824df348d96ca832f3f147",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "urllib3",
+      "version": "2.8.0",
+      "filename": "urllib3-2.8.0-py3-none-any.whl",
+      "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "wheel",
+      "version": "0.48.0",
+      "filename": "wheel-0.48.0-py3-none-any.whl",
+      "sha256": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.11",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "annotated-types",
+      "version": "0.8.0",
+      "filename": "annotated_types-0.8.0-py3-none-any.whl",
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "attrs",
+      "version": "26.1.0",
+      "filename": "attrs-26.1.0-py3-none-any.whl",
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "certifi",
+      "version": "2026.7.22",
+      "filename": "certifi-2026.7.22-py3-none-any.whl",
+      "sha256": "62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "charset-normalizer",
+      "version": "3.5.2",
+      "filename": "charset_normalizer-3.5.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "34276fd796040bf0993ab33a369aa572e6979c7aab225a88893667ad8eac8f7a",
+      "wheel_tags": [
+        "cp314-cp314-manylinux_2_17_x86_64",
+        "cp314-cp314-manylinux2014_x86_64",
+        "cp314-cp314-manylinux_2_28_x86_64"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "idna",
+      "version": "3.20",
+      "filename": "idna-3.20-py3-none-any.whl",
+      "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "iniconfig",
+      "version": "2.3.0",
+      "filename": "iniconfig-2.3.0-py3-none-any.whl",
+      "sha256": "f631c04d2c48c52b84d0d0549c99ff3859c98df65b3101406327ecc7d53fbf12",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "jsonschema",
+      "version": "4.26.0",
+      "filename": "jsonschema-4.26.0-py3-none-any.whl",
+      "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "filename": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "packaging",
+      "version": "26.3",
+      "filename": "packaging-26.3-py3-none-any.whl",
+      "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pip",
+      "version": "25.1.1",
+      "filename": "pip-25.1.1-py3-none-any.whl",
+      "sha256": "2913a38a2abf4ea6b64ab507bd9e967f3b53dc1ede74b01b0931e1ce548751af",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pluggy",
+      "version": "1.6.0",
+      "filename": "pluggy-1.6.0-py3-none-any.whl",
+      "sha256": "e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pydantic",
+      "version": "2.13.5",
+      "filename": "pydantic-2.13.5-py3-none-any.whl",
+      "sha256": "346a034f080da3755d8e9cb5e00e8b07de1d39e4f6e2c87d8ab7cafa0b269a73",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pydantic-core",
+      "version": "2.46.5",
+      "filename": "pydantic_core-2.46.5-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "54d510bac3ee52247af28ed4bb18a1e799f040ac60fd2bf5ccd4c92f1fbe786f",
+      "wheel_tags": [
+        "cp314-cp314-manylinux_2_17_x86_64",
+        "cp314-cp314-manylinux2014_x86_64"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pygments",
+      "version": "2.21.0",
+      "filename": "pygments-2.21.0-py3-none-any.whl",
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pytest",
+      "version": "9.1.1",
+      "filename": "pytest-9.1.1-py3-none-any.whl",
+      "sha256": "37a86b45efb9a47a61a36449063e8e18d0cab3161329fc099eb21783169c4f0c",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pyyaml",
+      "version": "6.0.3",
+      "filename": "pyyaml-6.0.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "c458b6d084f9b935061bc36216e8a69a7e293a2f1e68bf956dcd9e6cbcd143f5",
+      "wheel_tags": [
+        "cp314-cp314-manylinux_2_17_x86_64",
+        "cp314-cp314-manylinux2014_x86_64",
+        "cp314-cp314-manylinux_2_28_x86_64"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "referencing",
+      "version": "0.37.0",
+      "filename": "referencing-0.37.0-py3-none-any.whl",
+      "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "requests",
+      "version": "2.34.2",
+      "filename": "requests-2.34.2-py3-none-any.whl",
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "rpds-py",
+      "version": "2026.6.3",
+      "filename": "rpds_py-2026.6.3-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "dc319e5a1de4b6913aac94bf6a2f9e847371e0a140a43dd4991db1a09bc2d504",
+      "wheel_tags": [
+        "cp314-cp314-manylinux_2_17_x86_64",
+        "cp314-cp314-manylinux2014_x86_64"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "ruff",
+      "version": "0.16.5",
+      "filename": "ruff-0.16.5-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "ef0f69e191a13a3c9816f63163c88790cb12cd157bbbb384e9c44745702ab105",
+      "wheel_tags": [
+        "py3-none-manylinux_2_17_x86_64",
+        "py3-none-manylinux2014_x86_64"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "setuptools",
+      "version": "84.0.0",
+      "filename": "setuptools-84.0.0-py3-none-any.whl",
+      "sha256": "51a52592b3b99e102b609654876bd65f19f999935166d1352678931132b0c670",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "trugs-store",
+      "version": "2.1.0",
+      "filename": "trugs_store-2.1.0-py3-none-any.whl",
+      "sha256": "d2636a8b4ba33ac67930c40d5045005a39e7e115da7cd923ef6508dcfc46cfe1",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "trugs-tools",
+      "version": "2.2.0",
+      "filename": "trugs_tools-2.2.0-py3-none-any.whl",
+      "sha256": "387d4f0186c986831df47dc45aeb086a70df6e3b1ef486af0ce1f67ecdcb1618",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "typing-extensions",
+      "version": "4.16.0",
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "typing-inspection",
+      "version": "0.4.4",
+      "filename": "typing_inspection-0.4.4-py3-none-any.whl",
+      "sha256": "65b8397ba37ccbce054456aaccddfc91e6e3083c92824df348d96ca832f3f147",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "urllib3",
+      "version": "2.8.0",
+      "filename": "urllib3-2.8.0-py3-none-any.whl",
+      "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "wheel",
+      "version": "0.48.0",
+      "filename": "wheel-0.48.0-py3-none-any.whl",
+      "sha256": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.14",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "annotated-types",
+      "version": "0.8.0",
+      "filename": "annotated_types-0.8.0-py3-none-any.whl",
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "attrs",
+      "version": "26.1.0",
+      "filename": "attrs-26.1.0-py3-none-any.whl",
+      "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "certifi",
+      "version": "2026.7.22",
+      "filename": "certifi-2026.7.22-py3-none-any.whl",
+      "sha256": "62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "charset-normalizer",
+      "version": "3.5.2",
+      "filename": "charset_normalizer-3.5.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "7218e8f32b0956cfcd048fd42d9d5779809745ca1d86113ca56f66e7ae1549c4",
+      "wheel_tags": [
+        "cp313-cp313-manylinux_2_17_x86_64",
+        "cp313-cp313-manylinux2014_x86_64",
+        "cp313-cp313-manylinux_2_28_x86_64"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "idna",
+      "version": "3.20",
+      "filename": "idna-3.20-py3-none-any.whl",
+      "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "iniconfig",
+      "version": "2.3.0",
+      "filename": "iniconfig-2.3.0-py3-none-any.whl",
+      "sha256": "f631c04d2c48c52b84d0d0549c99ff3859c98df65b3101406327ecc7d53fbf12",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "jsonschema",
+      "version": "4.26.0",
+      "filename": "jsonschema-4.26.0-py3-none-any.whl",
+      "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "filename": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+      "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "packaging",
+      "version": "26.3",
+      "filename": "packaging-26.3-py3-none-any.whl",
+      "sha256": "d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pip",
+      "version": "25.1.1",
+      "filename": "pip-25.1.1-py3-none-any.whl",
+      "sha256": "2913a38a2abf4ea6b64ab507bd9e967f3b53dc1ede74b01b0931e1ce548751af",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pluggy",
+      "version": "1.6.0",
+      "filename": "pluggy-1.6.0-py3-none-any.whl",
+      "sha256": "e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pydantic",
+      "version": "2.13.5",
+      "filename": "pydantic-2.13.5-py3-none-any.whl",
+      "sha256": "346a034f080da3755d8e9cb5e00e8b07de1d39e4f6e2c87d8ab7cafa0b269a73",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pydantic-core",
+      "version": "2.46.5",
+      "filename": "pydantic_core-2.46.5-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "6f7b393a8b3da82f5c1fc0751e6d01ac6c55b93c18226a60bdfba4a724efafd1",
+      "wheel_tags": [
+        "cp313-cp313-manylinux_2_17_x86_64",
+        "cp313-cp313-manylinux2014_x86_64"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pygments",
+      "version": "2.21.0",
+      "filename": "pygments-2.21.0-py3-none-any.whl",
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pytest",
+      "version": "9.1.1",
+      "filename": "pytest-9.1.1-py3-none-any.whl",
+      "sha256": "37a86b45efb9a47a61a36449063e8e18d0cab3161329fc099eb21783169c4f0c",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "pyyaml",
+      "version": "6.0.3",
+      "filename": "pyyaml-6.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "0f29edc409a6392443abf94b9cf89ce99889a1dd5376d94316ae5145dfedd5d6",
+      "wheel_tags": [
+        "cp313-cp313-manylinux_2_17_x86_64",
+        "cp313-cp313-manylinux2014_x86_64",
+        "cp313-cp313-manylinux_2_28_x86_64"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "referencing",
+      "version": "0.37.0",
+      "filename": "referencing-0.37.0-py3-none-any.whl",
+      "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "requests",
+      "version": "2.34.2",
+      "filename": "requests-2.34.2-py3-none-any.whl",
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "rpds-py",
+      "version": "2026.6.3",
+      "filename": "rpds_py-2026.6.3-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "acac386b453c2516111b50985d60ce46e7fadb5ea71ae7b25f4c946935bf27cf",
+      "wheel_tags": [
+        "cp313-cp313-manylinux_2_17_x86_64",
+        "cp313-cp313-manylinux2014_x86_64"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "ruff",
+      "version": "0.16.5",
+      "filename": "ruff-0.16.5-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "ef0f69e191a13a3c9816f63163c88790cb12cd157bbbb384e9c44745702ab105",
+      "wheel_tags": [
+        "py3-none-manylinux_2_17_x86_64",
+        "py3-none-manylinux2014_x86_64"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "setuptools",
+      "version": "84.0.0",
+      "filename": "setuptools-84.0.0-py3-none-any.whl",
+      "sha256": "51a52592b3b99e102b609654876bd65f19f999935166d1352678931132b0c670",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "trugs-store",
+      "version": "2.1.0",
+      "filename": "trugs_store-2.1.0-py3-none-any.whl",
+      "sha256": "d2636a8b4ba33ac67930c40d5045005a39e7e115da7cd923ef6508dcfc46cfe1",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "trugs-tools",
+      "version": "2.2.0",
+      "filename": "trugs_tools-2.2.0-py3-none-any.whl",
+      "sha256": "387d4f0186c986831df47dc45aeb086a70df6e3b1ef486af0ce1f67ecdcb1618",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "typing-extensions",
+      "version": "4.16.0",
+      "filename": "typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "typing-inspection",
+      "version": "0.4.4",
+      "filename": "typing_inspection-0.4.4-py3-none-any.whl",
+      "sha256": "65b8397ba37ccbce054456aaccddfc91e6e3083c92824df348d96ca832f3f147",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "urllib3",
+      "version": "2.8.0",
+      "filename": "urllib3-2.8.0-py3-none-any.whl",
+      "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    },
+    {
+      "package": "wheel",
+      "version": "0.48.0",
+      "filename": "wheel-0.48.0-py3-none-any.whl",
+      "sha256": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab",
+      "wheel_tags": [
+        "py3-none-any"
+      ],
+      "python": "3.13",
+      "source": "Measured PyPI wheel bytes downloaded by official digest-pinned base pip"
+    }
+  ],
+  "python": {
+    "3.11": {
+      "source_tag": "python:3.11-slim-bookworm",
+      "base_image": "python@sha256:8a00ecb83ed9d0864dfd102a1bdb2067fda907ceb30bb86d09da9ee558b19590",
+      "manifest_file": "manifests/python-3.11.json",
+      "unresolved": [],
+      "os_artifacts": [
+        {
+          "file": "make.deb",
+          "package": "make",
+          "version": "4.3-4.1",
+          "sha256": "a1a83af8cbd854af887b72ad196b1f4af58387815e21ced1000253a116a46e2a",
+          "url": "https://deb.debian.org/debian/pool/main/m/make-dfsg/make_4.3-4.1_amd64.deb",
+          "depends": "libc6 (>= 2.27)"
+        }
+      ]
+    },
+    "3.14": {
+      "source_tag": "python:3.14-slim-bookworm",
+      "base_image": "python@sha256:a66d3a463d0be3cc537c269b0d3418746dda512417a975559a0eaa8a6406baaf",
+      "manifest_file": "manifests/python-3.14.json",
+      "unresolved": [],
+      "os_artifacts": [
+        {
+          "file": "make.deb",
+          "package": "make",
+          "version": "4.3-4.1",
+          "sha256": "a1a83af8cbd854af887b72ad196b1f4af58387815e21ced1000253a116a46e2a",
+          "url": "https://deb.debian.org/debian/pool/main/m/make-dfsg/make_4.3-4.1_amd64.deb",
+          "depends": "libc6 (>= 2.27)"
+        }
+      ]
+    },
+    "3.13": {
+      "source_tag": "python:3.13-slim-bookworm",
+      "manifest_file": "manifests/python-3.13.json",
+      "requirements_file": "requirements-3.13.lock",
+      "inventory_file": "artifacts-3.13.sha256",
+      "base_image": "python@sha256:4cea12ab7d78a3312c85f8cab19b6971d4fe9704da25443986c0bc20a6678850",
+      "unresolved": [],
+      "os_artifacts": [
+        {
+          "file": "make.deb",
+          "package": "make",
+          "version": "4.3-4.1",
+          "sha256": "a1a83af8cbd854af887b72ad196b1f4af58387815e21ced1000253a116a46e2a",
+          "url": "https://deb.debian.org/debian/pool/main/m/make-dfsg/make_4.3-4.1_amd64.deb",
+          "depends": "libc6 (>= 2.27)"
+        }
+      ]
+    }
+  },
+  "os_index": {
+    "url": "https://deb.debian.org/debian/dists/bookworm/main/binary-amd64/Packages.xz",
+    "file": "debian-packages.xz",
+    "sha256": "9e0b5aabb2465b3d2e7a7fe27f9913846277833f7a2826e7767acccff5b588c5"
+  }
+}

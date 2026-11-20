@@ -1,0 +1,441 @@
+{
+  "name": "development_orchestration_spec_role",
+  "version": "0.1.0",
+  "type": "PROJECT",
+  "dimension": "control",
+  "dimensions": {
+    "control": {
+      "description": "a trust-local executable development control surface",
+      "base_level": "BASE"
+    }
+  },
+  "capabilities": {
+    "extensions": [],
+    "vocabularies": [
+      "core_v2.0.0"
+    ],
+    "profiles": [
+      "executable-trug.control-surface.v1"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "programme",
+      "type": "PIPELINE",
+      "properties": {
+        "label": "standalone spec role",
+        "entry": "load_request",
+        "max_steps": 3,
+        "actor": "orchestrator",
+        "state": {
+          "expected_role": "spec",
+          "error": {},
+          "request": {},
+          "response": {}
+        },
+        "state_rules": {
+          "expected_role": {
+            "schema": {
+              "type": "string"
+            },
+            "merge": "replace"
+          },
+          "error": {
+            "schema": {
+              "type": "object"
+            },
+            "merge": "replace"
+          },
+          "request": {
+            "schema": {
+              "type": "object"
+            },
+            "merge": "replace"
+          },
+          "response": {
+            "schema": {
+              "type": "object"
+            },
+            "merge": "replace"
+          }
+        }
+      },
+      "parent_id": null,
+      "contains": [
+        "owner",
+        "orchestrator",
+        "role_worker",
+        "role_contract",
+        "role_request",
+        "role_response",
+        "role_runtime",
+        "load_request",
+        "execute_role",
+        "validate_response",
+        "completed",
+        "needs_input",
+        "refused",
+        "inconclusive",
+        "invalid_request",
+        "role_failed",
+        "response_invalid",
+        "capabilities_package"
+      ],
+      "metric_level": "HECTO_PIPELINE",
+      "dimension": "control"
+    },
+    {
+      "id": "owner",
+      "type": "PRINCIPAL",
+      "properties": {
+        "label": "owner"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_PRINCIPAL",
+      "dimension": "control"
+    },
+    {
+      "id": "orchestrator",
+      "type": "PARTY",
+      "properties": {
+        "label": "orchestrator"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_PARTY",
+      "dimension": "control"
+    },
+    {
+      "id": "role_worker",
+      "type": "AGENT",
+      "properties": {
+        "label": "role worker"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_AGENT",
+      "dimension": "control"
+    },
+    {
+      "id": "role_contract",
+      "type": "INTERFACE",
+      "properties": {
+        "label": "role contract"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_INTERFACE",
+      "dimension": "control"
+    },
+    {
+      "id": "role_request",
+      "type": "RECORD",
+      "properties": {
+        "label": "role request"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "role_response",
+      "type": "RECORD",
+      "properties": {
+        "label": "role response"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "role_runtime",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "the shared provider-neutral role protocol fixture",
+        "path": "capabilities/role_runtime.py",
+        "digest": "sha256:bf7f20d5a0c84b002b001be5e6405bc5514d0ad44ddad6f369351308749d3223"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "load_request",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "load the closed role request",
+        "kind": "observation",
+        "operation": "RECEIVE",
+        "outcomes": [
+          "request_loaded",
+          "invalid_request"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "execute_role",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run spec through the shared role protocol",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "response_returned",
+          "role_failed"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "validate_response",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "validate the spec response",
+        "kind": "observation",
+        "operation": "VALIDATE",
+        "outcomes": [
+          "completed",
+          "needs_input",
+          "refused",
+          "inconclusive",
+          "response_invalid"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "completed",
+      "type": "STAGE",
+      "properties": {
+        "label": "spec ended with completed",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "needs_input",
+      "type": "STAGE",
+      "properties": {
+        "label": "spec ended with needs_input",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "refused",
+      "type": "STAGE",
+      "properties": {
+        "label": "spec ended with refused",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "inconclusive",
+      "type": "STAGE",
+      "properties": {
+        "label": "spec ended with inconclusive",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "invalid_request",
+      "type": "STAGE",
+      "properties": {
+        "label": "spec ended with invalid_request",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "role_failed",
+      "type": "STAGE",
+      "properties": {
+        "label": "spec ended with role_failed",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "response_invalid",
+      "type": "STAGE",
+      "properties": {
+        "label": "spec ended with response_invalid",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "capabilities_package",
+      "type": "DATA",
+      "properties": {
+        "path": "capabilities/__init__.py",
+        "digest": "sha256:f8e79cbe60319643f38b5ea73b4b7a0db3fa5154c37844fa680c9cb452659a66"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    }
+  ],
+  "edges": [
+    {
+      "from_id": "load_request",
+      "to_id": "execute_role",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "request_loaded"
+      }
+    },
+    {
+      "from_id": "load_request",
+      "to_id": "invalid_request",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "invalid_request"
+      }
+    },
+    {
+      "from_id": "execute_role",
+      "to_id": "validate_response",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "response_returned"
+      }
+    },
+    {
+      "from_id": "execute_role",
+      "to_id": "role_failed",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "role_failed"
+      }
+    },
+    {
+      "from_id": "validate_response",
+      "to_id": "completed",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "completed"
+      }
+    },
+    {
+      "from_id": "validate_response",
+      "to_id": "needs_input",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "needs_input"
+      }
+    },
+    {
+      "from_id": "validate_response",
+      "to_id": "refused",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "refused"
+      }
+    },
+    {
+      "from_id": "validate_response",
+      "to_id": "inconclusive",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "inconclusive"
+      }
+    },
+    {
+      "from_id": "validate_response",
+      "to_id": "response_invalid",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "response_invalid"
+      }
+    },
+    {
+      "from_id": "load_request",
+      "to_id": "role_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "execute_role",
+      "to_id": "role_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "validate_response",
+      "to_id": "role_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "role_runtime",
+      "relation": "MAY"
+    },
+    {
+      "from_id": "owner",
+      "to_id": "programme",
+      "relation": "GOVERNS"
+    },
+    {
+      "from_id": "role_worker",
+      "to_id": "role_contract",
+      "relation": "IMPLEMENTS"
+    },
+    {
+      "from_id": "role_worker",
+      "to_id": "orchestrator",
+      "relation": "ON_BEHALF_OF"
+    },
+    {
+      "from_id": "role_request",
+      "to_id": "load_request",
+      "relation": "BINDS"
+    },
+    {
+      "from_id": "role_response",
+      "to_id": "validate_response",
+      "relation": "BINDS"
+    },
+    {
+      "from_id": "execute_role",
+      "to_id": "role_contract",
+      "relation": "SUBJECT_TO"
+    }
+  ]
+}

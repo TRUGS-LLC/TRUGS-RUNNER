@@ -1,0 +1,119 @@
+{
+  "rows": [
+    {
+      "raw": "{\"step_protocol_version\": 2, \"invocation_token\": \"$TOKEN\", \"result\": {\"text\": \"stop-pause: draft 1\"}, \"evidence_refs\": {}}",
+      "reported_model": "offline-model",
+      "request": {
+        "input": {
+          "review": [],
+          "task": "write a note"
+        },
+        "instructions": {
+          "instruction_files": {},
+          "skills": {}
+        },
+        "program": "draft-endpoint",
+        "prompt": "Draft from the reviewed input.",
+        "response_contract": {
+          "result_schema": {
+            "required": [
+              "text"
+            ],
+            "type": "object"
+          }
+        },
+        "step": {
+          "id": "draft",
+          "operation": null
+        }
+      },
+      "requested_model": "offline-model",
+      "status": "ok",
+      "token_usage": {
+        "input": 3,
+        "output": 1
+      },
+      "transport": "final"
+    },
+    {
+      "raw": "{\"step_protocol_version\": 2, \"invocation_token\": \"$TOKEN\", \"result\": {\"text\": \"stop-pause: draft 2\"}, \"evidence_refs\": {}}",
+      "reported_model": "offline-model",
+      "request": {
+        "input": {
+          "review": {
+            "content": {
+              "text": "stop-pause: draft 1"
+            },
+            "person_input": "DENY"
+          },
+          "task": "write a note"
+        },
+        "instructions": {
+          "instruction_files": {},
+          "skills": {}
+        },
+        "program": "draft-endpoint",
+        "prompt": "Draft from the reviewed input.",
+        "response_contract": {
+          "result_schema": {
+            "required": [
+              "text"
+            ],
+            "type": "object"
+          }
+        },
+        "step": {
+          "id": "draft",
+          "operation": null
+        }
+      },
+      "requested_model": "offline-model",
+      "status": "ok",
+      "token_usage": {
+        "input": 3,
+        "output": 1
+      },
+      "transport": "final"
+    },
+    {
+      "raw": "{\"step_protocol_version\": 2, \"invocation_token\": \"$TOKEN\", \"result\": {\"text\": \"stop-pause: draft 3\"}, \"evidence_refs\": {}}",
+      "reported_model": "offline-model",
+      "request": {
+        "input": {
+          "review": {
+            "content": {
+              "text": "stop-pause: draft 2"
+            },
+            "person_input": "DENY"
+          },
+          "task": "write a note"
+        },
+        "instructions": {
+          "instruction_files": {},
+          "skills": {}
+        },
+        "program": "draft-endpoint",
+        "prompt": "Draft from the reviewed input.",
+        "response_contract": {
+          "result_schema": {
+            "required": [
+              "text"
+            ],
+            "type": "object"
+          }
+        },
+        "step": {
+          "id": "draft",
+          "operation": null
+        }
+      },
+      "requested_model": "offline-model",
+      "status": "ok",
+      "token_usage": {
+        "input": 3,
+        "output": 1
+      },
+      "transport": "final"
+    }
+  ]
+}

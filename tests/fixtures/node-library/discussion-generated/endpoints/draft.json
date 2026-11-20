@@ -1,0 +1,13 @@
+{
+  "action_id": "draft",
+  "action_kind": "model",
+  "prompt": "Draft from the reviewed input.",
+  "response_contract": {
+    "result_schema": {
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    }
+  }
+}

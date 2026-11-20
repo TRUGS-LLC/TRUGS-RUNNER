@@ -1,0 +1,59 @@
+{
+  "rows": [
+    {
+      "raw": "{\"step_protocol_version\": 2, \"invocation_token\": \"$TOKEN\", \"result\": {\"text\": \"exact-tokens: summary 4\"}, \"evidence_refs\": {}}",
+      "reported_model": "offline-model",
+      "request": {
+        "input": {
+          "rounds": [
+            {
+              "content": {
+                "text": "exact-tokens: draft 1"
+              },
+              "person_input": "accept"
+            },
+            {
+              "content": {
+                "text": "exact-tokens: draft 2"
+              },
+              "person_input": null
+            },
+            {
+              "content": {
+                "text": "exact-tokens: draft 3"
+              },
+              "person_input": {
+                "value": "ACCEPT"
+              }
+            }
+          ]
+        },
+        "instructions": {
+          "instruction_files": {},
+          "skills": {}
+        },
+        "program": "summary-endpoint",
+        "prompt": "Summarize the reviewed rounds.",
+        "response_contract": {
+          "result_schema": {
+            "required": [
+              "text"
+            ],
+            "type": "object"
+          }
+        },
+        "step": {
+          "id": "summary",
+          "operation": null
+        }
+      },
+      "requested_model": "offline-model",
+      "status": "ok",
+      "token_usage": {
+        "input": 3,
+        "output": 1
+      },
+      "transport": "final"
+    }
+  ]
+}

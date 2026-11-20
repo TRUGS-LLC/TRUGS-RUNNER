@@ -1,0 +1,308 @@
+{
+  "representation_version": 2,
+  "checkpoints": [
+    {
+      "module": "executable_trug",
+      "arguments": [
+        "run",
+        "<CASE>/letter-classification/letter-classification.trug.json",
+        "--word",
+        "Strawberry",
+        "--run-dir",
+        "<CASE>/run"
+      ],
+      "exit_code": 2,
+      "stdout": {
+        "error": "state_result_invalid",
+        "evidence": {
+          "head": {
+            "run_id": "<RUN:run>",
+            "record_version": 1,
+            "sequence": 2,
+            "entry_digest": "tci1-sha256-2d85882aae16b406d3189c931078a2326a3f3d64f65e46c7f517450c865b920c"
+          },
+          "sequence_interval": [
+            1,
+            2
+          ],
+          "recorded": true,
+          "candidate_found": null,
+          "run_locator": "<CASE>/run",
+          "attempted_operation": "execute",
+          "node": "receive_character",
+          "position": {
+            "cursor": "receive_character",
+            "halt_node": "receive_character",
+            "halt_reason": "state_result_invalid",
+            "invocations": {
+              "receive_character": 1
+            },
+            "pending_intent": null,
+            "pending_observation": null,
+            "phase": "halted",
+            "returns": {},
+            "state_ref": {
+              "object_id": "tci1-sha256-e6bcfeae4ee5f75344005134fa03e4a7cb9d86c50adfda1ada460d867fa4fc85",
+              "codec": "json-utf8-v1",
+              "byte_length": 11,
+              "media_type": "application/json"
+            },
+            "steps": 0
+          },
+          "detail": {
+            "response_ref": {
+              "object_id": "tci1-sha256-8b372ea8f02c9d0b7cc5d322f79a4275bd9c4c06b323b1b5819d657722045cd8",
+              "codec": "raw-bytes-v1",
+              "byte_length": 65,
+              "media_type": "application/octet-stream"
+            },
+            "diagnostics_ref": {
+              "object_id": "tci1-sha256-6035584864fc957a9f5d91559a9c249f13d70c2dee61e25be41dfece5b00cd53",
+              "codec": "json-utf8-v1",
+              "byte_length": 431,
+              "media_type": "application/json"
+            },
+            "evidence_manifest_ref": {
+              "object_id": "tci1-sha256-3ac1a65cdb59094d2e2852c6ab0c82ca02f90a412daef57f1b7c008d7b477879",
+              "codec": "evidence-manifest-v1",
+              "byte_length": 2,
+              "media_type": "application/json"
+            },
+            "message": "undeclared state key",
+            "key": "cursor",
+            "schema_location": [
+              "state_rules",
+              "cursor",
+              "schema"
+            ],
+            "failing_value": "passed",
+            "diagnostics": [
+              "undeclared state key"
+            ]
+          },
+          "snapshot_check": null
+        }
+      },
+      "stderr": "",
+      "files": {
+        "representation_version": 2,
+        "runs": {
+          "run": {
+            "entries": [
+              {
+                "at": "<TIME>",
+                "data": {
+                  "input_ref": {
+                    "object_id": "tci1-sha256-76e46c60e8cd74757f472b28245a91e2dba39134faed49c8cef7fb646ac94fe7",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 12,
+                    "media_type": "application/json"
+                  },
+                  "parent": null,
+                  "position": {
+                    "cursor": "receive_character",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {},
+                    "pending_intent": null,
+                    "pending_observation": null,
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-e6bcfeae4ee5f75344005134fa03e4a7cb9d86c50adfda1ada460d867fa4fc85",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 11,
+                      "media_type": "application/json"
+                    },
+                    "steps": 0
+                  },
+                  "program": {
+                    "name": "letter_classification_control_surface",
+                    "rail_bytes_sha256": "sha256:27b212a7342c56249e57aabc828921ac2e231d114fd01d8ce9441718594310a0",
+                    "rail_id": "tci1-sha256-7c21f935252ceacceab2c5cec7ff9cb514af61e84ab555ff812761fff522962e",
+                    "rail_l1": "tci1-sha256-e24c4732a0776257c922e4b32c0d3e6e34bcf8278bed69909c70d5f867ed3817",
+                    "rail_path": "letter-classification.trug.json",
+                    "snapshot_id": "tci1-sha256-4074e5678da4890752457e89d43b791853b473f08e5da73b118a38d00b476a7d",
+                    "snapshot_store": "<CASE>/store"
+                  },
+                  "step_protocol_version": 1
+                },
+                "digest": "tci1-sha256-0d12138b682ab874f5fc11f5482f9759dbc0166e8fb92f9ba647a0b8a75d3e7a",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "start",
+                "operation_id": "<OP:run:0>",
+                "previous": null,
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 0
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "attempt": 1,
+                  "capability": "read_character",
+                  "capability_bytes_sha256": "sha256:de8bad334d7a13778c8770c5a6f978ce0a6e9cc95985f981ce2372874e9bfced",
+                  "node": "receive_character",
+                  "position": {
+                    "cursor": "receive_character",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "receive_character": 1
+                    },
+                    "pending_intent": "self",
+                    "pending_observation": null,
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-e6bcfeae4ee5f75344005134fa03e4a7cb9d86c50adfda1ada460d867fa4fc85",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 11,
+                      "media_type": "application/json"
+                    },
+                    "steps": 0
+                  },
+                  "request_ref": {
+                    "object_id": "tci1-sha256-7cda9a97ebae66602ad66427458011cf597fb4150f96fcc61fd85a1ef3f2cd34",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 424,
+                    "media_type": "application/json"
+                  }
+                },
+                "digest": "tci1-sha256-633480d00c4eaa155518c5022d22a44065303074e287db8008636c47f081ca65",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "step_intent",
+                "operation_id": "<OP:run:1>",
+                "previous": "tci1-sha256-0d12138b682ab874f5fc11f5482f9759dbc0166e8fb92f9ba647a0b8a75d3e7a",
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 1
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "attempted_operation": "execute",
+                  "detail_ref": {
+                    "object_id": "tci1-sha256-d0ca4310357d34dd422d6a45a6de7538147590b367e52dc8dd8eb13c584bb4f2",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 733,
+                    "media_type": "application/json"
+                  },
+                  "intent_digest": "tci1-sha256-633480d00c4eaa155518c5022d22a44065303074e287db8008636c47f081ca65",
+                  "node": "receive_character",
+                  "position": {
+                    "cursor": "receive_character",
+                    "halt_node": "receive_character",
+                    "halt_reason": "state_result_invalid",
+                    "invocations": {
+                      "receive_character": 1
+                    },
+                    "pending_intent": null,
+                    "pending_observation": null,
+                    "phase": "halted",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-e6bcfeae4ee5f75344005134fa03e4a7cb9d86c50adfda1ada460d867fa4fc85",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 11,
+                      "media_type": "application/json"
+                    },
+                    "steps": 0
+                  },
+                  "reason_code": "state_result_invalid",
+                  "snapshot_check": null
+                },
+                "digest": "tci1-sha256-2d85882aae16b406d3189c931078a2326a3f3d64f65e46c7f517450c865b920c",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "refusal",
+                "operation_id": "<OP:run:1>",
+                "previous": "tci1-sha256-633480d00c4eaa155518c5022d22a44065303074e287db8008636c47f081ca65",
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 2
+              }
+            ],
+            "head": {
+              "run_id": "<RUN:run>",
+              "record_version": 1,
+              "sequence": 2,
+              "entry_digest": "tci1-sha256-2d85882aae16b406d3189c931078a2326a3f3d64f65e46c7f517450c865b920c"
+            },
+            "content_status": "available",
+            "snapshot_failure": null,
+            "published_objects": [
+              "tci1-sha256-3ac1a65cdb59094d2e2852c6ab0c82ca02f90a412daef57f1b7c008d7b477879",
+              "tci1-sha256-6035584864fc957a9f5d91559a9c249f13d70c2dee61e25be41dfece5b00cd53",
+              "tci1-sha256-76e46c60e8cd74757f472b28245a91e2dba39134faed49c8cef7fb646ac94fe7",
+              "tci1-sha256-7cda9a97ebae66602ad66427458011cf597fb4150f96fcc61fd85a1ef3f2cd34",
+              "tci1-sha256-8b372ea8f02c9d0b7cc5d322f79a4275bd9c4c06b323b1b5819d657722045cd8",
+              "tci1-sha256-d0ca4310357d34dd422d6a45a6de7538147590b367e52dc8dd8eb13c584bb4f2",
+              "tci1-sha256-e6bcfeae4ee5f75344005134fa03e4a7cb9d86c50adfda1ada460d867fa4fc85"
+            ]
+          }
+        },
+        "objects": {
+          "tci1-sha256-76e46c60e8cd74757f472b28245a91e2dba39134faed49c8cef7fb646ac94fe7": {
+            "bytes_base64": "IlN0cmF3YmVycnki",
+            "byte_length": 12
+          },
+          "tci1-sha256-e6bcfeae4ee5f75344005134fa03e4a7cb9d86c50adfda1ada460d867fa4fc85": {
+            "bytes_base64": "eyJpbmRleCI6MH0=",
+            "byte_length": 11
+          },
+          "tci1-sha256-7cda9a97ebae66602ad66427458011cf597fb4150f96fcc61fd85a1ef3f2cd34": {
+            "bytes_base64": "eyJydW5faWQiOiI8UlVOOnJ1bj4iLCJncmFwaF9zaGEyNTYiOiJzaGEyNTY6MjdiMjEyYTczNDJjNTYyNDllNTdhYWJjODI4OTIxYWMyZTIzMWQxMTRmZDAxZDhjZTk0NDE3MTg1OTQzMTBhMCIsImN1cnNvciI6InJlY2VpdmVfY2hhcmFjdGVyIiwid29yZCI6IlN0cmF3YmVycnkiLCJzdGF0ZSI6eyJpbmRleCI6MH0sImFsbG93ZWRfb3V0Y29tZXMiOlsiY2hhcmFjdGVyX3JlY2VpdmVkIiwiaW5wdXRfZXhoYXVzdGVkIl0sImV2aWRlbmNlX2RpciI6IjxDQVNFPi9ydW4vY29udGVudC9ldmlkZW5jZSIsIl9jb21wYXRpYmlsaXR5Ijp7InJ1bl9kaXIiOiI8Q0FTRT4vcnVuIiwiZXZpZGVuY2VfZGlyIjoiPENBU0U+L3J1bi9jb250ZW50L2V2aWRlbmNlIiwidGlja2V0c19kaXIiOiI8Q0FTRT4vcnVuL2NvbnRlbnQvZXZpZGVuY2UvdGlja2V0cyJ9fQ==",
+            "byte_length": 424
+          },
+          "tci1-sha256-8b372ea8f02c9d0b7cc5d322f79a4275bd9c4c06b323b1b5819d657722045cd8": {
+            "bytes_base64": "eyJvdXRjb21lIjogImNoYXJhY3Rlcl9yZWNlaXZlZCIsICJzdGF0ZSI6IHsiY3Vyc29yIjogInBhc3NlZCJ9fQo=",
+            "byte_length": 65
+          },
+          "tci1-sha256-6035584864fc957a9f5d91559a9c249f13d70c2dee61e25be41dfece5b00cd53": {
+            "bytes_base64": "eyJleGl0X2NvZGUiOjAsInNpZ25hbCI6bnVsbCwidGltZWRfb3V0IjpmYWxzZSwidGltZW91dF9zZWNvbmRzIjozMDAsImZhaWx1cmVfY29kZSI6bnVsbCwiZmFpbHVyZV9yZWFzb24iOiIiLCJzdGRlcnJfYmFzZTY0IjoiIiwic3RkZXJyX2J5dGVzX3NlZW4iOjAsInN0ZGVycl9ieXRlc19rZXB0IjowLCJzdGRlcnJfdHJ1bmNhdGVkIjpmYWxzZSwiY2FwdHVyZV9jb21wbGV0ZSI6dHJ1ZSwiZmFpbHVyZV9yZWFzb25fYnl0ZXNfc2VlbiI6MCwiZmFpbHVyZV9yZWFzb25fYnl0ZXNfa2VwdCI6MCwiZmFpbHVyZV9yZWFzb25fdHJ1bmNhdGVkIjpmYWxzZSwib3JpZ2luIjoiY2FwYWJpbGl0eSIsImludGVudF9kaWdlc3QiOiJ0Y2kxLXNoYTI1Ni02MzM0ODBkMDBjNGVhYTE1NTUxOGM1MDIyZDIyYTQ0MDY1MzAzMDc0ZTI4N2RiODAwODYzNmM0N2YwODFjYTY1In0=",
+            "byte_length": 431
+          },
+          "tci1-sha256-3ac1a65cdb59094d2e2852c6ab0c82ca02f90a412daef57f1b7c008d7b477879": {
+            "bytes_base64": "W10=",
+            "byte_length": 2
+          },
+          "tci1-sha256-d0ca4310357d34dd422d6a45a6de7538147590b367e52dc8dd8eb13c584bb4f2": {
+            "bytes_base64": "eyJyZXNwb25zZV9yZWYiOnsib2JqZWN0X2lkIjoidGNpMS1zaGEyNTYtOGIzNzJlYThmMDJjOWQwYjdjYzVkMzIyZjc5YTQyNzViZDljNGMwNmIzMjNiMWI1ODE5ZDY1NzcyMjA0NWNkOCIsImNvZGVjIjoicmF3LWJ5dGVzLXYxIiwiYnl0ZV9sZW5ndGgiOjY1LCJtZWRpYV90eXBlIjoiYXBwbGljYXRpb24vb2N0ZXQtc3RyZWFtIn0sImRpYWdub3N0aWNzX3JlZiI6eyJvYmplY3RfaWQiOiJ0Y2kxLXNoYTI1Ni02MDM1NTg0ODY0ZmM5NTdhOWY1ZDkxNTU5YTljMjQ5ZjEzZDcwYzJkZWU2MWUyNWJlNDFkZmVjZTViMDBjZDUzIiwiY29kZWMiOiJqc29uLXV0ZjgtdjEiLCJieXRlX2xlbmd0aCI6NDMxLCJtZWRpYV90eXBlIjoiYXBwbGljYXRpb24vanNvbiJ9LCJldmlkZW5jZV9tYW5pZmVzdF9yZWYiOnsib2JqZWN0X2lkIjoidGNpMS1zaGEyNTYtM2FjMWE2NWNkYjU5MDk0ZDJlMjg1MmM2YWIwYzgyY2EwMmY5MGE0MTJkYWVmNTdmMWI3YzAwOGQ3YjQ3Nzg3OSIsImNvZGVjIjoiZXZpZGVuY2UtbWFuaWZlc3QtdjEiLCJieXRlX2xlbmd0aCI6MiwibWVkaWFfdHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwibWVzc2FnZSI6InVuZGVjbGFyZWQgc3RhdGUga2V5Iiwia2V5IjoiY3Vyc29yIiwic2NoZW1hX2xvY2F0aW9uIjpbInN0YXRlX3J1bGVzIiwiY3Vyc29yIiwic2NoZW1hIl0sImZhaWxpbmdfdmFsdWUiOiJwYXNzZWQiLCJkaWFnbm9zdGljcyI6WyJ1bmRlY2xhcmVkIHN0YXRlIGtleSJdfQ==",
+            "byte_length": 733
+          }
+        },
+        "receipt_checks": {}
+      },
+      "oracle_probe": {
+        "exit_code": 0,
+        "stdout": {
+          "outcome": "audit_failed",
+          "evidence": {
+            "integrity": [
+              "no receipt for index 0",
+              "no receipt for index 1",
+              "no receipt for index 2",
+              "no receipt for index 3",
+              "no receipt for index 4",
+              "no receipt for index 5",
+              "no receipt for index 6",
+              "no receipt for index 7",
+              "no receipt for index 8",
+              "no receipt for index 9"
+            ],
+            "correctness": [],
+            "characters": 10,
+            "matches": 3
+          }
+        },
+        "stderr": ""
+      }
+    }
+  ]
+}

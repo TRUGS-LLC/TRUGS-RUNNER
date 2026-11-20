@@ -1,0 +1,19 @@
+{
+  "pause.json": "sha256:f58144b92f96c96a1928f050d4c543e3407c47ac7468d0bbd13def42a587c156",
+  "endpoint.json": "sha256:7ecf79a5a06ebc80e5df90be31cf5a0a1f03d12d4e174a1a0802ccedd9a79cdf",
+  "one.json": "sha256:e2d51c77f043183b51a5324e257b6bc48c5f14f6346f7582006334fd601e238d",
+  "one-turn-script.json": "sha256:dc2d4c9bdc699ac6e30861fd33d50ee00b82c0ea69c5d3866e1d9905c604e4cd",
+  "declared-summary-script.json": "sha256:6810d7ad06b8aa7a85339a3a7f3501f22fc368d8d4059c658029207e18e0367d",
+  "default-summary-script.json": "sha256:1204213b4afb2bb1ad9818b0d6afa3891abaf3c98cc03734ed57c17bfe1b2dd4",
+  "file.txt": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac",
+  "skill.txt": "sha256:b6f364815f0ac655fb8baa37821a82b4fb0744d1eaf3f5b67afdc294bf601ac2",
+  "declared-turn-script.json": "sha256:a6cc5e919cb66a2a287528df55a4fb5c0988b0850df55709b3ad62361a642448",
+  "default.json": "sha256:5dda83124f6a1acf68803cd22e273825d329a8eb15d069d41cf45a83b663cba3",
+  "declared.json": "sha256:767e49d5857b791c40f6f3b709d001f458cf4cfe67c5545e96d17fc1b108fe80",
+  "one-summary-script.json": "sha256:aa3876c280ba775c62b93c3bac018fb1e3a0813a2bc8502802894ffb3dacebda",
+  "summary.json": "sha256:05af6c1d30b03e40f4cab6068ee2674b1af035f8363550b69da28a53dc31f7ed",
+  "default-turn-script.json": "sha256:0a01608a47038aa67464c312408a735366f6ac0ccc0aa90d67c32d2b77c73a6f",
+  "prompt.txt": "sha256:ef0843f2780a1d0ba333297ae7e4d3cc1009c4e38bc6406cfded358837a8621d",
+  "review.json": "sha256:76a280633af200f850b253d32f56176c91ba94d9fccd89642c64de232b0400d2",
+  "stub-source.py": "sha256:d2e175db0735c8a258aae3e082572ce0191f392552153621c3646e64f94b014e"
+}

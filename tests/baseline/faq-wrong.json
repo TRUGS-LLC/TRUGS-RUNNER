@@ -1,0 +1,495 @@
+{
+  "representation_version": 2,
+  "checkpoints": [
+    {
+      "module": "executable_trug",
+      "arguments": [
+        "run",
+        "<CASE>/faq-answer/faq-answer.trug.json",
+        "--word",
+        "How do I reset my password?",
+        "--run-dir",
+        "<CASE>/run"
+      ],
+      "exit_code": 21,
+      "stdout": {
+        "head": {
+          "run_id": "<RUN:run>",
+          "record_version": 1,
+          "sequence": 6,
+          "entry_digest": "tci1-sha256-3311b51f5e69d6b672d4d2818f88889282bd459b066cbceff669ac0868c78ba1"
+        },
+        "status": "terminal",
+        "position": {
+          "cursor": "failed",
+          "halt_node": null,
+          "halt_reason": null,
+          "invocations": {
+            "check_answer": 1,
+            "choose_answer": 1
+          },
+          "pending_intent": null,
+          "pending_observation": null,
+          "phase": "terminal",
+          "returns": {},
+          "state_ref": {
+            "object_id": "tci1-sha256-4636a337d0d050e5d59a6b85cbdd8e731162394b7c1dd69c3b9807d974607806",
+            "codec": "json-utf8-v1",
+            "byte_length": 26,
+            "media_type": "application/json"
+          },
+          "steps": 2
+        },
+        "programme_state": {
+          "answer": "opening_hours"
+        },
+        "word": "How do I reset my password?",
+        "content_status": "available",
+        "content_evidence": {},
+        "chain_integrity": true,
+        "recorded": false,
+        "sequence_interval": null
+      },
+      "stderr": "",
+      "files": {
+        "representation_version": 2,
+        "runs": {
+          "run": {
+            "entries": [
+              {
+                "at": "<TIME>",
+                "data": {
+                  "input_ref": {
+                    "object_id": "tci1-sha256-85eb927e44205b75f09efcdef1cb60d3e701f43f5f979fe3d684a32eb808f036",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 29,
+                    "media_type": "application/json"
+                  },
+                  "parent": null,
+                  "position": {
+                    "cursor": "choose_answer",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {},
+                    "pending_intent": null,
+                    "pending_observation": null,
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-e80a96a623adda0f4882ee8f290f445f4488996e40ecf33e0c2f3cad88d06e3e",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 15,
+                      "media_type": "application/json"
+                    },
+                    "steps": 0
+                  },
+                  "program": {
+                    "name": "faq_answer_control_surface",
+                    "rail_bytes_sha256": "sha256:58569206ac500691be384c7d8e9e51750953a4f533f4e5ba845204563a79c15a",
+                    "rail_id": "tci1-sha256-d9a50969753a1945793af46b1de4596ec503ad3b6231e0ddea9c735109bcf5f2",
+                    "rail_l1": "tci1-sha256-36b5462bc5c89e79fb643bae32c1e8d3df5d8cf728f59ceb9d67b5139b390442",
+                    "rail_path": "faq-answer.trug.json",
+                    "snapshot_id": "tci1-sha256-aaab91f1887fbd15048b32f43c1711783581eba17bde2d2ca73ba68a3097712e",
+                    "snapshot_store": "<CASE>/store"
+                  },
+                  "step_protocol_version": 1
+                },
+                "digest": "tci1-sha256-7d23302ac1b0af0b5469adaef86a25ffb4f508167cb8830e8b77d94c46ba7f41",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "start",
+                "operation_id": "<OP:run:0>",
+                "previous": null,
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 0
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "attempt": 1,
+                  "capability": "ask_worker",
+                  "capability_bytes_sha256": "sha256:0c8186a9249a4f6c9e7d8d940ef210bb3f507b01dcca2146aa461419ef9df3e9",
+                  "node": "choose_answer",
+                  "position": {
+                    "cursor": "choose_answer",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "choose_answer": 1
+                    },
+                    "pending_intent": "self",
+                    "pending_observation": null,
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-e80a96a623adda0f4882ee8f290f445f4488996e40ecf33e0c2f3cad88d06e3e",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 15,
+                      "media_type": "application/json"
+                    },
+                    "steps": 0
+                  },
+                  "request_ref": {
+                    "object_id": "tci1-sha256-a74da53e531d8d0620e7db66a0b1e1ba7efcbe418b10fcc77a14dec65ec16099",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 438,
+                    "media_type": "application/json"
+                  }
+                },
+                "digest": "tci1-sha256-2a66d0e45a19de916878a0aeba68b46c751e1c605aab39216fc55b17f922df30",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "step_intent",
+                "operation_id": "<OP:run:1>",
+                "previous": "tci1-sha256-7d23302ac1b0af0b5469adaef86a25ffb4f508167cb8830e8b77d94c46ba7f41",
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 1
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "capability": "ask_worker",
+                  "diagnostics_ref": {
+                    "object_id": "tci1-sha256-391b8b38bfa60e970aed6d0274562d94f7ed2b63502ba6d4129aefcdabdecdf9",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 431,
+                    "media_type": "application/json"
+                  },
+                  "evidence_manifest_ref": {
+                    "object_id": "tci1-sha256-9b47e4d28050b8121813de3304dd726e0bd32cb5bde8227c3cd19c7186b1aa31",
+                    "codec": "evidence-manifest-v1",
+                    "byte_length": 457,
+                    "media_type": "application/json"
+                  },
+                  "intent_digest": "tci1-sha256-2a66d0e45a19de916878a0aeba68b46c751e1c605aab39216fc55b17f922df30",
+                  "node": "choose_answer",
+                  "outcome": "answer_proposed",
+                  "position": {
+                    "cursor": "choose_answer",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "choose_answer": 1
+                    },
+                    "pending_intent": null,
+                    "pending_observation": "self",
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-4636a337d0d050e5d59a6b85cbdd8e731162394b7c1dd69c3b9807d974607806",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 26,
+                      "media_type": "application/json"
+                    },
+                    "steps": 0
+                  },
+                  "response_ref": {
+                    "object_id": "tci1-sha256-5fb1c975e207ca85bb6cd70feb8ba3093abf3db1fdc663f3142f104df89a2733",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 116,
+                    "media_type": "application/json"
+                  }
+                },
+                "digest": "tci1-sha256-e565e60476c778fd390282db88271e58d40bc7ba925d8c4449d36991ea079517",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "observation",
+                "operation_id": "<OP:run:1>",
+                "previous": "tci1-sha256-2a66d0e45a19de916878a0aeba68b46c751e1c605aab39216fc55b17f922df30",
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 2
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "from": "choose_answer",
+                  "observation_digest": "tci1-sha256-e565e60476c778fd390282db88271e58d40bc7ba925d8c4449d36991ea079517",
+                  "outcome": "answer_proposed",
+                  "position": {
+                    "cursor": "check_answer",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "choose_answer": 1
+                    },
+                    "pending_intent": null,
+                    "pending_observation": null,
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-4636a337d0d050e5d59a6b85cbdd8e731162394b7c1dd69c3b9807d974607806",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 26,
+                      "media_type": "application/json"
+                    },
+                    "steps": 1
+                  },
+                  "selected": false,
+                  "to": "check_answer"
+                },
+                "digest": "tci1-sha256-f0c9830fa514b1aac97a2589c9a9d8891e2842295b3a767ce03a9cca0b12a262",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "transition",
+                "operation_id": "<OP:run:3>",
+                "previous": "tci1-sha256-e565e60476c778fd390282db88271e58d40bc7ba925d8c4449d36991ea079517",
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 3
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "attempt": 1,
+                  "capability": "oracle",
+                  "capability_bytes_sha256": "sha256:81b405bf0bd46ed174be052f8b662274f4d0e2782e3e2eecf7898c71fcf72746",
+                  "node": "check_answer",
+                  "position": {
+                    "cursor": "check_answer",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "check_answer": 1,
+                      "choose_answer": 1
+                    },
+                    "pending_intent": "self",
+                    "pending_observation": null,
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-4636a337d0d050e5d59a6b85cbdd8e731162394b7c1dd69c3b9807d974607806",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 26,
+                      "media_type": "application/json"
+                    },
+                    "steps": 1
+                  },
+                  "request_ref": {
+                    "object_id": "tci1-sha256-54fb93736d201f8c8e9f0027df3e48dab5679272349bcc7890b6c1052f99fe37",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 462,
+                    "media_type": "application/json"
+                  }
+                },
+                "digest": "tci1-sha256-39905b0f7c15edecc48b599ab0d95e064bc714999d802479211ef3052e278cdb",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "step_intent",
+                "operation_id": "<OP:run:4>",
+                "previous": "tci1-sha256-f0c9830fa514b1aac97a2589c9a9d8891e2842295b3a767ce03a9cca0b12a262",
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 4
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "capability": "oracle",
+                  "diagnostics_ref": {
+                    "object_id": "tci1-sha256-5818c05202fa936c39307ba2283f0536a1eecd40c077b15de5c3af753d992047",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 431,
+                    "media_type": "application/json"
+                  },
+                  "evidence_manifest_ref": {
+                    "object_id": "tci1-sha256-9b47e4d28050b8121813de3304dd726e0bd32cb5bde8227c3cd19c7186b1aa31",
+                    "codec": "evidence-manifest-v1",
+                    "byte_length": 457,
+                    "media_type": "application/json"
+                  },
+                  "intent_digest": "tci1-sha256-39905b0f7c15edecc48b599ab0d95e064bc714999d802479211ef3052e278cdb",
+                  "node": "check_answer",
+                  "outcome": "audit_failed",
+                  "position": {
+                    "cursor": "check_answer",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "check_answer": 1,
+                      "choose_answer": 1
+                    },
+                    "pending_intent": null,
+                    "pending_observation": "self",
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-4636a337d0d050e5d59a6b85cbdd8e731162394b7c1dd69c3b9807d974607806",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 26,
+                      "media_type": "application/json"
+                    },
+                    "steps": 1
+                  },
+                  "response_ref": {
+                    "object_id": "tci1-sha256-5fa362f0911cae97bf2cc21909cd542efb9fbfe5fbee1743deac32c686a6611a",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 209,
+                    "media_type": "application/json"
+                  }
+                },
+                "digest": "tci1-sha256-ed265b62e3f31bbed96ffc42950d3554f57c5abfb85da369131d74d275210c8f",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "observation",
+                "operation_id": "<OP:run:4>",
+                "previous": "tci1-sha256-39905b0f7c15edecc48b599ab0d95e064bc714999d802479211ef3052e278cdb",
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 5
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "from": "check_answer",
+                  "observation_digest": "tci1-sha256-ed265b62e3f31bbed96ffc42950d3554f57c5abfb85da369131d74d275210c8f",
+                  "outcome": "audit_failed",
+                  "position": {
+                    "cursor": "failed",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "check_answer": 1,
+                      "choose_answer": 1
+                    },
+                    "pending_intent": null,
+                    "pending_observation": null,
+                    "phase": "terminal",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-4636a337d0d050e5d59a6b85cbdd8e731162394b7c1dd69c3b9807d974607806",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 26,
+                      "media_type": "application/json"
+                    },
+                    "steps": 2
+                  },
+                  "selected": false,
+                  "to": "failed"
+                },
+                "digest": "tci1-sha256-3311b51f5e69d6b672d4d2818f88889282bd459b066cbceff669ac0868c78ba1",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "transition",
+                "operation_id": "<OP:run:6>",
+                "previous": "tci1-sha256-ed265b62e3f31bbed96ffc42950d3554f57c5abfb85da369131d74d275210c8f",
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 6
+              }
+            ],
+            "head": {
+              "run_id": "<RUN:run>",
+              "record_version": 1,
+              "sequence": 6,
+              "entry_digest": "tci1-sha256-3311b51f5e69d6b672d4d2818f88889282bd459b066cbceff669ac0868c78ba1"
+            },
+            "content_status": "available",
+            "snapshot_failure": null,
+            "published_objects": [
+              "tci1-sha256-02162696ceb3fe101196f62c2ec65fa83bc4969e10ebf33f748e851df256bd59",
+              "tci1-sha256-391b8b38bfa60e970aed6d0274562d94f7ed2b63502ba6d4129aefcdabdecdf9",
+              "tci1-sha256-434ed64705a54692dc25a3eb96b47dc06cc64f38b90d1a19ab06b3c0f9d68760",
+              "tci1-sha256-4636a337d0d050e5d59a6b85cbdd8e731162394b7c1dd69c3b9807d974607806",
+              "tci1-sha256-54fb93736d201f8c8e9f0027df3e48dab5679272349bcc7890b6c1052f99fe37",
+              "tci1-sha256-5818c05202fa936c39307ba2283f0536a1eecd40c077b15de5c3af753d992047",
+              "tci1-sha256-5fa362f0911cae97bf2cc21909cd542efb9fbfe5fbee1743deac32c686a6611a",
+              "tci1-sha256-5fb1c975e207ca85bb6cd70feb8ba3093abf3db1fdc663f3142f104df89a2733",
+              "tci1-sha256-85eb927e44205b75f09efcdef1cb60d3e701f43f5f979fe3d684a32eb808f036",
+              "tci1-sha256-9b47e4d28050b8121813de3304dd726e0bd32cb5bde8227c3cd19c7186b1aa31",
+              "tci1-sha256-a74da53e531d8d0620e7db66a0b1e1ba7efcbe418b10fcc77a14dec65ec16099",
+              "tci1-sha256-bdc32946a028e14c5349c5968140d8fdc27374fd7276eff6752d51198aa03177",
+              "tci1-sha256-c914fa2d73e4bb8de47301f51fa41eb586f847c08293e066a668cbfd90171a4c",
+              "tci1-sha256-e80a96a623adda0f4882ee8f290f445f4488996e40ecf33e0c2f3cad88d06e3e"
+            ]
+          }
+        },
+        "objects": {
+          "tci1-sha256-85eb927e44205b75f09efcdef1cb60d3e701f43f5f979fe3d684a32eb808f036": {
+            "bytes_base64": "IkhvdyBkbyBJIHJlc2V0IG15IHBhc3N3b3JkPyI=",
+            "byte_length": 29
+          },
+          "tci1-sha256-e80a96a623adda0f4882ee8f290f445f4488996e40ecf33e0c2f3cad88d06e3e": {
+            "bytes_base64": "eyJhbnN3ZXIiOm51bGx9",
+            "byte_length": 15
+          },
+          "tci1-sha256-a74da53e531d8d0620e7db66a0b1e1ba7efcbe418b10fcc77a14dec65ec16099": {
+            "bytes_base64": "eyJydW5faWQiOiI8UlVOOnJ1bj4iLCJncmFwaF9zaGEyNTYiOiJzaGEyNTY6NTg1NjkyMDZhYzUwMDY5MWJlMzg0YzdkOGU5ZTUxNzUwOTUzYTRmNTMzZjRlNWJhODQ1MjA0NTYzYTc5YzE1YSIsImN1cnNvciI6ImNob29zZV9hbnN3ZXIiLCJ3b3JkIjoiSG93IGRvIEkgcmVzZXQgbXkgcGFzc3dvcmQ/Iiwic3RhdGUiOnsiYW5zd2VyIjpudWxsfSwiYWxsb3dlZF9vdXRjb21lcyI6WyJhbnN3ZXJfcHJvcG9zZWQiLCJkaXNwYXRjaF9mYWlsZWQiXSwiZXZpZGVuY2VfZGlyIjoiPENBU0U+L3J1bi9jb250ZW50L2V2aWRlbmNlIiwiX2NvbXBhdGliaWxpdHkiOnsicnVuX2RpciI6IjxDQVNFPi9ydW4iLCJldmlkZW5jZV9kaXIiOiI8Q0FTRT4vcnVuL2NvbnRlbnQvZXZpZGVuY2UiLCJ0aWNrZXRzX2RpciI6IjxDQVNFPi9ydW4vY29udGVudC9ldmlkZW5jZS90aWNrZXRzIn19",
+            "byte_length": 438
+          },
+          "tci1-sha256-391b8b38bfa60e970aed6d0274562d94f7ed2b63502ba6d4129aefcdabdecdf9": {
+            "bytes_base64": "eyJleGl0X2NvZGUiOjAsInNpZ25hbCI6bnVsbCwidGltZWRfb3V0IjpmYWxzZSwidGltZW91dF9zZWNvbmRzIjozMDAsImZhaWx1cmVfY29kZSI6bnVsbCwiZmFpbHVyZV9yZWFzb24iOiIiLCJzdGRlcnJfYmFzZTY0IjoiIiwic3RkZXJyX2J5dGVzX3NlZW4iOjAsInN0ZGVycl9ieXRlc19rZXB0IjowLCJzdGRlcnJfdHJ1bmNhdGVkIjpmYWxzZSwiY2FwdHVyZV9jb21wbGV0ZSI6dHJ1ZSwiZmFpbHVyZV9yZWFzb25fYnl0ZXNfc2VlbiI6MCwiZmFpbHVyZV9yZWFzb25fYnl0ZXNfa2VwdCI6MCwiZmFpbHVyZV9yZWFzb25fdHJ1bmNhdGVkIjpmYWxzZSwib3JpZ2luIjoiY2FwYWJpbGl0eSIsImludGVudF9kaWdlc3QiOiJ0Y2kxLXNoYTI1Ni0yYTY2ZDBlNDVhMTlkZTkxNjg3OGEwYWViYTY4YjQ2Yzc1MWUxYzYwNWFhYjM5MjE2ZmM1NWIxN2Y5MjJkZjMwIn0=",
+            "byte_length": 431
+          },
+          "tci1-sha256-c914fa2d73e4bb8de47301f51fa41eb586f847c08293e066a668cbfd90171a4c": {
+            "bytes_base64": "UVVFU1RJT04KIkhvdyBkbyBJIHJlc2V0IG15IHBhc3N3b3JkPyIKCkZBUQpbCiAgewogICAgImlkIjogInJlc2V0X3Bhc3N3b3JkIiwKICAgICJxdWVzdGlvbiI6ICJIb3cgZG8gSSByZXNldCBteSBwYXNzd29yZD8iCiAgfSwKICB7CiAgICAiaWQiOiAib3BlbmluZ19ob3VycyIsCiAgICAicXVlc3Rpb24iOiAiV2hlbiBhcmUgeW91IG9wZW4/IgogIH0sCiAgewogICAgImlkIjogInJlZnVuZF9wb2xpY3kiLAogICAgInF1ZXN0aW9uIjogIkNhbiBJIGdldCBhIHJlZnVuZD8iCiAgfSwKICB7CiAgICAiaWQiOiAiY29udGFjdF9zdXBwb3J0IiwKICAgICJxdWVzdGlvbiI6ICJIb3cgZG8gSSByZWFjaCBhIHBlcnNvbj8iCiAgfQpdCgpBbnN3ZXIgd2l0aCBleGFjdGx5IG9uZSBsaW5lLCBhbmQgbm90aGluZyBhZnRlciBpdDoKCkNIT0lDRTogPHRoZSBpZCBvZiB0aGUgRkFRIGVudHJ5IHRoYXQgYW5zd2VycyB0aGUgcXVlc3Rpb24+Cg==",
+            "byte_length": 472
+          },
+          "tci1-sha256-bdc32946a028e14c5349c5968140d8fdc27374fd7276eff6752d51198aa03177": {
+            "bytes_base64": "JCAnPFBZVEhPTj4nICc8Q0FTRT4vZmFxLWFuc3dlci93b3JrZXJzL2RldGVybWluaXN0aWNfd29ya2VyLnB5JyAtLXdyb25nCgotLS0gc3Rkb3V0IC0tLQpDSE9JQ0U6IG9wZW5pbmdfaG91cnMKCi0tLSBzdGRlcnIgLS0tCgo=",
+            "byte_length": 128
+          },
+          "tci1-sha256-9b47e4d28050b8121813de3304dd726e0bd32cb5bde8227c3cd19c7186b1aa31": {
+            "bytes_base64": "W3sicGF0aCI6InByb21wdC50eHQiLCJvYmplY3RfcmVmIjp7Im9iamVjdF9pZCI6InRjaTEtc2hhMjU2LWM5MTRmYTJkNzNlNGJiOGRlNDczMDFmNTFmYTQxZWI1ODZmODQ3YzA4MjkzZTA2NmE2NjhjYmZkOTAxNzFhNGMiLCJjb2RlYyI6InJhdy1ieXRlcy12MSIsImJ5dGVfbGVuZ3RoIjo0NzIsIm1lZGlhX3R5cGUiOiJhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0ifSwiZXhlY3V0YWJsZSI6ZmFsc2V9LHsicGF0aCI6Indvcmtlci5sb2ciLCJvYmplY3RfcmVmIjp7Im9iamVjdF9pZCI6InRjaTEtc2hhMjU2LWJkYzMyOTQ2YTAyOGUxNGM1MzQ5YzU5NjgxNDBkOGZkYzI3Mzc0ZmQ3Mjc2ZWZmNjc1MmQ1MTE5OGFhMDMxNzciLCJjb2RlYyI6InJhdy1ieXRlcy12MSIsImJ5dGVfbGVuZ3RoIjoxMjgsIm1lZGlhX3R5cGUiOiJhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0ifSwiZXhlY3V0YWJsZSI6ZmFsc2V9XQ==",
+            "byte_length": 457
+          },
+          "tci1-sha256-4636a337d0d050e5d59a6b85cbdd8e731162394b7c1dd69c3b9807d974607806": {
+            "bytes_base64": "eyJhbnN3ZXIiOiJvcGVuaW5nX2hvdXJzIn0=",
+            "byte_length": 26
+          },
+          "tci1-sha256-5fb1c975e207ca85bb6cd70feb8ba3093abf3db1fdc663f3142f104df89a2733": {
+            "bytes_base64": "eyJvdXRjb21lIjoiYW5zd2VyX3Byb3Bvc2VkIiwic3RhdGUiOnsiYW5zd2VyIjoib3BlbmluZ19ob3VycyJ9LCJldmlkZW5jZSI6eyJleGl0X2NvZGUiOjAsImNob2ljZSI6Im9wZW5pbmdfaG91cnMifX0=",
+            "byte_length": 116
+          },
+          "tci1-sha256-54fb93736d201f8c8e9f0027df3e48dab5679272349bcc7890b6c1052f99fe37": {
+            "bytes_base64": "eyJydW5faWQiOiI8UlVOOnJ1bj4iLCJncmFwaF9zaGEyNTYiOiJzaGEyNTY6NTg1NjkyMDZhYzUwMDY5MWJlMzg0YzdkOGU5ZTUxNzUwOTUzYTRmNTMzZjRlNWJhODQ1MjA0NTYzYTc5YzE1YSIsImN1cnNvciI6ImNoZWNrX2Fuc3dlciIsIndvcmQiOiJIb3cgZG8gSSByZXNldCBteSBwYXNzd29yZD8iLCJzdGF0ZSI6eyJhbnN3ZXIiOiJvcGVuaW5nX2hvdXJzIn0sImFsbG93ZWRfb3V0Y29tZXMiOlsiYXVkaXRfZmFpbGVkIiwiYXVkaXRfcGFzc2VkIiwiYXVkaXRfdW5hdmFpbGFibGUiXSwiZXZpZGVuY2VfZGlyIjoiPENBU0U+L3J1bi9jb250ZW50L2V2aWRlbmNlIiwiX2NvbXBhdGliaWxpdHkiOnsicnVuX2RpciI6IjxDQVNFPi9ydW4iLCJldmlkZW5jZV9kaXIiOiI8Q0FTRT4vcnVuL2NvbnRlbnQvZXZpZGVuY2UiLCJ0aWNrZXRzX2RpciI6IjxDQVNFPi9ydW4vY29udGVudC9ldmlkZW5jZS90aWNrZXRzIn19",
+            "byte_length": 462
+          },
+          "tci1-sha256-5818c05202fa936c39307ba2283f0536a1eecd40c077b15de5c3af753d992047": {
+            "bytes_base64": "eyJleGl0X2NvZGUiOjAsInNpZ25hbCI6bnVsbCwidGltZWRfb3V0IjpmYWxzZSwidGltZW91dF9zZWNvbmRzIjozMDAsImZhaWx1cmVfY29kZSI6bnVsbCwiZmFpbHVyZV9yZWFzb24iOiIiLCJzdGRlcnJfYmFzZTY0IjoiIiwic3RkZXJyX2J5dGVzX3NlZW4iOjAsInN0ZGVycl9ieXRlc19rZXB0IjowLCJzdGRlcnJfdHJ1bmNhdGVkIjpmYWxzZSwiY2FwdHVyZV9jb21wbGV0ZSI6dHJ1ZSwiZmFpbHVyZV9yZWFzb25fYnl0ZXNfc2VlbiI6MCwiZmFpbHVyZV9yZWFzb25fYnl0ZXNfa2VwdCI6MCwiZmFpbHVyZV9yZWFzb25fdHJ1bmNhdGVkIjpmYWxzZSwib3JpZ2luIjoiY2FwYWJpbGl0eSIsImludGVudF9kaWdlc3QiOiJ0Y2kxLXNoYTI1Ni0zOTkwNWIwZjdjMTVlZGVjYzQ4YjU5OWFiMGQ5NWUwNjRiYzcxNDk5OWQ4MDI0NzkyMTFlZjMwNTJlMjc4Y2RiIn0=",
+            "byte_length": 431
+          },
+          "tci1-sha256-5fa362f0911cae97bf2cc21909cd542efb9fbfe5fbee1743deac32c686a6611a": {
+            "bytes_base64": "eyJvdXRjb21lIjoiYXVkaXRfZmFpbGVkIiwiZXZpZGVuY2UiOnsiaW50ZWdyaXR5IjpbXSwiY29tcGxldGlvbiI6WyJ0aGUgY29tbWl0dGVkIGFuc3dlciBpcyAnb3BlbmluZ19ob3Vycyc7IHRoZSBxdWVzdGlvbiBjYWxscyBmb3IgWydyZXNldF9wYXNzd29yZCddIl0sImFuc3dlciI6Im9wZW5pbmdfaG91cnMiLCJleHBlY3RlZCI6WyJyZXNldF9wYXNzd29yZCJdfX0=",
+            "byte_length": 209
+          },
+          "tci1-sha256-02162696ceb3fe101196f62c2ec65fa83bc4969e10ebf33f748e851df256bd59": {
+            "bytes_base64": "eyJvdXRjb21lIjogImF1ZGl0X2ZhaWxlZCIsICJldmlkZW5jZSI6IHsiaW50ZWdyaXR5IjogW10sICJjb21wbGV0aW9uIjogWyJ0aGUgY29tbWl0dGVkIGFuc3dlciBpcyAnb3BlbmluZ19ob3Vycyc7IHRoZSBxdWVzdGlvbiBjYWxscyBmb3IgWydyZXNldF9wYXNzd29yZCddIl0sICJhbnN3ZXIiOiAib3BlbmluZ19ob3VycyIsICJleHBlY3RlZCI6IFsicmVzZXRfcGFzc3dvcmQiXX19Cg==",
+            "byte_length": 220
+          },
+          "tci1-sha256-434ed64705a54692dc25a3eb96b47dc06cc64f38b90d1a19ab06b3c0f9d68760": {
+            "bytes_base64": "eyJvdXRjb21lIjogImFuc3dlcl9wcm9wb3NlZCIsICJzdGF0ZSI6IHsiYW5zd2VyIjogIm9wZW5pbmdfaG91cnMifSwgImV2aWRlbmNlIjogeyJleGl0X2NvZGUiOiAwLCAiY2hvaWNlIjogIm9wZW5pbmdfaG91cnMifX0K",
+            "byte_length": 126
+          }
+        },
+        "receipt_checks": {}
+      },
+      "oracle_probe": {
+        "exit_code": 0,
+        "stdout": {
+          "outcome": "audit_failed",
+          "evidence": {
+            "integrity": [],
+            "completion": [
+              "the committed answer is 'opening_hours'; the question calls for ['reset_password']"
+            ],
+            "answer": "opening_hours",
+            "expected": [
+              "reset_password"
+            ]
+          }
+        },
+        "stderr": ""
+      }
+    }
+  ]
+}

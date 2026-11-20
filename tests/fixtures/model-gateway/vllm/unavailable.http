@@ -1,0 +1,5 @@
+HTTP/1.1 404 Synthetic
+Content-Type: application/json
+Content-Length: 128
+
+{"error":{"message":"The synthetic requested model is not served","type":"NotFoundError","code":"model_not_found","param":null}}

@@ -1,0 +1,48 @@
+{
+  "protocol_version": 1,
+  "run_id": "fe974161-c3b1-4922-8050-f31b09dcec41",
+  "program": {
+    "name": "faq_answer_control_surface",
+    "path": "/reference/examples/faq-answer/faq-answer.trug.json",
+    "install_root": "/reference/examples/faq-answer",
+    "source_sha256": "sha256:d79f91d1ef4d445096683260aab243833acb07f2720724444407bb627a2e9d11"
+  },
+  "word": "Can I get a refund?",
+  "state": {
+    "answer": "refund_policy"
+  },
+  "cursor": "passed",
+  "phase": "terminal",
+  "steps": 2,
+  "returns": {},
+  "observation": null,
+  "events": [
+    {
+      "seq": 1,
+      "from": "choose_answer",
+      "outcome": "answer_proposed",
+      "to": "check_answer",
+      "selected": false,
+      "at": "2026-10-06T23:36:51+00:00",
+      "previous": null,
+      "digest": "sha256:4b1cfb96fae3bf2256f2bb4785edc83e60f2e7518abf585f8a250ee6ed484f7c"
+    },
+    {
+      "seq": 2,
+      "from": "check_answer",
+      "outcome": "audit_passed",
+      "to": "passed",
+      "selected": false,
+      "at": "2026-10-06T23:36:52+00:00",
+      "previous": "sha256:4b1cfb96fae3bf2256f2bb4785edc83e60f2e7518abf585f8a250ee6ed484f7c",
+      "digest": "sha256:6c36ad604bcae4e2dcd3d67a7659f9dbcafd510a2f5842c5e85722c13362b059"
+    }
+  ],
+  "refusals": [],
+  "intent": null,
+  "invocations": {
+    "choose_answer": 1,
+    "check_answer": 1
+  },
+  "started_at": "2026-10-06T23:36:49+00:00"
+}

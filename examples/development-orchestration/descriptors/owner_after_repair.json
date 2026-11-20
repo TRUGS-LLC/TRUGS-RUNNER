@@ -1,0 +1,8 @@
+{
+  "action_id": "owner_after_repair",
+  "action_kind": "person",
+  "prompt": "Review the bound review packet and submit an exact disposition.",
+  "response_contract": {
+    "description": "Submit exactly repair or stop."
+  }
+}

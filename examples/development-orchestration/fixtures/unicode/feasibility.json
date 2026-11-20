@@ -1,0 +1,45 @@
+{
+  "request_id": "sha256:c311d6192f6367135ffb2810b20f526943348711ca5dd043c63480dea5aecb0d",
+  "protocol": "executable-trug.role.v1",
+  "role": "feasibility",
+  "subject": "public-greeting-example",
+  "task": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+  "context": [
+    {
+      "id": "unicode-policy",
+      "kind": "json",
+      "value": {
+        "ascii": "plain",
+        "bmp": "caf\u00e9 \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac",
+        "non_bmp": "\ud83d\ude00 \ud834\udd1e",
+        "combining": "e\u0301",
+        "literal_backslash_u": "\\ud800 \\udfff \\ud83d\\ude00",
+        "nested": [
+          {
+            "\u043a\u043b\u044e\u0447": "\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435"
+          }
+        ]
+      }
+    }
+  ],
+  "limits": {
+    "max_output_bytes": 1048576
+  },
+  "input": {
+    "search_mode": "caller_asserted",
+    "declared_surfaces": [
+      {
+        "name": "executable TRUG rail",
+        "kind": "runtime",
+        "status": "EXISTS",
+        "evidence": "The installed public runtime admits and runs the graph."
+      },
+      {
+        "name": "greeting candidate",
+        "kind": "artifact",
+        "status": "ABSENT",
+        "evidence": "The fixture begins with no proposed greeting file."
+      }
+    ]
+  }
+}

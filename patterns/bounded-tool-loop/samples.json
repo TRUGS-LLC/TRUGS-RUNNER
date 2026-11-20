@@ -1,0 +1,166 @@
+[
+  {
+    "expected_cursor": "finished",
+    "expected_routes": [
+      "act",
+      "repeat",
+      "act",
+      "repeat",
+      "act",
+      "limit",
+      "finish"
+    ],
+    "expected_stop_reason": null,
+    "input": {
+      "proposals": [
+        "act"
+      ],
+      "text": "Café"
+    },
+    "person_inputs": [
+      {
+        "source": "person",
+        "value": "FINISH"
+      }
+    ]
+  },
+  {
+    "expected_cursor": "ended",
+    "expected_routes": [
+      "act",
+      "repeat",
+      "act",
+      "repeat",
+      "act",
+      "limit",
+      "end"
+    ],
+    "expected_stop_reason": null,
+    "input": {
+      "proposals": [
+        "act"
+      ],
+      "text": "Café"
+    },
+    "person_inputs": [
+      {
+        "source": "person",
+        "value": "END"
+      }
+    ]
+  },
+  {
+    "expected_cursor": "refused",
+    "expected_routes": [
+      "act",
+      "repeat",
+      "act",
+      "repeat",
+      "act",
+      "limit",
+      "refused"
+    ],
+    "expected_stop_reason": null,
+    "input": {
+      "proposals": [
+        "act"
+      ],
+      "text": "Café"
+    },
+    "person_inputs": [
+      {
+        "source": "person",
+        "value": "other"
+      }
+    ]
+  },
+  {
+    "expected_cursor": "decide",
+    "expected_routes": [
+      "act",
+      "repeat",
+      "act",
+      "repeat",
+      "act",
+      "limit"
+    ],
+    "expected_stop_reason": "person_input_required",
+    "input": {
+      "proposals": [
+        "act"
+      ],
+      "text": "Café"
+    },
+    "person_inputs": []
+  },
+  {
+    "expected_cursor": "finished",
+    "expected_routes": [
+      "done"
+    ],
+    "expected_stop_reason": null,
+    "input": {
+      "proposals": [
+        "done"
+      ],
+      "text": "Café"
+    },
+    "person_inputs": []
+  },
+  {
+    "expected_cursor": "finished",
+    "expected_routes": [
+      "act",
+      "repeat",
+      "done"
+    ],
+    "expected_stop_reason": null,
+    "input": {
+      "proposals": [
+        "act",
+        "done"
+      ],
+      "text": "Café"
+    },
+    "person_inputs": []
+  },
+  {
+    "expected_cursor": "refused",
+    "expected_routes": [
+      "refused"
+    ],
+    "expected_stop_reason": null,
+    "input": {
+      "proposals": [
+        "undeclared"
+      ],
+      "text": "Café"
+    },
+    "person_inputs": []
+  },
+  {
+    "expected_cursor": "refused",
+    "expected_routes": [
+      "act",
+      "invalid"
+    ],
+    "expected_stop_reason": null,
+    "input": {
+      "proposals": [
+        "act"
+      ],
+      "text": null
+    },
+    "person_inputs": []
+  },
+  {
+    "expected_cursor": "plan",
+    "expected_routes": [],
+    "expected_stop_reason": "step_response_incomplete",
+    "input": {
+      "proposals": [],
+      "text": "Café"
+    },
+    "person_inputs": []
+  }
+]

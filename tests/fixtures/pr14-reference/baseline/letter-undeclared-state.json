@@ -1,0 +1,88 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "run",
+      "<CASE>/letter-classification/letter-classification.trug.json",
+      "--word",
+      "Strawberry",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "capability 'read_character' tried to set ['cursor'], which the programme does not declare\n",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "letter_classification_control_surface",
+          "path": "<CASE>/letter-classification/letter-classification.trug.json",
+          "install_root": "<CASE>/letter-classification",
+          "source_sha256": "sha256:68ff4d03862712848abbb9cd23def1adef93a31056f758dc01d0e77c577925c2"
+        },
+        "word": "Strawberry",
+        "state": {
+          "index": 0
+        },
+        "cursor": "receive_character",
+        "phase": "halted",
+        "steps": 0,
+        "returns": {},
+        "observation": null,
+        "events": [],
+        "refusals": [
+          {
+            "seq": 1,
+            "node": "receive_character",
+            "reason": "capability 'read_character' tried to set ['cursor'], which the programme does not declare",
+            "actor": "orchestrator",
+            "capability": "read_character",
+            "intent": {
+              "node": "receive_character",
+              "capability": "read_character",
+              "digest": "sha256:de8bad334d7a13778c8770c5a6f978ce0a6e9cc95985f981ce2372874e9bfced",
+              "attempt": 1,
+              "at": "<TIME>"
+            },
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:23db71804233d2d9da150f17b8c00ee528932f1e8dcd28f544fef314b84e3bcc"
+          }
+        ],
+        "intent": null,
+        "invocations": {
+          "receive_character": 1
+        },
+        "started_at": "<TIME>",
+        "halt_reason": "capability_result_refused",
+        "halt_node": "receive_character"
+      }
+    },
+    "oracle_probe": {
+      "exit_code": 0,
+      "stdout": {
+        "outcome": "audit_failed",
+        "evidence": {
+          "integrity": [
+            "no receipt for index 0",
+            "no receipt for index 1",
+            "no receipt for index 2",
+            "no receipt for index 3",
+            "no receipt for index 4",
+            "no receipt for index 5",
+            "no receipt for index 6",
+            "no receipt for index 7",
+            "no receipt for index 8",
+            "no receipt for index 9"
+          ],
+          "correctness": [],
+          "characters": 10,
+          "matches": 3
+        }
+      },
+      "stderr": ""
+    }
+  }
+]

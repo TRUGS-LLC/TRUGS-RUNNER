@@ -1,0 +1,5 @@
+HTTP/1.1 200 Synthetic
+Content-Type: application/json
+Content-Length: 241
+
+{"model":"offline-model","choices":[{"index":0,"message":{"role":"assistant","content":"{\"result\":7}"},"finish_reason":"stop"}],"usage":{"prompt_tokens":3,"completion_tokens":1,"total_tokens":4,"prompt_tokens_details":{"cached_tokens":2}}}

@@ -1,0 +1,391 @@
+# Copyright 2026 TRUGS LLC
+# SPDX-License-Identifier: Apache-2.0
+
+"""Installed edits preserve captured definitions; captured edits refuse.
+
+Every operation uses a valid record and saved head. Markers distinguish captured
+execution from substituted bytes. Stage 2 retains the strict expected-failure
+requirement for a separate native attempt leaving parent entries unchanged.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+
+import pytest
+from conftest import (
+    LocalOperations,
+    captured_root,
+    legacy_development_graph,
+    legacy_faq_graph,
+    legacy_letter_graph,
+)
+
+from executable_trug import runner
+from executable_trug.program import load_program
+from executable_trug.record import read_record
+from executable_trug.record_schema import RecordError
+
+ROOT = Path(__file__).resolve().parents[1]
+EXAMPLES = ROOT / "examples"
+EXAMPLE_NAMES = ("letter-classification", "faq-answer", "development-orchestration")
+OPERATIONS = ("surface", "execute", "transition")
+ROLES = ("discussion", "recommend", "propose", "feasibility", "spec", "code", "audit")
+
+
+# AGENT developer SHALL IMPLEMENT FUNCTION install.
+def install(tmp_path, example, monkeypatch):
+    root = tmp_path / example
+    shutil.copytree(
+        legacy_letter_graph().parent
+        if example == "letter-classification"
+        else legacy_faq_graph().parent
+        if example == "faq-answer"
+        else legacy_development_graph().parent,
+        root,
+    )
+    graph = root / f"{example}.trug.json"
+    word = "R" if example == "letter-classification" else "How do I reset my password?"
+    if example == "development-orchestration":
+        word = (root / "fixtures/project-valid.json").read_text()
+    monkeypatch.setenv(
+        "EXECUTABLE_TRUG_AGENT",
+        f"{sys.executable} {root}/workers/deterministic_worker.py",
+    )
+    run = tmp_path / "run"
+    LocalOperations().start(graph, root, word, run)
+    return root, graph, run
+
+
+# AGENT developer SHALL IMPLEMENT FUNCTION prepare.
+def prepare(run, operation):
+    backend = LocalOperations()
+    if operation == "transition":
+        return backend.execute(run)["observed_outcome"]
+    return None
+
+
+# AGENT developer SHALL IMPLEMENT FUNCTION invoke.
+def invoke(run, operation, outcome):
+    backend = LocalOperations()
+    return (
+        getattr(backend, operation)(run, outcome)
+        if operation == "transition"
+        else getattr(backend, operation)(run)
+    )
+
+
+@pytest.mark.parametrize("location", ("installed", "captured"))
+@pytest.mark.parametrize("example", EXAMPLE_NAMES)
+@pytest.mark.parametrize("operation", OPERATIONS)
+# AGENT SHALL VALIDATE RECORD run SUBJECT_TO INTERFACE baseline.
+def test_changed_graph_refuses_every_public_operation(
+    tmp_path, monkeypatch, example, operation, location
+):
+    root, graph, run = install(tmp_path, example, monkeypatch)
+    _snapshot_case(run, root, graph.name, operation, location, monkeypatch)
+
+
+@pytest.mark.parametrize("location", ("installed", "captured"))
+@pytest.mark.parametrize("operation", OPERATIONS)
+@pytest.mark.parametrize(
+    ("example", "target"),
+    (
+        ("faq-answer", "faq.trug.json"),
+        ("faq-answer", "capabilities/ask_worker.py"),
+        ("letter-classification", "capabilities/read_character.py"),
+        ("letter-classification", "result-programs/record_r.py"),
+        ("development-orchestration", "role-registry.json"),
+        ("development-orchestration", "capabilities/role_runtime.py"),
+    ),
+)
+# AGENT SHALL VALIDATE RECORD run SUBJECT_TO INTERFACE baseline.
+def test_changed_pinned_dependency_refuses_before_invocation(
+    tmp_path, monkeypatch, operation, example, target, location
+):
+    root, _, run = install(tmp_path, example, monkeypatch)
+    _snapshot_case(run, root, target, operation, location, monkeypatch)
+
+
+# AGENT developer SHALL DEFINE RECORD parentstatechanged.
+class ParentStateChanged(AssertionError):
+    """Stage 2 alone supplies a separate native attempt with unchanged parent."""
+
+
+@pytest.mark.parametrize(
+    ("location", "preserve_state"),
+    (
+        ("installed", False),
+        ("captured", False),
+        pytest.param(
+            "captured",
+            True,
+            id="preserve-parent-state",
+        ),
+    ),
+)
+@pytest.mark.parametrize("role", ROLES)
+# AGENT SHALL VALIDATE RECORD run SUBJECT_TO INTERFACE baseline.
+def test_changed_child_graph_is_refused_before_any_child_starts(
+    tmp_path, monkeypatch, role, preserve_state, location
+):
+    root, _, run = install(tmp_path, "development-orchestration", monkeypatch)
+    backend = LocalOperations()
+    backend.transition(run, backend.execute(run)["observed_outcome"])
+    assert read_record(run).position["cursor"] == "discussion"
+    before = read_record(run)
+    check = _snapshot_case(
+        run, root, f"role-{role}.trug.json", "execute", location, monkeypatch
+    )
+    after = read_record(run)
+    assert after.state["workflow"]["responses"] == (
+        {}
+        if location == "captured"
+        else {"discussion": after.state["workflow"]["responses"]["discussion"]}
+    )
+    if location == "captured":
+        assert check["relative_path"] == f"tree/role-{role}.trug.json"
+        assert not (run / "roles").exists()
+        assert after.entries == before.entries
+        if preserve_state and after.entries != before.entries:
+            raise ParentStateChanged(
+                "stage 1 appends a parent snapshot refusal; native attempt is deferred"
+            )
+    else:
+        assert (run / "roles/01-discussion/record").is_dir()
+        assert after.position["pending_observation"] is not None
+
+
+UNPINNED = (
+    pytest.param("letter-classification", "CONTRACT.trl", id="letter-prompt"),
+    pytest.param(
+        "letter-classification", "result-programs/_receipt.py", id="receipt-helper"
+    ),
+    pytest.param(
+        "development-orchestration",
+        "capabilities/__init__.py",
+        id="capabilities-package",
+    ),
+)
+
+
+@pytest.mark.parametrize("location", ("installed", "captured"))
+@pytest.mark.parametrize(("example", "target"), UNPINNED)
+# AGENT SHALL VALIDATE RECORD run SUBJECT_TO INTERFACE baseline.
+def test_transitive_definition_change_must_be_refused_before_use(
+    tmp_path, monkeypatch, example, target, location
+):
+    root, _, run = install(tmp_path, example, monkeypatch)
+    _snapshot_case(run, root, target, "execute", location, monkeypatch)
+
+
+# AGENT developer SHALL IMPLEMENT FUNCTION _snapshot_case.
+def _snapshot_case(run, root, target, operation, location, monkeypatch):
+    outcome = prepare(run, operation)
+    before = read_record(run)
+    tree = captured_root(run)
+    path = (tree if location == "captured" else root) / target
+    original = path.read_bytes()
+    mode = path.stat().st_mode & 0o777
+    if location == "captured":
+        os.chmod(path, 0o600)
+    path.write_bytes(original + b"\n")
+    if target.endswith(".trug.json"):
+        from executable_trug.identity import bytes_sha256, parse_rail, rail_identity
+
+        original_identity = rail_identity(parse_rail(original), bytes_sha256(original))
+        edited = path.read_bytes()
+        edited_identity = rail_identity(parse_rail(edited), bytes_sha256(edited))
+        assert edited_identity.rail_id == original_identity.rail_id
+        assert edited_identity.rail_l1 == original_identity.rail_l1
+        assert edited_identity.rail_bytes_sha256 != original_identity.rail_bytes_sha256
+    if location == "captured":
+        os.chmod(path, mode)
+    if location == "captured" and operation == "execute":
+
+        def unexpected(*args, **kwargs):
+            pytest.fail("a substituted captured definition was reached")
+
+        monkeypatch.setattr("executable_trug.process.subprocess.Popen", unexpected)
+        with pytest.raises(RecordError) as caught:
+            invoke(run, operation, outcome)
+        assert caught.value.reason == "snapshot_readmission_refused"
+        after = read_record(run)
+        assert after.position == before.position
+        assert after.state == before.state
+        assert after.entries == before.entries
+        check = caught.value.evidence["snapshot_check"]
+        binding = before.entries[0]["data"]["program"]
+        assert check["snapshot_id"] == binding["snapshot_id"]
+        assert check["rail_id"] == binding["rail_id"]
+        detail = caught.value.evidence["detail"]
+        assert detail["relative_path"] == "tree/" + target
+        assert detail["check"] and detail["expected"] and detail["observed"]
+        assert not list((run / "content/evidence").glob("receipt-*.json"))
+        return check
+    else:
+        result = invoke(run, operation, outcome)
+        assert result["head"] == read_record(run).head
+        assert not any(entry["kind"] == "refusal" for entry in read_record(run).entries)
+        assert (tree / target).read_bytes() == (
+            original if location == "installed" else original + b"\n"
+        )
+        if location == "installed" and target == f"{root.name}.trug.json":
+            changed = load_program(root / target, root)
+            captured = runner.readmit_binding(before.entries[0]["data"]["program"])
+            assert changed.rail_id == captured.rail_id
+            assert changed.rail_bytes_sha256 != captured.rail_bytes_sha256
+
+
+TARGETS = tuple(
+    (example, path)
+    for example in EXAMPLE_NAMES
+    for path in [f"{example}.trug.json"]
+    + [
+        node["properties"]["path"]
+        for node in json.loads(
+            (
+                legacy_letter_graph()
+                if example == "letter-classification"
+                else legacy_faq_graph()
+                if example == "faq-answer"
+                else legacy_development_graph()
+            ).read_text()
+        )["nodes"]
+        if node["type"] in {"ENDPOINT", "DATA"}
+    ]
+)
+
+
+@pytest.mark.parametrize("operation", OPERATIONS)
+@pytest.mark.parametrize("location", ("installed", "captured"))
+@pytest.mark.parametrize("example,target", TARGETS)
+# AGENT SHALL VALIDATE RECORD test_installed_edit_continues_captured_edit_refuses.
+def test_installed_edit_continues_captured_edit_refuses(
+    tmp_path, monkeypatch, example, target, operation, location
+):
+    root, _, run = install(tmp_path, example, monkeypatch)
+    _snapshot_case(run, root, target, operation, location, monkeypatch)
+
+
+@pytest.mark.parametrize(
+    "example,target",
+    (
+        ("letter-classification", "CONTRACT.trl"),
+        ("letter-classification", "result-programs/_receipt.py"),
+        ("development-orchestration", "capabilities/__init__.py"),
+    ),
+)
+@pytest.mark.parametrize("location", ("installed", "captured"))
+# AGENT SHALL VALIDATE RECORD test_transitive_definition_capture_has_effective_markers.
+def test_transitive_definition_capture_has_effective_markers(
+    tmp_path, monkeypatch, target, location, example
+):
+    if example == "development-orchestration":
+        _package_marker_case(tmp_path, monkeypatch, location)
+        return
+    root = tmp_path / "example"
+    shutil.copytree(legacy_letter_graph().parent, root)
+    graph = root / "letter-classification.trug.json"
+    from executable_trug.pin import pin_graph
+
+    marker = tmp_path / "used"
+    path = root / target
+    if target == "CONTRACT.trl":
+        path.write_text(path.read_text() + "\nORIGINAL_CAPTURED_CONTRACT\n")
+        worker = tmp_path / "worker.py"
+        worker.write_text(
+            f"import sys\nfrom pathlib import Path\nPath({str(marker)!r}).write_text(sys.stdin.read())\nprint('CHOICE: record_r')\n"
+        )
+    else:
+        path.write_text(
+            path.read_text()
+            + f"\nPath({str(marker)!r}).write_text('ORIGINAL_CAPTURED_HELPER')\n"
+        )
+        worker = EXAMPLES / "letter-classification/workers/deterministic_worker.py"
+    pin_graph(graph, root)
+    monkeypatch.setenv("EXECUTABLE_TRUG_AGENT", f"{sys.executable} {worker}")
+    run = tmp_path / "run"
+    backend = LocalOperations()
+    backend.start(graph, root, "R", run)
+    backend.transition(run, backend.execute(run)["observed_outcome"])
+    # Control proves the guarded path actually consumes the declared bytes.
+    control = tmp_path / "control"
+    backend.start(graph, root, "R", control)
+    backend.transition(control, backend.execute(control)["observed_outcome"])
+    assert backend.execute(control)["observed_outcome"] == "worker_returned"
+    assert "ORIGINAL_CAPTURED_" in marker.read_text()
+    marker.unlink()
+    chosen = (captured_root(run) if location == "captured" else root) / target
+    if location == "captured":
+        chosen.chmod(0o600)
+    chosen.write_text(chosen.read_text().replace("ORIGINAL_CAPTURED_", "SUBSTITUTED_"))
+    if location == "captured":
+        chosen.chmod(0o400)
+        before = read_record(run)
+        with pytest.raises(RecordError) as caught:
+            backend.execute(run)
+        assert caught.value.reason == "snapshot_readmission_refused"
+        assert read_record(run).position == before.position
+        assert not marker.exists()
+    else:
+        assert backend.execute(run)["observed_outcome"] == "worker_returned"
+        assert "ORIGINAL_CAPTURED_" in marker.read_text()
+        assert "SUBSTITUTED_" not in marker.read_text()
+
+
+# AGENT developer SHALL IMPLEMENT FUNCTION _package_marker_case.
+def _package_marker_case(tmp_path, monkeypatch, location):
+    import importlib.util
+
+    root = tmp_path / "example"
+    shutil.copytree(legacy_development_graph().parent, root)
+    marker = tmp_path / "package-used"
+    path = root / "capabilities/__init__.py"
+    path.write_text(
+        path.read_text()
+        + f"\nfrom pathlib import Path\nPath({str(marker)!r}).write_text('ORIGINAL_CAPTURED_PACKAGE')\n"
+    )
+    spec = importlib.util.spec_from_file_location(
+        "package_graphs", root / "tools/build_graphs.py"
+    )
+    builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(builder)
+    builder.main()
+    graph = root / "development-orchestration.trug.json"
+    word = (root / "fixtures/project-valid.json").read_text()
+    backend = LocalOperations()
+    run, control = tmp_path / "run", tmp_path / "control"
+    backend.start(graph, root, word, run)
+    backend.start(graph, root, word, control)
+    assert backend.execute(control)["observed_outcome"] == "exploration_requested"
+    assert marker.read_text() == "ORIGINAL_CAPTURED_PACKAGE"
+    marker.unlink()
+    chosen = (
+        captured_root(run) if location == "captured" else root
+    ) / "capabilities/__init__.py"
+    if location == "captured":
+        chosen.chmod(0o600)
+    chosen.write_text(chosen.read_text().replace("ORIGINAL_CAPTURED_", "SUBSTITUTED_"))
+    if location == "captured":
+        chosen.chmod(0o400)
+        before = read_record(run)
+        with pytest.raises(RecordError) as caught:
+            backend.execute(run)
+        assert caught.value.reason == "snapshot_readmission_refused"
+        after = read_record(run)
+        assert after.position == before.position and after.state == before.state
+        assert (
+            caught.value.evidence["snapshot_check"]["relative_path"]
+            == "tree/capabilities/__init__.py"
+        )
+        assert after.entries == before.entries
+        assert not marker.exists()
+    else:
+        assert backend.execute(run)["observed_outcome"] == "exploration_requested"
+        assert marker.read_text() == "ORIGINAL_CAPTURED_PACKAGE"
+        assert "SUBSTITUTED_" not in marker.read_text()

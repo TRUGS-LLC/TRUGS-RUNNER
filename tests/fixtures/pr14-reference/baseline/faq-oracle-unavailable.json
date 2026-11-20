@@ -1,0 +1,91 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "run",
+      "<CASE>/faq-answer/faq-answer.trug.json",
+      "--word",
+      "How do I reset my password?",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 21,
+    "stdout": {
+      "protocol_version": 1,
+      "run_id": "<RUN:run.json>",
+      "phase": "terminal",
+      "cursor": "failed",
+      "kind": "terminal",
+      "operation": null,
+      "capability": null,
+      "allowed_outcomes": [],
+      "observed_outcome": null,
+      "steps": 2,
+      "halt_reason": null,
+      "halt_node": null,
+      "intent": null,
+      "word": "How do I reset my password?",
+      "programme_state": {
+        "answer": "reset_password"
+      }
+    },
+    "stderr": "",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "faq_answer_control_surface",
+          "path": "<CASE>/faq-answer/faq-answer.trug.json",
+          "install_root": "<CASE>/faq-answer",
+          "source_sha256": "sha256:6fb4719af7a8fff647d96d9998253f12d85e198a698ed7e3e145d18ce382469c"
+        },
+        "word": "How do I reset my password?",
+        "state": {
+          "answer": "reset_password"
+        },
+        "cursor": "failed",
+        "phase": "terminal",
+        "steps": 2,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "choose_answer",
+            "outcome": "answer_proposed",
+            "to": "check_answer",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:79cf260eb0a809cdb84e8a000608f8acb2d9c3351c2f3d4280cc35e3a8d8b3af"
+          },
+          {
+            "seq": 2,
+            "from": "check_answer",
+            "outcome": "audit_unavailable",
+            "to": "failed",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:79cf260eb0a809cdb84e8a000608f8acb2d9c3351c2f3d4280cc35e3a8d8b3af",
+            "digest": "sha256:e1c8a2b31cb51be3dcb842a871a6d1818fe2e801a989739d51de0bea1050b3a6"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "choose_answer": 1,
+          "check_answer": 1
+        },
+        "started_at": "<TIME>"
+      }
+    },
+    "oracle_probe": {
+      "exit_code": 0,
+      "stdout": {
+        "outcome": "audit_unavailable"
+      },
+      "stderr": ""
+    }
+  }
+]

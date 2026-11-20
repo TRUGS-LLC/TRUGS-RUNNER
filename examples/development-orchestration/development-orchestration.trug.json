@@ -1,0 +1,3061 @@
+{
+  "name": "development_orchestration_composed",
+  "version": "0.1.0",
+  "type": "PROJECT",
+  "dimension": "control",
+  "dimensions": {
+    "control": {
+      "description": "a trust-local executable development control surface",
+      "base_level": "BASE"
+    }
+  },
+  "capabilities": {
+    "extensions": [],
+    "vocabularies": [
+      "core_v2.0.0"
+    ],
+    "profiles": [
+      "executable-trug.control-surface.v1"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "programme",
+      "type": "PIPELINE",
+      "properties": {
+        "label": "composed public development orchestration",
+        "entry": "route_input",
+        "max_steps": 20,
+        "actor": "orchestrator",
+        "state": {
+          "workflow": {},
+          "review": {},
+          "child_failure": {}
+        },
+        "state_rules": {
+          "workflow": {
+            "schema": {
+              "type": "object"
+            },
+            "merge": "replace"
+          },
+          "review": {
+            "schema": {
+              "type": "object"
+            },
+            "merge": "replace"
+          },
+          "child_failure": {
+            "schema": {
+              "type": "object"
+            },
+            "merge": "replace"
+          }
+        },
+        "step_protocol_version": 2
+      },
+      "parent_id": null,
+      "contains": [
+        "owner",
+        "orchestrator",
+        "role_worker",
+        "role_contract",
+        "project_request",
+        "review_packet",
+        "orchestration_runtime",
+        "role_runtime_source",
+        "role_registry",
+        "route_input",
+        "discussion",
+        "recommend",
+        "propose",
+        "feasibility",
+        "spec",
+        "code",
+        "audit",
+        "prepare_review",
+        "owner_after_accept",
+        "owner_after_repair",
+        "owner_after_replan",
+        "accepted",
+        "repair_requested",
+        "replan_requested",
+        "stopped",
+        "halted",
+        "capabilities_package",
+        "child_discussion",
+        "child_recommend",
+        "child_propose",
+        "child_feasibility",
+        "child_spec",
+        "child_code",
+        "child_audit",
+        "protocol_helper",
+        "bound_values",
+        "route_input-gate",
+        "discussion-gate",
+        "recommend-gate",
+        "propose-gate",
+        "feasibility-gate",
+        "spec-gate",
+        "code-gate",
+        "audit-gate",
+        "prepare_review-gate",
+        "owner_after_accept-person",
+        "owner_after_accept-gate",
+        "owner_after_repair-person",
+        "owner_after_repair-gate",
+        "owner_after_replan-person",
+        "owner_after_replan-gate"
+      ],
+      "metric_level": "HECTO_PIPELINE",
+      "dimension": "control"
+    },
+    {
+      "id": "owner",
+      "type": "PRINCIPAL",
+      "properties": {
+        "label": "owner"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_PRINCIPAL",
+      "dimension": "control"
+    },
+    {
+      "id": "orchestrator",
+      "type": "PARTY",
+      "properties": {
+        "label": "orchestrator"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_PARTY",
+      "dimension": "control"
+    },
+    {
+      "id": "role_worker",
+      "type": "AGENT",
+      "properties": {
+        "label": "role worker"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_AGENT",
+      "dimension": "control"
+    },
+    {
+      "id": "role_contract",
+      "type": "INTERFACE",
+      "properties": {
+        "label": "role contract"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_INTERFACE",
+      "dimension": "control"
+    },
+    {
+      "id": "project_request",
+      "type": "RECORD",
+      "properties": {
+        "label": "project request"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "review_packet",
+      "type": "RECORD",
+      "properties": {
+        "label": "review packet"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "orchestration_runtime",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "example-local child TRUG composition adapter",
+        "path": "capabilities/orchestration_runtime.py",
+        "digest": "sha256:1e6c3588809ee8ff5953f51a807665cdad45495a5a7e31163ba03ce61fd517b4"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "role_runtime_source",
+      "type": "DATA",
+      "properties": {
+        "label": "shared role protocol implementation",
+        "path": "capabilities/role_runtime.py",
+        "digest": "sha256:955ced0a039f80f4b18806d8fb56d89a1e87743b39d82deae8543d01b07469b1"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "role_registry",
+      "type": "DATA",
+      "properties": {
+        "label": "pinned standalone role graph registry",
+        "path": "role-registry.json",
+        "digest": "sha256:c055f0ba102e2bc18509ed6cf528f9f8551ab54df9d6c4c2abc2ab1393abfc96"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "route_input",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "route optional exploration",
+        "kind": "observation",
+        "operation": "RECEIVE",
+        "outcomes": [
+          "exploration_requested",
+          "proposal_ready",
+          "invalid_request"
+        ],
+        "action_kind": "program",
+        "gate_id": "route_input-gate",
+        "safe_to_repeat": false,
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "orchestration_runtime",
+            "role_runtime_source",
+            "role_registry",
+            "capabilities_package",
+            "child_discussion",
+            "child_recommend",
+            "child_propose",
+            "child_feasibility",
+            "child_spec",
+            "child_code",
+            "child_audit",
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "route_input-document"
+          ]
+        },
+        "timeout_seconds": 300
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "discussion",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run the standalone discussion role TRUG",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "completed",
+          "needs_input",
+          "refused",
+          "inconclusive",
+          "failed"
+        ],
+        "action_kind": "program",
+        "gate_id": "discussion-gate",
+        "safe_to_repeat": false,
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "orchestration_runtime",
+            "role_runtime_source",
+            "role_registry",
+            "capabilities_package",
+            "child_discussion",
+            "child_recommend",
+            "child_propose",
+            "child_feasibility",
+            "child_spec",
+            "child_code",
+            "child_audit",
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "discussion-workflow",
+            "discussion-application_root"
+          ]
+        },
+        "timeout_seconds": 300
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "recommend",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run the standalone recommend role TRUG",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "completed",
+          "needs_input",
+          "refused",
+          "inconclusive",
+          "failed"
+        ],
+        "action_kind": "program",
+        "gate_id": "recommend-gate",
+        "safe_to_repeat": false,
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "orchestration_runtime",
+            "role_runtime_source",
+            "role_registry",
+            "capabilities_package",
+            "child_discussion",
+            "child_recommend",
+            "child_propose",
+            "child_feasibility",
+            "child_spec",
+            "child_code",
+            "child_audit",
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "recommend-workflow",
+            "recommend-application_root"
+          ]
+        },
+        "timeout_seconds": 300
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "propose",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run the standalone propose role TRUG",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "completed",
+          "needs_input",
+          "refused",
+          "inconclusive",
+          "failed"
+        ],
+        "action_kind": "program",
+        "gate_id": "propose-gate",
+        "safe_to_repeat": false,
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "orchestration_runtime",
+            "role_runtime_source",
+            "role_registry",
+            "capabilities_package",
+            "child_discussion",
+            "child_recommend",
+            "child_propose",
+            "child_feasibility",
+            "child_spec",
+            "child_code",
+            "child_audit",
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "propose-workflow",
+            "propose-application_root"
+          ]
+        },
+        "timeout_seconds": 300
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "feasibility",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run the standalone feasibility role TRUG",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "completed",
+          "needs_input",
+          "refused",
+          "inconclusive",
+          "failed"
+        ],
+        "action_kind": "program",
+        "gate_id": "feasibility-gate",
+        "safe_to_repeat": false,
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "orchestration_runtime",
+            "role_runtime_source",
+            "role_registry",
+            "capabilities_package",
+            "child_discussion",
+            "child_recommend",
+            "child_propose",
+            "child_feasibility",
+            "child_spec",
+            "child_code",
+            "child_audit",
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "feasibility-workflow",
+            "feasibility-application_root"
+          ]
+        },
+        "timeout_seconds": 300
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "spec",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run the standalone spec role TRUG",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "completed",
+          "needs_input",
+          "refused",
+          "inconclusive",
+          "failed"
+        ],
+        "action_kind": "program",
+        "gate_id": "spec-gate",
+        "safe_to_repeat": false,
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "orchestration_runtime",
+            "role_runtime_source",
+            "role_registry",
+            "capabilities_package",
+            "child_discussion",
+            "child_recommend",
+            "child_propose",
+            "child_feasibility",
+            "child_spec",
+            "child_code",
+            "child_audit",
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "spec-workflow",
+            "spec-application_root"
+          ]
+        },
+        "timeout_seconds": 300
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "code",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run the standalone code role TRUG",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "buildable",
+          "contradictory_specifications",
+          "unmeasurable_specification",
+          "impossible_under_frozen_inputs_or_environment",
+          "unavailable_authority_or_capability",
+          "needs_input",
+          "refused",
+          "inconclusive",
+          "failed"
+        ],
+        "action_kind": "program",
+        "gate_id": "code-gate",
+        "safe_to_repeat": false,
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "orchestration_runtime",
+            "role_runtime_source",
+            "role_registry",
+            "capabilities_package",
+            "child_discussion",
+            "child_recommend",
+            "child_propose",
+            "child_feasibility",
+            "child_spec",
+            "child_code",
+            "child_audit",
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "code-workflow",
+            "code-application_root"
+          ]
+        },
+        "timeout_seconds": 300
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "audit",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run the standalone audit role TRUG",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "accept",
+          "repair_required",
+          "replan_required",
+          "needs_input",
+          "refused",
+          "inconclusive",
+          "failed"
+        ],
+        "action_kind": "program",
+        "gate_id": "audit-gate",
+        "safe_to_repeat": false,
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "orchestration_runtime",
+            "role_runtime_source",
+            "role_registry",
+            "capabilities_package",
+            "child_discussion",
+            "child_recommend",
+            "child_propose",
+            "child_feasibility",
+            "child_spec",
+            "child_code",
+            "child_audit",
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "audit-workflow",
+            "audit-application_root"
+          ]
+        },
+        "timeout_seconds": 300
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "prepare_review",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "prepare exact evidence for human disposition",
+        "kind": "observation",
+        "operation": "VALIDATE",
+        "outcomes": [
+          "accept_ready",
+          "repair_ready",
+          "replan_ready",
+          "evidence_invalid"
+        ],
+        "action_kind": "program",
+        "gate_id": "prepare_review-gate",
+        "safe_to_repeat": false,
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "orchestration_runtime",
+            "role_runtime_source",
+            "role_registry",
+            "capabilities_package",
+            "child_discussion",
+            "child_recommend",
+            "child_propose",
+            "child_feasibility",
+            "child_spec",
+            "child_code",
+            "child_audit",
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "prepare_review-workflow",
+            "prepare_review-application_root"
+          ]
+        },
+        "timeout_seconds": 300
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "owner_after_accept",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "human disposition after an ACCEPT audit",
+        "kind": "decision",
+        "operation": "HANDLE",
+        "outcomes": [
+          "accept",
+          "request_repair",
+          "stop"
+        ],
+        "action_kind": "person",
+        "gate_id": "owner_after_accept-gate",
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "orchestration_runtime",
+            "role_runtime_source",
+            "role_registry",
+            "capabilities_package",
+            "child_discussion",
+            "child_recommend",
+            "child_propose",
+            "child_feasibility",
+            "child_spec",
+            "child_code",
+            "child_audit",
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "owner_after_accept-review"
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "owner_after_repair",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "human disposition after a repair finding",
+        "kind": "decision",
+        "operation": "HANDLE",
+        "outcomes": [
+          "request_repair",
+          "stop"
+        ],
+        "action_kind": "person",
+        "gate_id": "owner_after_repair-gate",
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "orchestration_runtime",
+            "role_runtime_source",
+            "role_registry",
+            "capabilities_package",
+            "child_discussion",
+            "child_recommend",
+            "child_propose",
+            "child_feasibility",
+            "child_spec",
+            "child_code",
+            "child_audit",
+            "protocol_helper",
+            "owner_after_accept-person"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "owner_after_repair-review"
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "owner_after_replan",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "human disposition after a buildability or replan finding",
+        "kind": "decision",
+        "operation": "HANDLE",
+        "outcomes": [
+          "request_replan",
+          "stop"
+        ],
+        "action_kind": "person",
+        "gate_id": "owner_after_replan-gate",
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "orchestration_runtime",
+            "role_runtime_source",
+            "role_registry",
+            "capabilities_package",
+            "child_discussion",
+            "child_recommend",
+            "child_propose",
+            "child_feasibility",
+            "child_spec",
+            "child_code",
+            "child_audit",
+            "protocol_helper",
+            "owner_after_accept-person",
+            "owner_after_repair-person"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "owner_after_replan-review"
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "accepted",
+      "type": "STAGE",
+      "properties": {
+        "label": "accepted",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "repair_requested",
+      "type": "STAGE",
+      "properties": {
+        "label": "repair requested",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "replan_requested",
+      "type": "STAGE",
+      "properties": {
+        "label": "replan requested",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "stopped",
+      "type": "STAGE",
+      "properties": {
+        "label": "stopped",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "halted",
+      "type": "STAGE",
+      "properties": {
+        "label": "halted",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "capabilities_package",
+      "type": "DATA",
+      "properties": {
+        "path": "capabilities/__init__.py",
+        "digest": "sha256:f8e79cbe60319643f38b5ea73b4b7a0db3fa5154c37844fa680c9cb452659a66"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "child_discussion",
+      "type": "DATA",
+      "properties": {
+        "path": "role-discussion.trug.json",
+        "digest": "sha256:728d0fa4a9e2f774edb00e357c9d1162836d0939b79c7fc68545c3fdb184706c",
+        "usage": "child_rail"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "child_recommend",
+      "type": "DATA",
+      "properties": {
+        "path": "role-recommend.trug.json",
+        "digest": "sha256:318360632c772792552f3ac5d8ad41e2567e5cc47808e5a1a2999b534d64a13d",
+        "usage": "child_rail"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "child_propose",
+      "type": "DATA",
+      "properties": {
+        "path": "role-propose.trug.json",
+        "digest": "sha256:72e54f3629be6c202c4acaaaf0470a59715bedfee70a874f0d80ce67eebc959f",
+        "usage": "child_rail"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "child_feasibility",
+      "type": "DATA",
+      "properties": {
+        "path": "role-feasibility.trug.json",
+        "digest": "sha256:a1f99a7a172ec38cf33ae2761275a6c45fef9e53341c94103b58a438bc0d57f7",
+        "usage": "child_rail"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "child_spec",
+      "type": "DATA",
+      "properties": {
+        "path": "role-spec.trug.json",
+        "digest": "sha256:6356ecc53a7beb7e56d4acb62ebcc8e3b4fcdda50dde04e0ed8f95313ac7bbe9",
+        "usage": "child_rail"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "child_code",
+      "type": "DATA",
+      "properties": {
+        "path": "role-code.trug.json",
+        "digest": "sha256:0eb6fea72d21ffff3aee667ef1f59d81e5ade69f8b41373d72f15eac38a95da6",
+        "usage": "child_rail"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "child_audit",
+      "type": "DATA",
+      "properties": {
+        "path": "role-audit.trug.json",
+        "digest": "sha256:fbdd8fde3d07abe5a69678038225fe41acdbae4c1c405ce862ded6ff9b60fa35",
+        "usage": "child_rail"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "protocol_helper",
+      "type": "DATA",
+      "properties": {
+        "path": "capabilities/protocol.py",
+        "digest": "sha256:f359c53683580d3062c0a8f5997b25895599e1b3d94c2a53d4d72b819ec6b36e"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "bound_values",
+      "type": "RECORD",
+      "properties": {
+        "label": "bound values"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "route_input-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "route_input-exploration_requested-case",
+              "outcome": "exploration_requested",
+              "edge": "route_input-exploration_requested-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "exploration_requested"
+                  }
+                }
+              }
+            },
+            {
+              "id": "route_input-proposal_ready-case",
+              "outcome": "proposal_ready",
+              "edge": "route_input-proposal_ready-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "proposal_ready"
+                  }
+                }
+              }
+            },
+            {
+              "id": "route_input-invalid_request-case",
+              "outcome": "invalid_request",
+              "edge": "route_input-invalid_request-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "invalid_request"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "discussion-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "discussion-completed-case",
+              "outcome": "completed",
+              "edge": "discussion-completed-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "completed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "discussion-needs_input-case",
+              "outcome": "needs_input",
+              "edge": "discussion-needs_input-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "needs_input"
+                  }
+                }
+              }
+            },
+            {
+              "id": "discussion-refused-case",
+              "outcome": "refused",
+              "edge": "discussion-refused-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "refused"
+                  }
+                }
+              }
+            },
+            {
+              "id": "discussion-inconclusive-case",
+              "outcome": "inconclusive",
+              "edge": "discussion-inconclusive-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "inconclusive"
+                  }
+                }
+              }
+            },
+            {
+              "id": "discussion-failed-case",
+              "outcome": "failed",
+              "edge": "discussion-failed-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "failed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "recommend-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "recommend-completed-case",
+              "outcome": "completed",
+              "edge": "recommend-completed-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "completed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "recommend-needs_input-case",
+              "outcome": "needs_input",
+              "edge": "recommend-needs_input-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "needs_input"
+                  }
+                }
+              }
+            },
+            {
+              "id": "recommend-refused-case",
+              "outcome": "refused",
+              "edge": "recommend-refused-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "refused"
+                  }
+                }
+              }
+            },
+            {
+              "id": "recommend-inconclusive-case",
+              "outcome": "inconclusive",
+              "edge": "recommend-inconclusive-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "inconclusive"
+                  }
+                }
+              }
+            },
+            {
+              "id": "recommend-failed-case",
+              "outcome": "failed",
+              "edge": "recommend-failed-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "failed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "propose-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "propose-completed-case",
+              "outcome": "completed",
+              "edge": "propose-completed-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "completed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "propose-needs_input-case",
+              "outcome": "needs_input",
+              "edge": "propose-needs_input-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "needs_input"
+                  }
+                }
+              }
+            },
+            {
+              "id": "propose-refused-case",
+              "outcome": "refused",
+              "edge": "propose-refused-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "refused"
+                  }
+                }
+              }
+            },
+            {
+              "id": "propose-inconclusive-case",
+              "outcome": "inconclusive",
+              "edge": "propose-inconclusive-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "inconclusive"
+                  }
+                }
+              }
+            },
+            {
+              "id": "propose-failed-case",
+              "outcome": "failed",
+              "edge": "propose-failed-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "failed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "feasibility-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "feasibility-completed-case",
+              "outcome": "completed",
+              "edge": "feasibility-completed-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "completed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "feasibility-needs_input-case",
+              "outcome": "needs_input",
+              "edge": "feasibility-needs_input-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "needs_input"
+                  }
+                }
+              }
+            },
+            {
+              "id": "feasibility-refused-case",
+              "outcome": "refused",
+              "edge": "feasibility-refused-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "refused"
+                  }
+                }
+              }
+            },
+            {
+              "id": "feasibility-inconclusive-case",
+              "outcome": "inconclusive",
+              "edge": "feasibility-inconclusive-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "inconclusive"
+                  }
+                }
+              }
+            },
+            {
+              "id": "feasibility-failed-case",
+              "outcome": "failed",
+              "edge": "feasibility-failed-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "failed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "spec-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "spec-completed-case",
+              "outcome": "completed",
+              "edge": "spec-completed-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "completed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "spec-needs_input-case",
+              "outcome": "needs_input",
+              "edge": "spec-needs_input-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "needs_input"
+                  }
+                }
+              }
+            },
+            {
+              "id": "spec-refused-case",
+              "outcome": "refused",
+              "edge": "spec-refused-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "refused"
+                  }
+                }
+              }
+            },
+            {
+              "id": "spec-inconclusive-case",
+              "outcome": "inconclusive",
+              "edge": "spec-inconclusive-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "inconclusive"
+                  }
+                }
+              }
+            },
+            {
+              "id": "spec-failed-case",
+              "outcome": "failed",
+              "edge": "spec-failed-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "failed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "code-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "code-buildable-case",
+              "outcome": "buildable",
+              "edge": "code-buildable-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "buildable"
+                  }
+                }
+              }
+            },
+            {
+              "id": "code-contradictory_specifications-case",
+              "outcome": "contradictory_specifications",
+              "edge": "code-contradictory_specifications-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "contradictory_specifications"
+                  }
+                }
+              }
+            },
+            {
+              "id": "code-unmeasurable_specification-case",
+              "outcome": "unmeasurable_specification",
+              "edge": "code-unmeasurable_specification-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "unmeasurable_specification"
+                  }
+                }
+              }
+            },
+            {
+              "id": "code-impossible_under_frozen_inputs_or_environment-case",
+              "outcome": "impossible_under_frozen_inputs_or_environment",
+              "edge": "code-impossible_under_frozen_inputs_or_environment-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "impossible_under_frozen_inputs_or_environment"
+                  }
+                }
+              }
+            },
+            {
+              "id": "code-unavailable_authority_or_capability-case",
+              "outcome": "unavailable_authority_or_capability",
+              "edge": "code-unavailable_authority_or_capability-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "unavailable_authority_or_capability"
+                  }
+                }
+              }
+            },
+            {
+              "id": "code-needs_input-case",
+              "outcome": "needs_input",
+              "edge": "code-needs_input-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "needs_input"
+                  }
+                }
+              }
+            },
+            {
+              "id": "code-refused-case",
+              "outcome": "refused",
+              "edge": "code-refused-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "refused"
+                  }
+                }
+              }
+            },
+            {
+              "id": "code-inconclusive-case",
+              "outcome": "inconclusive",
+              "edge": "code-inconclusive-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "inconclusive"
+                  }
+                }
+              }
+            },
+            {
+              "id": "code-failed-case",
+              "outcome": "failed",
+              "edge": "code-failed-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "failed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "audit-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "audit-accept-case",
+              "outcome": "accept",
+              "edge": "audit-accept-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "accept"
+                  }
+                }
+              }
+            },
+            {
+              "id": "audit-repair_required-case",
+              "outcome": "repair_required",
+              "edge": "audit-repair_required-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "repair_required"
+                  }
+                }
+              }
+            },
+            {
+              "id": "audit-replan_required-case",
+              "outcome": "replan_required",
+              "edge": "audit-replan_required-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "replan_required"
+                  }
+                }
+              }
+            },
+            {
+              "id": "audit-needs_input-case",
+              "outcome": "needs_input",
+              "edge": "audit-needs_input-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "needs_input"
+                  }
+                }
+              }
+            },
+            {
+              "id": "audit-refused-case",
+              "outcome": "refused",
+              "edge": "audit-refused-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "refused"
+                  }
+                }
+              }
+            },
+            {
+              "id": "audit-inconclusive-case",
+              "outcome": "inconclusive",
+              "edge": "audit-inconclusive-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "inconclusive"
+                  }
+                }
+              }
+            },
+            {
+              "id": "audit-failed-case",
+              "outcome": "failed",
+              "edge": "audit-failed-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "failed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "prepare_review-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "prepare_review-accept_ready-case",
+              "outcome": "accept_ready",
+              "edge": "prepare_review-accept_ready-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "accept_ready"
+                  }
+                }
+              }
+            },
+            {
+              "id": "prepare_review-repair_ready-case",
+              "outcome": "repair_ready",
+              "edge": "prepare_review-repair_ready-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "repair_ready"
+                  }
+                }
+              }
+            },
+            {
+              "id": "prepare_review-replan_ready-case",
+              "outcome": "replan_ready",
+              "edge": "prepare_review-replan_ready-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "replan_ready"
+                  }
+                }
+              }
+            },
+            {
+              "id": "prepare_review-evidence_invalid-case",
+              "outcome": "evidence_invalid",
+              "edge": "prepare_review-evidence_invalid-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "evidence_invalid"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "owner_after_accept-person",
+      "type": "ENDPOINT",
+      "properties": {
+        "path": "descriptors/owner_after_accept.json",
+        "digest": "sha256:c606a1d93da3283c1b08d8ee1e985702e52fc1ebe98ee8d53b198bc66bbc3f79"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "owner_after_accept-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "owner_after_accept-accept-case",
+              "outcome": "accept",
+              "edge": "owner_after_accept-accept-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "person_input",
+                    "path": []
+                  },
+                  "constant": {
+                    "value": "accept"
+                  }
+                }
+              }
+            },
+            {
+              "id": "owner_after_accept-request_repair-case",
+              "outcome": "request_repair",
+              "edge": "owner_after_accept-request_repair-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "person_input",
+                    "path": []
+                  },
+                  "constant": {
+                    "value": "repair"
+                  }
+                }
+              }
+            },
+            {
+              "id": "owner_after_accept-stop-case",
+              "outcome": "stop",
+              "edge": "owner_after_accept-stop-route",
+              "predicate": {
+                "otherwise": true
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "owner_after_repair-person",
+      "type": "ENDPOINT",
+      "properties": {
+        "path": "descriptors/owner_after_repair.json",
+        "digest": "sha256:0491c8051ed370097edba2e8a21105c6ae60a74c91ac8b84bce60e153aab4911"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "owner_after_repair-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "owner_after_repair-request_repair-case",
+              "outcome": "request_repair",
+              "edge": "owner_after_repair-request_repair-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "person_input",
+                    "path": []
+                  },
+                  "constant": {
+                    "value": "repair"
+                  }
+                }
+              }
+            },
+            {
+              "id": "owner_after_repair-stop-case",
+              "outcome": "stop",
+              "edge": "owner_after_repair-stop-route",
+              "predicate": {
+                "otherwise": true
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "owner_after_replan-person",
+      "type": "ENDPOINT",
+      "properties": {
+        "path": "descriptors/owner_after_replan.json",
+        "digest": "sha256:d47e561ec9d2bf92d5b65ba00acefaad5ff6f88e5f25f02f15cad1360dcfeb0b"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "owner_after_replan-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "owner_after_replan-request_replan-case",
+              "outcome": "request_replan",
+              "edge": "owner_after_replan-request_replan-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "person_input",
+                    "path": []
+                  },
+                  "constant": {
+                    "value": "replan"
+                  }
+                }
+              }
+            },
+            {
+              "id": "owner_after_replan-stop-case",
+              "outcome": "stop",
+              "edge": "owner_after_replan-stop-route",
+              "predicate": {
+                "otherwise": true
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    }
+  ],
+  "edges": [
+    {
+      "from_id": "route_input",
+      "to_id": "discussion",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "exploration_requested"
+      },
+      "id": "route_input-exploration_requested-route"
+    },
+    {
+      "from_id": "route_input",
+      "to_id": "propose",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "proposal_ready"
+      },
+      "id": "route_input-proposal_ready-route"
+    },
+    {
+      "from_id": "route_input",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "invalid_request"
+      },
+      "id": "route_input-invalid_request-route"
+    },
+    {
+      "from_id": "discussion",
+      "to_id": "recommend",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "completed"
+      },
+      "id": "discussion-completed-route"
+    },
+    {
+      "from_id": "recommend",
+      "to_id": "propose",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "completed"
+      },
+      "id": "recommend-completed-route"
+    },
+    {
+      "from_id": "propose",
+      "to_id": "feasibility",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "completed"
+      },
+      "id": "propose-completed-route"
+    },
+    {
+      "from_id": "feasibility",
+      "to_id": "spec",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "completed"
+      },
+      "id": "feasibility-completed-route"
+    },
+    {
+      "from_id": "spec",
+      "to_id": "code",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "completed"
+      },
+      "id": "spec-completed-route"
+    },
+    {
+      "from_id": "code",
+      "to_id": "audit",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "buildable"
+      },
+      "id": "code-buildable-route"
+    },
+    {
+      "from_id": "code",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "contradictory_specifications"
+      },
+      "id": "code-contradictory_specifications-route"
+    },
+    {
+      "from_id": "code",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "unmeasurable_specification"
+      },
+      "id": "code-unmeasurable_specification-route"
+    },
+    {
+      "from_id": "code",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "impossible_under_frozen_inputs_or_environment"
+      },
+      "id": "code-impossible_under_frozen_inputs_or_environment-route"
+    },
+    {
+      "from_id": "code",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "unavailable_authority_or_capability"
+      },
+      "id": "code-unavailable_authority_or_capability-route"
+    },
+    {
+      "from_id": "code",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "needs_input"
+      },
+      "id": "code-needs_input-route"
+    },
+    {
+      "from_id": "code",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "refused"
+      },
+      "id": "code-refused-route"
+    },
+    {
+      "from_id": "code",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "inconclusive"
+      },
+      "id": "code-inconclusive-route"
+    },
+    {
+      "from_id": "audit",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "accept"
+      },
+      "id": "audit-accept-route"
+    },
+    {
+      "from_id": "audit",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "repair_required"
+      },
+      "id": "audit-repair_required-route"
+    },
+    {
+      "from_id": "audit",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "replan_required"
+      },
+      "id": "audit-replan_required-route"
+    },
+    {
+      "from_id": "audit",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "needs_input"
+      },
+      "id": "audit-needs_input-route"
+    },
+    {
+      "from_id": "audit",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "refused"
+      },
+      "id": "audit-refused-route"
+    },
+    {
+      "from_id": "audit",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "inconclusive"
+      },
+      "id": "audit-inconclusive-route"
+    },
+    {
+      "from_id": "discussion",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "needs_input"
+      },
+      "id": "discussion-needs_input-route"
+    },
+    {
+      "from_id": "discussion",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "refused"
+      },
+      "id": "discussion-refused-route"
+    },
+    {
+      "from_id": "discussion",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "inconclusive"
+      },
+      "id": "discussion-inconclusive-route"
+    },
+    {
+      "from_id": "recommend",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "needs_input"
+      },
+      "id": "recommend-needs_input-route"
+    },
+    {
+      "from_id": "recommend",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "refused"
+      },
+      "id": "recommend-refused-route"
+    },
+    {
+      "from_id": "recommend",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "inconclusive"
+      },
+      "id": "recommend-inconclusive-route"
+    },
+    {
+      "from_id": "propose",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "needs_input"
+      },
+      "id": "propose-needs_input-route"
+    },
+    {
+      "from_id": "propose",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "refused"
+      },
+      "id": "propose-refused-route"
+    },
+    {
+      "from_id": "propose",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "inconclusive"
+      },
+      "id": "propose-inconclusive-route"
+    },
+    {
+      "from_id": "feasibility",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "needs_input"
+      },
+      "id": "feasibility-needs_input-route"
+    },
+    {
+      "from_id": "feasibility",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "refused"
+      },
+      "id": "feasibility-refused-route"
+    },
+    {
+      "from_id": "feasibility",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "inconclusive"
+      },
+      "id": "feasibility-inconclusive-route"
+    },
+    {
+      "from_id": "spec",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "needs_input"
+      },
+      "id": "spec-needs_input-route"
+    },
+    {
+      "from_id": "spec",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "refused"
+      },
+      "id": "spec-refused-route"
+    },
+    {
+      "from_id": "spec",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "inconclusive"
+      },
+      "id": "spec-inconclusive-route"
+    },
+    {
+      "from_id": "discussion",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "failed"
+      },
+      "id": "discussion-failed-route"
+    },
+    {
+      "from_id": "recommend",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "failed"
+      },
+      "id": "recommend-failed-route"
+    },
+    {
+      "from_id": "propose",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "failed"
+      },
+      "id": "propose-failed-route"
+    },
+    {
+      "from_id": "feasibility",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "failed"
+      },
+      "id": "feasibility-failed-route"
+    },
+    {
+      "from_id": "spec",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "failed"
+      },
+      "id": "spec-failed-route"
+    },
+    {
+      "from_id": "code",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "failed"
+      },
+      "id": "code-failed-route"
+    },
+    {
+      "from_id": "audit",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "failed"
+      },
+      "id": "audit-failed-route"
+    },
+    {
+      "from_id": "prepare_review",
+      "to_id": "owner_after_accept",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "accept_ready"
+      },
+      "id": "prepare_review-accept_ready-route"
+    },
+    {
+      "from_id": "prepare_review",
+      "to_id": "owner_after_repair",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "repair_ready"
+      },
+      "id": "prepare_review-repair_ready-route"
+    },
+    {
+      "from_id": "prepare_review",
+      "to_id": "owner_after_replan",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "replan_ready"
+      },
+      "id": "prepare_review-replan_ready-route"
+    },
+    {
+      "from_id": "prepare_review",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "evidence_invalid"
+      },
+      "id": "prepare_review-evidence_invalid-route"
+    },
+    {
+      "from_id": "owner_after_accept",
+      "to_id": "accepted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "accept"
+      },
+      "id": "owner_after_accept-accept-route"
+    },
+    {
+      "from_id": "owner_after_accept",
+      "to_id": "repair_requested",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "request_repair"
+      },
+      "id": "owner_after_accept-request_repair-route"
+    },
+    {
+      "from_id": "owner_after_accept",
+      "to_id": "stopped",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "stop"
+      },
+      "id": "owner_after_accept-stop-route"
+    },
+    {
+      "from_id": "owner_after_repair",
+      "to_id": "repair_requested",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "request_repair"
+      },
+      "id": "owner_after_repair-request_repair-route"
+    },
+    {
+      "from_id": "owner_after_repair",
+      "to_id": "stopped",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "stop"
+      },
+      "id": "owner_after_repair-stop-route"
+    },
+    {
+      "from_id": "owner_after_replan",
+      "to_id": "replan_requested",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "request_replan"
+      },
+      "id": "owner_after_replan-request_replan-route"
+    },
+    {
+      "from_id": "owner_after_replan",
+      "to_id": "stopped",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "stop"
+      },
+      "id": "owner_after_replan-stop-route"
+    },
+    {
+      "from_id": "route_input",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "discussion",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "recommend",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "propose",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "feasibility",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "spec",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "code",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "audit",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "prepare_review",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "orchestration_runtime",
+      "relation": "MAY"
+    },
+    {
+      "from_id": "owner",
+      "to_id": "programme",
+      "relation": "GOVERNS"
+    },
+    {
+      "from_id": "role_worker",
+      "to_id": "role_contract",
+      "relation": "IMPLEMENTS"
+    },
+    {
+      "from_id": "role_worker",
+      "to_id": "orchestrator",
+      "relation": "ON_BEHALF_OF"
+    },
+    {
+      "from_id": "discussion",
+      "to_id": "role_contract",
+      "relation": "SUBJECT_TO"
+    },
+    {
+      "from_id": "recommend",
+      "to_id": "role_contract",
+      "relation": "SUBJECT_TO"
+    },
+    {
+      "from_id": "propose",
+      "to_id": "role_contract",
+      "relation": "SUBJECT_TO"
+    },
+    {
+      "from_id": "feasibility",
+      "to_id": "role_contract",
+      "relation": "SUBJECT_TO"
+    },
+    {
+      "from_id": "spec",
+      "to_id": "role_contract",
+      "relation": "SUBJECT_TO"
+    },
+    {
+      "from_id": "code",
+      "to_id": "role_contract",
+      "relation": "SUBJECT_TO"
+    },
+    {
+      "from_id": "audit",
+      "to_id": "role_contract",
+      "relation": "SUBJECT_TO"
+    },
+    {
+      "id": "route_input-document",
+      "from_id": "bound_values",
+      "to_id": "route_input",
+      "relation": "BINDS",
+      "properties": {
+        "name": "document",
+        "source": "run_input",
+        "path": [
+          "document"
+        ]
+      }
+    },
+    {
+      "id": "discussion-workflow",
+      "from_id": "bound_values",
+      "to_id": "discussion",
+      "relation": "BINDS",
+      "properties": {
+        "name": "workflow",
+        "source": "state",
+        "path": [
+          "workflow"
+        ]
+      }
+    },
+    {
+      "id": "discussion-application_root",
+      "from_id": "bound_values",
+      "to_id": "discussion",
+      "relation": "BINDS",
+      "properties": {
+        "name": "application_root",
+        "source": "run_input",
+        "path": [
+          "application_root"
+        ]
+      }
+    },
+    {
+      "id": "recommend-workflow",
+      "from_id": "bound_values",
+      "to_id": "recommend",
+      "relation": "BINDS",
+      "properties": {
+        "name": "workflow",
+        "source": "state",
+        "path": [
+          "workflow"
+        ]
+      }
+    },
+    {
+      "id": "recommend-application_root",
+      "from_id": "bound_values",
+      "to_id": "recommend",
+      "relation": "BINDS",
+      "properties": {
+        "name": "application_root",
+        "source": "run_input",
+        "path": [
+          "application_root"
+        ]
+      }
+    },
+    {
+      "id": "propose-workflow",
+      "from_id": "bound_values",
+      "to_id": "propose",
+      "relation": "BINDS",
+      "properties": {
+        "name": "workflow",
+        "source": "state",
+        "path": [
+          "workflow"
+        ]
+      }
+    },
+    {
+      "id": "propose-application_root",
+      "from_id": "bound_values",
+      "to_id": "propose",
+      "relation": "BINDS",
+      "properties": {
+        "name": "application_root",
+        "source": "run_input",
+        "path": [
+          "application_root"
+        ]
+      }
+    },
+    {
+      "id": "feasibility-workflow",
+      "from_id": "bound_values",
+      "to_id": "feasibility",
+      "relation": "BINDS",
+      "properties": {
+        "name": "workflow",
+        "source": "state",
+        "path": [
+          "workflow"
+        ]
+      }
+    },
+    {
+      "id": "feasibility-application_root",
+      "from_id": "bound_values",
+      "to_id": "feasibility",
+      "relation": "BINDS",
+      "properties": {
+        "name": "application_root",
+        "source": "run_input",
+        "path": [
+          "application_root"
+        ]
+      }
+    },
+    {
+      "id": "spec-workflow",
+      "from_id": "bound_values",
+      "to_id": "spec",
+      "relation": "BINDS",
+      "properties": {
+        "name": "workflow",
+        "source": "state",
+        "path": [
+          "workflow"
+        ]
+      }
+    },
+    {
+      "id": "spec-application_root",
+      "from_id": "bound_values",
+      "to_id": "spec",
+      "relation": "BINDS",
+      "properties": {
+        "name": "application_root",
+        "source": "run_input",
+        "path": [
+          "application_root"
+        ]
+      }
+    },
+    {
+      "id": "code-workflow",
+      "from_id": "bound_values",
+      "to_id": "code",
+      "relation": "BINDS",
+      "properties": {
+        "name": "workflow",
+        "source": "state",
+        "path": [
+          "workflow"
+        ]
+      }
+    },
+    {
+      "id": "code-application_root",
+      "from_id": "bound_values",
+      "to_id": "code",
+      "relation": "BINDS",
+      "properties": {
+        "name": "application_root",
+        "source": "run_input",
+        "path": [
+          "application_root"
+        ]
+      }
+    },
+    {
+      "id": "audit-workflow",
+      "from_id": "bound_values",
+      "to_id": "audit",
+      "relation": "BINDS",
+      "properties": {
+        "name": "workflow",
+        "source": "state",
+        "path": [
+          "workflow"
+        ]
+      }
+    },
+    {
+      "id": "audit-application_root",
+      "from_id": "bound_values",
+      "to_id": "audit",
+      "relation": "BINDS",
+      "properties": {
+        "name": "application_root",
+        "source": "run_input",
+        "path": [
+          "application_root"
+        ]
+      }
+    },
+    {
+      "id": "prepare_review-workflow",
+      "from_id": "bound_values",
+      "to_id": "prepare_review",
+      "relation": "BINDS",
+      "properties": {
+        "name": "workflow",
+        "source": "state",
+        "path": [
+          "workflow"
+        ]
+      }
+    },
+    {
+      "id": "prepare_review-application_root",
+      "from_id": "bound_values",
+      "to_id": "prepare_review",
+      "relation": "BINDS",
+      "properties": {
+        "name": "application_root",
+        "source": "run_input",
+        "path": [
+          "application_root"
+        ]
+      }
+    },
+    {
+      "id": "owner_after_accept-review",
+      "from_id": "bound_values",
+      "to_id": "owner_after_accept",
+      "relation": "BINDS",
+      "properties": {
+        "name": "review",
+        "source": "state",
+        "path": [
+          "review"
+        ]
+      }
+    },
+    {
+      "from_id": "owner_after_accept",
+      "to_id": "owner_after_accept-person",
+      "relation": "TO"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "owner_after_accept-person",
+      "relation": "MAY"
+    },
+    {
+      "id": "owner_after_repair-review",
+      "from_id": "bound_values",
+      "to_id": "owner_after_repair",
+      "relation": "BINDS",
+      "properties": {
+        "name": "review",
+        "source": "state",
+        "path": [
+          "review"
+        ]
+      }
+    },
+    {
+      "from_id": "owner_after_repair",
+      "to_id": "owner_after_repair-person",
+      "relation": "TO"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "owner_after_repair-person",
+      "relation": "MAY"
+    },
+    {
+      "id": "owner_after_replan-review",
+      "from_id": "bound_values",
+      "to_id": "owner_after_replan",
+      "relation": "BINDS",
+      "properties": {
+        "name": "review",
+        "source": "state",
+        "path": [
+          "review"
+        ]
+      }
+    },
+    {
+      "from_id": "owner_after_replan",
+      "to_id": "owner_after_replan-person",
+      "relation": "TO"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "owner_after_replan-person",
+      "relation": "MAY"
+    }
+  ]
+}

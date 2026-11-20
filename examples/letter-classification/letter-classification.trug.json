@@ -1,0 +1,1281 @@
+{
+  "name": "letter_classification_control_surface",
+  "version": "0.1.0",
+  "type": "PROJECT",
+  "dimension": "control",
+  "dimensions": {
+    "control": {
+      "description": "the control surface of one run",
+      "base_level": "BASE"
+    }
+  },
+  "capabilities": {
+    "extensions": [],
+    "vocabularies": [
+      "core_v2.0.0"
+    ],
+    "profiles": [
+      "executable-trug.control-surface.v1"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "programme",
+      "type": "PIPELINE",
+      "properties": {
+        "label": "letter classification control surface",
+        "entry": "receive_character",
+        "max_steps": 10000,
+        "actor": "orchestrator",
+        "state": {
+          "index": 0
+        },
+        "state_rules": {
+          "index": {
+            "schema": {
+              "type": "integer"
+            },
+            "merge": "replace"
+          }
+        },
+        "step_protocol_version": 2
+      },
+      "parent_id": null,
+      "contains": [
+        "owner",
+        "orchestrator",
+        "letter_worker",
+        "letter_contract",
+        "input_word",
+        "program_receipt",
+        "dispatch_agent",
+        "record_r",
+        "record_not_r",
+        "check_receipt",
+        "oracle",
+        "receive_character",
+        "dispatch_worker",
+        "check_execution",
+        "decide_recovery",
+        "advance_character",
+        "run_oracle",
+        "passed",
+        "failed",
+        "halted",
+        "read_character",
+        "advance_index",
+        "contract_text",
+        "receipt_helper",
+        "protocol_helper",
+        "recovery_person",
+        "cursor_state",
+        "receive_character-gate",
+        "dispatch_worker-gate",
+        "check_execution-gate",
+        "decide_recovery-gate",
+        "advance_character-gate",
+        "run_oracle-gate"
+      ],
+      "metric_level": "HECTO_PIPELINE",
+      "dimension": "control"
+    },
+    {
+      "id": "owner",
+      "type": "PRINCIPAL",
+      "properties": {
+        "label": "the principal the run serves"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_PRINCIPAL",
+      "dimension": "control"
+    },
+    {
+      "id": "orchestrator",
+      "type": "PARTY",
+      "properties": {
+        "label": "the actor that supplies motion"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_PARTY",
+      "dimension": "control"
+    },
+    {
+      "id": "letter_worker",
+      "type": "AGENT",
+      "properties": {
+        "label": "one ephemeral classifying agent"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_AGENT",
+      "dimension": "control"
+    },
+    {
+      "id": "letter_contract",
+      "type": "INTERFACE",
+      "properties": {
+        "label": "the worker's role contract"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_INTERFACE",
+      "dimension": "control"
+    },
+    {
+      "id": "input_word",
+      "type": "RECORD",
+      "properties": {
+        "label": "the word supplied at invocation"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "program_receipt",
+      "type": "RECORD",
+      "properties": {
+        "label": "evidence that one result program ran"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "dispatch_agent",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "dispatch_agent",
+        "path": "capabilities/dispatch_agent.py",
+        "digest": "sha256:a73b4cbb461bcc7c26fdcfd750d8f2a30720d636c9286b340aa6cbc18fc5a70e"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "record_r",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "record_r",
+        "path": "result-programs/record_r.py",
+        "digest": "sha256:86d7db72f0ac0f8df43fcca7ff1240b798aa262001c8abc08dc7a4d8a8b363fa"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "record_not_r",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "record_not_r",
+        "path": "result-programs/record_not_r.py",
+        "digest": "sha256:25bf2e6e971577eebaf4bf5f6f92e6c35e0a5e22cb60c05eaebd276bd9841811"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "check_receipt",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "check_receipt",
+        "path": "capabilities/check_receipt.py",
+        "digest": "sha256:5242be38f06237f3a4125ba5f2d2a05bb1cdc654bd4205dc457c8328ab051f2d"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "oracle",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "oracle",
+        "path": "audit/oracle.py",
+        "digest": "sha256:3cb7fe5a8853d611b2513c660ed44cc516a500976213403b76cd3f95bb92e873"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "receive_character",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "receive character",
+        "kind": "observation",
+        "operation": "RECEIVE",
+        "outcomes": [
+          "character_received",
+          "input_exhausted"
+        ],
+        "action_kind": "program",
+        "gate_id": "receive_character-gate",
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "receive_character-word",
+            "receive_character-index"
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "dispatch_worker",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "dispatch worker",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "worker_returned",
+          "dispatch_failed"
+        ],
+        "action_kind": "program",
+        "gate_id": "dispatch_worker-gate",
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "protocol_helper",
+            "record_r",
+            "record_not_r",
+            "receipt_helper",
+            "contract_text"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "dispatch_worker-word",
+            "dispatch_worker-index"
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "check_execution",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "check execution",
+        "kind": "observation",
+        "operation": "VALIDATE",
+        "outcomes": [
+          "program_ran",
+          "program_missing"
+        ],
+        "action_kind": "program",
+        "gate_id": "check_execution-gate",
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "check_execution-index"
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "decide_recovery",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "decide recovery",
+        "kind": "decision",
+        "operation": "HANDLE",
+        "bound": 3,
+        "outcomes": [
+          "retry",
+          "give_up",
+          "limit"
+        ],
+        "action_kind": "person",
+        "gate_id": "decide_recovery-gate",
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": []
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "advance_character",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "advance character",
+        "kind": "observation",
+        "operation": "UPDATE",
+        "outcomes": [
+          "advanced",
+          "limit"
+        ],
+        "action_kind": "program",
+        "gate_id": "advance_character-gate",
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "advance_character-index"
+          ]
+        },
+        "bound": 10000
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "run_oracle",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run oracle",
+        "kind": "observation",
+        "operation": "VALIDATE",
+        "outcomes": [
+          "audit_passed",
+          "audit_failed",
+          "audit_unavailable"
+        ],
+        "action_kind": "program",
+        "gate_id": "run_oracle-gate",
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "run_oracle-word"
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "passed",
+      "type": "STAGE",
+      "properties": {
+        "label": "the run is correct",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "failed",
+      "type": "STAGE",
+      "properties": {
+        "label": "the run is incorrect",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "halted",
+      "type": "STAGE",
+      "properties": {
+        "label": "the rail refused to continue",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "read_character",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "read_character",
+        "path": "capabilities/read_character.py",
+        "digest": "sha256:1820cbe7e08702985701de187b359fac9026b8f1f3b3e6d9b8d5ec2fb44f9603"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "advance_index",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "advance_index",
+        "path": "capabilities/advance_index.py",
+        "digest": "sha256:a15ca750c0ec4c3d5a3bcb17a6abedb9633e9f78040612ede4f202d11abc35a9"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "contract_text",
+      "type": "DATA",
+      "properties": {
+        "path": "CONTRACT.trl",
+        "digest": "sha256:9b17d976bdc085c381bfb9228ad064982a5cea8c42a9b889cf5c44df3bc5093a"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "receipt_helper",
+      "type": "DATA",
+      "properties": {
+        "path": "result-programs/_receipt.py",
+        "digest": "sha256:a7dcc4320f8d2bd6e847a509e78324d1803b763222c1e2c0215356e2d3873a43"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "protocol_helper",
+      "type": "DATA",
+      "properties": {
+        "path": "capabilities/protocol.py",
+        "digest": "sha256:c56a53d28698f61464982faa6e7ed90eac88b3498a8b1f1fc46d3c4111e669cd"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "recovery_person",
+      "type": "ENDPOINT",
+      "properties": {
+        "path": "recovery/person.json",
+        "digest": "sha256:aa86d2b90c5817c1d16c65750fcb36e3885ebf2c4a7afa6e967dfacadaf8d874"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "cursor_state",
+      "type": "RECORD",
+      "properties": {},
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "receive_character-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "receive_character-character_received-case",
+              "outcome": "character_received",
+              "edge": "receive_character-character_received",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "character_received"
+                  }
+                }
+              }
+            },
+            {
+              "id": "receive_character-input_exhausted-case",
+              "outcome": "input_exhausted",
+              "edge": "receive_character-input_exhausted",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "input_exhausted"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "dispatch_worker-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "dispatch_worker-worker_returned-case",
+              "outcome": "worker_returned",
+              "edge": "dispatch_worker-worker_returned",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "worker_returned"
+                  }
+                }
+              }
+            },
+            {
+              "id": "dispatch_worker-dispatch_failed-case",
+              "outcome": "dispatch_failed",
+              "edge": "dispatch_worker-dispatch_failed",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "dispatch_failed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "check_execution-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "check_execution-program_ran-case",
+              "outcome": "program_ran",
+              "edge": "check_execution-program_ran",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "program_ran"
+                  }
+                }
+              }
+            },
+            {
+              "id": "check_execution-program_missing-case",
+              "outcome": "program_missing",
+              "edge": "check_execution-program_missing",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "program_missing"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "decide_recovery-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "decide_recovery-retry-case",
+              "outcome": "retry",
+              "edge": "decide_recovery-retry",
+              "predicate": {
+                "all": [
+                  {
+                    "equals": {
+                      "field": {
+                        "source": "person_input",
+                        "path": []
+                      },
+                      "constant": {
+                        "value": "retry"
+                      }
+                    }
+                  },
+                  {
+                    "in": {
+                      "field": {
+                        "source": "runner_evidence",
+                        "path": [
+                          "return_counts",
+                          "decide_recovery"
+                        ]
+                      },
+                      "set": {
+                        "value": [
+                          0,
+                          1,
+                          2
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "decide_recovery-give_up-case",
+              "outcome": "give_up",
+              "edge": "decide_recovery-give_up",
+              "predicate": {
+                "schema_valid": {
+                  "field": {
+                    "source": "person_input",
+                    "path": []
+                  },
+                  "schema": {
+                    "value": {
+                      "not": {
+                        "const": "retry"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "id": "decide_recovery-limit-case",
+              "outcome": "limit",
+              "edge": "decide_recovery-limit",
+              "predicate": {
+                "all": [
+                  {
+                    "equals": {
+                      "field": {
+                        "source": "person_input",
+                        "path": []
+                      },
+                      "constant": {
+                        "value": "retry"
+                      }
+                    }
+                  },
+                  {
+                    "equals": {
+                      "field": {
+                        "source": "runner_evidence",
+                        "path": [
+                          "return_counts",
+                          "decide_recovery"
+                        ]
+                      },
+                      "constant": {
+                        "value": 3
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "advance_character-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "advance_character-advanced-case",
+              "outcome": "advanced",
+              "edge": "advance_character-advanced",
+              "predicate": {
+                "all": [
+                  {
+                    "equals": {
+                      "field": {
+                        "source": "result",
+                        "path": [
+                          "status"
+                        ]
+                      },
+                      "constant": {
+                        "value": "advanced"
+                      }
+                    }
+                  },
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "source": "runner_evidence",
+                        "path": [
+                          "return_counts",
+                          "advance_character"
+                        ]
+                      },
+                      "schema": {
+                        "value": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9999
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "advance_character-limit-case",
+              "outcome": "limit",
+              "edge": "advance_character-limit",
+              "predicate": {
+                "all": [
+                  {
+                    "equals": {
+                      "field": {
+                        "source": "result",
+                        "path": [
+                          "status"
+                        ]
+                      },
+                      "constant": {
+                        "value": "advanced"
+                      }
+                    }
+                  },
+                  {
+                    "equals": {
+                      "field": {
+                        "source": "runner_evidence",
+                        "path": [
+                          "return_counts",
+                          "advance_character"
+                        ]
+                      },
+                      "constant": {
+                        "value": 10000
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "run_oracle-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "run_oracle-audit_passed-case",
+              "outcome": "audit_passed",
+              "edge": "run_oracle-audit_passed",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "audit_passed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "run_oracle-audit_failed-case",
+              "outcome": "audit_failed",
+              "edge": "run_oracle-audit_failed",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "audit_failed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "run_oracle-audit_unavailable-case",
+              "outcome": "audit_unavailable",
+              "edge": "run_oracle-audit_unavailable",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "audit_unavailable"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    }
+  ],
+  "edges": [
+    {
+      "from_id": "receive_character",
+      "to_id": "dispatch_worker",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "character_received"
+      },
+      "id": "receive_character-character_received"
+    },
+    {
+      "from_id": "receive_character",
+      "to_id": "run_oracle",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "input_exhausted"
+      },
+      "id": "receive_character-input_exhausted"
+    },
+    {
+      "from_id": "dispatch_worker",
+      "to_id": "check_execution",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "worker_returned"
+      },
+      "id": "dispatch_worker-worker_returned"
+    },
+    {
+      "from_id": "dispatch_worker",
+      "to_id": "decide_recovery",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "dispatch_failed"
+      },
+      "id": "dispatch_worker-dispatch_failed"
+    },
+    {
+      "from_id": "check_execution",
+      "to_id": "advance_character",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "program_ran"
+      },
+      "id": "check_execution-program_ran"
+    },
+    {
+      "from_id": "check_execution",
+      "to_id": "decide_recovery",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "program_missing"
+      },
+      "id": "check_execution-program_missing"
+    },
+    {
+      "from_id": "decide_recovery",
+      "to_id": "dispatch_worker",
+      "relation": "RETURNS_TO",
+      "properties": {
+        "on": "retry"
+      },
+      "id": "decide_recovery-retry"
+    },
+    {
+      "from_id": "decide_recovery",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "give_up"
+      },
+      "id": "decide_recovery-give_up"
+    },
+    {
+      "from_id": "advance_character",
+      "to_id": "receive_character",
+      "relation": "RETURNS_TO",
+      "properties": {
+        "on": "advanced"
+      },
+      "id": "advance_character-advanced"
+    },
+    {
+      "from_id": "run_oracle",
+      "to_id": "passed",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "audit_passed"
+      },
+      "id": "run_oracle-audit_passed"
+    },
+    {
+      "from_id": "run_oracle",
+      "to_id": "failed",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "audit_failed"
+      },
+      "id": "run_oracle-audit_failed"
+    },
+    {
+      "from_id": "run_oracle",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "audit_unavailable"
+      },
+      "id": "run_oracle-audit_unavailable"
+    },
+    {
+      "from_id": "dispatch_worker",
+      "to_id": "dispatch_agent",
+      "relation": "TO"
+    },
+    {
+      "from_id": "check_execution",
+      "to_id": "check_receipt",
+      "relation": "TO"
+    },
+    {
+      "from_id": "run_oracle",
+      "to_id": "oracle",
+      "relation": "TO"
+    },
+    {
+      "from_id": "letter_worker",
+      "to_id": "record_r",
+      "relation": "SHALL_NOT"
+    },
+    {
+      "from_id": "letter_worker",
+      "to_id": "record_not_r",
+      "relation": "SHALL_NOT"
+    },
+    {
+      "from_id": "letter_worker",
+      "to_id": "oracle",
+      "relation": "SHALL_NOT"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "record_r",
+      "relation": "SHALL_NOT"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "record_not_r",
+      "relation": "SHALL_NOT"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "oracle",
+      "relation": "MAY"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "dispatch_agent",
+      "relation": "MAY"
+    },
+    {
+      "from_id": "owner",
+      "to_id": "programme",
+      "relation": "GOVERNS"
+    },
+    {
+      "from_id": "letter_worker",
+      "to_id": "letter_contract",
+      "relation": "IMPLEMENTS"
+    },
+    {
+      "from_id": "letter_worker",
+      "to_id": "orchestrator",
+      "relation": "ON_BEHALF_OF"
+    },
+    {
+      "from_id": "dispatch_worker",
+      "to_id": "letter_contract",
+      "relation": "SUBJECT_TO"
+    },
+    {
+      "from_id": "receive_character",
+      "to_id": "read_character",
+      "relation": "TO"
+    },
+    {
+      "from_id": "advance_character",
+      "to_id": "advance_index",
+      "relation": "TO"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "read_character",
+      "relation": "MAY"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "advance_index",
+      "relation": "MAY"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "check_receipt",
+      "relation": "MAY"
+    },
+    {
+      "id": "decide_recovery-limit",
+      "from_id": "decide_recovery",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "limit"
+      }
+    },
+    {
+      "id": "receive_character-word",
+      "from_id": "input_word",
+      "to_id": "receive_character",
+      "relation": "BINDS",
+      "properties": {
+        "name": "word",
+        "source": "run_input",
+        "path": []
+      }
+    },
+    {
+      "id": "receive_character-index",
+      "from_id": "cursor_state",
+      "to_id": "receive_character",
+      "relation": "BINDS",
+      "properties": {
+        "name": "index",
+        "source": "state",
+        "path": [
+          "index"
+        ]
+      }
+    },
+    {
+      "id": "dispatch_worker-word",
+      "from_id": "input_word",
+      "to_id": "dispatch_worker",
+      "relation": "BINDS",
+      "properties": {
+        "name": "word",
+        "source": "run_input",
+        "path": []
+      }
+    },
+    {
+      "id": "dispatch_worker-index",
+      "from_id": "cursor_state",
+      "to_id": "dispatch_worker",
+      "relation": "BINDS",
+      "properties": {
+        "name": "index",
+        "source": "state",
+        "path": [
+          "index"
+        ]
+      }
+    },
+    {
+      "id": "check_execution-index",
+      "from_id": "cursor_state",
+      "to_id": "check_execution",
+      "relation": "BINDS",
+      "properties": {
+        "name": "index",
+        "source": "state",
+        "path": [
+          "index"
+        ]
+      }
+    },
+    {
+      "from_id": "decide_recovery",
+      "to_id": "recovery_person",
+      "relation": "TO"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "recovery_person",
+      "relation": "MAY"
+    },
+    {
+      "id": "advance_character-index",
+      "from_id": "cursor_state",
+      "to_id": "advance_character",
+      "relation": "BINDS",
+      "properties": {
+        "name": "index",
+        "source": "state",
+        "path": [
+          "index"
+        ]
+      }
+    },
+    {
+      "id": "run_oracle-word",
+      "from_id": "input_word",
+      "to_id": "run_oracle",
+      "relation": "BINDS",
+      "properties": {
+        "name": "word",
+        "source": "run_input",
+        "path": []
+      }
+    },
+    {
+      "id": "advance_character-limit",
+      "from_id": "advance_character",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "limit"
+      }
+    }
+  ]
+}

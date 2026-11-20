@@ -1,0 +1,30 @@
+PLAN
+Slug: threetoe-terminal-game
+Description: Revise the accepted one-file Python terminal game at tictactoe.py into ThreeToe. Reuse or adapt the existing board rendering, eight-line win detection, terminal input handling, alternating turns, and replay loop rather than rebuilding them. Replace numeric placement with coordinate-based movement from the fixed opening position. Add a standard-library test suite because the repository has no automated tests.
+Specs: TT-01 — Program. python3 tictactoe.py starts a local two-human terminal game named ThreeToe with no GUI, network access, AI, or third-party dependency. Check by launching from the repository root and inspecting imports and effects.
+  TT-02 — Grid. The board exposes exactly columns a–c, rows 1–3, and nine uniquely mapped squares. Check every label-to-square mapping.
+  TT-03 — Opening. Every game starts with a1=X,a2=O,a3=X,c1=O,c2=X,c3=O, column b empty, and X to act. Check the initial rendered and internal states.
+  TT-04 — Move syntax. The game accepts a move as <source> <destination>, including a1 b1. Check representative coordinates from every row and column.
+  TT-05 — Jump rule. Any piece owned by the active player may move to any empty square without adjacency or path restrictions. Check near, far, and intervening-piece moves.
+  TT-06 — Legal transition. A legal move changes only its source and destination, preserves three pieces per player, and passes the turn. Check the before/after state and active player.
+  TT-07 — Invalid move. Malformed or out-of-range input, an empty or opposing source, an occupied destination, and identical endpoints change neither board, turn, history, nor repetition count and reprompt the same player. Check each invalid class.
+  TT-08 — Win. A legal move wins exactly when the mover occupies all three squares of one of the eight horizontal, vertical, or diagonal lines. Check every line plus non-winning controls.
+  TT-09 — Offer. Entering D at the active turn prompt offers a draw without moving or changing position count. Check from both players’ turns.
+  TT-10 — Draw response. The opponent answers y or n; y ends in Draw!, n restores the offerer’s unchanged turn, and other input reprompts without state change. Check all three paths.
+  TT-11 — Position identity. A canonical position is equal to another only when all nine cells and the next player match. Check same-board/different-player and changed-cell cases.
+  TT-12 — Position counting. The opening position counts once; each legal move records its resulting position after the turn changes; invalid input and draw negotiation add none. Check counts around each event type.
+  TT-13 — Threefold draw. The third occurrence of a canonical position ends automatically in Draw!, whether or not occurrences are consecutive. Check a reversible sequence and a twice-seen control.
+  TT-14 — History. Ordered game history contains the opening position, each legal move with player/endpoints/resulting position, every draw offer and response, and the terminal result, but excludes invalid input. Check exact event order and fields.
+  TT-15 — Replayability. Replaying recorded history from the fixed opening reconstructs every recorded position and the same final board and result. Check histories ending in a win, agreed draw, and threefold draw.
+  TT-16 — Celebration. Completion prints one visibly boxed, coordinate-labelled final board containing exactly X Wins!, O Wins!, or Draw!. Check all terminal result types.
+  TT-17 — Play again. Completion asks exactly Do you want to play again? (y/n):; y starts fresh, n exits, and other input reprompts. Check each response.
+  TT-18 — Reset. A replay resets board, active player, history, repetition counts, draw state, and result state. Check that no value leaks between two games in one process.
+Out of scope: AI, graphics, networking, persistence, fixed move-limit draws, variable board sizes, configurable openings, multiplayer beyond two people sharing one terminal, packaging, deployment, name clearance, and changes to other systems. Displaying the complete history is not required. Compatibility with the old numeric placement interface or its H, B, G, and Q commands is not required.
+Approach: 1. The implementer separates pure game state and transitions from terminal input/output inside tictactoe.py, retaining the existing renderer, win-line model, and input/replay helpers where compatible.
+  2. The implementer adds coordinate conversion, the fixed opening, move validation, draw negotiation, canonical-position counting, event history, deterministic replay, and boxed terminal results. Legacy placement-only commands are removed where they conflict.
+  3. The implementer adds tests/test_threetoe.py using only unittest and the standard library. Unit cases cover state rules and history; subprocess transcripts cover prompts, boxed results, draw flows, replay, and invalid input. Every TT identifier is mapped to at least one named test.
+  4. The implementer runs /usr/bin/python3 -m unittest discover -s tests -p 'test_*.py' -v from the repository root and hands the bounded result to an independent audit. No implementation or test execution begins without later owner authority.
+Open questions: The exact ASCII border and internal data structures remain implementation choices. Full history display and restoration of legacy commands would require later scope decisions. No open question changes TT-01 through TT-18.
+Plan identity: sha256:feedf737b72b2466bea547f407a8dbd10f244e2fe590906b76837b30a7848e48
+Frozen: yes
+Owner acceptance claimed: no

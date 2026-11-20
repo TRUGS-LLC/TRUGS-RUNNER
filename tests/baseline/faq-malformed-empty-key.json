@@ -1,0 +1,106 @@
+{
+  "representation_version": 2,
+  "checkpoints": [
+    {
+      "module": "executable_trug",
+      "arguments": [
+        "run",
+        "<CASE>/faq-answer/faq-answer.trug.json",
+        "--word",
+        "How do I reset my password?",
+        "--run-dir",
+        "<CASE>/run"
+      ],
+      "exit_code": 2,
+      "stdout": {
+        "error": "snapshot_start_refused",
+        "evidence": {
+          "head": {
+            "run_id": "<RUN:run>",
+            "record_version": 1,
+            "sequence": 0,
+            "entry_digest": "tci1-sha256-17014e5da98a14a2978220e3a37210d3b74276b6fb6723c90c1081f095d45f91"
+          },
+          "sequence_interval": [
+            0,
+            0
+          ],
+          "recorded": true,
+          "candidate_found": null,
+          "run_locator": "<CASE>/run",
+          "candidate": {
+            "snapshot_id": null,
+            "rail_id": "tci1-sha256-882f1f43cbba5ce0a72c423ac51786afba74148e52bad793b638916d2b6eb60c",
+            "rail_path": "faq-answer.trug.json"
+          },
+          "detail": {
+            "message": "snapshot capture refused: snapshot admission refused: check='rail_admission', relative_path='tree/faq-answer.trug.json', missing_or_unreadable=\"graph is inadmissible:\\n  gate 'choose_answer'->'faq' names no state key in properties.key\"",
+            "check": "rail_admission",
+            "relative_path": "tree/faq-answer.trug.json",
+            "expected": null,
+            "observed": null,
+            "missing_or_unreadable": "graph is inadmissible:\n  gate 'choose_answer'->'faq' names no state key in properties.key"
+          },
+          "position": null
+        }
+      },
+      "stderr": "",
+      "files": {
+        "representation_version": 2,
+        "runs": {
+          "run": {
+            "entries": [
+              {
+                "at": "<TIME>",
+                "data": {
+                  "attempted_operation": "start",
+                  "candidate": {
+                    "rail_id": "tci1-sha256-882f1f43cbba5ce0a72c423ac51786afba74148e52bad793b638916d2b6eb60c",
+                    "rail_path": "faq-answer.trug.json",
+                    "snapshot_id": null
+                  },
+                  "detail_ref": {
+                    "object_id": "tci1-sha256-1021771f076119658da8e8d047d9fbac98804fa092d071d06f9c23a8b1f86002",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 470,
+                    "media_type": "application/json"
+                  },
+                  "parent": null,
+                  "reason_code": "snapshot_start_refused"
+                },
+                "digest": "tci1-sha256-17014e5da98a14a2978220e3a37210d3b74276b6fb6723c90c1081f095d45f91",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "failed_start",
+                "operation_id": "<OP:run:0>",
+                "previous": null,
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 0
+              }
+            ],
+            "head": {
+              "run_id": "<RUN:run>",
+              "record_version": 1,
+              "sequence": 0,
+              "entry_digest": "tci1-sha256-17014e5da98a14a2978220e3a37210d3b74276b6fb6723c90c1081f095d45f91"
+            },
+            "content_status": "available",
+            "snapshot_failure": null,
+            "published_objects": [
+              "tci1-sha256-1021771f076119658da8e8d047d9fbac98804fa092d071d06f9c23a8b1f86002"
+            ]
+          }
+        },
+        "objects": {
+          "tci1-sha256-1021771f076119658da8e8d047d9fbac98804fa092d071d06f9c23a8b1f86002": {
+            "bytes_base64": "eyJtZXNzYWdlIjoic25hcHNob3QgY2FwdHVyZSByZWZ1c2VkOiBzbmFwc2hvdCBhZG1pc3Npb24gcmVmdXNlZDogY2hlY2s9J3JhaWxfYWRtaXNzaW9uJywgcmVsYXRpdmVfcGF0aD0ndHJlZS9mYXEtYW5zd2VyLnRydWcuanNvbicsIG1pc3Npbmdfb3JfdW5yZWFkYWJsZT1cImdyYXBoIGlzIGluYWRtaXNzaWJsZTpcXG4gIGdhdGUgJ2Nob29zZV9hbnN3ZXInLT4nZmFxJyBuYW1lcyBubyBzdGF0ZSBrZXkgaW4gcHJvcGVydGllcy5rZXlcIiIsImNoZWNrIjoicmFpbF9hZG1pc3Npb24iLCJyZWxhdGl2ZV9wYXRoIjoidHJlZS9mYXEtYW5zd2VyLnRydWcuanNvbiIsImV4cGVjdGVkIjpudWxsLCJvYnNlcnZlZCI6bnVsbCwibWlzc2luZ19vcl91bnJlYWRhYmxlIjoiZ3JhcGggaXMgaW5hZG1pc3NpYmxlOlxuICBnYXRlICdjaG9vc2VfYW5zd2VyJy0+J2ZhcScgbmFtZXMgbm8gc3RhdGUga2V5IGluIHByb3BlcnRpZXMua2V5In0=",
+            "byte_length": 470
+          }
+        },
+        "receipt_checks": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "reported": {
+    "status": "ok",
+    "reason": null,
+    "reported_model": "offline-model",
+    "token_usage": {
+      "input": 3,
+      "output": 1
+    },
+    "provider_status": 200,
+    "raw": "{\"result\":7,\"state_patch\":{\"count\":0}}",
+    "final": true
+  },
+  "absent": {
+    "status": "ok",
+    "reason": null,
+    "reported_model": null,
+    "token_usage": null,
+    "provider_status": null,
+    "raw": "{\"result\":7}",
+    "final": true
+  },
+  "unavailable": {
+    "status": "unavailable",
+    "reason": "model_unavailable",
+    "reported_model": null,
+    "token_usage": null,
+    "provider_status": "model_missing",
+    "raw": null,
+    "final": false
+  },
+  "empty": {
+    "status": "failed",
+    "reason": "step_response_invalid",
+    "reported_model": null,
+    "token_usage": {
+      "total": 0
+    },
+    "provider_status": 200,
+    "raw": "",
+    "final": false
+  },
+  "incomplete": {
+    "status": "failed",
+    "reason": "step_response_incomplete",
+    "reported_model": null,
+    "token_usage": null,
+    "provider_status": null,
+    "raw": null,
+    "final": false
+  },
+  "timeout": {
+    "status": "timed_out",
+    "reason": "model_call_failed",
+    "reported_model": null,
+    "token_usage": {
+      "output": 1
+    },
+    "provider_status": null,
+    "raw": "partial λ",
+    "final": false
+  },
+  "key": {
+    "status": "unavailable",
+    "reason": "gateway_key_missing",
+    "reported_model": null,
+    "token_usage": null,
+    "provider_status": null,
+    "raw": null,
+    "final": false
+  },
+  "mismatch": {
+    "status": "failed",
+    "reason": "model_identity_mismatch",
+    "reported_model": "another-model",
+    "token_usage": {
+      "input": 3
+    },
+    "provider_status": 200,
+    "raw": "{\"result\":7}",
+    "final": false
+  },
+  "route": {
+    "status": "ok",
+    "reason": "model_route_disobedience",
+    "reported_model": null,
+    "token_usage": null,
+    "provider_status": 0,
+    "raw": "{\"result\":{\"route\":\"done\"}}",
+    "final": true
+  },
+  "state_invalid": {
+    "status": "ok",
+    "reason": "state_result_invalid",
+    "reported_model": null,
+    "token_usage": null,
+    "provider_status": 200,
+    "raw": "{\"result\":7,\"state_patch\":{\"count\":\"invalid\"}}",
+    "final": true
+  }
+}

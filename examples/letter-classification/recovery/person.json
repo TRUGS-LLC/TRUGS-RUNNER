@@ -1,0 +1,8 @@
+{
+  "action_id": "decide_recovery",
+  "action_kind": "person",
+  "prompt": "Receipt or dispatch failed. Submit retry to try again, or give_up to stop. Any other value stops.",
+  "response_contract": {
+    "description": "Exact retry or denial; after three returns all values take the limit exit."
+  }
+}

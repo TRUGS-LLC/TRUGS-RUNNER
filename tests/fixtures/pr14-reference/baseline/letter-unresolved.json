@@ -1,0 +1,89 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "resume",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "node 'receive_character': capability 'read_character' was invoked (attempt 1) and no observation was committed; it is not invoked again, and the run is halted for a person to resolve\n",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "letter_classification_control_surface",
+          "path": "<CASE>/letter-classification/letter-classification.trug.json",
+          "install_root": "<CASE>/letter-classification",
+          "source_sha256": "sha256:2968cd9eadf8778bc5f222a66a318d23aab87ef9c614a296bc1c2abe443fe9c1"
+        },
+        "word": "Strawberry",
+        "state": {
+          "index": 0
+        },
+        "cursor": "receive_character",
+        "phase": "halted",
+        "steps": 0,
+        "returns": {},
+        "observation": null,
+        "events": [],
+        "refusals": [
+          {
+            "seq": 1,
+            "node": "receive_character",
+            "reason": "node 'receive_character': capability 'read_character' was invoked (attempt 1) and no observation was committed; it is not invoked again, and the run is halted for a person to resolve",
+            "intent": {
+              "node": "receive_character",
+              "capability": "read_character",
+              "digest": "sha256:872dbb845cb443319897af99a913bd1642ce11909f55a5599f3e2a4ad1cecb60",
+              "attempt": 1,
+              "at": "<TIME>"
+            },
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:3121756a05cfba3fbfb22f470ca2b78de4d6d3420f180471b5286acbf4fb153e"
+          }
+        ],
+        "intent": {
+          "node": "receive_character",
+          "capability": "read_character",
+          "digest": "sha256:872dbb845cb443319897af99a913bd1642ce11909f55a5599f3e2a4ad1cecb60",
+          "attempt": 1,
+          "at": "<TIME>"
+        },
+        "invocations": {
+          "receive_character": 1
+        },
+        "started_at": "<TIME>",
+        "halt_reason": "invocation_unresolved",
+        "halt_node": "receive_character"
+      }
+    },
+    "oracle_probe": {
+      "exit_code": 0,
+      "stdout": {
+        "outcome": "audit_failed",
+        "evidence": {
+          "integrity": [
+            "no receipt for index 0",
+            "no receipt for index 1",
+            "no receipt for index 2",
+            "no receipt for index 3",
+            "no receipt for index 4",
+            "no receipt for index 5",
+            "no receipt for index 6",
+            "no receipt for index 7",
+            "no receipt for index 8",
+            "no receipt for index 9"
+          ],
+          "correctness": [],
+          "characters": 10,
+          "matches": 3
+        }
+      },
+      "stderr": ""
+    }
+  }
+]

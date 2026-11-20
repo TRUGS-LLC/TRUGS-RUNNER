@@ -1,0 +1,42 @@
+name: run
+defaults:
+  run:
+    shell: bash
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    name: pinned offline correct and wrong worker checks
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare pinned prerequisites
+        run: mkdir -p .test-container/logs && scripts/test-container prepare --python 3.11 2>&1 | tee .test-container/logs/prepare.log
+      - name: Build without network
+        run: scripts/test-container build --python 3.11 2>&1 | tee .test-container/logs/build.log
+      - name: Correct worker passes; wrong worker exits 21
+        run: |
+          scripts/test-container run --python 3.11 -- sh -eu -c '
+            WORKER=examples/letter-classification/workers/deterministic_worker.py
+            python3 -m executable_trug --help
+            GITHUB_WORKSPACE=$PWD
+            RUNNER_TEMP=/work
+            python3 examples/letter-classification/driver.py --worker-command "python3 $GITHUB_WORKSPACE/$WORKER" --run-dir "$RUNNER_TEMP/ok" --word Strawberry
+            set +e
+            python3 examples/letter-classification/driver.py --worker-command "python3 $GITHUB_WORKSPACE/$WORKER --always-record-r" --run-dir "$RUNNER_TEMP/bad" --word Strawberry
+            code=$?
+            set -e
+            test "$code" -eq 21
+          ' 2>&1 | tee .test-container/logs/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-worker-run
+          include-hidden-files: true
+          path: |
+            .test-container/logs/*.log
+            .test-container/3.11/build.json
+          if-no-files-found: ignore

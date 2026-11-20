@@ -1,0 +1,82 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "resume",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "node 'choose_answer': capability 'ask_worker' was invoked (attempt 1) and no observation was committed; it is not invoked again, and the run is halted for a person to resolve\n",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "faq_answer_control_surface",
+          "path": "<CASE>/faq-answer/faq-answer.trug.json",
+          "install_root": "<CASE>/faq-answer",
+          "source_sha256": "sha256:d79f91d1ef4d445096683260aab243833acb07f2720724444407bb627a2e9d11"
+        },
+        "word": "How do I reset my password?",
+        "state": {
+          "answer": null
+        },
+        "cursor": "choose_answer",
+        "phase": "halted",
+        "steps": 0,
+        "returns": {},
+        "observation": null,
+        "events": [],
+        "refusals": [
+          {
+            "seq": 1,
+            "node": "choose_answer",
+            "reason": "node 'choose_answer': capability 'ask_worker' was invoked (attempt 1) and no observation was committed; it is not invoked again, and the run is halted for a person to resolve",
+            "intent": {
+              "node": "choose_answer",
+              "capability": "ask_worker",
+              "digest": "sha256:90f8010c6f40ca329ab8da9ec6a64670469d3b7dbbd11d2ac9d081b961efbf7b",
+              "attempt": 1,
+              "at": "<TIME>"
+            },
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:31a0399b5e7b151f2f244f05e4394e2533c08e74be4d119d6b974d66e780be89"
+          }
+        ],
+        "intent": {
+          "node": "choose_answer",
+          "capability": "ask_worker",
+          "digest": "sha256:90f8010c6f40ca329ab8da9ec6a64670469d3b7dbbd11d2ac9d081b961efbf7b",
+          "attempt": 1,
+          "at": "<TIME>"
+        },
+        "invocations": {
+          "choose_answer": 1
+        },
+        "started_at": "<TIME>",
+        "halt_reason": "invocation_unresolved",
+        "halt_node": "choose_answer"
+      }
+    },
+    "oracle_probe": {
+      "exit_code": 0,
+      "stdout": {
+        "outcome": "audit_failed",
+        "evidence": {
+          "integrity": [
+            "the committed answer None names no FAQ entry"
+          ],
+          "completion": [],
+          "answer": null,
+          "expected": [
+            "reset_password"
+          ]
+        }
+      },
+      "stderr": ""
+    }
+  }
+]

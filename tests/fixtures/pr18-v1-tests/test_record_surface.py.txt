@@ -1,0 +1,288 @@
+# Copyright 2026 TRUGS LLC
+# SPDX-License-Identifier: Apache-2.0
+
+"""Actionable surface admission and closed-record idempotence."""
+
+import pytest
+from test_record_start import author_rules, value
+
+from executable_trug import runner
+from executable_trug.json_codec import clone
+from executable_trug.record import OperationWriter, read_record
+from executable_trug.record_schema import RecordError
+
+
+@pytest.mark.parametrize(
+    "branch",
+    [
+        "terminal",
+        "failed_start",
+        "content_lost",
+        "erasure_pending",
+        "content_erased",
+        "erasure_inconsistent",
+    ],
+)
+@pytest.mark.parametrize("expected", ["older", "null", "current"])
+# AGENT SHALL VALIDATE RECORD test_closed_surface_requires_exact_head_under_shared_lock.
+def test_closed_surface_requires_exact_head_under_shared_lock(
+    tmp_path, monkeypatch, branch, expected
+):
+    import fcntl
+
+    from record_builder import RecordBuilder
+
+    run = tmp_path / "run"
+    builder = RecordBuilder(run)
+    builder.start(failed=branch == "failed_start")
+    older = builder.head
+    if branch == "terminal":
+        builder.transition(terminal=True)
+    elif branch == "failed_start":
+        builder.terminal()
+    elif branch == "content_lost":
+        builder.refusal()
+        ref = builder.position["state_ref"]
+        (run / "content/objects" / (ref["object_id"] + ".blob")).unlink()
+    else:
+        builder.erase(complete=branch != "erasure_pending")
+        if branch == "erasure_inconsistent":
+            builder.object({"unexpected": True})
+    before = read_record(run)
+    assert (
+        before.status == branch
+        if branch in {"terminal", "failed_start"}
+        else before.content_status == branch
+    )
+    saved = {
+        str(p.relative_to(run)): p.read_bytes() for p in run.rglob("*") if p.is_file()
+    }
+    original_read = runner.read_record
+
+    def locked_read(*args, **kwargs):
+        # An independent descriptor cannot acquire an exclusive flock while
+        # surface verifies the view under its shared lock.
+        with (
+            (run / "record/lock").open("rb") as lock,
+            pytest.raises(BlockingIOError),
+        ):
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return original_read(*args, **kwargs)
+
+    def no_actionable_admission(*args):
+        pytest.fail("closed inspection attempted actionable snapshot admission")
+
+    monkeypatch.setattr(runner, "read_record", locked_read)
+    monkeypatch.setattr(runner, "readmit_binding", no_actionable_admission)
+    head = {"older": older, "null": None, "current": before.head}[expected]
+    if expected == "current":
+        result = runner.surface(run, head)
+        assert result["head"] == before.head
+        assert result["position"] == before.position
+        assert result["content_status"] == before.content_status
+        assert result["recorded"] is False
+        assert result["sequence_interval"] is None
+    else:
+        with pytest.raises(RecordError) as caught:
+            runner.surface(run, head)
+        assert caught.value.reason == "stale_head"
+        assert caught.value.evidence["expected"] == head
+        assert caught.value.evidence["observed"] == before.head
+        assert caught.value.evidence["recorded"] is False
+    assert read_record(run).entries == before.entries
+    assert {
+        str(p.relative_to(run)): p.read_bytes() for p in run.rglob("*") if p.is_file()
+    } == saved
+
+
+# AGENT SHALL VALIDATE RECORD test_surface_rechecks_head_after_shared_lock_gap.
+def test_surface_rechecks_head_after_shared_lock_gap(tmp_path, monkeypatch):
+    from contextlib import contextmanager
+
+    from record_builder import RecordBuilder
+
+    run = tmp_path / "run"
+    builder = RecordBuilder(run)
+    builder.start()
+    before = read_record(run)
+    original_lock = runner.run_lock
+
+    @contextmanager
+    def concurrent_append(*args, **kwargs):
+        with original_lock(*args, **kwargs):
+            yield
+        with OperationWriter(run, before.head) as writer:
+            writer.append(
+                "halt",
+                {
+                    "reason_code": "budget_exhausted",
+                    "node": before.position["cursor"],
+                    "detail_ref": None,
+                    "intent_digest": None,
+                    "position": before.position
+                    | {
+                        "phase": "halted",
+                        "halt_reason": "budget_exhausted",
+                        "halt_node": before.position["cursor"],
+                    },
+                },
+            )
+
+    def no_actionable_admission(*args):
+        pytest.fail("stale inspection attempted actionable snapshot admission")
+
+    monkeypatch.setattr(runner, "run_lock", concurrent_append)
+    monkeypatch.setattr(runner, "readmit_binding", no_actionable_admission)
+    with pytest.raises(RecordError) as caught:
+        runner.surface(run, before.head)
+    after = read_record(run)
+    assert caught.value.reason == "stale_head"
+    assert caught.value.evidence["observed"] == after.head != before.head
+    assert after.entries[:-1] == before.entries
+    assert after.entries[-1]["kind"] == "halt"
+
+
+@pytest.mark.parametrize("pending", [None, "intent", "observation"])
+# AGENT SHALL VALIDATE RECORD test_surface_loads_snapshot_without_fingerprint_comparison.
+def test_surface_loads_snapshot_without_fingerprint_comparison(pinned_graph, pending):
+    path, root = pinned_graph
+    author_rules(path)
+    run = root / "run"
+    result = runner.start(path, root, "word", run, snapshot_store=root / "store")
+    if pending is not None:
+        from record_builder import RecordBuilder
+
+        builder = RecordBuilder(run)
+        builder.entries = clone(read_record(run).entries)
+        builder.run_id = result["head"]["run_id"]
+        builder.intent()
+        if pending == "observation":
+            pos = builder.position
+            intent = pos["pending_intent"]
+            pos.update(pending_intent=None, pending_observation="self")
+            builder.append(
+                "observation",
+                {
+                    "intent_digest": intent,
+                    "node": pos["cursor"],
+                    "capability": "cap",
+                    "outcome": "ok",
+                    "response_ref": builder.object({"outcome": "ok"}),
+                    "evidence_manifest_ref": None,
+                    "diagnostics_ref": None,
+                    "position": pos,
+                },
+            )
+        result["head"] = builder.head
+    before = read_record(run)
+    binding = before.entries[0]["data"]["program"]
+    clean = runner.surface(run, before.head)
+    assert clean["head"] == before.head and clean["recorded"] is False
+    assert clean["cursor"] == before.position["cursor"]
+    member = root / "store" / binding["snapshot_id"] / "tree" / path.name
+    member.chmod(0o644)
+    member.write_bytes(member.read_bytes() + b" ")
+    member.chmod(0o444)
+    result = runner.surface(run, before.head, processes_stopped=True)
+    assert result["head"] == before.head
+    assert result["position"] == before.position
+    assert read_record(run).entries == before.entries
+
+
+# AGENT SHALL VALIDATE RECORD test_changed_defaults_do_not_relocate_existing_snapshot.
+def test_changed_defaults_do_not_relocate_existing_snapshot(pinned_graph, monkeypatch):
+    path, root = pinned_graph
+    author_rules(path)
+    monkeypatch.setenv("XDG_DATA_HOME", str(root / "old-default"))
+    run = root / "run"
+    result = runner.start(path, root, "word", run)
+    binding = read_record(run).entries[0]["data"]["program"]
+    assert binding["snapshot_store"].startswith(str(root / "old-default"))
+    path.unlink()  # No installed-definition dependency survives start.
+    monkeypatch.setenv("XDG_DATA_HOME", str(root / "new-default"))
+    monkeypatch.setenv("HOME", str(root / "new-home"))
+    surface = runner.surface(run, result["head"])
+    assert surface["head"] == result["head"]
+    assert surface["cursor"] == result["position"]["cursor"]
+    assert not (root / "new-default").exists()
+    # Missing retained snapshot must refuse; a changed default cannot rescue it.
+    retained = (
+        root / "old-default" / "executable-trug" / "snapshots" / binding["snapshot_id"]
+    )
+    assert retained.exists()
+    retained.rename(retained.with_name("hidden"))
+    with pytest.raises(RecordError) as caught:
+        runner.surface(run, result["head"])
+    assert caught.value.reason == "snapshot_readmission_refused"
+    assert read_record(run).position == result["position"]
+
+
+@pytest.mark.parametrize("failed", [False, True])
+# AGENT SHALL VALIDATE RECORD test_terminal_and_failed_start_inspection_are_idempotent.
+def test_terminal_and_failed_start_inspection_are_idempotent(
+    pinned_graph, failed, monkeypatch
+):
+    path, root = pinned_graph
+    run = root / "run"
+    author_rules(path)
+    if failed:
+        path.unlink()
+        with pytest.raises(RecordError) as caught:
+            runner.start(path, root, "word", run, snapshot_store=root / "store")
+        head = caught.value.evidence["head"]
+    else:
+        result = runner.start(path, root, "word", run, snapshot_store=root / "store")
+        with OperationWriter(run, result["head"]) as writer:
+            position = clone(writer.view.position)
+            position.update(cursor="passed", phase="terminal", steps=1)
+            writer.append(
+                "transition",
+                {
+                    "from": writer.view.position["cursor"],
+                    "to": "passed",
+                    "outcome": "done",
+                    "selected": True,
+                    "observation_digest": None,
+                    "position": position,
+                },
+            )
+            head = writer.head
+    before = read_record(run)
+
+    def no_actionable_admission(*args):
+        pytest.fail("closed inspection attempted actionable snapshot admission")
+
+    monkeypatch.setattr(runner, "readmit_binding", no_actionable_admission)
+    for _ in range(3):
+        result = runner.surface(run, head)
+        assert result["head"] == head and result["recorded"] is False
+        assert result["position"] == before.position
+        assert result["status"] == ("failed_start" if failed else "terminal")
+    assert read_record(run).entries == before.entries
+
+
+# AGENT SHALL VALIDATE RECORD test_surface_validates_state_without_pending_links.
+def test_surface_validates_state_without_pending_links(pinned_graph):
+    from record_builder import RecordBuilder
+
+    from executable_trug.record_schema import entry_digest
+
+    path, root = pinned_graph
+    author_rules(path)
+    run = root / "run"
+    runner.start(path, root, "word", run, snapshot_store=root / "store")
+    entry = clone(read_record(run).entries[0])
+    builder = RecordBuilder(run)
+    entry["data"]["position"]["state_ref"] = builder.object({"index": "invalid"})
+    entry["digest"] = entry_digest(entry)
+    builder.write(entry)
+    before = read_record(run)
+    with pytest.raises(RecordError) as caught:
+        runner.surface(run, before.head)
+    assert caught.value.reason == "state_invalid"
+    after = read_record(run)
+    assert after.position == before.position and after.state == before.state
+    detail = value(after, after.entries[-1]["data"]["detail_ref"])
+    assert (
+        detail["schema_location"] and detail["failing_value"] and detail["diagnostics"]
+    )

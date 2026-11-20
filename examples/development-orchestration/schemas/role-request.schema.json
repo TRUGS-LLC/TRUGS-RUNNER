@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trugs.dev/schemas/executable-trug-role-request-v1.json",
+  "title": "Executable TRUG role request v1",
+  "$comment": "The portable recursive Unicode policy is evaluated stack-independently by development_orchestration.schema_validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "priorRoleResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "role": {
+              "const": "discussion"
+            },
+            "response": {
+              "properties": {
+                "role": {
+                  "const": "discussion"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "role": {
+              "const": "recommend"
+            },
+            "response": {
+              "properties": {
+                "role": {
+                  "const": "recommend"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "role": {
+              "const": "propose"
+            },
+            "response": {
+              "properties": {
+                "role": {
+                  "const": "propose"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "role": {
+              "const": "feasibility"
+            },
+            "response": {
+              "properties": {
+                "role": {
+                  "const": "feasibility"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "role": {
+              "const": "spec"
+            },
+            "response": {
+              "properties": {
+                "role": {
+                  "const": "spec"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "role": {
+              "const": "code"
+            },
+            "response": {
+              "properties": {
+                "role": {
+                  "const": "code"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "role": {
+              "const": "audit"
+            },
+            "response": {
+              "properties": {
+                "role": {
+                  "const": "audit"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "required": [
+        "role",
+        "response"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "discussion",
+            "recommend",
+            "propose",
+            "feasibility",
+            "spec",
+            "code",
+            "audit"
+          ]
+        },
+        "response": {
+          "$ref": "https://trugs.dev/schemas/executable-trug-role-response-v1.json"
+        }
+      }
+    },
+    "unicodeScalarString": {
+      "type": "string",
+      "pattern": "^[^\\uD800-\\uDFFF]*$"
+    },
+    "unicodeScalarJson": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "#/$defs/unicodeScalarString"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unicodeScalarJson"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/unicodeScalarString"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/unicodeScalarJson"
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "$ref": "#/$defs/unicodeScalarJson"
+    }
+  ],
+  "required": [
+    "protocol",
+    "request_id",
+    "role",
+    "subject",
+    "task",
+    "context",
+    "limits",
+    "input"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "executable-trug.role.v1"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "enum": [
+        "discussion",
+        "recommend",
+        "propose",
+        "feasibility",
+        "spec",
+        "code",
+        "audit"
+      ]
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "role_response"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "properties": {
+                "value": {
+                  "$ref": "#/$defs/priorRoleResponse"
+                }
+              }
+            }
+          }
+        ],
+        "required": [
+          "id",
+          "kind",
+          "value"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "text",
+              "json",
+              "role_response"
+            ]
+          },
+          "value": {}
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_output_bytes"
+      ],
+      "properties": {
+        "max_output_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 1048576
+        }
+      }
+    },
+    "input": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,118 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "run",
+      "<CASE>/letter-classification/letter-classification.trug.json",
+      "--word",
+      "Strawberry",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 21,
+    "stdout": {
+      "protocol_version": 1,
+      "run_id": "<RUN:run.json>",
+      "phase": "terminal",
+      "cursor": "halted",
+      "kind": "terminal",
+      "operation": null,
+      "capability": null,
+      "allowed_outcomes": [],
+      "observed_outcome": null,
+      "steps": 3,
+      "halt_reason": null,
+      "halt_node": null,
+      "intent": null,
+      "word": "Strawberry",
+      "programme_state": {
+        "index": 0
+      }
+    },
+    "stderr": "",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "letter_classification_control_surface",
+          "path": "<CASE>/letter-classification/letter-classification.trug.json",
+          "install_root": "<CASE>/letter-classification",
+          "source_sha256": "sha256:2968cd9eadf8778bc5f222a66a318d23aab87ef9c614a296bc1c2abe443fe9c1"
+        },
+        "word": "Strawberry",
+        "state": {
+          "index": 0
+        },
+        "cursor": "halted",
+        "phase": "terminal",
+        "steps": 3,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "receive_character",
+            "outcome": "character_received",
+            "to": "dispatch_worker",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:8b3bf4d1844f2eeb87572f5696dc97d134de218799368514b1f2be5c67194d0c"
+          },
+          {
+            "seq": 2,
+            "from": "dispatch_worker",
+            "outcome": "dispatch_failed",
+            "to": "decide_recovery",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:8b3bf4d1844f2eeb87572f5696dc97d134de218799368514b1f2be5c67194d0c",
+            "digest": "sha256:00df3df2eebdd91e847021f1a1e64d215b2240039039dcf4a923c6465f394224"
+          },
+          {
+            "seq": 3,
+            "from": "decide_recovery",
+            "outcome": "give_up",
+            "to": "halted",
+            "selected": true,
+            "at": "<TIME>",
+            "previous": "sha256:00df3df2eebdd91e847021f1a1e64d215b2240039039dcf4a923c6465f394224",
+            "digest": "sha256:53d90a52813c2dfa643a87a6f45372bbf3f184bf1470446bdd6875154cbccf56"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "receive_character": 1,
+          "dispatch_worker": 1
+        },
+        "started_at": "<TIME>"
+      }
+    },
+    "oracle_probe": {
+      "exit_code": 0,
+      "stdout": {
+        "outcome": "audit_failed",
+        "evidence": {
+          "integrity": [
+            "no receipt for index 0",
+            "no receipt for index 1",
+            "no receipt for index 2",
+            "no receipt for index 3",
+            "no receipt for index 4",
+            "no receipt for index 5",
+            "no receipt for index 6",
+            "no receipt for index 7",
+            "no receipt for index 8",
+            "no receipt for index 9"
+          ],
+          "correctness": [],
+          "characters": 10,
+          "matches": 3
+        }
+      },
+      "stderr": ""
+    }
+  }
+]

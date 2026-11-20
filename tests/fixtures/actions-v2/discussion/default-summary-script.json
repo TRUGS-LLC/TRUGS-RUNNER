@@ -1,0 +1,110 @@
+{
+  "rows": [
+    {
+      "requested_model": "offline-model",
+      "request": {
+        "step": {
+          "id": "summary",
+          "operation": null
+        },
+        "program": "summary-endpoint",
+        "input": {
+          "data": 7,
+          "run_input": "reviewed \u03bb",
+          "discussion": [
+            {
+              "person_input": "DENY",
+              "content": {
+                "text": "turn 1"
+              }
+            },
+            {
+              "person_input": "DENY",
+              "content": {
+                "text": "turn 2"
+              }
+            },
+            {
+              "person_input": "DENY",
+              "content": {
+                "text": "turn 3"
+              }
+            },
+            {
+              "person_input": "DENY",
+              "content": {
+                "text": "turn 4"
+              }
+            },
+            {
+              "person_input": "DENY",
+              "content": {
+                "text": "turn 5"
+              }
+            },
+            {
+              "person_input": "DENY",
+              "content": {
+                "text": "turn 6"
+              }
+            },
+            {
+              "person_input": "DENY",
+              "content": {
+                "text": "turn 7"
+              }
+            },
+            {
+              "person_input": "DENY",
+              "content": {
+                "text": "turn 8"
+              }
+            },
+            {
+              "person_input": "DENY",
+              "content": {
+                "text": "turn 9"
+              }
+            },
+            {
+              "person_input": "DENY",
+              "content": {
+                "text": "turn 10"
+              }
+            },
+            {
+              "person_input": "DENY",
+              "content": {
+                "text": "turn 11"
+              }
+            },
+            {
+              "person_input": "DENY",
+              "content": {
+                "text": "turn 12"
+              }
+            }
+          ]
+        },
+        "instructions": {
+          "skills": {
+            "skill": "skill instructions"
+          },
+          "instruction_files": {
+            "prompt": "prompt instructions"
+          }
+        },
+        "prompt": null,
+        "response_contract": null
+      },
+      "status": "ok",
+      "reported_model": "offline-model",
+      "transport": "final",
+      "token_usage": {
+        "input": 3,
+        "output": 1
+      },
+      "raw": "{\"step_protocol_version\": 2, \"invocation_token\": \"$TOKEN\", \"result\": {\"text\": \"summary\"}, \"evidence_refs\": {}}"
+    }
+  ]
+}

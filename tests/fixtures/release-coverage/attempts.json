@@ -1,0 +1,839 @@
+{
+  "scenarios": [
+    {
+      "name": "letter-no-choice",
+      "rail": "letter-classification",
+      "input": "R",
+      "worker": "no-choice"
+    },
+    {
+      "name": "letter-limit-prefix",
+      "rail": "letter-classification",
+      "input": "x",
+      "repeat": 10001,
+      "prefix_steps": 1
+    },
+    {
+      "name": "letter-unavailable-input",
+      "rail": "letter-classification",
+      "input": 17
+    },
+    {
+      "name": "faq-unavailable-input",
+      "rail": "faq-answer",
+      "input": null
+    },
+    {
+      "name": "ladder-missing",
+      "rail": "development-ladder",
+      "schedule": "missing"
+    },
+    {
+      "name": "ladder-third",
+      "rail": "development-ladder",
+      "schedule": "third"
+    },
+    {
+      "name": "ladder-fifth",
+      "rail": "development-ladder",
+      "schedule": "fifth"
+    },
+    {
+      "name": "project-invalid",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "protocol"
+          ],
+          "invalid"
+        ]
+      ]
+    },
+    {
+      "name": "project-unknown-surface",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "surfaces",
+            0,
+            "status"
+          ],
+          "UNKNOWN"
+        ]
+      ]
+    },
+    {
+      "name": "project-failed-discussion",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          true
+        ],
+        [
+          [
+            "discussion"
+          ],
+          {}
+        ]
+      ]
+    },
+    {
+      "name": "project-discussion-refused",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          true
+        ],
+        [
+          [
+            "discussion",
+            "status"
+          ],
+          "refused"
+        ]
+      ]
+    },
+    {
+      "name": "project-discussion-inconclusive",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          true
+        ],
+        [
+          [
+            "discussion",
+            "status"
+          ],
+          "inconclusive"
+        ]
+      ]
+    },
+    {
+      "name": "project-discussion-needs_input",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          true
+        ],
+        [
+          [
+            "discussion",
+            "status"
+          ],
+          "needs_input"
+        ]
+      ]
+    },
+    {
+      "name": "project-failed-recommend",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          true
+        ],
+        [
+          [
+            "recommendation"
+          ],
+          {}
+        ]
+      ]
+    },
+    {
+      "name": "project-recommend-refused",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          true
+        ],
+        [
+          [
+            "recommendation",
+            "status"
+          ],
+          "refused"
+        ]
+      ]
+    },
+    {
+      "name": "project-recommend-inconclusive",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          true
+        ],
+        [
+          [
+            "recommendation",
+            "status"
+          ],
+          "inconclusive"
+        ]
+      ]
+    },
+    {
+      "name": "project-recommend-needs_input",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          true
+        ],
+        [
+          [
+            "recommendation",
+            "status"
+          ],
+          "needs_input"
+        ]
+      ]
+    },
+    {
+      "name": "project-failed-propose",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "proposal"
+          ],
+          {}
+        ]
+      ]
+    },
+    {
+      "name": "project-propose-refused",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "proposal",
+            "status"
+          ],
+          "refused"
+        ]
+      ]
+    },
+    {
+      "name": "project-propose-inconclusive",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "proposal",
+            "status"
+          ],
+          "inconclusive"
+        ]
+      ]
+    },
+    {
+      "name": "project-propose-needs_input",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "proposal",
+            "status"
+          ],
+          "needs_input"
+        ]
+      ]
+    },
+    {
+      "name": "project-failed-feasibility",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "surfaces"
+          ],
+          [
+            {}
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "project-feasibility-refused",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "surfaces",
+            0,
+            "status"
+          ],
+          "refused"
+        ]
+      ]
+    },
+    {
+      "name": "project-feasibility-inconclusive",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "surfaces",
+            0,
+            "status"
+          ],
+          "inconclusive"
+        ]
+      ]
+    },
+    {
+      "name": "project-feasibility-needs_input",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "surfaces",
+            0,
+            "status"
+          ],
+          "needs_input"
+        ]
+      ]
+    },
+    {
+      "name": "project-failed-spec",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "specifications"
+          ],
+          [
+            {}
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "project-spec-refused",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "specifications",
+            0,
+            "status"
+          ],
+          "refused"
+        ]
+      ]
+    },
+    {
+      "name": "project-spec-inconclusive",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "specifications",
+            0,
+            "status"
+          ],
+          "inconclusive"
+        ]
+      ]
+    },
+    {
+      "name": "project-spec-needs_input",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "specifications",
+            0,
+            "status"
+          ],
+          "needs_input"
+        ]
+      ]
+    },
+    {
+      "name": "project-failed-code",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "environment"
+          ],
+          {}
+        ]
+      ]
+    },
+    {
+      "name": "project-code-refused",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "environment",
+            "status"
+          ],
+          "refused"
+        ]
+      ]
+    },
+    {
+      "name": "project-code-inconclusive",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "environment",
+            "status"
+          ],
+          "inconclusive"
+        ]
+      ]
+    },
+    {
+      "name": "project-code-needs_input",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "environment",
+            "status"
+          ],
+          "needs_input"
+        ]
+      ]
+    },
+    {
+      "name": "project-audit-refused",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "fixture_changes",
+            0,
+            "status"
+          ],
+          "refused"
+        ]
+      ]
+    },
+    {
+      "name": "project-audit-inconclusive",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "fixture_changes",
+            0,
+            "status"
+          ],
+          "inconclusive"
+        ]
+      ]
+    },
+    {
+      "name": "project-audit-needs_input",
+      "rail": "development-orchestration",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ],
+        [
+          [
+            "fixture_changes",
+            0,
+            "status"
+          ],
+          "needs_input"
+        ]
+      ]
+    },
+    {
+      "name": "project-contradictory-specifications",
+      "rail": "development-orchestration",
+      "buildability": "contradictory-specifications.json",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ]
+      ]
+    },
+    {
+      "name": "project-impossible-frozen-environment",
+      "rail": "development-orchestration",
+      "buildability": "impossible-frozen-environment.json",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ]
+      ]
+    },
+    {
+      "name": "project-unmeasurable-specification",
+      "rail": "development-orchestration",
+      "buildability": "unmeasurable-specification.json",
+      "updates": [
+        [
+          [
+            "explore"
+          ],
+          false
+        ]
+      ]
+    }
+  ],
+  "attempts_by_requirement": {
+    "letter-classification: missing gate case advance_character/limit": [
+      "letter-limit-prefix"
+    ],
+    "letter-classification: missing gate case check_execution/program_missing": [
+      "letter-no-choice"
+    ],
+    "letter-classification: missing gate case run_oracle/audit_unavailable": [
+      "letter-unavailable-input"
+    ],
+    "faq-answer: missing gate case check_answer/audit_unavailable": [
+      "faq-unavailable-input"
+    ],
+    "development-ladder: missing terminal invalid": [
+      "ladder-missing",
+      "existing ladder human driver runs"
+    ],
+    "development-ladder: missing gate case audit3/accepted": [
+      "ladder-third"
+    ],
+    "development-ladder: missing gate case audit5/accepted": [
+      "ladder-fifth"
+    ],
+    "development-ladder: missing gate case code1/bad": [
+      "ladder-missing",
+      "existing ladder human driver runs"
+    ],
+    "development-ladder: missing gate case code2/bad": [
+      "ladder-missing",
+      "existing ladder human driver runs"
+    ],
+    "development-ladder: missing gate case code3/bad": [
+      "ladder-missing",
+      "existing ladder human driver runs"
+    ],
+    "development-ladder: missing gate case code4/bad": [
+      "ladder-missing",
+      "existing ladder human driver runs"
+    ],
+    "development-ladder: missing gate case code5/bad": [
+      "ladder-missing",
+      "existing ladder human driver runs"
+    ],
+    "development-ladder: missing gate case code6/bad": [
+      "ladder-missing",
+      "existing ladder human driver runs"
+    ],
+    "development-ladder: missing gate case feasibility/bad": [
+      "ladder-missing",
+      "existing ladder human driver runs"
+    ],
+    "development-orchestration: missing gate case audit/failed": [
+      "project-audit-refused",
+      "project-contradictory-specifications",
+      "project-unmeasurable-specification"
+    ],
+    "development-orchestration: missing gate case audit/inconclusive": [
+      "project-audit-inconclusive"
+    ],
+    "development-orchestration: missing gate case audit/needs_input": [
+      "project-audit-needs_input"
+    ],
+    "development-orchestration: missing gate case audit/refused": [
+      "project-audit-refused"
+    ],
+    "development-orchestration: missing gate case audit/replan_required": [
+      "project-audit-refused",
+      "project-contradictory-specifications",
+      "project-unmeasurable-specification"
+    ],
+    "development-orchestration: missing gate case code/contradictory_specifications": [
+      "project-contradictory-specifications"
+    ],
+    "development-orchestration: missing gate case code/failed": [
+      "project-failed-code"
+    ],
+    "development-orchestration: missing gate case code/impossible_under_frozen_inputs_or_environment": [
+      "project-impossible-frozen-environment"
+    ],
+    "development-orchestration: missing gate case code/inconclusive": [
+      "project-code-inconclusive"
+    ],
+    "development-orchestration: missing gate case code/needs_input": [
+      "project-code-needs_input"
+    ],
+    "development-orchestration: missing gate case code/refused": [
+      "project-code-refused"
+    ],
+    "development-orchestration: missing gate case code/unmeasurable_specification": [
+      "project-unmeasurable-specification"
+    ],
+    "development-orchestration: missing gate case discussion/inconclusive": [
+      "project-discussion-inconclusive"
+    ],
+    "development-orchestration: missing gate case discussion/needs_input": [
+      "project-discussion-needs_input"
+    ],
+    "development-orchestration: missing gate case discussion/refused": [
+      "project-discussion-refused"
+    ],
+    "development-orchestration: missing gate case feasibility/failed": [
+      "project-failed-feasibility"
+    ],
+    "development-orchestration: missing gate case feasibility/inconclusive": [
+      "project-unknown-surface"
+    ],
+    "development-orchestration: missing gate case feasibility/needs_input": [
+      "project-feasibility-needs_input"
+    ],
+    "development-orchestration: missing gate case feasibility/refused": [
+      "project-feasibility-refused"
+    ],
+    "development-orchestration: missing gate case prepare_review/evidence_invalid": [
+      "project-failed-spec",
+      "project-failed-code",
+      "existing project repair and replan driver runs"
+    ],
+    "development-orchestration: missing gate case propose/failed": [
+      "project-failed-propose"
+    ],
+    "development-orchestration: missing gate case propose/inconclusive": [
+      "project-propose-inconclusive"
+    ],
+    "development-orchestration: missing gate case propose/needs_input": [
+      "project-propose-needs_input"
+    ],
+    "development-orchestration: missing gate case propose/refused": [
+      "project-propose-refused"
+    ],
+    "development-orchestration: missing gate case recommend/failed": [
+      "project-failed-recommend"
+    ],
+    "development-orchestration: missing gate case recommend/inconclusive": [
+      "project-recommend-inconclusive"
+    ],
+    "development-orchestration: missing gate case recommend/needs_input": [
+      "project-recommend-needs_input"
+    ],
+    "development-orchestration: missing gate case recommend/refused": [
+      "project-recommend-refused"
+    ],
+    "development-orchestration: missing gate case route_input/invalid_request": [
+      "project-invalid"
+    ],
+    "development-orchestration: missing gate case spec/failed": [
+      "project-failed-spec"
+    ],
+    "development-orchestration: missing gate case spec/inconclusive": [
+      "project-spec-inconclusive"
+    ],
+    "development-orchestration: missing gate case spec/needs_input": [
+      "project-spec-needs_input"
+    ],
+    "development-orchestration: missing gate case spec/refused": [
+      "project-spec-refused"
+    ]
+  },
+  "unreached_explanations": {
+    "letter-classification: missing gate case advance_character/limit": "limit requires return_counts.advance_character = 10000; max_steps is 10000, but each return requires read_character, dispatch, check_execution and advance_character (at least 40004 action invocations for this limit). A 10001-character input prefix is retained; completing it cannot reach the predicate within the captured budget.",
+    "letter-classification: missing gate case check_execution/program_missing": "the external worker proposes no authorized program; only a recorded check_execution transition can close this requirement.",
+    "letter-classification: missing gate case run_oracle/audit_unavailable": "the pinned oracle emits audit_unavailable only if listing the evidence directory raises OSError. Ordinary word/worker inputs do not select that failure; missing or failing executable files produce step_response_incomplete, not this gate outcome. The wrong-type input stops before the oracle. No oracle substitution or filesystem fault seam is declared.",
+    "faq-answer: missing gate case check_answer/audit_unavailable": "the pinned oracle catches malformed captured entries/dataset_nodes, which are supplied from pinned definitions, not the question or worker. The null-question probe does not change those bindings. Removing/failing the oracle stops invocation without an observation; it cannot select audit_unavailable. There is no caller-selected oracle seam.",
+    "development-ladder: missing terminal invalid": "code1 through code6 and feasibility emit only guarded valid packets; an invalid schedule raises before a final response, retaining step_response_incomplete rather than taking a bad case. All later cycles and feasibility are exercised by the unchanged human schedule. No external program-result override exists; substituting a bad packet needs a changed pinned program or engine seam. Terminal invalid is reached only by these bad cases.",
+    "development-ladder: missing gate case audit3/accepted": "no pinned schedule supplies candidate P at cycle 3; all schedules reaching it supply T or N. The requested third/fifth schedules are absent from the captured catalogue and halt code1 without a gate transition. Existing isolated ladder tests alter and repin the catalogue; that changes the example identity and is excluded here.",
+    "development-ladder: missing gate case audit5/accepted": "no pinned schedule supplies candidate P at cycle 5; all schedules reaching it supply T or N. The requested third/fifth schedules are absent from the captured catalogue and halt code1 without a gate transition. Existing isolated ladder tests alter and repin the catalogue; that changes the example identity and is excluded here.",
+    "development-ladder: missing gate case code1/bad": "code1 through code6 and feasibility emit only guarded valid packets; an invalid schedule raises before a final response, retaining step_response_incomplete rather than taking a bad case. All later cycles and feasibility are exercised by the unchanged human schedule. No external program-result override exists; substituting a bad packet needs a changed pinned program or engine seam.",
+    "development-ladder: missing gate case code2/bad": "code1 through code6 and feasibility emit only guarded valid packets; an invalid schedule raises before a final response, retaining step_response_incomplete rather than taking a bad case. All later cycles and feasibility are exercised by the unchanged human schedule. No external program-result override exists; substituting a bad packet needs a changed pinned program or engine seam.",
+    "development-ladder: missing gate case code3/bad": "code1 through code6 and feasibility emit only guarded valid packets; an invalid schedule raises before a final response, retaining step_response_incomplete rather than taking a bad case. All later cycles and feasibility are exercised by the unchanged human schedule. No external program-result override exists; substituting a bad packet needs a changed pinned program or engine seam.",
+    "development-ladder: missing gate case code4/bad": "code1 through code6 and feasibility emit only guarded valid packets; an invalid schedule raises before a final response, retaining step_response_incomplete rather than taking a bad case. All later cycles and feasibility are exercised by the unchanged human schedule. No external program-result override exists; substituting a bad packet needs a changed pinned program or engine seam.",
+    "development-ladder: missing gate case code5/bad": "code1 through code6 and feasibility emit only guarded valid packets; an invalid schedule raises before a final response, retaining step_response_incomplete rather than taking a bad case. All later cycles and feasibility are exercised by the unchanged human schedule. No external program-result override exists; substituting a bad packet needs a changed pinned program or engine seam.",
+    "development-ladder: missing gate case code6/bad": "code1 through code6 and feasibility emit only guarded valid packets; an invalid schedule raises before a final response, retaining step_response_incomplete rather than taking a bad case. All later cycles and feasibility are exercised by the unchanged human schedule. No external program-result override exists; substituting a bad packet needs a changed pinned program or engine seam.",
+    "development-ladder: missing gate case feasibility/bad": "code1 through code6 and feasibility emit only guarded valid packets; an invalid schedule raises before a final response, retaining step_response_incomplete rather than taking a bad case. All later cycles and feasibility are exercised by the unchanged human schedule. No external program-result override exists; substituting a bad packet needs a changed pinned program or engine seam.",
+    "development-orchestration: missing gate case audit/failed": "audit is reached only after valid specs and buildable code. The parent sets independence_asserted=True. Malformed specs/changes fail at spec/code; contradictory or unmeasurable obligations exit at code to review, before audit. The audit role has no external program or response override. A failing child executable would require changing a captured program; no input-only audit failure was reached.",
+    "development-orchestration: missing gate case audit/inconclusive": "the pinned audit role handler always receives independence_asserted=True from the parent and returns completed ACCEPT/REPAIR_REQUIRED on buildable inputs. REPLAN_REQUIRED inputs exit at code before audit. Supplying status=inconclusive as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case audit/needs_input": "the pinned audit role handler always receives independence_asserted=True from the parent and returns completed ACCEPT/REPAIR_REQUIRED on buildable inputs. REPLAN_REQUIRED inputs exit at code before audit. Supplying status=needs_input as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case audit/refused": "the pinned audit role handler always receives independence_asserted=True from the parent and returns completed ACCEPT/REPAIR_REQUIRED on buildable inputs. REPLAN_REQUIRED inputs exit at code before audit. Supplying status=refused as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case audit/replan_required": "audit is reached only after valid specs and buildable code. The parent sets independence_asserted=True. Malformed specs/changes fail at spec/code; contradictory or unmeasurable obligations exit at code to review, before audit. The audit role has no external program or response override. A failing child executable would require changing a captured program; no input-only audit failure was reached.",
+    "development-orchestration: missing gate case code/contradictory_specifications": "the existing buildability fixture is supplied as test-only parent input, retaining the original graph, programs and child requests; only a recorded transition counts.",
+    "development-orchestration: missing gate case code/failed": "a malformed role input is submitted through the unchanged parent and child rails; only the recorded parent transition closes this requirement.",
+    "development-orchestration: missing gate case code/impossible_under_frozen_inputs_or_environment": "the existing buildability fixture is supplied as test-only parent input, retaining the original graph, programs and child requests; only a recorded transition counts.",
+    "development-orchestration: missing gate case code/inconclusive": "the pinned code role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=inconclusive as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case code/needs_input": "the pinned code role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=needs_input as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case code/refused": "the pinned code role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=refused as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case code/unmeasurable_specification": "the existing buildability fixture is supplied as test-only parent input, retaining the original graph, programs and child requests; only a recorded transition counts.",
+    "development-orchestration: missing gate case discussion/inconclusive": "the pinned discussion role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=inconclusive as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case discussion/needs_input": "the pinned discussion role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=needs_input as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case discussion/refused": "the pinned discussion role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=refused as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case feasibility/failed": "a malformed role input is submitted through the unchanged parent and child rails; only the recorded parent transition closes this requirement.",
+    "development-orchestration: missing gate case feasibility/inconclusive": "a caller-asserted UNKNOWN surface supplies this disposition; a recorded transition is still required.",
+    "development-orchestration: missing gate case feasibility/needs_input": "the pinned feasibility role handler returns completed or inconclusive (UNKNOWN surfaces), never refused or needs_input. Supplying status=needs_input as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case feasibility/refused": "the pinned feasibility role handler returns completed or inconclusive (UNKNOWN surfaces), never refused or needs_input. Supplying status=refused as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case prepare_review/evidence_invalid": "every input-derived workflow prefix is constructed and checked by the pinned parent against its child records before prepare_review. Review input is state, not caller input. Ordinary malformed projects fail earlier. Producing evidence_invalid requires changing a child record/workflow or a filesystem fault after production; no input seam supplies it and records are never tampered with.",
+    "development-orchestration: missing gate case propose/failed": "a malformed role input is submitted through the unchanged parent and child rails; only the recorded parent transition closes this requirement.",
+    "development-orchestration: missing gate case propose/inconclusive": "the pinned propose role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=inconclusive as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case propose/needs_input": "the pinned propose role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=needs_input as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case propose/refused": "the pinned propose role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=refused as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case recommend/failed": "a malformed role input is submitted through the unchanged parent and child rails; only the recorded parent transition closes this requirement.",
+    "development-orchestration: missing gate case recommend/inconclusive": "the pinned recommend role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=inconclusive as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case recommend/needs_input": "the pinned recommend role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=needs_input as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case recommend/refused": "the pinned recommend role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=refused as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case route_input/invalid_request": "a project with an invalid protocol is submitted directly through start/continue; only its recorded route counts.",
+    "development-orchestration: missing gate case spec/failed": "a malformed role input is submitted through the unchanged parent and child rails; only the recorded parent transition closes this requirement.",
+    "development-orchestration: missing gate case spec/inconclusive": "the pinned spec role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=inconclusive as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case spec/needs_input": "the pinned spec role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=needs_input as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles.",
+    "development-orchestration: missing gate case spec/refused": "the pinned spec role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=refused as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  }
+}

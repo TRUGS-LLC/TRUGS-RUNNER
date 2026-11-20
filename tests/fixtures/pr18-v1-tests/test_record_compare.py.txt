@@ -1,0 +1,456 @@
+# Copyright 2026 TRUGS LLC
+# SPDX-License-Identifier: Apache-2.0
+
+"""Retained stage-1 comparator behavior; stage 2 uses test_v2_parity_mapping."""
+
+import base64
+
+import pytest
+from record_compare import ComparisonView, checkpoint, compare
+
+from executable_trug import runner
+from executable_trug.content import json_bytes
+from executable_trug.json_codec import clone
+from executable_trug.record import OperationWriter, read_record
+from executable_trug.record_schema import RecordError, canonical_bytes, entry_digest
+from executable_trug.snapshot import SnapshotError
+
+
+@pytest.fixture
+def comparison_run(working_graph):
+    graph, root = working_graph
+    run = root / "run"
+    started = runner.start(graph, root, "R", run, snapshot_store=root / "store")
+    runner.execute(run, started["head"])
+    return root, run
+
+
+# AGENT SHALL VALIDATE RECORD test_compare_rejects_invalid_original_before_normalization.
+@pytest.mark.parametrize(
+    "fault", ["chain", "object", "missing", "head", "absent_trace"]
+)
+def test_compare_rejects_invalid_original_before_normalization(comparison_run, fault):
+    root, run = comparison_run
+    before, _ = checkpoint(root)
+    assert compare(before, before)
+    view = read_record(run)
+    entry = view.entries[-1]
+    if fault == "absent_trace":
+        (run / "record").rename(run / "hidden-record")
+    elif fault == "chain":
+        entry["at"] = "2026-10-08T00:00:00Z"
+        (run / "record/entries" / f"{entry['seq']:020d}.json").write_bytes(
+            canonical_bytes(entry)
+        )
+    elif fault in {"object", "missing"}:
+        ref = entry["data"]["response_ref"]
+        path = run / "content/objects" / (ref["object_id"] + ".blob")
+        path.write_bytes(b"corrupt") if fault == "object" else path.unlink()
+    else:
+        entry["data"]["intent_digest"] = "tci1-sha256-" + "0" * 64
+        entry["digest"] = entry_digest(entry)
+        (run / "record/entries" / f"{entry['seq']:020d}.json").write_bytes(
+            canonical_bytes(entry)
+        )
+    with pytest.raises(RecordError):
+        checkpoint(root)
+
+
+# AGENT SHALL VALIDATE RECORD test_compare_detects_transient_state_request_result_and_stderr_changes.
+@pytest.mark.parametrize(
+    "surface",
+    [
+        "state_ref",
+        "request_ref",
+        "response_ref",
+        "diagnostics_ref",
+        "missing_trace",
+        "raw_result",
+    ],
+)
+def test_compare_detects_transient_state_request_result_and_stderr_changes(
+    comparison_run, surface
+):
+    root, run = comparison_run
+    before, _ = checkpoint(root)
+    view = read_record(run)
+    entries = clone(view.entries)
+    if surface == "raw_result":
+        # Whitespace is material in raw stdout even when decoded JSON is equal.
+        from executable_trug.content import content_reference
+
+        raw = b'{"outcome": "character_received", "evidence": {"character": "R"}}  \n'
+        ref = content_reference(raw)
+        (run / "content/objects" / (ref["object_id"] + ".blob")).write_bytes(raw)
+    elif surface == "missing_trace":
+        (run / "record/entries" / f"{entries[-1]['seq']:020d}.json").unlink()
+    else:
+        index = 1 if surface == "request_ref" else 2
+        entry = entries[index]
+        ref = (
+            entry["data"]["position"][surface]
+            if surface == "state_ref"
+            else entry["data"][surface]
+        )
+        key = tuple(ref[k] for k in ("object_id", "codec", "byte_length", "media_type"))
+        changed = clone(view.values[key])
+        if surface == "diagnostics_ref":
+            changed["stderr_base64"] = base64.b64encode(b"changed\xff\x00\r\n").decode()
+            changed["stderr_bytes_seen"] = changed["stderr_bytes_kept"] = 12
+        else:
+            changed["comparison_mutation"] = "different"
+        from executable_trug.content import content_reference
+
+        raw = json_bytes(changed)
+        new_ref = content_reference(raw, ref["codec"], ref["media_type"])
+        (run / "content/objects" / (new_ref["object_id"] + ".blob")).write_bytes(raw)
+        if surface == "state_ref":
+            entry["data"]["position"][surface] = new_ref
+        else:
+            entry["data"][surface] = new_ref
+        substitutions = {}
+        for e in entries:
+            old = e["digest"]
+            e["previous"] = substitutions.get(e["previous"], e["previous"])
+            if e["data"].get("intent_digest") in substitutions:
+                e["data"]["intent_digest"] = substitutions[e["data"]["intent_digest"]]
+            e["digest"] = entry_digest(e)
+            substitutions[old] = e["digest"]
+            (run / "record/entries" / f"{e['seq']:020d}.json").write_bytes(
+                canonical_bytes(e)
+            )
+    after, _ = checkpoint(root)
+    assert not compare(before, after)
+
+
+# AGENT SHALL VALIDATE RECORD test_compare_preserves_binary_content_and_link_relationships.
+def test_compare_preserves_binary_content_and_link_relationships(comparison_run):
+    root, run = comparison_run
+    view = read_record(run)
+    with OperationWriter(run, view.head) as writer:
+        raw = writer.object(b"\xff\x00\r\n" + str(root).encode())
+        writer.append(
+            "refusal",
+            {
+                "attempted_operation": "execute",
+                "node": view.position["cursor"],
+                "reason_code": "comparison_fixture",
+                "detail_ref": raw,
+                "snapshot_check": None,
+                "intent_digest": None,
+                "position": view.position,
+            },
+        )
+    result, _ = checkpoint(root)
+    original = read_record(run)
+    entries = result["runs"]["run"]["entries"]
+    assert entries[-1]["previous"] == entries[-2]["digest"]
+    assert entries[2]["data"]["intent_digest"] == entries[1]["digest"]
+    ref = entries[-1]["data"]["detail_ref"]
+    assert (
+        base64.b64decode(result["objects"][ref["object_id"]]["bytes_base64"])
+        == b"\xff\x00\r\n" + str(root).encode()
+    )
+    assert (
+        entries[-1]["data"]["position"]["pending_observation"] == entries[2]["digest"]
+    )
+    # User payloads that happen to spell a transport locator stay literal.
+    normalizer = ComparisonView(root)
+    assert normalizer.transport({"text": str(root), "at": "user time"}) == {
+        "text": str(root),
+        "at": "user time",
+    }
+    user = {
+        "run_id": original.head["run_id"],
+        "graph_sha256": "literal",
+        "evidence_dir": str(root),
+    }
+    normalizer.ids[original.head["run_id"]] = "<RUN:run>"
+    assert normalizer.transport({"state": user}) == {"state": user}
+    # A workflow-looking object nested inside a role's user result is opaque.
+    head = {
+        "run_id": original.head["run_id"],
+        "record_version": 1,
+        "sequence": 0,
+        "entry_digest": "user head",
+    }
+    normalizer.digests["user head"] = "mapped head"
+    payload = {
+        "state": {
+            "workflow": {
+                "responses": {
+                    "code": {"result": {"workflow": {"trace": [{"child_head": head}]}}}
+                }
+            }
+        }
+    }
+    assert normalizer.transport(payload) == payload
+    from record_compare import receipt_digest
+
+    receipt = {
+        "run_id": original.head["run_id"],
+        "graph_sha256": "literal",
+        "index": 0,
+        "character": "R",
+    }
+    receipt["digest"] = receipt_digest(receipt)
+    normalized = normalizer.transport(receipt, kind="receipt")
+    assert normalizer.receipts[receipt_digest(normalized)] is True
+    valid_digest = normalized["digest"]
+    receipt["character"] = "Z"
+    normalized = normalizer.transport(receipt, kind="receipt")
+    assert normalizer.receipts[receipt_digest(normalized)] is False
+    assert normalized["digest"] == valid_digest
+    assert original.head["entry_digest"] != entries[-1]["digest"]
+
+
+# AGENT SHALL VALIDATE RECORD test_compare_does_not_normalize_away_snapshot_corruption.
+def test_compare_does_not_normalize_away_snapshot_corruption(comparison_run):
+    root, run = comparison_run
+    before, _ = checkpoint(root)
+    binding = read_record(run).entries[0]["data"]["program"]
+    tree = root / "store" / binding["snapshot_id"] / "tree"
+    target = tree / binding["rail_path"]
+    target.chmod(0o644)
+    target.write_bytes(target.read_bytes() + b" ")
+    target.chmod(0o444)
+    with pytest.raises(SnapshotError) as caught:
+        checkpoint(root)
+    observed, _ = checkpoint(root, snapshot_failure=caught.value.check)
+    assert observed["runs"]["run"]["snapshot_failure"] is not None
+    assert not compare(before, observed)
+    with pytest.raises(AssertionError, match="expected snapshot corruption"):
+        # Restore bytes so a stale declared corruption cannot mask healing.
+        target.chmod(0o644)
+        target.write_bytes(target.read_bytes()[:-1])
+        target.chmod(0o444)
+        checkpoint(root, snapshot_failure=caught.value.check)
+
+
+# AGENT SHALL VALIDATE RECORD test_semantic_projection_preserves_refusal_and_admission_classes.
+@pytest.mark.parametrize(
+    "pair",
+    [
+        ("letter-forbidden", "letter-no-permission"),
+        ("faq-malformed-keyless", "faq-malformed-no-properties"),
+        ("faq-off-faq", "faq-non-string"),
+    ],
+)
+def test_semantic_projection_preserves_refusal_and_admission_classes(pair):
+    import json
+    from pathlib import Path
+
+    from record_compare import candidate_semantics, legacy_semantics
+
+    tests = Path(__file__).parent
+    old = [
+        json.loads(
+            (tests / "fixtures/pr14-reference/baseline" / (n + ".json")).read_text()
+        )
+        for n in pair
+    ]
+    new = [json.loads((tests / "baseline" / (n + ".json")).read_text()) for n in pair]
+    assert legacy_semantics(old[0]) != legacy_semantics(old[1])
+    assert candidate_semantics(new[0]) != candidate_semantics(new[1])
+
+
+# AGENT SHALL VALIDATE RECORD test_semantic_projection_detects_changed_stop_meaning.
+@pytest.mark.parametrize("field", ["halt", "refusal", "admission", "cli"])
+def test_semantic_projection_detects_changed_stop_meaning(field):
+    import json
+    from pathlib import Path
+
+    from record_compare import candidate_semantics
+
+    name = (
+        "faq-malformed-keyless"
+        if field == "admission"
+        else "letter-forbidden"
+        if field in {"refusal", "cli"}
+        else "letter-unresolved"
+    )
+    original = json.loads(
+        (Path(__file__).parent / "baseline" / (name + ".json")).read_text()
+    )
+    changed = clone(original)
+    for c in changed["checkpoints"]:
+        if field == "cli":
+            c["stdout"]["error"] = "different_domain_failure"
+        for r in c["files"]["runs"].values():
+            for e in r["entries"]:
+                if field == "halt" and e["data"].get("position"):
+                    e["data"]["position"]["halt_reason"] = "different_domain_failure"
+                if e["kind"] == {"refusal": "refusal", "admission": "failed_start"}.get(
+                    field
+                ):
+                    e["data"]["reason_code"] = "different_domain_failure"
+    assert candidate_semantics(original) != candidate_semantics(changed)
+
+
+# AGENT SHALL VALIDATE RECORD test_compare_preserves_transport_shaped_user_evidence.
+@pytest.mark.parametrize("surface", ["detail_json", "detail_raw", "published_raw"])
+def test_compare_preserves_transport_shaped_user_evidence(working_graph, surface):
+    import shutil
+
+    from executable_trug.content import content_reference
+
+    graph, root = working_graph
+    comparisons = []
+    for label in ("a", "b"):
+        case = root / label
+        case.mkdir()
+        definition = case / "definition"
+        shutil.copytree(
+            graph.parent, definition, ignore=shutil.ignore_patterns("a", "b")
+        )
+        run = case / "run"
+        runner.start(
+            definition / graph.name, definition, "R", run, snapshot_store=case / "store"
+        )
+        view = read_record(run)
+        payload = {
+            "outcome": "user_evidence",
+            "evidence": {
+                "run_id": view.head["run_id"],
+                "graph_sha256": "arbitrary user text",
+                "evidence_dir": str(case / "user-selected"),
+            },
+        }
+        raw = json_bytes(payload)
+        if surface == "published_raw":
+            ref = content_reference(raw)
+            (run / "content/objects" / (ref["object_id"] + ".blob")).write_bytes(raw)
+        else:
+            with OperationWriter(run, view.head) as writer:
+                ref = writer.object(
+                    raw,
+                    "json-utf8-v1" if surface == "detail_json" else "raw-bytes-v1",
+                    "application/json",
+                )
+                writer.append(
+                    "refusal",
+                    {
+                        "attempted_operation": "execute",
+                        "node": view.position["cursor"],
+                        "reason_code": "comparison_fixture",
+                        "detail_ref": ref,
+                        "snapshot_check": None,
+                        "intent_digest": None,
+                        "position": view.position,
+                    },
+                )
+        comparisons.append(checkpoint(case)[0])
+    assert not compare(*comparisons)
+
+
+# AGENT SHALL VALIDATE RECORD test_semantic_projection_resolves_pending_reference_forms.
+@pytest.mark.parametrize("kind", ["step_intent", "observation"])
+def test_semantic_projection_resolves_pending_reference_forms(kind):
+    import json
+    from pathlib import Path
+
+    from record_compare import candidate_semantics
+
+    original = json.loads(
+        (Path(__file__).parent / "baseline/letter-tampered-receipt.json").read_text()
+    )
+    # Retain a verified golden prefix at the committing entry, where R section
+    # 3 uses self. A replayed position instead carries the same entry's digest.
+    c = next(
+        c
+        for c in original["checkpoints"]
+        if any(e["kind"] == kind for e in c["files"]["runs"]["run"]["entries"])
+    )
+    document = {"checkpoints": [clone(c)]}
+    run = document["checkpoints"][0]["files"]["runs"]["run"]
+    index = next(i for i, e in enumerate(run["entries"]) if e["kind"] == kind)
+    run["entries"] = run["entries"][: index + 1]
+    field = "pending_intent" if kind == "step_intent" else "pending_observation"
+    owner = run["entries"][-1]
+    assert owner["data"]["position"][field] == "self"
+    resolved = clone(document)
+    resolved["checkpoints"][0]["files"]["runs"]["run"]["entries"][-1]["data"][
+        "position"
+    ][field] = owner["digest"]
+    assert candidate_semantics(document) == candidate_semantics(resolved)
+    if kind == "observation":
+        assert (
+            candidate_semantics(document)[0]["runs"]["run"]["observation"] is not None
+        )
+
+    broken = clone(resolved)
+    broken["checkpoints"][0]["files"]["runs"]["run"]["entries"][-1]["data"]["position"][
+        field
+    ] = "tci1-sha256-" + "0" * 64
+    with pytest.raises(RecordError, match="comparison_reference_unresolvable"):
+        candidate_semantics(broken)
+
+
+# AGENT SHALL VALIDATE RECORD test_comparison_reference_rejects_invalid_self_and_wrong_kind.
+@pytest.mark.parametrize("reference", [None, "missing", "self", "intent-digest"])
+def test_comparison_reference_rejects_invalid_self_and_wrong_kind(reference):
+    from record_compare import resolve_entry_reference
+
+    intent = {"kind": "step_intent", "digest": "intent-digest"}
+    with pytest.raises(RecordError, match="comparison_reference_unresolvable"):
+        resolve_entry_reference(
+            {"entries": [intent]},
+            reference,
+            "observation",
+            owner=intent,
+            field="pending_observation",
+        )
+
+
+# AGENT SHALL VALIDATE RECORD test_semantic_cli_preserves_development_results_and_routes.
+@pytest.mark.parametrize("field", ["outcome", "result", "head", "child_head"])
+def test_semantic_cli_preserves_development_results_and_routes(field):
+    import json
+    from pathlib import Path
+
+    from record_compare import candidate_semantics
+
+    original = json.loads(
+        (Path(__file__).parent / "baseline/development-accept.json").read_text()
+    )
+    changed = clone(original)
+    output = changed["checkpoints"][0]["stdout"]
+    if field == "outcome":
+        output["events"][0]["outcome"] = "different_route"
+    elif field == "result":
+        output["review"]["recommended_gate"] = "different_result"
+    else:
+        head = (
+            output["head"]
+            if field == "head"
+            else output["workflow"]["trace"][0]["child_head"]
+        )
+        head["entry_digest"] = "different_head"
+    if field in {"head", "child_head"}:
+        with pytest.raises(AssertionError, match="head differs"):
+            candidate_semantics(changed)
+    else:
+        assert candidate_semantics(original) != candidate_semantics(changed)
+
+
+# AGENT SHALL VALIDATE RECORD test_semantic_cli_preserves_absence_and_rejects_unmapped_errors.
+def test_semantic_cli_preserves_absence_and_rejects_unmapped_errors():
+    import json
+    from pathlib import Path
+
+    from record_compare import candidate_semantics, legacy_semantics
+
+    tests = Path(__file__).parent
+    original = json.loads((tests / "baseline/letter-resume-absent.json").read_text())
+    legacy = json.loads(
+        (
+            tests / "fixtures/pr14-reference/baseline/letter-resume-absent.json"
+        ).read_text()
+    )
+    assert candidate_semantics(original) == legacy_semantics(legacy)
+    changed = clone(original)
+    changed["checkpoints"][0]["stdout"]["evidence"]["os_code"] = 13
+    assert candidate_semantics(original) != candidate_semantics(changed)
+    legacy[0]["stderr"] = "unreviewed admission failure"
+    with pytest.raises(AssertionError, match="unmapped historical CLI error"):
+        legacy_semantics(legacy)

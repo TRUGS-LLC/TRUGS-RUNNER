@@ -1,0 +1,917 @@
+# Copyright 2026 TRUGS LLC
+# SPDX-License-Identifier: Apache-2.0
+
+"""Stage-2 representation 3 parity and retained stage-1 class mappings.
+
+See baseline/v2-review.json and v2-classes.json for the review and mapping tables.
+Goldens are never updated by pytest. The command-line authoring mode writes to
+an explicitly selected destination for review, never to tests/baseline itself.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+from conftest import (
+    LocalOperations,
+    captured_root,
+    legacy_development_graph,
+    legacy_faq_graph,
+    legacy_letter_graph,
+)
+from record_compare import (
+    V1_STEP_V2_CLASSES,
+    candidate_semantics,
+    checkpoint,
+    legacy_semantics,
+    verified_fixture,
+)
+
+from executable_trug.record import read_record
+
+rail = LocalOperations()
+from executable_trug.pin import pin_graph
+
+ROOT = Path(__file__).resolve().parents[1]
+EXAMPLES = ROOT / "examples"
+BASELINE = Path(__file__).with_name("baseline")
+ROLES = ("discussion", "recommend", "propose", "feasibility", "spec", "code", "audit")
+QUESTION = "How do I reset my password?"
+MALFORMED_GATES = (
+    "keyless",
+    "empty-key",
+    "no-requires",
+    "undeclared-key",
+    "misspelt-property",
+    "no-properties",
+    "properties-not-an-object",
+    "empty-type",
+    "second-gate-on-the-key",
+    "other-edge-to-data",
+    "gate-not-to-data",
+    "initial-value-not-admitted",
+)
+
+
+# AGENT developer SHALL IMPLEMENT FUNCTION malform_gate.
+def malform_gate(document, case):
+    edge = next(
+        e
+        for e in document["edges"]
+        if e["relation"] == "SUBJECT_TO" and e["to_id"] == "faq"
+    )
+    props = edge["properties"]
+    if case == "keyless":
+        del props["key"]
+    elif case == "no-requires":
+        del props["requires"]
+    elif case == "empty-key":
+        props["key"] = ""
+    elif case == "undeclared-key":
+        props["key"] = "reply"
+    elif case == "misspelt-property":
+        props["types"] = "RECORD"
+    elif case == "no-properties":
+        del edge["properties"]
+    elif case == "properties-not-an-object":
+        edge["properties"] = ["answer"]
+    elif case == "empty-type":
+        props["type"] = ""
+    elif case == "second-gate-on-the-key":
+        document["edges"].append(json.loads(json.dumps(edge)))
+    elif case == "other-edge-to-data":
+        document["edges"].append(
+            {"from_id": "check_answer", "to_id": "faq", "relation": "DEPENDS_ON"}
+        )
+    elif case == "gate-not-to-data":
+        extra = json.loads(json.dumps(edge))
+        extra["to_id"] = "oracle"
+        document["edges"].append(extra)
+    elif case == "initial-value-not-admitted":
+        document["nodes"][0]["properties"]["state"]["answer"] = "not_in_the_faq"
+    else:
+        raise AssertionError(case)
+
+
+# AGENT developer SHALL IMPLEMENT FUNCTION digest.
+def digest(value):
+    raw = json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
+    return "sha256:" + hashlib.sha256(raw).hexdigest()
+
+
+# AGENT developer SHALL IMPLEMENT FUNCTION decode.
+def decode(text):
+    try:
+        return json.loads(text)
+    except ValueError:
+        return text
+
+
+# AGENT developer SHALL DEFINE RECORD recorder.
+class Recorder:
+    def __init__(self, case, example):
+        self.case = case
+        self.root = case / example
+        shutil.copytree(
+            legacy_letter_graph().parent
+            if example == "letter-classification"
+            else legacy_faq_graph().parent
+            if example == "faq-answer"
+            else legacy_development_graph().parent,
+            self.root,
+        )
+        self.run = case / "run"
+        self.records = []
+        self.snapshot_failure = None
+        self.worker = f"{sys.executable} {self.root}/workers/deterministic_worker.py"
+
+    # AGENT developer SHALL IMPLEMENT FUNCTION command.
+    def command(self, module, *args, execution_options=()):
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                module,
+                *map(str, args),
+                *map(str, execution_options),
+            ],
+            env={
+                **os.environ,
+                "PYTHONPATH": os.pathsep.join((str(ROOT / "src"), str(self.root))),
+                "EXECUTABLE_TRUG_AGENT": self.worker,
+            },
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        files, normalizer = checkpoint(
+            self.case, snapshot_failure=self.snapshot_failure, allow_absent=True
+        )
+        output = decode(result.stdout)
+        output = normalizer.transport(output)
+        self.records.append(
+            {
+                "module": module,
+                "arguments": list(map(str, args)),
+                "exit_code": result.returncode,
+                "stdout": output,
+                "stderr": result.stderr,
+                "files": files,
+            }
+        )
+        return result
+
+    # AGENT developer SHALL IMPLEMENT FUNCTION core.
+    def core(self, verb, *args):
+        options = (
+            ("--snapshot-store", self.case / "store")
+            if verb == "run"
+            else ("--processes-stopped",)
+        )
+        # The removed private bridge supplied these same storage/quiescence
+        # settings internally. Preserve the operation arguments in the immutable
+        # PR14 comparison; pass its launch configuration to the public CLI.
+        return self.command(
+            "executable_trug",
+            verb,
+            *args,
+            "--run-dir",
+            self.run,
+            execution_options=options,
+        )
+
+    # AGENT developer SHALL IMPLEMENT FUNCTION start.
+    def start(self, word):
+        graph = self.root / f"{self.root.name}.trug.json"
+        return self.core("run", graph, "--word", word)
+
+    # AGENT developer SHALL IMPLEMENT FUNCTION development.
+    def development(self, verb, source, *args):
+        return self.command(
+            "development_orchestration",
+            verb,
+            *args,
+            "--input",
+            source,
+            "--run-dir",
+            self.run,
+        )
+
+    # AGENT developer SHALL IMPLEMENT FUNCTION mutate.
+    def mutate(self, transform, capability=None, reply=None):
+        graph = self.root / f"{self.root.name}.trug.json"
+        document = json.loads(graph.read_text())
+        transform(document)
+        if capability:
+            (self.root / capability).write_text(
+                "import json, sys\njson.load(sys.stdin)\n"
+                f"print({json.dumps(reply)!r})\n"
+            )
+        graph.write_text(json.dumps(document, indent=2) + "\n")
+        pin_graph(graph, self.root)
+
+    # AGENT developer SHALL IMPLEMENT FUNCTION oracle.
+    def oracle(self):
+        if not (self.run / "record/entries").exists():
+            return
+        view = read_record(self.run)
+        if view.position is None:
+            return
+        binding = view.entries[0]["data"]["program"]
+        request = {
+            "run_id": view.head["run_id"],
+            "graph_sha256": binding["rail_bytes_sha256"],
+            "word": view.input,
+            "state": view.state,
+            "evidence_dir": str(self.run / "content/evidence"),
+            "allowed_outcomes": [],
+        }
+        result = subprocess.run(
+            [sys.executable, str(captured_root(self.run) / "audit/oracle.py")],
+            input=json.dumps(request),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.records[-1]["oracle_probe"] = {
+            "exit_code": result.returncode,
+            "stdout": decode(result.stdout),
+            "stderr": result.stderr,
+        }
+
+    # AGENT developer SHALL IMPLEMENT FUNCTION normalised.
+    def normalised(self):
+        # Arguments are CLI transport; user payloads in --word remain untouched.
+        for record in self.records:
+            args = record["arguments"]
+            for i, value in enumerate(args):
+                if value.startswith(str(self.case)) and (
+                    i == 1 or args[i - 1] in {"--input", "--run-dir"}
+                ):
+                    args[i] = "<CASE>" + value[len(str(self.case)) :]
+        return {"representation_version": 2, "checkpoints": self.records}
+
+
+# AGENT developer SHALL IMPLEMENT FUNCTION cases.
+def cases():
+    result = [
+        ("letter", "correct-" + word)
+        for word in ("", "R", "rrr", "Strawberry", "Blueberry")
+    ]
+    result += [
+        ("letter", name)
+        for name in (
+            "wrong",
+            "unconfigured",
+            "missing-receipt",
+            "tampered-receipt",
+            "preempted-receipt",
+            "resume-cursor",
+            "resume-observed",
+            "resume-terminal",
+            "resume-absent",
+            "budget",
+            "forbidden",
+            "no-permission",
+            "bad-outcome",
+            "undeclared-state",
+            "unresolved",
+        )
+    ]
+    faq = json.loads((EXAMPLES / "faq-answer/faq.trug.json").read_text())
+    result += [("faq", "correct-" + node["id"]) for node in faq["nodes"]]
+    result += [
+        ("faq", name)
+        for name in (
+            "wrong",
+            "off-faq",
+            "unknown",
+            "non-string",
+            "missing-property",
+            "wrong-type",
+            "ungated-patch",
+            "budget",
+            "unresolved",
+            "oracle-unavailable",
+        )
+    ]
+    result += [("faq", "malformed-" + case) for case in MALFORMED_GATES]
+    result += [("letter", "oracle-unavailable")]
+    result += [("development", "wrong-role-" + role) for role in ROLES]
+    result += [("development", "invalid-response-" + role) for role in ROLES]
+    result += [("development", "role-" + role) for role in ROLES]
+    result += [("development", "unicode-" + role) for role in ROLES]
+    result += [
+        ("development", "buildability-" + p.stem)
+        for p in sorted(
+            (EXAMPLES / "development-orchestration/fixtures/buildability").glob(
+                "*.json"
+            )
+        )
+    ]
+    result += [
+        ("development", name)
+        for name in (
+            "pause-resume",
+            "accept",
+            "repair",
+            "stop",
+            "illegal-owner",
+            "skip-exploration",
+            "replan",
+            "child-failure",
+            "invalid-project",
+            "invalid-request",
+            "invalid-payload",
+            "audit-refused",
+            "audit-wrong",
+        )
+    ]
+    result += [
+        ("letter", n)
+        for n in ("installed-edit", "captured-edit", "append-merge", "legacy-refusal")
+    ]
+    result += [("faq", "binary-diagnostics")]
+    return result
+
+
+CASES = [
+    (family, name)
+    for family, row in V1_STEP_V2_CLASSES.items()
+    for name in row["names"]
+]
+
+
+# AGENT developer SHALL IMPLEMENT FUNCTION exercise.
+def exercise(kind, name, tmp_path):
+    example = {
+        "letter": "letter-classification",
+        "faq": "faq-answer",
+        "development": "development-orchestration",
+    }[kind]
+    rec = Recorder(tmp_path, example)
+    graph = rec.root / f"{example}.trug.json"
+    if name in {
+        "installed-edit",
+        "captured-edit",
+        "append-merge",
+        "legacy-refusal",
+        "binary-diagnostics",
+    }:
+        from executable_trug import runner
+
+        if name == "legacy-refusal":
+            rec.run.mkdir()
+            raw = verified_fixture(ROOT / "tests/fixtures/pr14-reference")[
+                "baseline/letter-correct-R.json"
+            ]
+            legacy = json.loads(raw)[0]["files"]["run.json"]
+            source = json.dumps(legacy).encode()
+            (rec.run / "run.json").write_bytes(source)
+            rec.core("resume")
+            assert (rec.run / "run.json").read_bytes() == source
+            assert not (rec.run / "record").exists()
+            rec.records[-1]["legacy_bytes_base64"] = (
+                __import__("base64").b64encode(source).decode()
+            )
+        elif name == "binary-diagnostics":
+            rec.mutate(
+                lambda d: None,
+                "capabilities/ask_worker.py",
+                {"outcome": "answer_proposed", "state": {"answer": "reset_password"}},
+            )
+            target = rec.root / "capabilities/ask_worker.py"
+            target.write_text(
+                "import sys\nsys.stderr.buffer.write(b'\\xff\\x00\\r\\n')\n"
+                + target.read_text()
+            )
+            pin_graph(graph, rec.root)
+            rec.start(QUESTION)
+            from test_record_start import value
+
+            view = read_record(rec.run)
+            diagnostic = value(
+                view,
+                next(e for e in view.entries if e["kind"] == "observation")["data"][
+                    "diagnostics_ref"
+                ],
+            )
+            assert diagnostic["stderr_base64"] == "/wANCg=="
+            rec.oracle()
+        elif name == "append-merge":
+
+            def append_rule(document):
+                props = document["nodes"][0]["properties"]
+                props["state"]["seen"] = []
+                props["state_rules"]["seen"] = {
+                    "schema": {"type": "array", "items": {"type": "string"}},
+                    "merge": "append",
+                }
+
+            rec.mutate(
+                append_rule,
+                "capabilities/read_character.py",
+                {"outcome": "character_received", "state": {"seen": ["R"]}},
+            )
+            rail.start(graph, rec.root, "R", rec.run)
+            rec.core("execute")
+            assert rail.read_state(rec.run)["state"]["seen"] == ["R"]
+            rec.core("transition", "--outcome", "character_received")
+        else:
+            rail.start(graph, rec.root, "R", rec.run)
+            target = (
+                rec.root if name == "installed-edit" else captured_root(rec.run)
+            ) / "capabilities/read_character.py"
+            target.chmod(0o644)
+            target.write_text(
+                "raise RuntimeError('changed reader must never execute')\n"
+            )
+            if name == "captured-edit":
+                target.chmod(0o444)
+                from executable_trug.snapshot import SnapshotError
+
+                try:
+                    runner.readmit_binding(
+                        read_record(rec.run).entries[0]["data"]["program"]
+                    )
+                except SnapshotError as exc:
+                    rec.snapshot_failure = exc.check
+                else:
+                    raise AssertionError("corrupt definition admitted")
+                before = read_record(rec.run)
+                rec.core("execute")
+                after = read_record(rec.run)
+                assert after.position == before.position
+                assert after.entries == before.entries
+                assert rec.records[-1]["stdout"]["evidence"]["snapshot_check"][
+                    "relative_path"
+                ]
+            else:
+                rec.core("execute")
+                assert read_record(rec.run).entries[-1]["kind"] == "observation"
+        return rec.normalised()
+    if kind == "development":
+        source = rec.root / "fixtures/project-valid.json"
+        if name.startswith("wrong-role-"):
+            role = name.removeprefix("wrong-role-")
+            other = ROLES[(ROLES.index(role) + 1) % len(ROLES)]
+            request = (rec.root / f"fixtures/requests/{other}.json").read_text()
+            rec.core("run", rec.root / f"role-{role}.trug.json", "--word", request)
+        elif name.startswith("invalid-response-"):
+            role = name.removeprefix("invalid-response-")
+            request = (rec.root / f"fixtures/requests/{role}.json").read_text()
+            rail.start(rec.root / f"role-{role}.trug.json", rec.root, request, rec.run)
+            for outcome in ("request_loaded", "response_returned"):
+                rec.core("execute")
+                rec.core("transition", "--outcome", outcome)
+            from test_development_orchestration import _replace_last_observation
+
+            state = rail.read_state(rec.run)
+            response = state["state"]["response"]
+            response["unknown"] = True
+            # Restore the pending observation prefix and inject through real
+            # content/entry identities, as R §12.7 requires.
+            entries = sorted((rec.run / "record/entries").glob("*.json"))
+            entries[-1].unlink()
+            _replace_last_observation(rec.run, response=response)
+            rail.transition(rec.run, "response_returned")
+            rec.core("resume")
+        elif name.startswith(("role-", "unicode-", "buildability-")):
+            prefix, role = name.split("-", 1)
+            folder = {
+                "role": "requests",
+                "unicode": "unicode",
+                "buildability": "buildability",
+            }[prefix]
+            source = rec.root / f"fixtures/{folder}/{role}.json"
+            rec.development(
+                "role", source, "code" if prefix == "buildability" else role
+            )
+        elif name in {
+            "invalid-request",
+            "invalid-payload",
+            "audit-refused",
+            "audit-wrong",
+        }:
+            role = "audit" if name.startswith("audit") else "discussion"
+            request = json.loads(
+                (rec.root / f"fixtures/requests/{role}.json").read_text()
+            )
+            if name == "invalid-request":
+                request = {"protocol": "wrong"}
+            else:
+                if name == "invalid-payload":
+                    request["input"].pop("facts")
+                elif name == "audit-refused":
+                    request["input"]["independence_asserted"] = False
+                else:
+                    request["input"]["candidate_changes"][0]["content"] = "wrong\n"
+                request["request_id"] = digest(
+                    {k: v for k, v in request.items() if k != "request_id"}
+                )
+            source = tmp_path / "request.json"
+            source.write_text(json.dumps(request))
+            rec.development("role", source, role)
+        else:
+            project = json.loads(source.read_text())
+            if name == "skip-exploration":
+                project["explore"] = False
+            elif name == "replan":
+                conflict = json.loads(json.dumps(project["specifications"][0]))
+                conflict["id"] = "S-CONFLICT"
+                conflict["check"]["expected"] = "incompatible bytes\n"
+                project["specifications"].append(conflict)
+            elif name == "child-failure":
+                project["discussion"].pop("facts")
+            elif name == "invalid-project":
+                project["objective"] = ""
+            source = tmp_path / "project.json"
+            source.write_text(json.dumps(project))
+            owner = name if name in {"accept", "repair", "stop"} else None
+            if name == "illegal-owner":
+                owner = "replan"
+            rec.development(
+                "orchestrate", source, *(["--owner-decision", owner] if owner else [])
+            )
+            if name == "pause-resume":
+                rec.development("orchestrate", source, "--owner-decision", "accept")
+    else:
+        word = "Strawberry" if kind == "letter" else QUESTION
+        if name.startswith("correct-"):
+            entry = name.removeprefix("correct-")
+            if kind == "letter":
+                word = entry
+            else:
+                word = next(
+                    n["properties"]["question"]
+                    for n in json.loads((rec.root / "faq.trug.json").read_text())[
+                        "nodes"
+                    ]
+                    if n["id"] == entry
+                )
+        if name == "wrong":
+            rec.worker += " --always-record-r" if kind == "letter" else " --wrong"
+        elif name == "off-faq":
+            rec.worker += " --off-faq"
+        elif name == "unknown":
+            word = "What is the meaning of life?"
+        elif name == "unconfigured":
+            rec.worker = ""
+        elif name == "missing-receipt":
+            worker = tmp_path / "silent.py"
+            worker.write_text("print('no choice')\n")
+            rec.worker = f"{sys.executable} {worker}"
+        if name.startswith("malformed-"):
+            document = json.loads(graph.read_text())
+            malform_gate(document, name.removeprefix("malformed-"))
+            graph.write_text(json.dumps(document, indent=2) + "\n")
+        if name == "budget":
+            rec.mutate(
+                lambda d: d["nodes"][0]["properties"].update(
+                    max_steps=1 if kind == "faq" else 2
+                )
+            )
+        elif name in {"forbidden", "no-permission"}:
+            # AGENT developer SHALL IMPLEMENT FUNCTION permission.
+            def permission(d):
+                d["edges"] = [
+                    e
+                    for e in d["edges"]
+                    if not (
+                        e["from_id"] == "orchestrator"
+                        and e["to_id"] == "read_character"
+                    )
+                ]
+                if name == "forbidden":
+                    d["edges"].append(
+                        {
+                            "from_id": "orchestrator",
+                            "to_id": "read_character",
+                            "relation": "SHALL_NOT",
+                        }
+                    )
+
+            rec.mutate(permission)
+        elif name in {
+            "bad-outcome",
+            "undeclared-state",
+            "non-string",
+            "ungated-patch",
+            "oracle-unavailable",
+        }:
+            reply = {
+                "bad-outcome": {"outcome": "wat"},
+                "undeclared-state": {
+                    "outcome": "character_received",
+                    "state": {"cursor": "passed"},
+                },
+                "non-string": {
+                    "outcome": "answer_proposed",
+                    "state": {"answer": ["reset_password"]},
+                },
+                "ungated-patch": {
+                    "outcome": "audit_passed",
+                    "state": {"answer": "reset_password"},
+                },
+                "oracle-unavailable": {"outcome": "audit_unavailable"},
+            }[name]
+            capability = (
+                "capabilities/read_character.py"
+                if kind == "letter"
+                else "capabilities/ask_worker.py"
+            )
+            if name in {"ungated-patch", "oracle-unavailable"}:
+                capability = "audit/oracle.py"
+            rec.mutate(lambda d: None, capability, reply)
+        elif name in {"missing-property", "wrong-type"}:
+            path = rec.root / "faq.trug.json"
+            faq = json.loads(path.read_text())
+            node = next(n for n in faq["nodes"] if n["id"] == "reset_password")
+            if name == "missing-property":
+                node["properties"].pop("answer")
+            else:
+                node["type"] = "DATA"
+            path.write_text(json.dumps(faq))
+            pin_graph(graph, rec.root)
+        if name == "resume-absent":
+            rec.core("resume")
+        elif name in {
+            "resume-cursor",
+            "resume-observed",
+            "unresolved",
+            "tampered-receipt",
+            "preempted-receipt",
+        }:
+            rail.start(graph, rec.root, word, rec.run)
+            if name == "unresolved":
+                from executable_trug.content import json_bytes
+                from executable_trug.json_codec import clone
+                from executable_trug.record import OperationWriter
+
+                view = read_record(rec.run)
+                from executable_trug.runner import readmit_binding
+
+                program = readmit_binding(view.entries[0]["data"]["program"])
+                node = program.nodes[view.position["cursor"]]
+                capability = program.capabilities[node.capability]
+                with OperationWriter(rec.run, view.head) as writer:
+                    position = clone(view.position)
+                    position["pending_intent"] = "self"
+                    position["invocations"][node.id] = 1
+                    writer.append(
+                        "step_intent",
+                        {
+                            "node": node.id,
+                            "capability": capability.id,
+                            "capability_bytes_sha256": capability.digest,
+                            "attempt": 1,
+                            "request_ref": writer.object(
+                                json_bytes({"interrupted": True}),
+                                "json-utf8-v1",
+                                "application/json",
+                            ),
+                            "position": position,
+                        },
+                    )
+            else:
+                rec.core("execute")
+                rec.core(
+                    "transition",
+                    "--outcome",
+                    "character_received" if kind == "letter" else "answer_proposed",
+                )
+                if name != "resume-cursor":
+                    rec.core("execute")
+                if name == "tampered-receipt":
+                    path = rec.run / "content/evidence/receipt-000000.json"
+                    receipt = json.loads(path.read_text())
+                    receipt["character"] = "Z"
+                    path.write_text(json.dumps(receipt))
+                elif name == "preempted-receipt":
+                    (rec.run / "content/evidence/preempted-000000.json").write_text(
+                        json.dumps({"index": 0, "program": "record_not_r"})
+                    )
+            rec.core("resume")
+        else:
+            rec.start(word)
+            if name in {"off-faq", "resume-terminal", "budget", "non-string"}:
+                rec.core("resume")
+                rec.core("execute")
+    if kind != "development":
+        rec.oracle()
+    return rec.normalised()
+
+
+@pytest.mark.parametrize(("kind", "name"), CASES, ids=[f"{k}-{n}" for k, n in CASES])
+# AGENT SHALL VALIDATE RECORD run SUBJECT_TO INTERFACE baseline.
+def test_retained_stage1_parity_baseline(kind, name, tmp_path):
+    reference = verified_fixture(ROOT / "tests/fixtures/pr14-reference")
+    actual = json.loads((BASELINE / f"{kind}-{name}.json").read_text())
+    assert actual["representation_version"] == 2
+    assert all(c["files"]["representation_version"] == 2 for c in actual["checkpoints"])
+    key = f"baseline/{kind}-{name}.json"
+    if key in reference:
+        legacy = legacy_semantics(json.loads(reference[key]))
+        if kind == "development" and name.startswith("invalid-response-"):
+            # J §2 and plan PR13 require whole-object replacement: v1 retained
+            # the rejected response when the validator returned an empty object.
+            assert (
+                legacy[-1]["runs"]["run"]["state"]["error"]["kind"]
+                == "response_invalid"
+            )
+            legacy[-1]["runs"]["run"]["state"]["response"] = {}
+        assert candidate_semantics(actual) == legacy
+
+
+if __name__ == "__main__":
+    import tempfile
+
+    destination = Path(sys.argv[1])
+    if destination.resolve() == BASELINE.resolve():
+        raise ValueError(
+            "write candidate goldens elsewhere and review semantic deltas first"
+        )
+    destination.mkdir(parents=True, exist_ok=True)
+    for kind, name in CASES:
+        with tempfile.TemporaryDirectory() as temporary:
+            result = exercise(kind, name, Path(temporary))
+        (destination / f"{kind}-{name}.json").write_text(
+            json.dumps(result, indent=2, ensure_ascii=False) + "\n"
+        )
+        print(f"{kind}-{name}", flush=True)
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "budget",
+        "forbidden",
+        "no-permission",
+        "bad-outcome",
+        "undeclared-state",
+        "unresolved",
+        "installed-edit",
+        "captured-edit",
+        "append-merge",
+        "resume-terminal",
+        "resume-absent",
+        "legacy-refusal",
+    ],
+)
+# AGENT SHALL VALIDATE RECORD letter_v2_retained_refusal_and_snapshot_cases.
+def test_letter_v2_retained_refusal_and_snapshot_cases(
+    tmp_path, name
+):
+    """Independent domain assertions; the cross-protocol comparator stays with PR17."""
+    from letter_v2 import advance, drive, start
+
+    from executable_trug.record_schema import RecordError
+
+    retained = verified_fixture(ROOT / "tests/fixtures/pr14-reference")
+
+    def edit(document, root):
+        if name == "budget":
+            document["nodes"][0]["properties"]["max_steps"] = 2
+        elif name in {"forbidden", "no-permission"}:
+            document["edges"] = [
+                e
+                for e in document["edges"]
+                if not (
+                    e["from_id"] == "orchestrator" and e["to_id"] == "read_character"
+                )
+            ]
+            if name == "forbidden":
+                document["edges"].append(
+                    {
+                        "from_id": "orchestrator",
+                        "to_id": "read_character",
+                        "relation": "SHALL_NOT",
+                    }
+                )
+        elif name in {"bad-outcome", "undeclared-state", "unresolved", "append-merge"}:
+            path = root / "capabilities/read_character.py"
+            if name == "bad-outcome":
+                path.write_text(
+                    'import json,sys\nr=json.load(sys.stdin)\ns={"step_protocol_version":2,"invocation_token":r["invocation_token"],"result":{},"evidence_refs":{},"outcome":"wat"}\nprint(json.dumps({"step_protocol_version":2,"invocation_token":r["invocation_token"],"sequence":0,"kind":"final","response":s}))\n'
+                )
+            elif name == "unresolved":
+                path.write_text("raise SystemExit(0)\n")
+            else:
+                patch = (
+                    {"cursor": "passed"}
+                    if name == "undeclared-state"
+                    else {"seen": ["R"]}
+                )
+                path.write_text(
+                    path.read_text().replace(
+                        "emit(wire, reply)", f"emit(wire, reply, {patch!r})"
+                    )
+                )
+                if name == "append-merge":
+                    props = document["nodes"][0]["properties"]
+                    props["state"]["seen"] = []
+                    props["state_rules"]["seen"] = {
+                        "schema": {"type": "array", "items": {"type": "string"}},
+                        "merge": "append",
+                    }
+
+    run, view, adapter, installed = start(tmp_path, edit=edit)
+    if name in {"installed-edit", "captured-edit"}:
+        from conftest import captured_root
+
+        target = (
+            installed if name == "installed-edit" else captured_root(run)
+        ) / "capabilities/read_character.py"
+        target.chmod(0o644)
+        target.write_text("raise RuntimeError('substituted capability must not run')\n")
+        if name == "captured-edit":
+            target.chmod(0o444)
+    before = read_record(run, verify_payloads=name != "captured-edit")
+    if name == "legacy-refusal":
+        legacy = tmp_path / "legacy"
+        legacy.mkdir()
+        source = json.dumps(
+            json.loads(retained["baseline/letter-correct-R.json"])[0]["files"][
+                "run.json"
+            ]
+        ).encode()
+        (legacy / "run.json").write_bytes(source)
+        with pytest.raises(RecordError) as caught:
+            __import__("executable_trug.rail", fromlist=["continue_run"]).continue_run(
+                legacy, view["head"]
+            )
+        assert caught.value.reason == "legacy_record_requires_original_runner"
+        assert (legacy / "run.json").read_bytes() == source and not (
+            legacy / "record"
+        ).exists()
+        return
+    if name == "resume-absent":
+        from executable_trug import rail as api
+
+        absent = tmp_path / "absent"
+        with pytest.raises(RecordError) as caught:
+            api.continue_run(absent, view["head"])
+        assert caught.value.evidence["os_code"] == 2
+        assert caught.value.evidence["last_verified_head"] is None
+        assert not absent.exists()
+        return
+    errors = {
+        "budget": "step_budget_exceeded",
+        "forbidden": "permission_refused",
+        "no-permission": "permission_refused",
+        "bad-outcome": "step_response_invalid",
+        "undeclared-state": "state_result_invalid",
+        "unresolved": "step_response_incomplete",
+        "captured-edit": "snapshot_readmission_refused",
+    }
+    if name in errors:
+        if name == "budget":
+            view = advance(run, view, adapter)
+            view = advance(run, view, adapter)
+        with pytest.raises(RecordError) as caught:
+            advance(run, view, adapter)
+        assert caught.value.reason == errors[name]
+        after = read_record(run, verify_payloads=name != "captured-edit")
+        if name == "captured-edit":
+            assert after.entries == before.entries
+            check = caught.value.evidence["snapshot_check"]
+            assert check["relative_path"] and check["expected"] and check["observed"]
+        else:
+            assert after.entries[-1]["kind"] in {"halt", "refusal"}
+            assert after.entries[-1]["data"]["detail_ref"]
+        if name in {"forbidden", "no-permission"}:
+            assert (
+                after.position == before.position
+                and not (run / "content/evidence/receipt-000000.json").exists()
+            )
+        if name == "unresolved":
+            assert (
+                after.position["pending_intent"]
+                and after.position["pending_observation"] is None
+            )
+            from executable_trug import rail as api
+
+            with pytest.raises(RecordError) as stopped:
+                api.continue_run(run, after.head, processes_stopped=True)
+            assert stopped.value.reason == "invocation_unresolved"
+        return
+    if name == "append-merge":
+        advance(run, view, adapter)
+        assert read_record(run).state["seen"] == ["R"]
+    else:
+        ended = drive(run, view, adapter)
+        assert ended["position"]["cursor"] == "passed"
+        if name == "resume-terminal":
+            frozen = read_record(run)
+            again = advance(run, ended, adapter)
+            assert (
+                again["head"] == frozen.head
+                and read_record(run).entries == frozen.entries
+            )

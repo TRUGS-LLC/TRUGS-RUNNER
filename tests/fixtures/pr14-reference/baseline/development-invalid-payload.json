@@ -1,0 +1,100 @@
+[
+  {
+    "module": "development_orchestration",
+    "arguments": [
+      "role",
+      "discussion",
+      "--input",
+      "<CASE>/request.json",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 21,
+    "stdout": {
+      "error": {
+        "kind": "role_failed",
+        "message": "discussion.input is missing ['facts']"
+      },
+      "protocol": "executable-trug.role-run.v1",
+      "role": "discussion",
+      "status": "failed",
+      "terminal": "role_failed"
+    },
+    "stderr": "",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "development_orchestration_discussion_role",
+          "path": "<CASE>/development-orchestration/role-discussion.trug.json",
+          "install_root": "<CASE>/development-orchestration",
+          "source_sha256": "sha256:051b4bd6a2ea48434740f74fd95b271ab71df34fc69a792e02d34be0fb732aba"
+        },
+        "word": "{\"context\":[],\"input\":{\"inferences\":[\"A deterministic fixture can prove the orchestration mechanics.\"],\"open_questions\":[],\"preferences\":[\"Keep the example small and independently checkable.\"]},\"limits\":{\"max_output_bytes\":1048576},\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:8d2750213c8332f8f8039111483c2e8bf97918401e7dcde4f5eb38ff49586988\",\"role\":\"discussion\",\"subject\":\"public-greeting-example\",\"task\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\"}",
+        "state": {
+          "expected_role": "discussion",
+          "error": {
+            "kind": "role_failed",
+            "message": "discussion.input is missing ['facts']"
+          },
+          "request": {
+            "context": [],
+            "input": {
+              "inferences": [
+                "A deterministic fixture can prove the orchestration mechanics."
+              ],
+              "open_questions": [],
+              "preferences": [
+                "Keep the example small and independently checkable."
+              ]
+            },
+            "limits": {
+              "max_output_bytes": 1048576
+            },
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:8d2750213c8332f8f8039111483c2e8bf97918401e7dcde4f5eb38ff49586988",
+            "role": "discussion",
+            "subject": "public-greeting-example",
+            "task": "Produce a small Python greeting function that exactly satisfies the supplied checks."
+          },
+          "response": {}
+        },
+        "cursor": "role_failed",
+        "phase": "terminal",
+        "steps": 2,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "load_request",
+            "outcome": "request_loaded",
+            "to": "execute_role",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9"
+          },
+          {
+            "seq": 2,
+            "from": "execute_role",
+            "outcome": "role_failed",
+            "to": "role_failed",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9",
+            "digest": "sha256:695feddd9ce138fe1047f0530abbeaf62ad61e587b3889e541bd2ff850251bbc"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "load_request": 1,
+          "execute_role": 1
+        },
+        "started_at": "<TIME>"
+      }
+    }
+  }
+]

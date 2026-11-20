@@ -1,0 +1,339 @@
+"""Validate v1 FAQ pairs before narrowly normalizing volatile record fields."""
+
+import argparse
+import copy
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import recheck
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+GRAPH = ROOT / "examples/faq-answer/faq-answer.trug.json"
+
+
+def differences(left, right, path="$"):
+    if type(left) is not type(right):
+        return [path]
+    if isinstance(left, dict):
+        result = []
+        for key in sorted(left.keys() | right.keys()):
+            child = f"{path}.{key}"
+            result.extend(
+                [child]
+                if key not in left or key not in right
+                else differences(left[key], right[key], child)
+            )
+        return result
+    if isinstance(left, list):
+        if len(left) != len(right):
+            return [path]
+        return [
+            item
+            for i, (a, b) in enumerate(zip(left, right, strict=True))
+            for item in differences(a, b, f"{path}[{i}]")
+        ]
+    return [] if left == right else [path]
+
+
+def normalized(run):
+    run = copy.deepcopy(run)
+    run.pop("prototype_hooks", None)
+    run["run_id"] = "<run>"
+    run["started_at"] = "<time>"
+    for field in ("events", "refusals"):
+        previous = None
+        for record in run[field]:
+            record["at"] = "<time>"
+            record["previous"] = previous
+            record.pop("digest")
+            record["digest"] = recheck.digest(
+                json.dumps(record, sort_keys=True, separators=(",", ":")).encode()
+            )
+            previous = record["digest"]
+    for field in ("intent", "observation"):
+        if run[field] is not None:
+            run[field]["at"] = "<time>"
+    return run
+
+
+def check_metadata(run):
+    metadata = run.get("prototype_hooks")
+    expected_plugin = {
+        "id": "do-nothing",
+        "api_version": "executable-trug.hooks.v1",
+        "bundle_sha256": "sha256:"
+        + hashlib.sha256((HERE / "allow_hook.py").read_bytes()).hexdigest(),
+        "timeout_seconds": 5,
+    }
+    expected = [("admit_rail", run["events"][0]["from"])]
+    for event in run["events"]:
+        expected.extend(
+            (point, event["from"])
+            for point in (
+                "admit_rail",
+                "before_step",
+                "before_launch",
+                "after_result",
+                "admit_rail",
+                "at_gate",
+                "on_transition",
+            )
+        )
+    expected.append(("on_terminal", run["cursor"]))
+    outcomes = [
+        {
+            "hook": point,
+            "cursor": cursor,
+            "outcome": "allow",
+            "reason_code": None,
+            "detail_ref": None,
+        }
+        for point, cursor in expected
+    ]
+    if metadata != {"plugin": expected_plugin, "outcomes": outcomes}:
+        raise ValueError("unexpected plug-in identity or callback outcomes")
+
+
+# Surfaces §7 names that this v1 FAQ prototype does not implement/capture.
+NOT_COMPARED = [
+    "runtime environment bindings beyond retained capability requests",
+    "raw capability transport bytes before v1 text decoding/newline conversion",
+    "actual work charges (timings are retained, not semantic charges)",
+    "person prompts, pauses, acceptance/denial and operator resolutions",
+    "child slot order, inputs, typed results, joins and parent/child head links",
+    "Phase 1 gate matched cases (v1 authored routes and gate data pins are checked)",
+    "receipt semantics and receipt references under #50",
+    "driver/agent view content and retained heads",
+    "resolved content-store objects and Phase 1 snapshot definitions",
+    "provider HTTP bodies/reasoning and tool diagnostics beyond the worker interface",
+    "forwarder/build/isolation/cleanup diagnostics (retained in pass directories)",
+]
+
+
+def evidence_files(directory):
+    root = directory / "evidence"
+    if not root.is_dir():
+        raise ValueError("missing evidence directory")
+    files = {}
+    for path in sorted(root.rglob("*")):
+        if path.is_symlink():
+            raise ValueError("evidence symlinks are unsupported")
+        if path.is_file():
+            files[path.relative_to(root).as_posix()] = recheck.digest(path.read_bytes())
+    return files
+
+
+def trace_comparison(plain_dir, plugin_dir, plain, enabled):
+    traces = []
+    extra_publications = 0
+    for directory, run, plugin in (
+        (plain_dir, plain, False),
+        (plugin_dir, enabled, True),
+    ):
+        events = [
+            json.loads(line)
+            for line in (directory / "exit-trace.jsonl").read_text().splitlines()
+        ]
+        publications = [e["state"] for e in events if e["kind"] == "publication"]
+        if not publications or publications[-1] != run:
+            raise ValueError("trace does not retain the terminal publication")
+        for state in publications:
+            for field in ("events", "refusals"):
+                entries = state[field]
+                if entries != run[field][: len(entries)]:
+                    raise ValueError("trace chain is not a retained terminal prefix")
+            if state["run_id"] != run["run_id"]:
+                raise ValueError("trace run identity differs")
+            if plugin:
+                metadata = state.get("prototype_hooks", {})
+                final = run["prototype_hooks"]
+                if not isinstance(metadata, dict) or set(metadata) != {
+                    "plugin",
+                    "outcomes",
+                }:
+                    raise ValueError("unexpected trace hook metadata")
+                outcomes = metadata.get("outcomes", [])
+                if (
+                    metadata.get("plugin") != final["plugin"]
+                    or not outcomes
+                    or outcomes != final["outcomes"][: len(outcomes)]
+                ):
+                    raise ValueError("unexpected trace hook metadata")
+            elif "prototype_hooks" in state:
+                raise ValueError("plain trace contains hook metadata")
+        cleaned = []
+        for event in events:
+            event = copy.deepcopy(event)
+            if event["kind"] == "publication":
+                event["state"] = normalized(event["state"])
+            elif event["kind"] == "request":
+                request = event["request"]
+                if request["run_id"] != run["run_id"] or request["evidence_dir"] != str(
+                    directory / "evidence"
+                ):
+                    raise ValueError("unexpected trace request identity/locator")
+                request["run_id"] = "<run>"
+                request["evidence_dir"] = "<run>/evidence"
+            elif event["kind"] != "accepted_result":
+                raise ValueError("unknown trace event")
+            cleaned.append(event)
+        # The existing prototype commits a metadata-only terminal notification.
+        # Compare its complete core state to the preceding terminal publication
+        # before excluding this explicitly declared prototype deviation.
+        if plugin:
+            if (
+                len(cleaned) < 2
+                or cleaned[-1]["kind"] != "publication"
+                or cleaned[-2] != cleaned[-1]
+                or publications[-1]["prototype_hooks"]["outcomes"][:-1]
+                != publications[-2]["prototype_hooks"]["outcomes"]
+            ):
+                raise ValueError("unexpected terminal metadata publication")
+            cleaned.pop()
+            extra_publications = 1
+        traces.append(cleaned)
+    stderr_a = (plain_dir / "worker.stderr").read_bytes()
+    stderr_b = (plugin_dir / "worker.stderr").read_bytes()
+    return {
+        "normalized_trace_differences": differences(*traces),
+        "worker_stderr_equal": stderr_a == stderr_b,
+        "worker_stderr_sha256": {
+            "plain": recheck.digest(stderr_a),
+            "plugin": recheck.digest(stderr_b),
+        },
+        "publication_counts": {
+            "plain": sum(e["kind"] == "publication" for e in traces[0]),
+            "plugin": sum(e["kind"] == "publication" for e in traces[1])
+            + extra_publications,
+        },
+        "validated_metadata_only_terminal_publications": extra_publications,
+    }
+
+
+def oracle(run):
+    completed = subprocess.run(
+        [sys.executable, str(GRAPH.parent / "audit/oracle.py")],
+        input=json.dumps({"word": run["word"], "state": run["state"]}),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return json.loads(completed.stdout)
+
+
+def compare(plain_dir, plugin_dir, graph=GRAPH):
+    errors_a, plain = recheck.check(graph, plain_dir)
+    errors_b, enabled = recheck.check(graph, plugin_dir)
+    if errors_a or errors_b:
+        raise ValueError(f"original record validation failed: {errors_a + errors_b}")
+    if "prototype_hooks" in plain:
+        raise ValueError("no-plug-in record contains hook metadata")
+    check_metadata(enabled)
+    captured = (plugin_dir / ".prototype-hook.py").read_bytes()
+    if (
+        recheck.digest(captured)
+        != enabled["prototype_hooks"]["plugin"]["bundle_sha256"]
+    ):
+        raise ValueError("captured plug-in bytes differ from recorded identity")
+    trace = trace_comparison(plain_dir, plugin_dir, plain, enabled)
+    evidence = {
+        "plain": evidence_files(plain_dir),
+        "plugin": evidence_files(plugin_dir),
+    }
+    evidence_differences = differences(evidence["plain"], evidence["plugin"])
+    oracle_a, oracle_b = oracle(plain), oracle(enabled)
+    record_differences = differences(normalized(plain), normalized(enabled))
+    report = {
+        **trace,
+        "evidence_files": evidence,
+        "evidence_file_differences": evidence_differences,
+        "not_compared": NOT_COMPARED,
+        "prototype_deviations": [
+            "validated per-call prototype_hooks allow markers",
+            "validated metadata-only terminal publication",
+        ],
+        "terminal": {
+            "plain": [plain["phase"], plain["cursor"]],
+            "plugin": [enabled["phase"], enabled["cursor"]],
+        },
+        "routes": {
+            "plain": [[e["from"], e["outcome"], e["to"]] for e in plain["events"]],
+            "plugin": [[e["from"], e["outcome"], e["to"]] for e in enabled["events"]],
+        },
+        "state": {"plain": plain["state"], "plugin": enabled["state"]},
+        "oracle": {"plain": oracle_a, "plugin": oracle_b},
+        "raw_record_differences": differences(plain, enabled),
+        "normalized_record_differences": record_differences,
+        "normalization": "run_id and core timestamps; rebuild dependent event/refusal digests; remove validated prototype_hooks only; request run UUID/evidence locator; compare all publications including the validated extra metadata-only terminal publication; result/evidence and stderr bytes unchanged",
+        "equal": not record_differences
+        and oracle_a == oracle_b
+        and not trace["normalized_trace_differences"]
+        and trace["worker_stderr_equal"]
+        and not evidence_differences,
+    }
+    if plain["cursor"] != "passed" or oracle_a["outcome"] != "audit_passed":
+        report["equal"] = False
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("results", type=Path)
+    args = parser.parse_args()
+    reports, errors = {}, []
+    try:
+        questions = (args.results / "no-plugin/questions.txt").read_bytes()
+        if questions != (args.results / "do-nothing/questions.txt").read_bytes():
+            raise ValueError("question lists differ")
+        for index, _ in enumerate(questions.splitlines(), 1):
+            name = f"question-{index}"
+            report = compare(
+                args.results / "no-plugin" / name, args.results / "do-nothing" / name
+            )
+            capture = args.results / "responses"
+            report["live_response_equal"] = (
+                capture / f"{name}.stdout"
+            ).read_bytes() == (capture / f"{name}.live.stdout").read_bytes()
+            report["paired_input"] = (
+                "second rail replays first worker stdout after a second live call with byte-identical prompt"
+            )
+            if (capture / f"{name}.prompt").read_bytes() != (
+                capture / f"{name}.live.prompt"
+            ).read_bytes():
+                raise ValueError("captured prompts differ")
+            if any(
+                json.loads((capture / f"{name}{suffix}.exit.json").read_bytes()) != 0
+                for suffix in ("", ".live")
+            ):
+                raise ValueError("live worker failed")
+            reports[name] = report
+        if not reports:
+            raise ValueError("no paired runs")
+    except (
+        OSError,
+        ValueError,
+        KeyError,
+        TypeError,
+        IndexError,
+        subprocess.SubprocessError,
+    ) as exc:
+        errors.append(str(exc))
+    result = {
+        "equal": not errors
+        and bool(reports)
+        and all(r["equal"] for r in reports.values()),
+        "not_compared": NOT_COMPARED,
+        "errors": errors,
+        "runs": reports,
+    }
+    (args.results / "comparison.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps(result, indent=2))
+    return 0 if result["equal"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

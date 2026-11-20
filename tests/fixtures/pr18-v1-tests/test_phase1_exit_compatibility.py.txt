@@ -1,0 +1,104 @@
+# Copyright 2026 TRUGS LLC
+# SPDX-License-Identifier: Apache-2.0
+
+"""Offline replay only; historical hook/model comparison is not reproduced."""
+
+import base64
+import json
+import os
+import shlex
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+from conftest import legacy_faq_graph
+from record_compare import checkpoint, verified_fixture
+from test_record_start import value
+
+from executable_trug import runner
+from executable_trug.cli import drive
+from executable_trug.record import read_record
+
+FIXTURE = Path(__file__).parent / "fixtures/phase1-exit"
+EXAMPLE = legacy_faq_graph().parent
+
+
+# AGENT SHALL VALIDATE RECORD test_phase1_exit_replayed_responses_preserve_faq_results.
+@pytest.mark.parametrize("number", range(1, 5))
+def test_phase1_exit_replayed_responses_preserve_faq_results(
+    tmp_path, monkeypatch, number
+):
+    material = verified_fixture(FIXTURE)
+    report = json.loads(material["comparison.json"])
+    assert report["equal"] and report["errors"] == [] and report["not_compared"]
+    name = f"question-{number}"
+    old = json.loads(material[f"no-plugin/{name}/run.json"])
+    root = tmp_path / "faq-answer"
+    shutil.copytree(EXAMPLE, root)
+    # Send the exact bytes that passed the manifest check across the process
+    # boundary. Neither script nor responses are reopened after that check.
+    packet = {
+        field: base64.b64encode(material[f"responses/{name}.{suffix}"]).decode()
+        for field, suffix in (
+            ("prompt", "prompt"),
+            ("stdout", "stdout"),
+            ("stderr", "stderr"),
+        )
+    }
+    packet["exit_code"] = json.loads(material[f"responses/{name}.exit.json"])
+    script = base64.b64encode(material["replay_worker.py"]).decode()
+    source = f"exec(__import__('base64').b64decode({script!r}))"
+    payload = base64.b64encode(json.dumps(packet).encode()).decode()
+    command = shlex.join([sys.executable, "-c", source, payload])
+    monkeypatch.setenv("EXECUTABLE_TRUG_AGENT", command)
+    started = runner.start(
+        root / "faq-answer.trug.json",
+        root,
+        old["word"],
+        tmp_path / "run",
+        snapshot_store=tmp_path / "store",
+    )
+    finished = drive(tmp_path / "run", started["head"])
+    view = read_record(tmp_path / "run", finished["head"])
+    assert view.state == old["state"]
+    assert view.position["cursor"] == old["cursor"] == "passed"
+    assert view.position["phase"] == old["phase"] == "terminal"
+    routes = [
+        {k: e["data"][k] for k in ("from", "to", "outcome", "selected")}
+        for e in view.entries
+        if e["kind"] == "transition"
+    ]
+    assert routes == [
+        {k: e[k] for k in ("from", "to", "outcome", "selected")} for e in old["events"]
+    ]
+    observed = [
+        value(view, e["data"]["response_ref"])
+        for e in view.entries
+        if e["kind"] == "observation"
+    ]
+    assert observed[-1]["outcome"] == "audit_passed"
+    assert observed[-1]["evidence"]["integrity"] == []
+    assert observed[-1]["evidence"]["completion"] == []
+    trace = [
+        json.loads(line)
+        for line in material[f"no-plugin/{name}/exit-trace.jsonl"].splitlines()
+    ]
+    old_results = [e["result"] for e in trace if e["kind"] == "accepted_result"]
+    assert observed == old_results
+    for entry in view.entries:
+        if entry["kind"] == "observation":
+            diagnostics = value(view, entry["data"]["diagnostics_ref"])
+            assert diagnostics["exit_code"] == 0 and diagnostics["capture_complete"]
+    checkpoint(tmp_path)  # Independently enforce new content/snapshot integrity.
+    # The replay guard must compare the prompt, not merely select a canned answer.
+    changed = subprocess.run(
+        shlex.split(command),
+        input=b"changed prompt",
+        capture_output=True,
+        env=os.environ,
+        check=False,
+    )
+    assert changed.returncode == 91 and changed.stdout == b""
+    assert b"retained prompt mismatch" in changed.stderr

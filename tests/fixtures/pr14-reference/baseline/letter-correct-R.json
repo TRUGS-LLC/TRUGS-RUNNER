@@ -1,0 +1,165 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "run",
+      "<CASE>/letter-classification/letter-classification.trug.json",
+      "--word",
+      "R",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "protocol_version": 1,
+      "run_id": "<RUN:run.json>",
+      "phase": "terminal",
+      "cursor": "passed",
+      "kind": "terminal",
+      "operation": null,
+      "capability": null,
+      "allowed_outcomes": [],
+      "observed_outcome": null,
+      "steps": 6,
+      "halt_reason": null,
+      "halt_node": null,
+      "intent": null,
+      "word": "R",
+      "programme_state": {
+        "index": 1
+      }
+    },
+    "stderr": "",
+    "files": {
+      "evidence/receipt-000000.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:2968cd9eadf8778bc5f222a66a318d23aab87ef9c614a296bc1c2abe443fe9c1",
+        "index": 0,
+        "character": "R",
+        "program": "record_r",
+        "digest": "sha256:efe8bcc44b06d69c28ebcf0b74d0a3cc9d48bdaf23dd375ba544ed8574901388"
+      },
+      "evidence/worker-000000.log": "$ <PYTHON> <CASE>/letter-classification/workers/deterministic_worker.py\n\n--- stdout ---\nCHOICE: record_r\n\n--- stderr ---\n\n",
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "letter_classification_control_surface",
+          "path": "<CASE>/letter-classification/letter-classification.trug.json",
+          "install_root": "<CASE>/letter-classification",
+          "source_sha256": "sha256:2968cd9eadf8778bc5f222a66a318d23aab87ef9c614a296bc1c2abe443fe9c1"
+        },
+        "word": "R",
+        "state": {
+          "index": 1
+        },
+        "cursor": "passed",
+        "phase": "terminal",
+        "steps": 6,
+        "returns": {
+          "advance_character": 1
+        },
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "receive_character",
+            "outcome": "character_received",
+            "to": "dispatch_worker",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:8b3bf4d1844f2eeb87572f5696dc97d134de218799368514b1f2be5c67194d0c"
+          },
+          {
+            "seq": 2,
+            "from": "dispatch_worker",
+            "outcome": "worker_returned",
+            "to": "check_execution",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:8b3bf4d1844f2eeb87572f5696dc97d134de218799368514b1f2be5c67194d0c",
+            "digest": "sha256:7136e8d13439a30ac8a068cbf8bda5f7d49f54901ed5dea1b6e20294d17dd5d4"
+          },
+          {
+            "seq": 3,
+            "from": "check_execution",
+            "outcome": "program_ran",
+            "to": "advance_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:7136e8d13439a30ac8a068cbf8bda5f7d49f54901ed5dea1b6e20294d17dd5d4",
+            "digest": "sha256:df96e462fe45c9969e2b146b54f849541169fb2724ba2c1dc807a63e43e1a8fd"
+          },
+          {
+            "seq": 4,
+            "from": "advance_character",
+            "outcome": "advanced",
+            "to": "receive_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:df96e462fe45c9969e2b146b54f849541169fb2724ba2c1dc807a63e43e1a8fd",
+            "digest": "sha256:d566c307df5a6b774eee047ca8a27572e7927302c118d1b556f1005c97d3939e"
+          },
+          {
+            "seq": 5,
+            "from": "receive_character",
+            "outcome": "input_exhausted",
+            "to": "run_oracle",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:d566c307df5a6b774eee047ca8a27572e7927302c118d1b556f1005c97d3939e",
+            "digest": "sha256:a36221d426dd1e0a660b466c37f6846f7a0ba751332fc461307c10fe167bf954"
+          },
+          {
+            "seq": 6,
+            "from": "run_oracle",
+            "outcome": "audit_passed",
+            "to": "passed",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:a36221d426dd1e0a660b466c37f6846f7a0ba751332fc461307c10fe167bf954",
+            "digest": "sha256:d20df59e86ff9a0fe49a94149858b4f04d804a94a84173119a2b878746fb5ed7"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "receive_character": 2,
+          "dispatch_worker": 1,
+          "check_execution": 1,
+          "advance_character": 1,
+          "run_oracle": 1
+        },
+        "started_at": "<TIME>"
+      },
+      "tickets/current.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:2968cd9eadf8778bc5f222a66a318d23aab87ef9c614a296bc1c2abe443fe9c1",
+        "cursor": "dispatch_worker",
+        "word": "R",
+        "state": {
+          "index": 0
+        },
+        "allowed_outcomes": [
+          "dispatch_failed",
+          "worker_returned"
+        ],
+        "evidence_dir": "<CASE>/run/evidence"
+      }
+    },
+    "oracle_probe": {
+      "exit_code": 0,
+      "stdout": {
+        "outcome": "audit_passed",
+        "evidence": {
+          "integrity": [],
+          "correctness": [],
+          "characters": 1,
+          "matches": 1
+        }
+      },
+      "stderr": ""
+    }
+  }
+]

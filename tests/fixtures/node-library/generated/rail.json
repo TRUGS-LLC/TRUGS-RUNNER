@@ -1,0 +1,314 @@
+{
+  "dimension": "control",
+  "dimensions": {
+    "control": {
+      "description": "Authored rail"
+    }
+  },
+  "edges": [
+    {
+      "from_id": "work",
+      "id": "work-route-ok",
+      "properties": {
+        "on": "ok"
+      },
+      "relation": "ROUTES",
+      "to_id": "custom"
+    },
+    {
+      "from_id": "work",
+      "id": "work-route-refused",
+      "properties": {
+        "on": "refused"
+      },
+      "relation": "ROUTES",
+      "to_id": "refused"
+    },
+    {
+      "from_id": "actor",
+      "relation": "MAY",
+      "to_id": "work-endpoint"
+    },
+    {
+      "from_id": "work",
+      "relation": "TO",
+      "to_id": "work-endpoint"
+    },
+    {
+      "from_id": "bound-input",
+      "id": "work-input-task",
+      "properties": {
+        "name": "task",
+        "path": [],
+        "source": "run_input"
+      },
+      "relation": "BINDS",
+      "to_id": "work"
+    },
+    {
+      "from_id": "custom",
+      "id": "custom-route-finished",
+      "properties": {
+        "on": "finished"
+      },
+      "relation": "ROUTES",
+      "to_id": "finished"
+    },
+    {
+      "from_id": "actor",
+      "relation": "MAY",
+      "to_id": "custom-endpoint"
+    },
+    {
+      "from_id": "custom",
+      "relation": "TO",
+      "to_id": "custom-endpoint"
+    },
+    {
+      "from_id": "bound-input",
+      "id": "custom-input-task",
+      "properties": {
+        "name": "task",
+        "path": [],
+        "source": "run_input"
+      },
+      "relation": "BINDS",
+      "to_id": "custom"
+    }
+  ],
+  "name": "node-composition",
+  "nodes": [
+    {
+      "contains": [
+        "actor",
+        "bound-input",
+        "work-endpoint",
+        "work",
+        "work-gate",
+        "custom-endpoint",
+        "custom",
+        "custom-gate",
+        "finished",
+        "refused"
+      ],
+      "dimension": "control",
+      "id": "root",
+      "metric_level": "BASE_PIPELINE",
+      "parent_id": null,
+      "properties": {
+        "actor": "actor",
+        "entry": "work",
+        "max_steps": 100,
+        "state": {},
+        "state_rules": {},
+        "step_protocol_version": 2
+      },
+      "type": "PIPELINE"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "actor",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {},
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "bound-input",
+      "metric_level": "BASE_RECORD",
+      "parent_id": "root",
+      "properties": {},
+      "type": "RECORD"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "work-endpoint",
+      "metric_level": "BASE_ENDPOINT",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:f206411bc077c856082e002d049131603ebad6a6021930dd6d773041ff814d59",
+        "path": "work.py"
+      },
+      "type": "ENDPOINT"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "work",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "action_kind": "program",
+        "command_surface": {
+          "bindings": [
+            "work-input-task"
+          ],
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [],
+          "harness": null,
+          "instruction_files": [],
+          "memory": [],
+          "model": null,
+          "skills": [],
+          "tools": []
+        },
+        "gate_id": "work-gate",
+        "kind": "observation",
+        "result_schema": {
+          "type": "string"
+        }
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "work-gate",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "edge": "work-route-ok",
+              "id": "work-case-ok",
+              "outcome": "ok",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [],
+                        "source": "result"
+                      },
+                      "schema": {
+                        "value": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "in": {
+                      "field": {
+                        "path": [],
+                        "source": "result"
+                      },
+                      "set": {
+                        "value": [
+                          "ok"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "edge": "work-route-refused",
+              "id": "work-case-refused",
+              "outcome": "refused",
+              "predicate": {
+                "otherwise": true
+              }
+            }
+          ]
+        }
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "custom-endpoint",
+      "metric_level": "BASE_ENDPOINT",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:f206411bc077c856082e002d049131603ebad6a6021930dd6d773041ff814d59",
+        "path": "custom.py"
+      },
+      "type": "ENDPOINT"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "custom",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "action_kind": "program",
+        "command_surface": {
+          "bindings": [
+            "custom-input-task"
+          ],
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [],
+          "harness": null,
+          "instruction_files": [],
+          "memory": [],
+          "model": null,
+          "skills": [],
+          "tools": []
+        },
+        "gate_id": "custom-gate",
+        "kind": "observation",
+        "result_schema": {
+          "type": "string"
+        }
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "custom-gate",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "edge": "custom-route-finished",
+              "id": "custom-case-finished",
+              "outcome": "finished",
+              "predicate": {
+                "otherwise": true
+              }
+            }
+          ]
+        }
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "finished",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "kind": "terminal"
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "refused",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "kind": "terminal"
+      },
+      "type": "PARTY"
+    }
+  ],
+  "type": "PROJECT",
+  "version": "1.0.0"
+}

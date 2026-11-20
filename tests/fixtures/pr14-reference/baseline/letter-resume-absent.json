@@ -1,0 +1,14 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "resume",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "no run at <CASE>/run\n",
+    "files": {}
+  }
+]

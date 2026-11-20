@@ -1,0 +1,48 @@
+{
+  "protocol_version": 1,
+  "run_id": "e7ff8310-ba4e-439c-8209-1c6c7ab86b11",
+  "program": {
+    "name": "faq_answer_control_surface",
+    "path": "/reference/examples/faq-answer/faq-answer.trug.json",
+    "install_root": "/reference/examples/faq-answer",
+    "source_sha256": "sha256:d79f91d1ef4d445096683260aab243833acb07f2720724444407bb627a2e9d11"
+  },
+  "word": "How do I reset my password?",
+  "state": {
+    "answer": "reset_password"
+  },
+  "cursor": "passed",
+  "phase": "terminal",
+  "steps": 2,
+  "returns": {},
+  "observation": null,
+  "events": [
+    {
+      "seq": 1,
+      "from": "choose_answer",
+      "outcome": "answer_proposed",
+      "to": "check_answer",
+      "selected": false,
+      "at": "2026-10-06T23:36:45+00:00",
+      "previous": null,
+      "digest": "sha256:1178b7183c17f51d2b3a5f0b8903e5957c3345b888faf15a6910377d6d2e4eb2"
+    },
+    {
+      "seq": 2,
+      "from": "check_answer",
+      "outcome": "audit_passed",
+      "to": "passed",
+      "selected": false,
+      "at": "2026-10-06T23:36:45+00:00",
+      "previous": "sha256:1178b7183c17f51d2b3a5f0b8903e5957c3345b888faf15a6910377d6d2e4eb2",
+      "digest": "sha256:4c4fbf570b9b38e844aa62b4d8fc301bfb7f6c51c94fd4e26e7cdb20f27dff5e"
+    }
+  ],
+  "refusals": [],
+  "intent": null,
+  "invocations": {
+    "choose_answer": 1,
+    "check_answer": 1
+  },
+  "started_at": "2026-10-06T23:36:41+00:00"
+}

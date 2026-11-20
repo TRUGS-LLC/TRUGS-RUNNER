@@ -1,0 +1,69 @@
+{
+  "request_id": "sha256:46621bfa369b9cc3b3fd8abbac32b1974bf3d008ff0fe641c76dc6d2d740e783",
+  "protocol": "executable-trug.role.v1",
+  "role": "recommend",
+  "subject": "public-greeting-example",
+  "task": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+  "context": [
+    {
+      "id": "role:discussion",
+      "kind": "role_response",
+      "value": {
+        "role": "discussion",
+        "response": {
+          "protocol": "executable-trug.role.v1",
+          "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+          "role": "discussion",
+          "status": "completed",
+          "result": {
+            "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+            "facts": [
+              "The candidate is represented as inert JSON text changes.",
+              "The example runs without a live model or repository write."
+            ],
+            "inferences": [
+              "A deterministic fixture can prove the orchestration mechanics."
+            ],
+            "preferences": [
+              "Keep the example small and independently checkable."
+            ],
+            "open_questions": []
+          },
+          "issues": [],
+          "limitations": [
+            "A deterministic fixture produced this discussion turn; no model was measured."
+          ]
+        }
+      }
+    },
+    {
+      "id": "unicode-policy",
+      "kind": "json",
+      "value": {
+        "ascii": "plain",
+        "bmp": "caf\u00e9 \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac",
+        "non_bmp": "\ud83d\ude00 \ud834\udd1e",
+        "combining": "e\u0301",
+        "literal_backslash_u": "\\ud800 \\udfff \\ud83d\\ude00",
+        "nested": [
+          {
+            "\u043a\u043b\u044e\u0447": "\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435"
+          }
+        ]
+      }
+    }
+  ],
+  "limits": {
+    "max_output_bytes": 1048576
+  },
+  "input": {
+    "question": "What is the smallest useful implementation?",
+    "primary": "Create one typed greeting function and check its exact bytes.",
+    "confidence_percent": 92,
+    "strongest_alternative": {
+      "option": "Build a multi-file web application.",
+      "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+    },
+    "next_action": "Form a bounded proposal for the one-file candidate."
+  }
+}

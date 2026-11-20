@@ -1,0 +1,5 @@
+HTTP/1.1 200 Synthetic
+Content-Type: application/json
+Content-Length: 137
+
+{"choices":[{"message":{"content":"{\"result\":7}"}}],"usage":{"completion_tokens":1,"completion_tokens_details":{"reasoning_tokens":0}}}

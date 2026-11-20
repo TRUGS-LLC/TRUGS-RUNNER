@@ -1,0 +1,491 @@
+{
+  "equal": true,
+  "not_compared": [
+    "runtime environment bindings beyond retained capability requests",
+    "raw capability transport bytes before v1 text decoding/newline conversion",
+    "actual work charges (timings are retained, not semantic charges)",
+    "person prompts, pauses, acceptance/denial and operator resolutions",
+    "child slot order, inputs, typed results, joins and parent/child head links",
+    "Phase 1 gate matched cases (v1 authored routes and gate data pins are checked)",
+    "receipt semantics and receipt references under #50",
+    "driver/agent view content and retained heads",
+    "resolved content-store objects and Phase 1 snapshot definitions",
+    "provider HTTP bodies/reasoning and tool diagnostics beyond the worker interface",
+    "forwarder/build/isolation/cleanup diagnostics (retained in pass directories)"
+  ],
+  "errors": [],
+  "runs": {
+    "question-1": {
+      "normalized_trace_differences": [],
+      "worker_stderr_equal": true,
+      "worker_stderr_sha256": {
+        "plain": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "plugin": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "publication_counts": {
+        "plain": 7,
+        "plugin": 8
+      },
+      "validated_metadata_only_terminal_publications": 1,
+      "evidence_files": {
+        "plain": {},
+        "plugin": {}
+      },
+      "evidence_file_differences": [],
+      "not_compared": [
+        "runtime environment bindings beyond retained capability requests",
+        "raw capability transport bytes before v1 text decoding/newline conversion",
+        "actual work charges (timings are retained, not semantic charges)",
+        "person prompts, pauses, acceptance/denial and operator resolutions",
+        "child slot order, inputs, typed results, joins and parent/child head links",
+        "Phase 1 gate matched cases (v1 authored routes and gate data pins are checked)",
+        "receipt semantics and receipt references under #50",
+        "driver/agent view content and retained heads",
+        "resolved content-store objects and Phase 1 snapshot definitions",
+        "provider HTTP bodies/reasoning and tool diagnostics beyond the worker interface",
+        "forwarder/build/isolation/cleanup diagnostics (retained in pass directories)"
+      ],
+      "prototype_deviations": [
+        "validated per-call prototype_hooks allow markers",
+        "validated metadata-only terminal publication"
+      ],
+      "terminal": {
+        "plain": [
+          "terminal",
+          "passed"
+        ],
+        "plugin": [
+          "terminal",
+          "passed"
+        ]
+      },
+      "routes": {
+        "plain": [
+          [
+            "choose_answer",
+            "answer_proposed",
+            "check_answer"
+          ],
+          [
+            "check_answer",
+            "audit_passed",
+            "passed"
+          ]
+        ],
+        "plugin": [
+          [
+            "choose_answer",
+            "answer_proposed",
+            "check_answer"
+          ],
+          [
+            "check_answer",
+            "audit_passed",
+            "passed"
+          ]
+        ]
+      },
+      "state": {
+        "plain": {
+          "answer": "reset_password"
+        },
+        "plugin": {
+          "answer": "reset_password"
+        }
+      },
+      "oracle": {
+        "plain": {
+          "outcome": "audit_passed",
+          "evidence": {
+            "integrity": [],
+            "completion": [],
+            "answer": "reset_password",
+            "expected": [
+              "reset_password"
+            ]
+          }
+        },
+        "plugin": {
+          "outcome": "audit_passed",
+          "evidence": {
+            "integrity": [],
+            "completion": [],
+            "answer": "reset_password",
+            "expected": [
+              "reset_password"
+            ]
+          }
+        }
+      },
+      "raw_record_differences": [
+        "$.events[0].at",
+        "$.events[0].digest",
+        "$.events[1].at",
+        "$.events[1].digest",
+        "$.events[1].previous",
+        "$.prototype_hooks",
+        "$.run_id",
+        "$.started_at"
+      ],
+      "normalized_record_differences": [],
+      "normalization": "run_id and core timestamps; rebuild dependent event/refusal digests; remove validated prototype_hooks only; request run UUID/evidence locator; compare all publications including the validated extra metadata-only terminal publication; result/evidence and stderr bytes unchanged",
+      "equal": true,
+      "live_response_equal": true,
+      "paired_input": "second rail replays first worker stdout after a second live call with byte-identical prompt"
+    },
+    "question-2": {
+      "normalized_trace_differences": [],
+      "worker_stderr_equal": true,
+      "worker_stderr_sha256": {
+        "plain": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "plugin": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "publication_counts": {
+        "plain": 7,
+        "plugin": 8
+      },
+      "validated_metadata_only_terminal_publications": 1,
+      "evidence_files": {
+        "plain": {},
+        "plugin": {}
+      },
+      "evidence_file_differences": [],
+      "not_compared": [
+        "runtime environment bindings beyond retained capability requests",
+        "raw capability transport bytes before v1 text decoding/newline conversion",
+        "actual work charges (timings are retained, not semantic charges)",
+        "person prompts, pauses, acceptance/denial and operator resolutions",
+        "child slot order, inputs, typed results, joins and parent/child head links",
+        "Phase 1 gate matched cases (v1 authored routes and gate data pins are checked)",
+        "receipt semantics and receipt references under #50",
+        "driver/agent view content and retained heads",
+        "resolved content-store objects and Phase 1 snapshot definitions",
+        "provider HTTP bodies/reasoning and tool diagnostics beyond the worker interface",
+        "forwarder/build/isolation/cleanup diagnostics (retained in pass directories)"
+      ],
+      "prototype_deviations": [
+        "validated per-call prototype_hooks allow markers",
+        "validated metadata-only terminal publication"
+      ],
+      "terminal": {
+        "plain": [
+          "terminal",
+          "passed"
+        ],
+        "plugin": [
+          "terminal",
+          "passed"
+        ]
+      },
+      "routes": {
+        "plain": [
+          [
+            "choose_answer",
+            "answer_proposed",
+            "check_answer"
+          ],
+          [
+            "check_answer",
+            "audit_passed",
+            "passed"
+          ]
+        ],
+        "plugin": [
+          [
+            "choose_answer",
+            "answer_proposed",
+            "check_answer"
+          ],
+          [
+            "check_answer",
+            "audit_passed",
+            "passed"
+          ]
+        ]
+      },
+      "state": {
+        "plain": {
+          "answer": "opening_hours"
+        },
+        "plugin": {
+          "answer": "opening_hours"
+        }
+      },
+      "oracle": {
+        "plain": {
+          "outcome": "audit_passed",
+          "evidence": {
+            "integrity": [],
+            "completion": [],
+            "answer": "opening_hours",
+            "expected": [
+              "opening_hours"
+            ]
+          }
+        },
+        "plugin": {
+          "outcome": "audit_passed",
+          "evidence": {
+            "integrity": [],
+            "completion": [],
+            "answer": "opening_hours",
+            "expected": [
+              "opening_hours"
+            ]
+          }
+        }
+      },
+      "raw_record_differences": [
+        "$.events[0].at",
+        "$.events[0].digest",
+        "$.events[1].at",
+        "$.events[1].digest",
+        "$.events[1].previous",
+        "$.prototype_hooks",
+        "$.run_id",
+        "$.started_at"
+      ],
+      "normalized_record_differences": [],
+      "normalization": "run_id and core timestamps; rebuild dependent event/refusal digests; remove validated prototype_hooks only; request run UUID/evidence locator; compare all publications including the validated extra metadata-only terminal publication; result/evidence and stderr bytes unchanged",
+      "equal": true,
+      "live_response_equal": true,
+      "paired_input": "second rail replays first worker stdout after a second live call with byte-identical prompt"
+    },
+    "question-3": {
+      "normalized_trace_differences": [],
+      "worker_stderr_equal": true,
+      "worker_stderr_sha256": {
+        "plain": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "plugin": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "publication_counts": {
+        "plain": 7,
+        "plugin": 8
+      },
+      "validated_metadata_only_terminal_publications": 1,
+      "evidence_files": {
+        "plain": {},
+        "plugin": {}
+      },
+      "evidence_file_differences": [],
+      "not_compared": [
+        "runtime environment bindings beyond retained capability requests",
+        "raw capability transport bytes before v1 text decoding/newline conversion",
+        "actual work charges (timings are retained, not semantic charges)",
+        "person prompts, pauses, acceptance/denial and operator resolutions",
+        "child slot order, inputs, typed results, joins and parent/child head links",
+        "Phase 1 gate matched cases (v1 authored routes and gate data pins are checked)",
+        "receipt semantics and receipt references under #50",
+        "driver/agent view content and retained heads",
+        "resolved content-store objects and Phase 1 snapshot definitions",
+        "provider HTTP bodies/reasoning and tool diagnostics beyond the worker interface",
+        "forwarder/build/isolation/cleanup diagnostics (retained in pass directories)"
+      ],
+      "prototype_deviations": [
+        "validated per-call prototype_hooks allow markers",
+        "validated metadata-only terminal publication"
+      ],
+      "terminal": {
+        "plain": [
+          "terminal",
+          "passed"
+        ],
+        "plugin": [
+          "terminal",
+          "passed"
+        ]
+      },
+      "routes": {
+        "plain": [
+          [
+            "choose_answer",
+            "answer_proposed",
+            "check_answer"
+          ],
+          [
+            "check_answer",
+            "audit_passed",
+            "passed"
+          ]
+        ],
+        "plugin": [
+          [
+            "choose_answer",
+            "answer_proposed",
+            "check_answer"
+          ],
+          [
+            "check_answer",
+            "audit_passed",
+            "passed"
+          ]
+        ]
+      },
+      "state": {
+        "plain": {
+          "answer": "refund_policy"
+        },
+        "plugin": {
+          "answer": "refund_policy"
+        }
+      },
+      "oracle": {
+        "plain": {
+          "outcome": "audit_passed",
+          "evidence": {
+            "integrity": [],
+            "completion": [],
+            "answer": "refund_policy",
+            "expected": [
+              "refund_policy"
+            ]
+          }
+        },
+        "plugin": {
+          "outcome": "audit_passed",
+          "evidence": {
+            "integrity": [],
+            "completion": [],
+            "answer": "refund_policy",
+            "expected": [
+              "refund_policy"
+            ]
+          }
+        }
+      },
+      "raw_record_differences": [
+        "$.events[0].at",
+        "$.events[0].digest",
+        "$.events[1].at",
+        "$.events[1].digest",
+        "$.events[1].previous",
+        "$.prototype_hooks",
+        "$.run_id",
+        "$.started_at"
+      ],
+      "normalized_record_differences": [],
+      "normalization": "run_id and core timestamps; rebuild dependent event/refusal digests; remove validated prototype_hooks only; request run UUID/evidence locator; compare all publications including the validated extra metadata-only terminal publication; result/evidence and stderr bytes unchanged",
+      "equal": true,
+      "live_response_equal": true,
+      "paired_input": "second rail replays first worker stdout after a second live call with byte-identical prompt"
+    },
+    "question-4": {
+      "normalized_trace_differences": [],
+      "worker_stderr_equal": true,
+      "worker_stderr_sha256": {
+        "plain": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "plugin": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "publication_counts": {
+        "plain": 7,
+        "plugin": 8
+      },
+      "validated_metadata_only_terminal_publications": 1,
+      "evidence_files": {
+        "plain": {},
+        "plugin": {}
+      },
+      "evidence_file_differences": [],
+      "not_compared": [
+        "runtime environment bindings beyond retained capability requests",
+        "raw capability transport bytes before v1 text decoding/newline conversion",
+        "actual work charges (timings are retained, not semantic charges)",
+        "person prompts, pauses, acceptance/denial and operator resolutions",
+        "child slot order, inputs, typed results, joins and parent/child head links",
+        "Phase 1 gate matched cases (v1 authored routes and gate data pins are checked)",
+        "receipt semantics and receipt references under #50",
+        "driver/agent view content and retained heads",
+        "resolved content-store objects and Phase 1 snapshot definitions",
+        "provider HTTP bodies/reasoning and tool diagnostics beyond the worker interface",
+        "forwarder/build/isolation/cleanup diagnostics (retained in pass directories)"
+      ],
+      "prototype_deviations": [
+        "validated per-call prototype_hooks allow markers",
+        "validated metadata-only terminal publication"
+      ],
+      "terminal": {
+        "plain": [
+          "terminal",
+          "passed"
+        ],
+        "plugin": [
+          "terminal",
+          "passed"
+        ]
+      },
+      "routes": {
+        "plain": [
+          [
+            "choose_answer",
+            "answer_proposed",
+            "check_answer"
+          ],
+          [
+            "check_answer",
+            "audit_passed",
+            "passed"
+          ]
+        ],
+        "plugin": [
+          [
+            "choose_answer",
+            "answer_proposed",
+            "check_answer"
+          ],
+          [
+            "check_answer",
+            "audit_passed",
+            "passed"
+          ]
+        ]
+      },
+      "state": {
+        "plain": {
+          "answer": "contact_support"
+        },
+        "plugin": {
+          "answer": "contact_support"
+        }
+      },
+      "oracle": {
+        "plain": {
+          "outcome": "audit_passed",
+          "evidence": {
+            "integrity": [],
+            "completion": [],
+            "answer": "contact_support",
+            "expected": [
+              "contact_support"
+            ]
+          }
+        },
+        "plugin": {
+          "outcome": "audit_passed",
+          "evidence": {
+            "integrity": [],
+            "completion": [],
+            "answer": "contact_support",
+            "expected": [
+              "contact_support"
+            ]
+          }
+        }
+      },
+      "raw_record_differences": [
+        "$.events[0].at",
+        "$.events[0].digest",
+        "$.events[1].at",
+        "$.events[1].digest",
+        "$.events[1].previous",
+        "$.prototype_hooks",
+        "$.run_id",
+        "$.started_at"
+      ],
+      "normalized_record_differences": [],
+      "normalization": "run_id and core timestamps; rebuild dependent event/refusal digests; remove validated prototype_hooks only; request run UUID/evidence locator; compare all publications including the validated extra metadata-only terminal publication; result/evidence and stderr bytes unchanged",
+      "equal": true,
+      "live_response_equal": true,
+      "paired_input": "second rail replays first worker stdout after a second live call with byte-identical prompt"
+    }
+  }
+}

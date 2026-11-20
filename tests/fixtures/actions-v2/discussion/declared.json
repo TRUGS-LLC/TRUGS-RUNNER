@@ -1,0 +1,940 @@
+{
+  "name": "v2-fixture",
+  "version": "1.0.0",
+  "type": "PROJECT",
+  "dimension": "control",
+  "dimensions": {
+    "control": {
+      "description": "fixture"
+    }
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "type": "PIPELINE",
+      "properties": {
+        "entry": "act",
+        "actor": "actor",
+        "max_steps": 100,
+        "state": {
+          "count": 0
+        },
+        "state_rules": {
+          "count": {
+            "schema": {
+              "type": "integer"
+            },
+            "merge": "replace"
+          }
+        },
+        "step_protocol_version": 2,
+        "discussion": {
+          "model": "act",
+          "person": "review",
+          "summary": "summary",
+          "pause": "pause",
+          "restart": "pause-edge-1",
+          "acceptance": "ACCEPT",
+          "command": "DISCUSS"
+        },
+        "discussion_limit": 2
+      },
+      "parent_id": null,
+      "contains": [
+        "actor",
+        "act",
+        "done",
+        "gate",
+        "input",
+        "state",
+        "endpoint",
+        "file",
+        "skill",
+        "prompt",
+        "review",
+        "review-endpoint",
+        "review-gate",
+        "summary",
+        "summary-endpoint",
+        "summary-gate",
+        "pause",
+        "pause-endpoint",
+        "pause-gate",
+        "stub-source",
+        "turn-script",
+        "summary-script"
+      ],
+      "metric_level": "BASE_PIPELINE",
+      "dimension": "control"
+    },
+    {
+      "id": "actor",
+      "type": "PARTY",
+      "properties": {},
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_PARTY",
+      "dimension": "control"
+    },
+    {
+      "id": "act",
+      "type": "PARTY",
+      "properties": {
+        "kind": "observation",
+        "action_kind": "model",
+        "gate_id": "gate",
+        "command_surface": {
+          "model": "offline-model",
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "file",
+            "stub-source",
+            "turn-script"
+          ],
+          "skills": [
+            "skill"
+          ],
+          "instruction_files": [
+            "prompt"
+          ],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "bind-data",
+            "bind-input",
+            "act-recorded"
+          ]
+        }
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_PARTY",
+      "dimension": "control"
+    },
+    {
+      "id": "done",
+      "type": "PARTY",
+      "properties": {
+        "kind": "terminal"
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_PARTY",
+      "dimension": "control"
+    },
+    {
+      "id": "gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "c0",
+              "outcome": "act-outcome-0",
+              "edge": "act-edge-0",
+              "predicate": {
+                "otherwise": true
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "input",
+      "type": "RECORD",
+      "properties": {},
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "state",
+      "type": "RECORD",
+      "properties": {},
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "endpoint",
+      "type": "ENDPOINT",
+      "properties": {
+        "path": "endpoint.json",
+        "digest": "sha256:7ecf79a5a06ebc80e5df90be31cf5a0a1f03d12d4e174a1a0802ccedd9a79cdf"
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "file",
+      "type": "DATA",
+      "properties": {
+        "path": "file.txt",
+        "digest": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "skill",
+      "type": "DATA",
+      "properties": {
+        "path": "skill.txt",
+        "digest": "sha256:b6f364815f0ac655fb8baa37821a82b4fb0744d1eaf3f5b67afdc294bf601ac2"
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "prompt",
+      "type": "DATA",
+      "properties": {
+        "path": "prompt.txt",
+        "digest": "sha256:ef0843f2780a1d0ba333297ae7e4d3cc1009c4e38bc6406cfded358837a8621d"
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "review",
+      "type": "PARTY",
+      "properties": {
+        "kind": "decision",
+        "action_kind": "person",
+        "gate_id": "review-gate",
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "file"
+          ],
+          "skills": [
+            "skill"
+          ],
+          "instruction_files": [
+            "prompt"
+          ],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "review-bind-data",
+            "review-bind-state",
+            "review-bind-input",
+            "review-recorded"
+          ]
+        }
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_PARTY",
+      "dimension": "control"
+    },
+    {
+      "id": "review-endpoint",
+      "type": "ENDPOINT",
+      "properties": {
+        "path": "review.json",
+        "digest": "sha256:76a280633af200f850b253d32f56176c91ba94d9fccd89642c64de232b0400d2"
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "review-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "c0",
+              "outcome": "review-outcome-0",
+              "edge": "review-edge-0",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "source": "runner_evidence",
+                        "path": [
+                          "completed_rounds"
+                        ]
+                      },
+                      "schema": {
+                        "value": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "source": "person_input",
+                        "path": []
+                      },
+                      "schema": {
+                        "value": {
+                          "const": "ACCEPT"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "c1",
+              "outcome": "review-outcome-1",
+              "edge": "review-edge-1",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "source": "runner_evidence",
+                        "path": [
+                          "completed_rounds"
+                        ]
+                      },
+                      "schema": {
+                        "value": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 1
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "source": "person_input",
+                        "path": []
+                      },
+                      "schema": {
+                        "value": {
+                          "not": {
+                            "const": "ACCEPT"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "c2",
+              "outcome": "review-outcome-2",
+              "edge": "review-edge-2",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "source": "runner_evidence",
+                        "path": [
+                          "completed_rounds"
+                        ]
+                      },
+                      "schema": {
+                        "value": {
+                          "type": "integer",
+                          "minimum": 2,
+                          "maximum": 2
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "source": "person_input",
+                        "path": []
+                      },
+                      "schema": {
+                        "value": {
+                          "const": "ACCEPT"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "id": "c3",
+              "outcome": "review-outcome-3",
+              "edge": "review-edge-3",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "source": "runner_evidence",
+                        "path": [
+                          "completed_rounds"
+                        ]
+                      },
+                      "schema": {
+                        "value": {
+                          "type": "integer",
+                          "minimum": 2,
+                          "maximum": 2
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "source": "person_input",
+                        "path": []
+                      },
+                      "schema": {
+                        "value": {
+                          "not": {
+                            "const": "ACCEPT"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "summary",
+      "type": "PARTY",
+      "properties": {
+        "kind": "observation",
+        "action_kind": "model",
+        "gate_id": "summary-gate",
+        "command_surface": {
+          "model": "offline-model",
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "file",
+            "stub-source",
+            "summary-script"
+          ],
+          "skills": [
+            "skill"
+          ],
+          "instruction_files": [
+            "prompt"
+          ],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "summary-bind-data",
+            "summary-bind-input",
+            "summary-recorded"
+          ]
+        }
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_PARTY",
+      "dimension": "control"
+    },
+    {
+      "id": "summary-endpoint",
+      "type": "ENDPOINT",
+      "properties": {
+        "path": "summary.json",
+        "digest": "sha256:05af6c1d30b03e40f4cab6068ee2674b1af035f8363550b69da28a53dc31f7ed"
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "summary-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "c0",
+              "outcome": "summary-outcome-0",
+              "edge": "summary-edge-0",
+              "predicate": {
+                "otherwise": true
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "pause",
+      "type": "PARTY",
+      "properties": {
+        "kind": "decision",
+        "action_kind": "person",
+        "gate_id": "pause-gate",
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "file"
+          ],
+          "skills": [
+            "skill"
+          ],
+          "instruction_files": [
+            "prompt"
+          ],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "pause-bind-data",
+            "pause-bind-state",
+            "pause-bind-input",
+            "pause-recorded"
+          ]
+        }
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_PARTY",
+      "dimension": "control"
+    },
+    {
+      "id": "pause-endpoint",
+      "type": "ENDPOINT",
+      "properties": {
+        "path": "pause.json",
+        "digest": "sha256:f58144b92f96c96a1928f050d4c543e3407c47ac7468d0bbd13def42a587c156"
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "pause-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "c0",
+              "outcome": "pause-outcome-0",
+              "edge": "pause-edge-0",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "person_input",
+                    "path": []
+                  },
+                  "constant": {
+                    "value": "ACCEPT"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c1",
+              "outcome": "pause-outcome-1",
+              "edge": "pause-edge-1",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "person_input",
+                    "path": []
+                  },
+                  "constant": {
+                    "value": "DISCUSS"
+                  }
+                }
+              }
+            },
+            {
+              "id": "c2",
+              "outcome": "pause-outcome-2",
+              "edge": "pause-edge-2",
+              "predicate": {
+                "otherwise": true
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "stub-source",
+      "type": "DATA",
+      "properties": {
+        "path": "stub-source.py",
+        "digest": "sha256:d2e175db0735c8a258aae3e082572ce0191f392552153621c3646e64f94b014e"
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "turn-script",
+      "type": "DATA",
+      "properties": {
+        "path": "declared-turn-script.json",
+        "digest": "sha256:a6cc5e919cb66a2a287528df55a4fb5c0988b0850df55709b3ad62361a642448"
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "summary-script",
+      "type": "DATA",
+      "properties": {
+        "path": "declared-summary-script.json",
+        "digest": "sha256:6810d7ad06b8aa7a85339a3a7f3501f22fc368d8d4059c658029207e18e0367d"
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    }
+  ],
+  "edges": [
+    {
+      "from_id": "actor",
+      "to_id": "endpoint",
+      "relation": "MAY"
+    },
+    {
+      "from_id": "act",
+      "to_id": "endpoint",
+      "relation": "TO"
+    },
+    {
+      "id": "bind-data",
+      "from_id": "file",
+      "to_id": "act",
+      "relation": "BINDS",
+      "properties": {
+        "name": "data",
+        "source": "data",
+        "path": [
+          "value"
+        ]
+      }
+    },
+    {
+      "id": "bind-input",
+      "from_id": "input",
+      "to_id": "act",
+      "relation": "BINDS",
+      "properties": {
+        "name": "run_input",
+        "source": "run_input",
+        "path": []
+      }
+    },
+    {
+      "id": "review-bind-data",
+      "from_id": "file",
+      "to_id": "review",
+      "relation": "BINDS",
+      "properties": {
+        "name": "data",
+        "source": "data",
+        "path": [
+          "value"
+        ]
+      }
+    },
+    {
+      "id": "review-bind-state",
+      "from_id": "state",
+      "to_id": "review",
+      "relation": "BINDS",
+      "properties": {
+        "name": "state",
+        "source": "state",
+        "path": [
+          "count"
+        ]
+      }
+    },
+    {
+      "id": "review-bind-input",
+      "from_id": "input",
+      "to_id": "review",
+      "relation": "BINDS",
+      "properties": {
+        "name": "run_input",
+        "source": "run_input",
+        "path": []
+      }
+    },
+    {
+      "from_id": "review",
+      "to_id": "review-endpoint",
+      "relation": "TO"
+    },
+    {
+      "from_id": "actor",
+      "to_id": "review-endpoint",
+      "relation": "MAY"
+    },
+    {
+      "id": "summary-bind-data",
+      "from_id": "file",
+      "to_id": "summary",
+      "relation": "BINDS",
+      "properties": {
+        "name": "data",
+        "source": "data",
+        "path": [
+          "value"
+        ]
+      }
+    },
+    {
+      "id": "summary-bind-input",
+      "from_id": "input",
+      "to_id": "summary",
+      "relation": "BINDS",
+      "properties": {
+        "name": "run_input",
+        "source": "run_input",
+        "path": []
+      }
+    },
+    {
+      "from_id": "summary",
+      "to_id": "summary-endpoint",
+      "relation": "TO"
+    },
+    {
+      "from_id": "actor",
+      "to_id": "summary-endpoint",
+      "relation": "MAY"
+    },
+    {
+      "id": "pause-bind-data",
+      "from_id": "file",
+      "to_id": "pause",
+      "relation": "BINDS",
+      "properties": {
+        "name": "data",
+        "source": "data",
+        "path": [
+          "value"
+        ]
+      }
+    },
+    {
+      "id": "pause-bind-state",
+      "from_id": "state",
+      "to_id": "pause",
+      "relation": "BINDS",
+      "properties": {
+        "name": "state",
+        "source": "state",
+        "path": [
+          "count"
+        ]
+      }
+    },
+    {
+      "id": "pause-bind-input",
+      "from_id": "input",
+      "to_id": "pause",
+      "relation": "BINDS",
+      "properties": {
+        "name": "run_input",
+        "source": "run_input",
+        "path": []
+      }
+    },
+    {
+      "from_id": "pause",
+      "to_id": "pause-endpoint",
+      "relation": "TO"
+    },
+    {
+      "from_id": "actor",
+      "to_id": "pause-endpoint",
+      "relation": "MAY"
+    },
+    {
+      "id": "act-recorded",
+      "from_id": "input",
+      "to_id": "act",
+      "relation": "BINDS",
+      "properties": {
+        "name": "discussion",
+        "source": "recorded",
+        "path": [],
+        "selector": "reviewed_input"
+      }
+    },
+    {
+      "id": "review-recorded",
+      "from_id": "input",
+      "to_id": "review",
+      "relation": "BINDS",
+      "properties": {
+        "name": "discussion",
+        "source": "recorded",
+        "path": [],
+        "selector": "latest_result"
+      }
+    },
+    {
+      "id": "summary-recorded",
+      "from_id": "input",
+      "to_id": "summary",
+      "relation": "BINDS",
+      "properties": {
+        "name": "discussion",
+        "source": "recorded",
+        "path": [],
+        "selector": "reviewed_rounds"
+      }
+    },
+    {
+      "id": "pause-recorded",
+      "from_id": "input",
+      "to_id": "pause",
+      "relation": "BINDS",
+      "properties": {
+        "name": "discussion",
+        "source": "recorded",
+        "path": [],
+        "selector": "latest_result"
+      }
+    },
+    {
+      "id": "act-edge-0",
+      "from_id": "act",
+      "to_id": "review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "act-outcome-0"
+      }
+    },
+    {
+      "id": "summary-edge-0",
+      "from_id": "summary",
+      "to_id": "pause",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "summary-outcome-0"
+      }
+    },
+    {
+      "id": "pause-edge-0",
+      "from_id": "pause",
+      "to_id": "done",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "pause-outcome-0"
+      }
+    },
+    {
+      "id": "pause-edge-1",
+      "from_id": "pause",
+      "to_id": "act",
+      "relation": "RETURNS_TO",
+      "properties": {
+        "on": "pause-outcome-1"
+      }
+    },
+    {
+      "id": "pause-edge-2",
+      "from_id": "pause",
+      "to_id": "done",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "pause-outcome-2"
+      }
+    },
+    {
+      "id": "review-edge-0",
+      "from_id": "review",
+      "to_id": "done",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "review-outcome-0"
+      }
+    },
+    {
+      "id": "review-edge-1",
+      "from_id": "review",
+      "to_id": "act",
+      "relation": "RETURNS_TO",
+      "properties": {
+        "on": "review-outcome-1"
+      }
+    },
+    {
+      "id": "review-edge-2",
+      "from_id": "review",
+      "to_id": "summary",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "review-outcome-2"
+      }
+    },
+    {
+      "id": "review-edge-3",
+      "from_id": "review",
+      "to_id": "summary",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "review-outcome-3"
+      }
+    }
+  ]
+}

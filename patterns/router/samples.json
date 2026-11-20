@@ -1,0 +1,73 @@
+[
+  {
+    "expected_cursor": "routed",
+    "expected_routes": [
+      "uppercase",
+      "valid"
+    ],
+    "expected_stop_reason": null,
+    "input": {
+      "route": "uppercase",
+      "text": "Café"
+    },
+    "person_inputs": []
+  },
+  {
+    "expected_cursor": "routed",
+    "expected_routes": [
+      "reverse",
+      "valid"
+    ],
+    "expected_stop_reason": null,
+    "input": {
+      "route": "reverse",
+      "text": "Café"
+    },
+    "person_inputs": []
+  },
+  {
+    "expected_cursor": "refused",
+    "expected_routes": [
+      "uppercase",
+      "invalid"
+    ],
+    "expected_stop_reason": null,
+    "input": {
+      "route": "uppercase",
+      "text": null
+    },
+    "person_inputs": []
+  },
+  {
+    "expected_cursor": "refused",
+    "expected_routes": [
+      "reverse",
+      "invalid"
+    ],
+    "expected_stop_reason": null,
+    "input": {
+      "route": "reverse",
+      "text": null
+    },
+    "person_inputs": []
+  },
+  {
+    "expected_cursor": "refused",
+    "expected_routes": [
+      "refused"
+    ],
+    "expected_stop_reason": null,
+    "input": {
+      "route": "undeclared",
+      "text": "Café"
+    },
+    "person_inputs": []
+  },
+  {
+    "expected_cursor": "propose",
+    "expected_routes": [],
+    "expected_stop_reason": "step_response_incomplete",
+    "input": {},
+    "person_inputs": []
+  }
+]

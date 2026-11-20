@@ -1,0 +1,322 @@
+# Copyright 2026 TRUGS LLC
+# SPDX-License-Identifier: Apache-2.0
+
+"""Candidate route publication, resume, snapshot refusal and exact heads."""
+
+import errno
+import os
+
+import pytest
+from test_record_execute import candidate_run
+from test_record_start import value
+
+from executable_trug import cli, runner
+from executable_trug.record import OperationWriter, read_record
+from executable_trug.record_schema import RecordError
+
+
+def observed_run(working_graph, **kwargs):
+    run, head = candidate_run(working_graph, **kwargs)
+    result = runner.execute(run, head)
+    return run, result["head"]
+
+
+def terminal_run(working_graph):
+    run, head = observed_run(
+        working_graph,
+        body='import json; print(json.dumps({"outcome": "input_exhausted", "state": {"index": 1}}))',
+    )
+    head = runner.transition(run, head, "input_exhausted")["head"]
+    return run, runner.execute(run, head)["head"]
+
+
+# AGENT SHALL VALIDATE RECORD test_transition_position_and_terminal_are_one_append.
+@pytest.mark.parametrize("fault", [None, "file_fsync", "destination_fsync"])
+def test_transition_position_and_terminal_are_one_append(
+    working_graph, monkeypatch, fault
+):
+    run, head = terminal_run(working_graph)
+    before = read_record(run)
+    original = OperationWriter.append
+    calls = []
+
+    def append(writer, kind, data, *args):
+        calls.append(kind)
+        assert kind == "transition"
+        assert read_record(run).position == before.position
+        assert data["position"] == before.position | {
+            "cursor": "passed",
+            "phase": "terminal",
+            "steps": before.position["steps"] + 1,
+            "pending_observation": None,
+        }
+        assert data["observation_digest"] == before.position["pending_observation"]
+        return original(writer, kind, data, *args)
+
+    monkeypatch.setattr(OperationWriter, "append", append)
+    original_fsync = os.fsync
+    hits = []
+
+    def fsync(fd):
+        target = os.readlink(f"/proc/self/fd/{fd}")
+        selected = (
+            fault == "file_fsync"
+            and str(run / "record/staging") + "/" in target
+            or fault == "destination_fsync"
+            and target == str(run / "record/entries")
+            and len(list((run / "record/entries").iterdir())) == len(before.entries) + 1
+        )
+        if selected:
+            hits.append(target)
+            raise OSError(errno.EIO, "transition flush failed")
+        return original_fsync(fd)
+
+    monkeypatch.setattr(os, "fsync", fsync)
+    if fault:
+        with pytest.raises(RecordError) as caught:
+            runner.transition(run, head, "audit_passed")
+        assert hits
+        assert caught.value.reason == (
+            "record_write_failed" if fault == "file_fsync" else "durability_unknown"
+        )
+        assert caught.value.evidence["head"] == head
+    else:
+        result = runner.transition(run, head, "audit_passed")
+        assert result["sequence_interval"] == [
+            head["sequence"] + 1,
+            head["sequence"] + 1,
+        ]
+        assert result["recorded"] is True
+    monkeypatch.setattr(os, "fsync", original_fsync)
+    after = read_record(run)
+    assert calls == ["transition"]
+    if fault == "file_fsync":
+        assert after.position == before.position and after.head == head
+    else:
+        assert after.position["phase"] == "terminal"
+        assert after.position["cursor"] == "passed"
+        assert after.position["steps"] == before.position["steps"] + 1
+        assert after.position["pending_observation"] is None
+        assert after.position["state_ref"] == before.position["state_ref"]
+        assert after.state == {"index": 1}
+        assert len(after.entries) == len(before.entries) + 1
+
+
+# AGENT SHALL VALIDATE RECORD test_missing_terminal_summary_does_not_reopen.
+def test_missing_terminal_summary_does_not_reopen(working_graph, monkeypatch):
+    run, head = terminal_run(working_graph)
+    head = runner.transition(run, head, "audit_passed")["head"]
+    before = read_record(run)
+    assert not any(e["kind"] == "terminal" for e in before.entries)
+
+    def act(*args, **kwargs):
+        pytest.fail("terminal resume acted")
+
+    monkeypatch.setattr(runner, "execute", act)
+    monkeypatch.setattr(runner, "transition", act)
+    for _ in range(2):
+        result = cli.drive(run, head)
+        assert result["position"] == before.position
+        assert result["head"] == head and result["recorded"] is False
+    assert read_record(run).entries == before.entries
+
+
+# AGENT SHALL VALIDATE RECORD test_observation_resume_never_reapplies_append_merge.
+def test_observation_resume_never_reapplies_append_merge(working_graph, monkeypatch):
+    def state(document):
+        props = next(
+            n["properties"] for n in document["nodes"] if n["parent_id"] is None
+        )
+        props["state"] = {"index": []}
+
+    run, head = observed_run(
+        working_graph,
+        body='import json; print(json.dumps({"outcome": "input_exhausted", "state": {"index": [1]}}))',
+        mutate=state,
+        rules={
+            "index": {
+                "schema": {"type": "array", "items": {"type": "integer"}},
+                "merge": "append",
+            }
+        },
+    )
+    before = read_record(run)
+    assert before.state == {"index": [1]}
+
+    def repeat(*args, **kwargs):
+        pytest.fail("committed observation invoked or merged again")
+
+    original_execute = runner.execute
+
+    def execute_once(run_dir, expected_head, **kwargs):
+        assert read_record(run_dir).position["cursor"] == "run_oracle"
+        return original_execute(run_dir, expected_head, **kwargs)
+
+    monkeypatch.setattr(runner, "execute", execute_once)
+    original_merge = __import__(
+        "executable_trug.state", fromlist=["merge_state"]
+    ).merge_state
+
+    def merge(program, node, state, response, root):
+        if node.id == "receive_character":
+            repeat()
+        return original_merge(program, node, state, response, root)
+
+    monkeypatch.setattr("executable_trug.state.merge_state", merge)
+    result = cli.drive(run, head)
+    after = read_record(run)
+    assert result["position"]["phase"] == "terminal"
+    assert after.state == before.state
+    assert after.position["invocations"] == {"receive_character": 1, "run_oracle": 1}
+    assert [e["kind"] for e in after.entries] == [
+        "start",
+        "step_intent",
+        "observation",
+        "transition",
+        "step_intent",
+        "observation",
+        "transition",
+    ]
+
+
+# AGENT SHALL VALIDATE RECORD test_transition_does_not_compare_snapshot_files.
+def test_transition_does_not_compare_snapshot_files(working_graph):
+    run, head = observed_run(working_graph)
+    before = read_record(run)
+    binding = before.entries[0]["data"]["program"]
+    target = (
+        __import__("pathlib").Path(binding["snapshot_store"])
+        / binding["snapshot_id"]
+        / "tree"
+        / binding["rail_path"]
+    )
+    mode = target.stat().st_mode & 0o777
+    source = target.read_bytes()
+    target.chmod(0o600)
+    target.write_bytes(source + b" ")
+    target.chmod(mode)
+    result = runner.transition(run, head, "character_received")
+    after = read_record(run)
+    assert result["head"] == after.head
+    assert after.position["pending_observation"] is None
+    assert after.entries[-1]["kind"] == "transition"
+
+
+# AGENT SHALL VALIDATE RECORD test_transition_stale_head_preserves_log.
+@pytest.mark.parametrize("phase", ["running", "terminal", "halted"])
+def test_transition_stale_head_preserves_log(working_graph, monkeypatch, phase):
+    run, old = terminal_run(working_graph)
+    if phase == "running":
+        with pytest.raises(RecordError):
+            runner.transition(run, old, "invented")
+    elif phase == "terminal":
+        runner.transition(run, old, "audit_passed")
+    else:
+        with pytest.raises(RecordError), OperationWriter(run, old) as writer:
+            runner._execution_halt(writer, "step_budget_exceeded", {"steps": 0})
+    before = read_record(run)
+
+    def admit(*args, **kwargs):
+        pytest.fail("stale operation reached snapshot admission")
+
+    monkeypatch.setattr(runner, "load_captured_program", admit)
+    for action in (
+        lambda: runner.transition(run, old, "audit_passed"),
+        lambda: cli.drive(run, old),
+    ):
+        with pytest.raises(RecordError) as caught:
+            action()
+        assert caught.value.reason == "stale_head"
+        assert caught.value.evidence["expected"] == old
+        assert caught.value.evidence["observed"] == before.head
+        assert caught.value.evidence["recorded"] is False
+        assert read_record(run).entries == before.entries
+
+
+# AGENT SHALL VALIDATE RECORD test_unresolved_resume_halts_once.
+def test_unresolved_resume_halts_once(working_graph, monkeypatch):
+    run, head = candidate_run(working_graph)
+    original = OperationWriter.append
+
+    def crash(writer, kind, data, *args):
+        if kind == "observation":
+            raise RuntimeError("interrupted")
+        return original(writer, kind, data, *args)
+
+    monkeypatch.setattr(OperationWriter, "append", crash)
+    with pytest.raises(RuntimeError):
+        runner.execute(run, head)
+    monkeypatch.setattr(OperationWriter, "append", original)
+    before = read_record(run)
+    with pytest.raises(RecordError) as caught:
+        cli.drive(run, before.head)
+    assert caught.value.reason == "process_quiescence_unknown"
+    assert read_record(run).head == before.head
+    with pytest.raises(RecordError) as caught:
+        cli.drive(run, before.head, processes_stopped=True)
+    assert caught.value.reason == "invocation_unresolved"
+    after = read_record(run)
+    assert after.position["pending_intent"] == before.position["pending_intent"]
+    assert after.position["invocations"] == {"receive_character": 1}
+    assert after.entries[-1]["kind"] == "halt"
+    for _ in range(2):
+        assert cli.drive(run, after.head)["head"] == after.head
+    assert read_record(run).entries == after.entries
+
+
+# AGENT SHALL VALIDATE RECORD test_driver_does_not_retry_an_interleaved_stale_transition.
+def test_driver_does_not_retry_an_interleaved_stale_transition(
+    working_graph, monkeypatch
+):
+    run, head = terminal_run(working_graph)
+    original = runner.surface
+    calls = []
+    winner = []
+
+    def interleave(run_dir, expected_head, **kwargs):
+        calls.append(expected_head)
+        view = original(run_dir, expected_head, **kwargs)
+        winner.append(runner.transition(run_dir, expected_head, "audit_passed")["head"])
+        return view
+
+    monkeypatch.setattr(runner, "surface", interleave)
+    with pytest.raises(RecordError) as caught:
+        cli.drive(run, head)
+    assert caught.value.reason == "stale_head"
+    assert caught.value.evidence["expected"] == head
+    assert caught.value.evidence["observed"] == winner[0]
+    assert calls == [head]
+    assert read_record(run).head == winner[0]
+
+
+# AGENT SHALL VALIDATE RECORD test_transition_refuses_unencodable_outcome_with_detail_content.
+def test_transition_refuses_unencodable_outcome_with_detail_content(working_graph):
+    run, head = observed_run(working_graph)
+    before = read_record(run)
+    with pytest.raises(RecordError) as caught:
+        runner.transition(run, head, "\ud800")
+    assert caught.value.reason == "outcome_not_authored"
+    after = read_record(run)
+    assert after.position == before.position
+    detail = value(after, after.entries[-1]["data"]["detail_ref"])
+    assert detail["requested_outcome"] == "\ud800"
+    assert caught.value.evidence["recorded"] is True
+
+
+# AGENT SHALL VALIDATE RECORD test_v2_transition_uses_gate_not_caller_outcome.
+def test_v2_transition_uses_gate_not_caller_outcome(tmp_path, monkeypatch):
+    from test_continue_v2 import continue_fixture, effect_path
+    from test_gate_replay import leave_observed
+
+    run, head, _ = continue_fixture(tmp_path)
+    head = leave_observed(run, head, monkeypatch)
+    before = read_record(run)
+    result = runner.continue_run(run, head)
+    assert result["position"]["cursor"] == "done"
+    assert result["sequence_interval"] == [3, 3]
+    after = read_record(run)
+    assert after.entries[:-1] == before.entries
+    assert after.entries[-1]["data"]["outcome"] == "done"
+    assert after.entries[-2]["data"]["outcome"] == "accepted"
+    assert after.position["steps"] == 1
+    assert effect_path(run).read_text() == "effect\n"

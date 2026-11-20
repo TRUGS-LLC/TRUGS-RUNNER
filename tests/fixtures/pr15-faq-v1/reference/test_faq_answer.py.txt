@@ -1,0 +1,624 @@
+# Copyright 2026 TRUGS LLC
+# SPDX-License-Identifier: Apache-2.0
+
+"""One executable TRUG choosing from a second, data TRUG, gated by the rail."""
+
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+from conftest import LocalOperations, captured_root
+from record_builder import candidate_transition_prefix
+from test_rail import _candidate_result_refused
+from test_record_start import author_rules, value
+
+from executable_trug import admission, runner
+
+rail = LocalOperations()
+from executable_trug.pin import pin_graph
+from executable_trug.program import ProgramError, load_program
+from executable_trug.record import OperationWriter, read_record
+from executable_trug.record_schema import RecordError
+
+ROOT = Path(__file__).resolve().parents[1]
+EXAMPLE = ROOT / "examples" / "faq-answer"
+GRAPH = EXAMPLE / "faq-answer.trug.json"
+FAQ = EXAMPLE / "faq.trug.json"
+WORKER = EXAMPLE / "workers" / "deterministic_worker.py"
+ORACLE = EXAMPLE / "audit" / "oracle.py"
+QUESTION = "How do I reset my password?"
+
+
+def _questions():
+    faq = json.loads(FAQ.read_text(encoding="utf-8"))
+    return [(node["id"], node["properties"]["question"]) for node in faq["nodes"]]
+
+
+def _run(run_dir, question, *flags, graph=GRAPH):
+    command = " ".join([sys.executable, str(WORKER), *flags])
+    bridge = """
+import sys
+from pathlib import Path
+from executable_trug import runner, cli
+from executable_trug.record_schema import RecordError
+try:
+    graph, run, question = sys.argv[1:]
+    result = runner.start(graph, Path(graph).parent, question, run,
+                          snapshot_store=Path(run).parent / 'store')
+    result = cli.drive(run, result['head'])
+    sys.exit(0 if result['position']['cursor'] == 'passed' else 21)
+except RecordError as exc:
+    print(str(exc), file=sys.stderr)
+    sys.exit(2)
+"""
+    return subprocess.run(
+        [sys.executable, "-c", bridge, str(graph), str(run_dir), question],
+        env={
+            **os.environ,
+            "PYTHONPATH": str(ROOT / "src"),
+            "EXECUTABLE_TRUG_AGENT": command,
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def _copy(tmp_path):
+    shutil.copytree(EXAMPLE, tmp_path / "example")
+    return tmp_path / "example" / GRAPH.name, tmp_path / "example"
+
+
+# AGENT SHALL VALIDATE RECORD graph SUBJECT_TO INTERFACE size.
+def test_the_example_is_small() -> None:
+    """The smallest graph found that shows one choice gated against the FAQ TRUG."""
+
+    document = json.loads(GRAPH.read_text(encoding="utf-8"))
+    assert len(document["nodes"]) == 10
+    assert len(document["edges"]) == 10
+    gates = [edge for edge in document["edges"] if "key" in edge.get("properties", {})]
+    assert gates == [
+        {
+            "from_id": "choose_answer",
+            "to_id": "faq",
+            "relation": "SUBJECT_TO",
+            "properties": {"key": "answer", "requires": "answer", "type": "RECORD"},
+        }
+    ]
+
+
+# AGENT SHALL VALIDATE ALL RECORD answer SUBJECT_TO INTERFACE oracle.
+@pytest.mark.parametrize("entry, question", _questions())
+def test_a_correct_worker_passes_for_every_entry(tmp_path, entry, question) -> None:
+    """For each FAQ question, the admitted choice is that entry and the oracle agrees."""
+
+    completed = _run(tmp_path / "run", question)
+    assert completed.returncode == 0, completed.stderr
+    state = rail.read_state(tmp_path / "run")
+    assert state["cursor"] == "passed"
+    assert state["state"]["answer"] == entry
+    assert state["refusals"] == []
+
+
+# AGENT SHALL VALIDATE RECORD answer SUBJECT_TO INTERFACE gate.
+def test_a_choice_outside_the_faq_trug_is_refused(tmp_path):
+    graph, root = _copy(tmp_path)
+    oracle_run = tmp_path / "oracle-definition"
+    runner.start(graph, root, QUESTION, oracle_run, snapshot_store=tmp_path / "store")
+    run, head = _candidate_faq(graph, root, tmp_path, "not_in_the_faq")
+    detail = _candidate_result_refused(run, head, "state_result_invalid")
+    assert detail["key"] == "answer" and detail["failing_value"] == "not_in_the_faq"
+    verdict = subprocess.run(
+        [sys.executable, str(captured_root(oracle_run) / "audit/oracle.py")],
+        input=json.dumps({"word": QUESTION, "state": read_record(run).state}),
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    evidence = json.loads(verdict.stdout)
+    assert evidence["outcome"] == "audit_failed"
+    assert evidence["evidence"]["integrity"] == [
+        "the committed answer None names no FAQ entry"
+    ]
+
+
+# AGENT SHALL VALIDATE RECORD answer SUBJECT_TO INTERFACE oracle.
+def test_a_wrong_choice_inside_the_faq_trug_is_caught_by_the_oracle(tmp_path) -> None:
+    """A real entry that does not answer the question passes the gate and fails the run.
+
+    The gate decides membership, not completion: this is the wrong-but-legal outcome
+    the oracle exists to catch.
+    """
+
+    completed = _run(tmp_path / "run", QUESTION, "--wrong")
+    assert completed.returncode == 21
+    state = rail.read_state(tmp_path / "run")
+    assert state["cursor"] == "failed"
+    assert state["state"]["answer"] in dict(_questions())
+    assert state["state"]["answer"] != "reset_password"
+    assert state["refusals"] == []
+
+
+# AGENT SHALL VALIDATE RECORD answer SUBJECT_TO INTERFACE dispatch.
+def test_a_question_the_faq_does_not_hold_does_not_pass(tmp_path) -> None:
+    """The worker names nothing, so the capability reports dispatch_failed."""
+
+    completed = _run(tmp_path / "run", "What is the meaning of life?")
+    assert completed.returncode == 21
+    state = rail.read_state(tmp_path / "run")
+    assert state["cursor"] == "failed"
+    assert state["events"][-1]["outcome"] == "dispatch_failed"
+
+
+# AGENT SHALL VALIDATE DATA faq SUBJECT_TO INTERFACE digest.
+def test_a_changed_faq_trug_fails_admission(tmp_path) -> None:
+    """The FAQ TRUG is pinned like a capability: editing it makes the graph inadmissible."""
+
+    graph, root = _copy(tmp_path)
+    assert admission.check_admission(json.loads(graph.read_text()), root) == ()
+    faq = root / FAQ.name
+    document = json.loads(faq.read_text())
+    document["nodes"][0]["properties"]["answer"] = "Something else."
+    faq.write_text(json.dumps(document, indent=2) + "\n")
+    violations = admission.check_admission(json.loads(graph.read_text()), root)
+    assert len(violations) == 1
+    assert "data 'faq'" in violations[0] and "but the graph pins" in violations[0]
+    with pytest.raises(ProgramError, match="but the graph pins"):
+        load_program(graph, root)
+
+    pin_graph(graph, root)
+    assert load_program(graph, root).data["faq"].digest == admission.file_digest(faq)
+
+
+# AGENT SHALL VALIDATE DATA faq SUBJECT_TO INTERFACE core.
+def test_gated_data_must_be_a_trug(tmp_path) -> None:
+    """Pinned data that is not a TRUG cannot gate a choice, even when re-pinned."""
+
+    graph, root = _copy(tmp_path)
+    (root / FAQ.name).write_text('{"not": "a trug"}\n')
+    pin_graph(graph, root)
+    with pytest.raises(ProgramError, match="cannot gate a choice"):
+        load_program(graph, root)
+
+
+# AGENT SHALL VALIDATE ALL RECORD gate.
+def test_a_gate_must_leave_an_observation_node_for_pinned_data() -> None:
+    """A gate on a terminal, or onto unpinned DATA, is refused at admission."""
+
+    document = json.loads(GRAPH.read_text())
+    document["edges"].append(
+        {
+            "from_id": "passed",
+            "to_id": "oracle",
+            "relation": "SUBJECT_TO",
+            "properties": {"key": "answer"},
+        }
+    )
+    violations = admission.check_gates(document["nodes"], document["edges"])
+    assert any("does not leave an observation node" in v for v in violations)
+    assert any("does not end at pinned DATA" in v for v in violations)
+
+
+# AGENT SHALL VALIDATE RECORD state SUBJECT_TO INTERFACE gate.
+def test_a_gate_on_an_undeclared_state_key_is_refused(tmp_path) -> None:
+    """A gate may only constrain a key the programme declares."""
+
+    graph, root = _copy(tmp_path)
+    document = json.loads(graph.read_text())
+    for edge in document["edges"]:
+        if edge.get("properties", {}).get("key") == "answer":
+            edge["properties"]["key"] = "reply"
+    graph.write_text(json.dumps(document, indent=2) + "\n")
+    with pytest.raises(ProgramError, match="gates 'reply'"):
+        load_program(graph, root)
+
+
+# AGENT SHALL VALIDATE RECORD answer SUBJECT_TO INTERFACE gate.
+def test_a_non_string_proposal_is_refused(tmp_path):
+    graph, root = _copy(tmp_path)
+    run, head = _candidate_faq(graph, root, tmp_path, ["reset_password"])
+    detail = _candidate_result_refused(run, head, "state_result_invalid")
+    assert detail["key"] == "answer" and detail["failing_value"] == ["reset_password"]
+    assert detail["schema_location"] and detail["diagnostics"]
+
+
+def _worker_script(root, body):
+    """Install a worker script beside the copied example and return its command."""
+
+    script = root / "scratch_worker.py"
+    script.write_text(body)
+    return f"{sys.executable} {script}"
+
+
+COUNTING_WORKER = """from pathlib import Path
+count = Path(__file__).with_name("worker-count.txt")
+count.write_text(str(int(count.read_text() if count.exists() else "0") + 1))
+print("CHOICE: {choice}")
+"""
+
+
+def _count(root) -> int:
+    count = root / "worker-count.txt"
+    return int(count.read_text()) if count.exists() else 0
+
+
+# AGENT SHALL VALIDATE RECORD answer SUBJECT_TO INTERFACE gate.
+def test_a_node_without_the_required_property_is_refused(tmp_path, monkeypatch):
+    graph, root = _copy(tmp_path)
+    faq = root / FAQ.name
+    document = json.loads(faq.read_text())
+    for node in document["nodes"]:
+        if node["id"] == "opening_hours":
+            del node["properties"]["answer"]
+    faq.write_text(json.dumps(document))
+    run, head = _candidate_faq(graph, root, tmp_path, "opening_hours")
+    detail = _candidate_result_refused(run, head, "state_result_invalid")
+    assert detail["failing_value"] == "opening_hours"
+    assert "gate faq" in detail["diagnostics"][0]
+
+
+# AGENT SHALL VALIDATE ALL RECORD gate SUBJECT_TO INTERFACE declaration.
+def test_a_gate_must_declare_what_it_admits(tmp_path) -> None:
+    """A gate with no `requires`, or whose data holds no admissible node, is refused."""
+
+    graph, root = _copy(tmp_path)
+    document = json.loads(graph.read_text())
+    for edge in document["edges"]:
+        if edge.get("properties", {}).get("key") == "answer":
+            del edge["properties"]["requires"]
+    violations = admission.check_admission(document, root)
+    assert any("properties.requires" in v for v in violations)
+
+    for edge in document["edges"]:
+        if edge.get("properties", {}).get("key") == "answer":
+            edge["properties"]["requires"] = "no_such_property"
+    violations = admission.check_admission(document, root)
+    assert violations == (
+        "data 'faq' holds no node the gate from 'choose_answer' admits",
+    )
+
+
+# AGENT SHALL VALIDATE RECORD choice SUBJECT_TO INTERFACE effect.
+def test_a_refused_choice_is_never_acted_on_by_the_rail(tmp_path, monkeypatch):
+    graph, root = _copy(tmp_path)
+    run, head = _candidate_faq(graph, root, tmp_path, "not_in_the_faq")
+    _candidate_result_refused(run, head, "state_result_invalid")
+    view = read_record(run)
+    marker = run / "content/evidence/choose-ran"
+    assert marker.read_text() == "ran"
+    detail = value(view, view.entries[-1]["data"]["detail_ref"])
+    manifest = value(view, detail["evidence_manifest_ref"])
+    assert manifest[0]["path"] == "choose-ran"
+    assert value(view, manifest[0]["object_ref"]) == b"ran"
+    marker.write_text("no second call")
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, view.head)
+    assert caught.value.reason == "run_not_running"
+    assert read_record(run).head == view.head
+    assert marker.read_text() == "no second call"
+    assert not (run / "content/evidence/oracle-ran").exists()
+
+
+# AGENT SHALL VALIDATE RECORD intent SUBJECT_TO INTERFACE resume.
+def test_a_crash_between_invocation_and_commit_is_never_repeated(tmp_path, monkeypatch):
+    graph, root = _copy(tmp_path)
+    run, head = _candidate_faq(graph, root, tmp_path, "reset_password")
+    real_append = OperationWriter.append
+
+    def crash(writer, kind, data, *args):
+        if kind == "observation":
+            raise KeyboardInterrupt("killed before observation publication")
+        return real_append(writer, kind, data, *args)
+
+    monkeypatch.setattr(OperationWriter, "append", crash)
+    with pytest.raises(KeyboardInterrupt):
+        runner.execute(run, head)
+    monkeypatch.setattr(OperationWriter, "append", real_append)
+    view = read_record(run)
+    assert view.state == {"answer": None}
+    assert view.position["pending_observation"] is None
+    assert view.entries[-1]["kind"] == "step_intent"
+    assert view.entries[-1]["data"]["node"] == "choose_answer"
+    assert view.entries[-1]["data"]["capability"] == "ask_worker"
+    assert view.entries[-1]["data"]["attempt"] == 1
+    assert view.position["invocations"] == {"choose_answer": 1}
+    marker = run / "content/evidence/choose-ran"
+    assert marker.read_text() == "ran"
+    marker.write_text("no second call")
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, view.head, processes_stopped=True)
+    assert caught.value.reason == "invocation_unresolved"
+    halted = read_record(run)
+    assert halted.position["phase"] == "halted"
+    assert halted.position["halt_reason"] == "invocation_unresolved"
+    assert halted.position["halt_node"] == "choose_answer"
+    assert halted.position["pending_intent"] == view.position["pending_intent"]
+    assert halted.entries[-1]["data"]["intent_digest"] == view.entries[-1]["digest"]
+    assert halted.state == view.state
+    assert marker.read_text() == "no second call"
+
+
+# AGENT SHALL VALIDATE RECORD budget SUBJECT_TO INTERFACE invocation.
+def test_no_capability_runs_past_the_step_budget(tmp_path, monkeypatch):
+    graph, root = _copy(tmp_path)
+    document = json.loads(graph.read_text())
+    document["nodes"][0]["properties"]["max_steps"] = 1
+    graph.write_text(json.dumps(document))
+    run, head = _candidate_faq(graph, root, tmp_path, "reset_password")
+    result = runner.execute(run, head)
+    head = candidate_transition_prefix(run, result["head"], "answer_proposed")
+    before = read_record(run)
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, head)
+    assert caught.value.reason == "step_budget_exceeded"
+    view = read_record(run)
+    assert not (run / "content/evidence/oracle-ran").exists()
+    assert view.position["phase"] == "halted"
+    assert view.position["halt_reason"] == "step_budget_exceeded"
+    assert view.position["halt_node"] == "check_answer"
+    assert view.position["steps"] == 1
+    assert view.position["pending_observation"] is None
+    assert view.position["pending_intent"] is None
+    assert (
+        view.position["invocations"]
+        == before.position["invocations"]
+        == {"choose_answer": 1}
+    )
+    # Positive control: identical marker code is writable and actually invoked.
+    document = json.loads(graph.read_text())
+    document["nodes"][0]["properties"]["max_steps"] = 2
+    graph.write_text(json.dumps(document))
+    control = tmp_path / "control"
+    start = runner.start(
+        graph, root, QUESTION, control, snapshot_store=tmp_path / "store"
+    )
+    result = runner.execute(control, start["head"])
+    head = candidate_transition_prefix(control, result["head"], "answer_proposed")
+    result = runner.execute(control, head)
+    assert result["observed_outcome"] == "audit_passed"
+    view = read_record(control)
+    assert (control / "content/evidence/oracle-ran").read_text() == "ran"
+    manifest = value(view, view.entries[-1]["data"]["evidence_manifest_ref"])
+    assert {item["path"] for item in manifest} == {"choose-ran", "oracle-ran"}
+
+
+def _gate_edge(document):
+    return next(
+        edge
+        for edge in document["edges"]
+        if edge["relation"] == "SUBJECT_TO" and edge["to_id"] == "faq"
+    )
+
+
+def _drop_key(document):
+    del _gate_edge(document)["properties"]["key"]
+
+
+def _empty_key(document):
+    _gate_edge(document)["properties"]["key"] = ""
+
+
+def _no_requires(document):
+    del _gate_edge(document)["properties"]["requires"]
+
+
+def _undeclared_key(document):
+    _gate_edge(document)["properties"]["key"] = "reply"
+
+
+def _misspelt_property(document):
+    _gate_edge(document)["properties"]["types"] = "RECORD"
+
+
+def _no_properties(document):
+    del _gate_edge(document)["properties"]
+
+
+def _properties_not_an_object(document):
+    _gate_edge(document)["properties"] = ["answer"]
+
+
+def _empty_type(document):
+    _gate_edge(document)["properties"]["type"] = ""
+
+
+def _second_gate_on_the_key(document):
+    document["edges"].append(json.loads(json.dumps(_gate_edge(document))))
+
+
+def _other_edge_to_data(document):
+    document["edges"].append(
+        {"from_id": "check_answer", "to_id": "faq", "relation": "DEPENDS_ON"}
+    )
+
+
+def _gate_not_to_data(document):
+    edge = json.loads(json.dumps(_gate_edge(document)))
+    edge["to_id"] = "oracle"
+    document["edges"].append(edge)
+
+
+def _initial_value_not_admitted(document):
+    document["nodes"][0]["properties"]["state"]["answer"] = "not_in_the_faq"
+
+
+MALFORMED = {
+    "keyless": (_drop_key, "names no state key"),
+    "empty-key": (_empty_key, "names no state key"),
+    "no-requires": (_no_requires, "declares no required property"),
+    "undeclared-key": (_undeclared_key, "which the root does not declare"),
+    "misspelt-property": (_misspelt_property, "which a gate does not read"),
+    "no-properties": (_no_properties, "carries no properties"),
+    "properties-not-an-object": (_properties_not_an_object, "carries no properties"),
+    "empty-type": (_empty_type, "declares an empty properties.type"),
+    "second-gate-on-the-key": (_second_gate_on_the_key, "a second time"),
+    "other-edge-to-data": (_other_edge_to_data, "ends at DATA but is not a gate"),
+    "gate-not-to-data": (_gate_not_to_data, "does not end at pinned DATA"),
+    "initial-value-not-admitted": (
+        _initial_value_not_admitted,
+        "does not admit",
+    ),
+}
+
+
+# AGENT SHALL VALIDATE ALL RECORD gate OR THROW EXCEPTION.
+@pytest.mark.parametrize("case", sorted(MALFORMED))
+def test_a_malformed_gate_is_refused_at_admission(tmp_path, case) -> None:
+    """Every malformed gate, and every other edge to DATA, fails closed at admission.
+
+    Nothing about a gate is silently ignored: a gate missing its key would otherwise
+    compile to no gate at all and let any choice through.
+    """
+
+    mutate, message = MALFORMED[case]
+    graph, root = _copy(tmp_path)
+    document = json.loads(graph.read_text())
+    mutate(document)
+    violations = admission.check_admission(document, root)
+    assert any(message in violation for violation in violations), violations
+    graph.write_text(json.dumps(document, indent=2) + "\n")
+    with pytest.raises(ProgramError):
+        load_program(graph, root)
+
+
+# AGENT SHALL VALIDATE RECORD answer SUBJECT_TO INTERFACE gate.
+def test_a_keyless_gate_cannot_let_an_off_faq_choice_through(
+    tmp_path, monkeypatch
+) -> None:
+    """The audit's case: without its key the gate is refused, so no run can start."""
+
+    graph, root = _copy(tmp_path)
+    document = json.loads(graph.read_text())
+    _drop_key(document)
+    graph.write_text(json.dumps(document, indent=2) + "\n")
+    monkeypatch.setenv("EXECUTABLE_TRUG_AGENT", f"{sys.executable} {WORKER} --off-faq")
+    with pytest.raises(RecordError) as caught:
+        rail.start(graph, root, QUESTION, tmp_path / "run")
+    assert caught.value.reason == "snapshot_start_refused"
+    view = read_record(tmp_path / "run")
+    assert view.status == "failed_start" and view.position is None
+    assert "names no state key" in str(
+        value(view, view.entries[0]["data"]["detail_ref"])
+    )
+    assert [entry["kind"] for entry in view.entries] == ["failed_start"]
+    assert not list((tmp_path / "run/content/evidence").rglob("*.txt"))
+
+
+# AGENT SHALL VALIDATE RECORD state SUBJECT_TO INTERFACE gate.
+def test_a_gated_key_cannot_be_set_by_an_ungated_node(tmp_path, monkeypatch):
+    graph, root = _copy(tmp_path)
+    run, head = _candidate_faq(
+        graph,
+        root,
+        tmp_path,
+        "reset_password",
+        oracle_patch={"answer": "not_in_the_faq"},
+    )
+    result = runner.execute(run, head)
+    head = candidate_transition_prefix(run, result["head"], "answer_proposed")
+    detail = _candidate_result_refused(run, head, "state_result_invalid")
+    view = read_record(run)
+    assert view.state == {"answer": "reset_password"}
+    assert view.position["cursor"] == "check_answer"
+    assert detail["key"] == "answer" and detail["failing_value"] == "not_in_the_faq"
+    assert "no gate" in detail["diagnostics"][0]
+
+
+# AGENT developer SHALL IMPLEMENT FUNCTION candidate_faq.
+def _candidate_faq(graph, root, tmp_path, answer, oracle_patch=None):
+    """Capture deterministic capability stubs and real pinned FAQ gate data."""
+    choose = root / "capabilities/ask_worker.py"
+    choose.write_text(
+        "import json, pathlib, sys\nrequest = json.load(sys.stdin)\n"
+        "with pathlib.Path(request['evidence_dir'], 'choose-ran').open('a') as marker:\n"
+        "    marker.write('ran')\n"
+        + "print("
+        + repr(json.dumps({"outcome": "answer_proposed", "state": {"answer": answer}}))
+        + ")\n"
+    )
+    oracle = root / "audit/oracle.py"
+    response = {"outcome": "audit_passed"}
+    if oracle_patch is not None:
+        response["state"] = oracle_patch
+    oracle.write_text(
+        "import json, pathlib, sys\nrequest = json.load(sys.stdin)\n"
+        "pathlib.Path(request['evidence_dir'], 'oracle-ran').write_text('ran')\n"
+        + "print("
+        + repr(json.dumps(response))
+        + ")\n"
+    )
+    author_rules(graph)
+    pin_graph(graph, root)
+    run = tmp_path / "run"
+    result = runner.start(graph, root, QUESTION, run, snapshot_store=tmp_path / "store")
+    return run, result["head"]
+
+
+# AGENT SHALL VALIDATE RECORD nested_refusal_content.
+def test_a_real_refused_worker_keeps_prompt_transcript_and_stderr(
+    tmp_path, monkeypatch
+):
+    import base64
+
+    worker = tmp_path / "worker.py"
+    worker.write_text(
+        "import sys\nsys.stderr.buffer.write(b'REFUSED\\xff')\nprint('CHOICE: not_in_the_faq')\n"
+    )
+    monkeypatch.setenv("EXECUTABLE_TRUG_AGENT", f"{sys.executable} {worker}")
+    run = tmp_path / "run"
+    head = runner.start(
+        GRAPH, EXAMPLE, QUESTION, run, snapshot_store=tmp_path / "store"
+    )["head"]
+    detail = _candidate_result_refused(run, head, "state_result_invalid")
+    view = read_record(run)
+    assert detail["key"] == "answer" and detail["failing_value"] == "not_in_the_faq"
+    diagnostics = value(view, detail["diagnostics_ref"])
+    assert base64.b64decode(diagnostics["stderr_base64"]) == b"REFUSED\xff"
+    manifest = value(view, detail["evidence_manifest_ref"])
+    captured = {item["path"]: value(view, item["object_ref"]) for item in manifest}
+    assert b"CHOICE: not_in_the_faq" in captured["worker.log"]
+    assert b"REFUSED\xff" in captured["worker.log"]
+    assert QUESTION.encode() in captured["prompt.txt"]
+
+
+# AGENT SHALL VALIDATE RECORD safe_repeat_budget.
+def test_safe_v2_interruption_exhausts_budget_without_replacing_unsafe_case(
+    tmp_path, monkeypatch
+):
+    """J §9 addition; FAQ's dataset/worker v2 migration is ordered in PR15."""
+    from test_continue_v2 import effect_path, retained_value
+    from test_repetition_v2 import interrupted_run
+
+    from executable_trug import rail
+
+    run, before, _ = interrupted_run(tmp_path, monkeypatch, safe=True, budget=1)
+    with pytest.raises(RecordError) as caught:
+        rail.continue_run(run, before.head, processes_stopped=True)
+    assert caught.value.reason == "step_budget_exceeded"
+    halted = read_record(run)
+    assert halted.state == before.state and effect_path(run).read_text() == "effect\n"
+    detail = retained_value(halted, halted.entries[-1]["data"]["detail_ref"])
+    assert detail["work_used"] == detail["max_steps"] == 1 and detail["citations"]
+    assert (
+        rail.continue_run(run, halted.head, processes_stopped=True)["head"]
+        == halted.head
+    )
+    with pytest.raises(RecordError) as caught:
+        rail.continue_run(
+            run, halted.head, operator_choice="abandon", processes_stopped=True
+        )
+    assert caught.value.reason == "operator_abandoned"
+    abandoned = read_record(run)
+    assert (
+        rail.continue_run(
+            run, abandoned.head, operator_choice="abandon", processes_stopped=True
+        )["head"]
+        == abandoned.head
+    )
+    assert len(abandoned.entries) == len(halted.entries) + 1

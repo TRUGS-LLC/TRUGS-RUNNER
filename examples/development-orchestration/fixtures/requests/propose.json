@@ -1,0 +1,28 @@
+{
+  "request_id": "sha256:080ec20928c76fc6e59f3a31642373aec31ec9c33a7fd0d98ebaf170859f0368",
+  "protocol": "executable-trug.role.v1",
+  "role": "propose",
+  "subject": "public-greeting-example",
+  "task": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+  "context": [],
+  "limits": {
+    "max_output_bytes": 1048576
+  },
+  "input": {
+    "mode": "greenfield",
+    "scope": [
+      "Represent one proposed Python file as data."
+    ],
+    "reused_materials": [
+      "The executable TRUG rail and role protocol."
+    ],
+    "out_of_scope": [
+      "Writing to a repository.",
+      "Calling a live model."
+    ],
+    "assumptions": [
+      "Python 3.11 or newer is available."
+    ],
+    "success_description": "The audit role independently finds every specification satisfied."
+  }
+}

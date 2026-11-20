@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://trugs.dev/schemas/executable-trug-role-response-v1.json",
+  "title": "Executable TRUG role response v1",
+  "$comment": "The portable recursive Unicode policy is evaluated stack-independently by development_orchestration.schema_validation.",
+  "type": "object",
+  "additionalProperties": false,
+  "$defs": {
+    "unicodeScalarString": {
+      "type": "string",
+      "pattern": "^[^\\uD800-\\uDFFF]*$"
+    },
+    "unicodeScalarJson": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "#/$defs/unicodeScalarString"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unicodeScalarJson"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/unicodeScalarString"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/unicodeScalarJson"
+          }
+        }
+      ]
+    }
+  },
+  "required": [
+    "protocol",
+    "request_id",
+    "role",
+    "status",
+    "result",
+    "issues",
+    "limitations"
+  ],
+  "allOf": [
+    {
+      "$ref": "#/$defs/unicodeScalarJson"
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "needs_input",
+              "refused",
+              "inconclusive"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "result": {
+            "maxProperties": 0
+          },
+          "issues": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "properties": {
+    "protocol": {
+      "const": "executable-trug.role.v1"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "enum": [
+        "discussion",
+        "recommend",
+        "propose",
+        "feasibility",
+        "spec",
+        "code",
+        "audit"
+      ]
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "needs_input",
+        "refused",
+        "inconclusive"
+      ]
+    },
+    "result": {
+      "type": "object"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message",
+          "required_input"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_input": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

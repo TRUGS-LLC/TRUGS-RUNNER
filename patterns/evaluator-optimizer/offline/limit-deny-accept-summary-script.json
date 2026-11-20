@@ -1,0 +1,57 @@
+{
+  "rows": [
+    {
+      "raw": "{\"step_protocol_version\": 2, \"invocation_token\": \"$TOKEN\", \"result\": {\"text\": \"limit-deny-accept: summary 4\"}, \"evidence_refs\": {}}",
+      "reported_model": "offline-model",
+      "request": {
+        "input": {
+          "rounds": [
+            {
+              "content": {
+                "text": "limit-deny-accept: draft 1"
+              },
+              "person_input": "DENY"
+            },
+            {
+              "content": {
+                "text": "limit-deny-accept: draft 2"
+              },
+              "person_input": "DENY"
+            },
+            {
+              "content": {
+                "text": "limit-deny-accept: draft 3"
+              },
+              "person_input": "DENY"
+            }
+          ]
+        },
+        "instructions": {
+          "instruction_files": {},
+          "skills": {}
+        },
+        "program": "summary-endpoint",
+        "prompt": "Summarize the reviewed rounds.",
+        "response_contract": {
+          "result_schema": {
+            "required": [
+              "text"
+            ],
+            "type": "object"
+          }
+        },
+        "step": {
+          "id": "summary",
+          "operation": null
+        }
+      },
+      "requested_model": "offline-model",
+      "status": "ok",
+      "token_usage": {
+        "input": 3,
+        "output": 1
+      },
+      "transport": "final"
+    }
+  ]
+}

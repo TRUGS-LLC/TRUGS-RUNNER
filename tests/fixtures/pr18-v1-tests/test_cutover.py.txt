@@ -1,0 +1,288 @@
+# Copyright 2026 TRUGS LLC
+# SPDX-License-Identifier: Apache-2.0
+
+"""Public stage-1 cutover, exact heads and explicit unsupported declarations."""
+
+import json
+
+import pytest
+from test_record_erasure import store_bytes
+
+from executable_trug import cli, process, rail, runner
+from executable_trug.json_codec import dumps, loads
+from executable_trug.record import read_record
+from executable_trug.record_schema import RecordError
+
+
+# AGENT SHALL VALIDATE RECORD test_cli_returns_head_and_recording_status.
+def test_cli_returns_head_and_recording_status(working_graph, capsys):
+    path, root = working_graph
+    run = root / "run"
+    started = rail.start(path, root, "", run, snapshot_store=root / "store")
+    assert not (run / "run.json").exists()
+    assert cli.main(["surface", "--run-dir", str(run)]) == 0
+    surfaced = json.loads(capsys.readouterr().out)
+    assert surfaced["head"] == started["head"]
+    assert surfaced["recorded"] is False
+    assert surfaced["sequence_interval"] is None
+    assert cli.main(["execute", "--run-dir", str(run)]) == 0
+    executed = json.loads(capsys.readouterr().out)
+    assert executed["head"] == read_record(run).head
+    assert executed["head"]["sequence"] > started["head"]["sequence"]
+    assert executed["recorded"] is True
+    assert executed["sequence_interval"] == [1, executed["head"]["sequence"]]
+    assert cli.main(["transition", "--run-dir", str(run), "--outcome", "bogus"]) == 2
+    refusal = json.loads(capsys.readouterr().out)
+    assert refusal["error"] == "outcome_not_authored"
+    assert refusal["evidence"]["recorded"] is True
+    assert refusal["evidence"]["head"] == read_record(run).head
+    assert refusal["evidence"]["sequence_interval"] == [
+        executed["head"]["sequence"] + 1,
+        refusal["evidence"]["head"]["sequence"],
+    ]
+    absent = root / "absent"
+    assert cli.main(["resume", "--run-dir", str(absent)]) == 2
+    error = json.loads(capsys.readouterr().out)
+    assert error["error"] == "record_corrupt"
+    assert error["evidence"]["os_code"] == 2
+    assert error["evidence"]["last_verified_head"] is None
+    assert error["evidence"]["sequence"] is None
+    assert error["evidence"]["run_locator"] == str(absent)
+    assert not absent.exists()
+
+
+# AGENT SHALL VALIDATE RECORD test_cli_stale_operation_is_not_retried.
+@pytest.mark.parametrize("verb", ["surface", "execute", "transition", "resume"])
+def test_cli_stale_operation_is_not_retried(working_graph, monkeypatch, capsys, verb):
+    path, root = working_graph
+    run = root / "run"
+    head = rail.start(path, root, "", run, snapshot_store=root / "store")["head"]
+    if verb == "transition":
+        head = rail.execute(run, head)["head"]
+    original_read = cli.read_record
+    observed = {}
+
+    def racing_read(locator):
+        view = original_read(locator)
+        if verb == "transition":
+            new = runner.transition(run, view.head, "input_exhausted")
+        else:
+            new = runner.execute(run, view.head)
+        observed["head"] = new["head"]
+        observed["bytes"] = store_bytes(run)
+        return view
+
+    monkeypatch.setattr(cli, "read_record", racing_read)
+    name = "drive" if verb == "resume" else verb
+    operation = getattr(cli, name)
+    attempts = []
+
+    def once(*args, **kwargs):
+        attempts.append(args[1])
+        return operation(*args, **kwargs)
+
+    monkeypatch.setattr(cli, name, once)
+    args = [verb, "--run-dir", str(run)]
+    if verb == "transition":
+        args += ["--outcome", "input_exhausted"]
+    assert cli.main(args) == 2
+    error = json.loads(capsys.readouterr().out)
+    assert error["error"] == "stale_head"
+    assert error["evidence"]["expected"] == head
+    assert error["evidence"]["observed"] == observed["head"]
+    assert error["evidence"]["recorded"] is False
+    assert attempts == [head]
+    assert store_bytes(run) == observed["bytes"]
+
+
+# AGENT SHALL VALIDATE RECORD test_no_execution_path_reads_legacy_run_json.
+@pytest.mark.parametrize("ambiguous", [False, True])
+def test_no_execution_path_reads_legacy_run_json(
+    working_graph, monkeypatch, capsys, ambiguous
+):
+    path, root = working_graph
+    calls = []
+    collect = process.collect_process
+
+    def launch(*args, **kwargs):
+        calls.append(True)
+        return collect(*args, **kwargs)
+
+    monkeypatch.setattr(process, "collect_process", launch)
+    fresh = root / "fresh"
+    started = rail.start(path, root, "", fresh, snapshot_store=root / "store")
+    rail.execute(fresh, started["head"])
+    assert calls  # Positive control: the same installed capability can act.
+    calls.clear()
+    run = root / "legacy"
+    run.mkdir()
+    (run / "run.json").write_text(
+        dumps(
+            {
+                "protocol_version": 1,
+                "cursor": "receive_character",
+                "state": {"index": 0},
+            }
+        )
+    )
+    if ambiguous:
+        (run / "record").mkdir()
+    before = store_bytes(run)
+    reason = (
+        "ambiguous_record_layout"
+        if ambiguous
+        else "legacy_record_requires_original_runner"
+    )
+    for verb in ("surface", "execute", "transition", "resume"):
+        args = [verb, "--run-dir", str(run)]
+        if verb == "transition":
+            args += ["--outcome", "input_exhausted"]
+        assert cli.main(args) == 2
+        result = json.loads(capsys.readouterr().out)
+        assert result["error"] == reason
+        assert result["evidence"]["legacy_path"] == str(run / "run.json")
+        if not ambiguous:
+            assert result["evidence"]["found_version"] == 1
+            assert result["evidence"]["authenticated_snapshot_binding"] is False
+    for operation, args in (
+        (rail.surface, (None,)),
+        (rail.execute, (None,)),
+        (rail.transition, (None, "input_exhausted")),
+        (rail.read_state, ()),
+    ):
+        with pytest.raises(RecordError) as error:
+            operation(run, *args)
+        assert error.value.reason == reason
+    assert not calls
+    assert store_bytes(run) == before
+    assert not (fresh / "run.json").exists()
+
+
+# AGENT SHALL VALIDATE RECORD test_unsupported_later_stage_declarations_do_not_execute.
+@pytest.mark.parametrize(
+    ("field", "value", "target"),
+    [
+        ("runner_operation", "child", "endpoint"),
+        ("runner_operation", "fan_out", "endpoint"),
+        ("safe_to_repeat", True, "flow"),
+        ("safe_to_repeat", False, "flow"),
+        ("action_kind", "tool", "flow"),
+        ("action_kind", "agent_program", "flow"),
+        ("gate_id", "gate", "flow"),
+        ("command_surface", {}, "flow"),
+        ("step_protocol_version", 2, "root"),
+        ("completion", {}, "root"),
+        ("rail_format_version", 1, "document"),
+    ],
+)
+def test_unsupported_later_stage_declarations_do_not_execute(
+    working_graph, monkeypatch, capsys, field, value, target
+):
+    path, root = working_graph
+    calls = []
+    collect = process.collect_process
+
+    def launch(*args, **kwargs):
+        calls.append(True)
+        return collect(*args, **kwargs)
+
+    monkeypatch.setattr(process, "collect_process", launch)
+    positive = root / "positive"
+    started = rail.start(path, root, "", positive, snapshot_store=root / "store")
+    rail.execute(positive, started["head"])
+    assert calls
+    calls.clear()
+    document = loads(path.read_text())
+    node = next(
+        n
+        for n in document["nodes"]
+        if (
+            n["type"] == "ENDPOINT"
+            if target == "endpoint"
+            else n["id"] == "receive_character"
+            if target == "flow"
+            else n.get("parent_id") is None
+        )
+    )
+    if target == "document":
+        document[field] = value
+    else:
+        node["properties"][field] = value
+    path.write_text(dumps(document))
+    run = root / "unsupported"
+    assert (
+        cli.main(
+            [
+                "run",
+                str(path),
+                "--word",
+                "",
+                "--run-dir",
+                str(run),
+                "--snapshot-store",
+                str(root / "store"),
+            ]
+        )
+        == 2
+    )
+    result = json.loads(capsys.readouterr().out)
+    assert result["error"] == "snapshot_start_refused"
+    evidence = result["evidence"]
+    assert evidence["recorded"] is True
+    assert evidence["position"] is None
+    assert evidence["detail"]["check"] == "unsupported_feature"
+    assert evidence["detail"]["relative_path"].endswith(
+        f"./{field}" if target == "document" else f"/properties/{field}"
+    )
+    assert evidence["detail"]["expected"] is not None
+    assert evidence["detail"]["observed"] == (
+        2 if field == "step_protocol_version" else {"feature": field, "value": value}
+    )
+    view = read_record(run, evidence["head"])
+    assert view.entries[0]["kind"] == "failed_start"
+    assert view.entries[0]["data"]["detail_ref"]["codec"] == "json-utf8-v1"
+    assert len(view.entries) == 1
+    assert not calls
+
+
+# AGENT SHALL VALIDATE RECORD compatibility SUBJECT_TO DATA sole_backend.
+def test_captured_compatibility_names_cannot_select_backend(pinned_graph):
+    from executable_trug.program import ProgramError, load_program
+
+    path, root = pinned_graph
+    assert cli.drive_candidate is cli.drive
+    assert rail.RailError is RecordError
+    assert load_program(path, root, candidate_state=True) == load_program(path, root)
+    with pytest.raises(TypeError):
+        load_program(path, root, candidate_state=False)
+    document = loads(path.read_text())
+    document["nodes"][0]["properties"].pop("state_rules")
+    path.write_text(dumps(document))
+    for keywords in ({}, {"candidate_state": True}):
+        with pytest.raises(ProgramError) as error:
+            load_program(path, root, **keywords)
+        assert error.value.evidence.check == "state_rules_invalid"
+
+
+# AGENT SHALL VALIDATE RECORD v2 SUBJECT_TO INTERFACE internal_selection.
+def test_v2_declarations_cannot_select_public_execution(tmp_path, monkeypatch):
+    from test_actions_v2 import action_fixture
+
+    from executable_trug.program import ProgramError, load_program
+
+    entry, root, _ = action_fixture(tmp_path)
+    assert load_program(entry, root, actions_v2=True).step_protocol_version == 2
+    # No ambient switch or rail declaration changes the ordinary API selection.
+    monkeypatch.setenv("EXECUTABLE_TRUG_ACTIONS_V2", "1")
+    with pytest.raises(ProgramError) as caught:
+        load_program(entry, root)
+    assert caught.value.evidence.check == "unsupported_feature"
+    assert caught.value.evidence.expected is not None
+    assert load_program(*action_fixture(tmp_path / "other")[:2], actions_v2=True)
+    from executable_trug import snapshot as captured
+
+    candidate = captured.capture_snapshot(entry, root, root / "store", actions_v2=True)
+    published = captured.publish_snapshot(candidate)
+    with pytest.raises(captured.SnapshotError) as caught:
+        captured.readmit_snapshot(published.snapshot_store, published.snapshot_id)
+    assert caught.value.check == "unsupported_feature"

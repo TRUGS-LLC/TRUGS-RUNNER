@@ -1,0 +1,606 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "run",
+      "<CASE>/letter-classification/letter-classification.trug.json",
+      "--word",
+      "Strawberry",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "protocol_version": 1,
+      "run_id": "<RUN:run.json>",
+      "phase": "terminal",
+      "cursor": "passed",
+      "kind": "terminal",
+      "operation": null,
+      "capability": null,
+      "allowed_outcomes": [],
+      "observed_outcome": null,
+      "steps": 42,
+      "halt_reason": null,
+      "halt_node": null,
+      "intent": null,
+      "word": "Strawberry",
+      "programme_state": {
+        "index": 10
+      }
+    },
+    "stderr": "",
+    "files": {
+      "evidence/receipt-000000.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:2968cd9eadf8778bc5f222a66a318d23aab87ef9c614a296bc1c2abe443fe9c1",
+        "index": 0,
+        "character": "S",
+        "program": "record_not_r",
+        "digest": "sha256:79da89aab6da904e7b81643cb1be6dc0aa6297cf95e6c416d5b6e7d73c3c256d"
+      },
+      "evidence/receipt-000001.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:2968cd9eadf8778bc5f222a66a318d23aab87ef9c614a296bc1c2abe443fe9c1",
+        "index": 1,
+        "character": "t",
+        "program": "record_not_r",
+        "digest": "sha256:f13170f6b6d49f7d69d153bf3e7451453dbff8779d36ddb6ffb943ce0feeb3ce"
+      },
+      "evidence/receipt-000002.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:2968cd9eadf8778bc5f222a66a318d23aab87ef9c614a296bc1c2abe443fe9c1",
+        "index": 2,
+        "character": "r",
+        "program": "record_r",
+        "digest": "sha256:1855732e3ecc8ad223799ce8ea00e74e713ed3d62b6f00da139de8bc680f5cd0"
+      },
+      "evidence/receipt-000003.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:2968cd9eadf8778bc5f222a66a318d23aab87ef9c614a296bc1c2abe443fe9c1",
+        "index": 3,
+        "character": "a",
+        "program": "record_not_r",
+        "digest": "sha256:ef9d2fd553587826cd579bfa066c1423a9ad07a92f0617d399a2ac9a155847e7"
+      },
+      "evidence/receipt-000004.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:2968cd9eadf8778bc5f222a66a318d23aab87ef9c614a296bc1c2abe443fe9c1",
+        "index": 4,
+        "character": "w",
+        "program": "record_not_r",
+        "digest": "sha256:3d7dce8dda07b8850fdc6cf4210fb64f8f7dffb4ee7945d1f4422073af28c676"
+      },
+      "evidence/receipt-000005.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:2968cd9eadf8778bc5f222a66a318d23aab87ef9c614a296bc1c2abe443fe9c1",
+        "index": 5,
+        "character": "b",
+        "program": "record_not_r",
+        "digest": "sha256:3c9bbe9f1ad34ab6e8fd773d3bc625116b8111066ae0df9581079468c72267bf"
+      },
+      "evidence/receipt-000006.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:2968cd9eadf8778bc5f222a66a318d23aab87ef9c614a296bc1c2abe443fe9c1",
+        "index": 6,
+        "character": "e",
+        "program": "record_not_r",
+        "digest": "sha256:ab6b13f018bff756e661f26e65dd7254a790cc3b6550a77280ddbd80959edf08"
+      },
+      "evidence/receipt-000007.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:2968cd9eadf8778bc5f222a66a318d23aab87ef9c614a296bc1c2abe443fe9c1",
+        "index": 7,
+        "character": "r",
+        "program": "record_r",
+        "digest": "sha256:2f2307b2a9ed710b971aa9408d1408530ae2d987a65b0823d8765a0909960760"
+      },
+      "evidence/receipt-000008.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:2968cd9eadf8778bc5f222a66a318d23aab87ef9c614a296bc1c2abe443fe9c1",
+        "index": 8,
+        "character": "r",
+        "program": "record_r",
+        "digest": "sha256:fa05784a05f48e3d6232e66fe49e7c0bd4bec49413217763c051e5fea82e5d1c"
+      },
+      "evidence/receipt-000009.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:2968cd9eadf8778bc5f222a66a318d23aab87ef9c614a296bc1c2abe443fe9c1",
+        "index": 9,
+        "character": "y",
+        "program": "record_not_r",
+        "digest": "sha256:433e5a4759bc214087ac76c17ff48ba90c975921dac40c37e1ae0bb80fe79ecb"
+      },
+      "evidence/worker-000000.log": "$ <PYTHON> <CASE>/letter-classification/workers/deterministic_worker.py\n\n--- stdout ---\nCHOICE: record_not_r\n\n--- stderr ---\n\n",
+      "evidence/worker-000001.log": "$ <PYTHON> <CASE>/letter-classification/workers/deterministic_worker.py\n\n--- stdout ---\nCHOICE: record_not_r\n\n--- stderr ---\n\n",
+      "evidence/worker-000002.log": "$ <PYTHON> <CASE>/letter-classification/workers/deterministic_worker.py\n\n--- stdout ---\nCHOICE: record_r\n\n--- stderr ---\n\n",
+      "evidence/worker-000003.log": "$ <PYTHON> <CASE>/letter-classification/workers/deterministic_worker.py\n\n--- stdout ---\nCHOICE: record_not_r\n\n--- stderr ---\n\n",
+      "evidence/worker-000004.log": "$ <PYTHON> <CASE>/letter-classification/workers/deterministic_worker.py\n\n--- stdout ---\nCHOICE: record_not_r\n\n--- stderr ---\n\n",
+      "evidence/worker-000005.log": "$ <PYTHON> <CASE>/letter-classification/workers/deterministic_worker.py\n\n--- stdout ---\nCHOICE: record_not_r\n\n--- stderr ---\n\n",
+      "evidence/worker-000006.log": "$ <PYTHON> <CASE>/letter-classification/workers/deterministic_worker.py\n\n--- stdout ---\nCHOICE: record_not_r\n\n--- stderr ---\n\n",
+      "evidence/worker-000007.log": "$ <PYTHON> <CASE>/letter-classification/workers/deterministic_worker.py\n\n--- stdout ---\nCHOICE: record_r\n\n--- stderr ---\n\n",
+      "evidence/worker-000008.log": "$ <PYTHON> <CASE>/letter-classification/workers/deterministic_worker.py\n\n--- stdout ---\nCHOICE: record_r\n\n--- stderr ---\n\n",
+      "evidence/worker-000009.log": "$ <PYTHON> <CASE>/letter-classification/workers/deterministic_worker.py\n\n--- stdout ---\nCHOICE: record_not_r\n\n--- stderr ---\n\n",
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "letter_classification_control_surface",
+          "path": "<CASE>/letter-classification/letter-classification.trug.json",
+          "install_root": "<CASE>/letter-classification",
+          "source_sha256": "sha256:2968cd9eadf8778bc5f222a66a318d23aab87ef9c614a296bc1c2abe443fe9c1"
+        },
+        "word": "Strawberry",
+        "state": {
+          "index": 10
+        },
+        "cursor": "passed",
+        "phase": "terminal",
+        "steps": 42,
+        "returns": {
+          "advance_character": 10
+        },
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "receive_character",
+            "outcome": "character_received",
+            "to": "dispatch_worker",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:8b3bf4d1844f2eeb87572f5696dc97d134de218799368514b1f2be5c67194d0c"
+          },
+          {
+            "seq": 2,
+            "from": "dispatch_worker",
+            "outcome": "worker_returned",
+            "to": "check_execution",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:8b3bf4d1844f2eeb87572f5696dc97d134de218799368514b1f2be5c67194d0c",
+            "digest": "sha256:7136e8d13439a30ac8a068cbf8bda5f7d49f54901ed5dea1b6e20294d17dd5d4"
+          },
+          {
+            "seq": 3,
+            "from": "check_execution",
+            "outcome": "program_ran",
+            "to": "advance_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:7136e8d13439a30ac8a068cbf8bda5f7d49f54901ed5dea1b6e20294d17dd5d4",
+            "digest": "sha256:df96e462fe45c9969e2b146b54f849541169fb2724ba2c1dc807a63e43e1a8fd"
+          },
+          {
+            "seq": 4,
+            "from": "advance_character",
+            "outcome": "advanced",
+            "to": "receive_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:df96e462fe45c9969e2b146b54f849541169fb2724ba2c1dc807a63e43e1a8fd",
+            "digest": "sha256:d566c307df5a6b774eee047ca8a27572e7927302c118d1b556f1005c97d3939e"
+          },
+          {
+            "seq": 5,
+            "from": "receive_character",
+            "outcome": "character_received",
+            "to": "dispatch_worker",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:d566c307df5a6b774eee047ca8a27572e7927302c118d1b556f1005c97d3939e",
+            "digest": "sha256:eceb7151c6836f8e449c517a7be3c430e348682f980eb16c48fb4c716936a10e"
+          },
+          {
+            "seq": 6,
+            "from": "dispatch_worker",
+            "outcome": "worker_returned",
+            "to": "check_execution",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:eceb7151c6836f8e449c517a7be3c430e348682f980eb16c48fb4c716936a10e",
+            "digest": "sha256:a1611ccb24bd1df2bf7bdc6b420d49bbc0edc48da4efc63faf4f2a31ab7cfc88"
+          },
+          {
+            "seq": 7,
+            "from": "check_execution",
+            "outcome": "program_ran",
+            "to": "advance_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:a1611ccb24bd1df2bf7bdc6b420d49bbc0edc48da4efc63faf4f2a31ab7cfc88",
+            "digest": "sha256:dc705cb0e492441958b8bd45d4cfedbf37ac58df79f43bdcfc8599a766240703"
+          },
+          {
+            "seq": 8,
+            "from": "advance_character",
+            "outcome": "advanced",
+            "to": "receive_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:dc705cb0e492441958b8bd45d4cfedbf37ac58df79f43bdcfc8599a766240703",
+            "digest": "sha256:565769069e4f24893e4d784de39dfd2ff506a6582d7c7b44c2243096d484f13b"
+          },
+          {
+            "seq": 9,
+            "from": "receive_character",
+            "outcome": "character_received",
+            "to": "dispatch_worker",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:565769069e4f24893e4d784de39dfd2ff506a6582d7c7b44c2243096d484f13b",
+            "digest": "sha256:a3dca357ef8b9c0a50ac188b05e4b6af1ae65832c87ef6c74ebce65d18c2049d"
+          },
+          {
+            "seq": 10,
+            "from": "dispatch_worker",
+            "outcome": "worker_returned",
+            "to": "check_execution",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:a3dca357ef8b9c0a50ac188b05e4b6af1ae65832c87ef6c74ebce65d18c2049d",
+            "digest": "sha256:dffba465c5e942e9f22e65c4edb10e09327a05deec6260a2d563bb55c27fa85e"
+          },
+          {
+            "seq": 11,
+            "from": "check_execution",
+            "outcome": "program_ran",
+            "to": "advance_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:dffba465c5e942e9f22e65c4edb10e09327a05deec6260a2d563bb55c27fa85e",
+            "digest": "sha256:7ba7ddf15869b4e5c89683baeec33be281886b9ffa562038abafac50417a6a62"
+          },
+          {
+            "seq": 12,
+            "from": "advance_character",
+            "outcome": "advanced",
+            "to": "receive_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:7ba7ddf15869b4e5c89683baeec33be281886b9ffa562038abafac50417a6a62",
+            "digest": "sha256:7f7096284cb8275703317ccb30e55703003cbc0fd16156be85624257d289b6ec"
+          },
+          {
+            "seq": 13,
+            "from": "receive_character",
+            "outcome": "character_received",
+            "to": "dispatch_worker",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:7f7096284cb8275703317ccb30e55703003cbc0fd16156be85624257d289b6ec",
+            "digest": "sha256:26973b2f785676b13d3305dfe5c54f27f86762ea30afeb178988dbf167fb3c0b"
+          },
+          {
+            "seq": 14,
+            "from": "dispatch_worker",
+            "outcome": "worker_returned",
+            "to": "check_execution",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:26973b2f785676b13d3305dfe5c54f27f86762ea30afeb178988dbf167fb3c0b",
+            "digest": "sha256:36a577c41326e2cf3d1298f42d8d422920030212e71f91e23cbe40b9b460b773"
+          },
+          {
+            "seq": 15,
+            "from": "check_execution",
+            "outcome": "program_ran",
+            "to": "advance_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:36a577c41326e2cf3d1298f42d8d422920030212e71f91e23cbe40b9b460b773",
+            "digest": "sha256:878aa3fb09dbe91d2df86922859014c46a7943d3495e7f3309383a32316677ab"
+          },
+          {
+            "seq": 16,
+            "from": "advance_character",
+            "outcome": "advanced",
+            "to": "receive_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:878aa3fb09dbe91d2df86922859014c46a7943d3495e7f3309383a32316677ab",
+            "digest": "sha256:88c56316c9ad5b6708c18082c7f8162739a7fb79891bdfa13f8d58068aa60d3f"
+          },
+          {
+            "seq": 17,
+            "from": "receive_character",
+            "outcome": "character_received",
+            "to": "dispatch_worker",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:88c56316c9ad5b6708c18082c7f8162739a7fb79891bdfa13f8d58068aa60d3f",
+            "digest": "sha256:18560a3c99c0b7350becaa183aa0c7351f0d919d9d10ef76d8d825740fa98e40"
+          },
+          {
+            "seq": 18,
+            "from": "dispatch_worker",
+            "outcome": "worker_returned",
+            "to": "check_execution",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:18560a3c99c0b7350becaa183aa0c7351f0d919d9d10ef76d8d825740fa98e40",
+            "digest": "sha256:258cae559d91baecddc23fb10155fbef9210366b36ec560b70a576d4a0fcb772"
+          },
+          {
+            "seq": 19,
+            "from": "check_execution",
+            "outcome": "program_ran",
+            "to": "advance_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:258cae559d91baecddc23fb10155fbef9210366b36ec560b70a576d4a0fcb772",
+            "digest": "sha256:b6c4965915eabacf16aeee3a20e017104a19f370b97f5a5c1e51da58d40ee248"
+          },
+          {
+            "seq": 20,
+            "from": "advance_character",
+            "outcome": "advanced",
+            "to": "receive_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:b6c4965915eabacf16aeee3a20e017104a19f370b97f5a5c1e51da58d40ee248",
+            "digest": "sha256:aac1059ac9796ae40a9eb740a86b4d1356a92557fcaaeaec150bf81531fea903"
+          },
+          {
+            "seq": 21,
+            "from": "receive_character",
+            "outcome": "character_received",
+            "to": "dispatch_worker",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:aac1059ac9796ae40a9eb740a86b4d1356a92557fcaaeaec150bf81531fea903",
+            "digest": "sha256:1fb8266dd040c120a51d7868f3af220f5894aff7349500ea629c363b28df7c2d"
+          },
+          {
+            "seq": 22,
+            "from": "dispatch_worker",
+            "outcome": "worker_returned",
+            "to": "check_execution",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:1fb8266dd040c120a51d7868f3af220f5894aff7349500ea629c363b28df7c2d",
+            "digest": "sha256:4bfe01f7c87b2175f616fffb1a7b523adcaaf5a3b5d7eded2dede85b1d374580"
+          },
+          {
+            "seq": 23,
+            "from": "check_execution",
+            "outcome": "program_ran",
+            "to": "advance_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:4bfe01f7c87b2175f616fffb1a7b523adcaaf5a3b5d7eded2dede85b1d374580",
+            "digest": "sha256:dd4a2883b1227426d9031652ddeb03b4f91aa5e1261347940c61835b9659b98a"
+          },
+          {
+            "seq": 24,
+            "from": "advance_character",
+            "outcome": "advanced",
+            "to": "receive_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:dd4a2883b1227426d9031652ddeb03b4f91aa5e1261347940c61835b9659b98a",
+            "digest": "sha256:7b113bb399f38d472827f14681dd9661072c95d89fd418b4d94730a0be24b6fa"
+          },
+          {
+            "seq": 25,
+            "from": "receive_character",
+            "outcome": "character_received",
+            "to": "dispatch_worker",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:7b113bb399f38d472827f14681dd9661072c95d89fd418b4d94730a0be24b6fa",
+            "digest": "sha256:03fc36c7461047ae626437e924cc8be7968e2a535f4c7160954a9730937da9f1"
+          },
+          {
+            "seq": 26,
+            "from": "dispatch_worker",
+            "outcome": "worker_returned",
+            "to": "check_execution",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:03fc36c7461047ae626437e924cc8be7968e2a535f4c7160954a9730937da9f1",
+            "digest": "sha256:feb3e4c563a29f6cf4a7fdbe445027f5ea779f8fcc7f80dc2757e32dc012cf8e"
+          },
+          {
+            "seq": 27,
+            "from": "check_execution",
+            "outcome": "program_ran",
+            "to": "advance_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:feb3e4c563a29f6cf4a7fdbe445027f5ea779f8fcc7f80dc2757e32dc012cf8e",
+            "digest": "sha256:93910b03868722a2c5e9fb624ace66bd32c925463c52eaa1c2950672d8a43692"
+          },
+          {
+            "seq": 28,
+            "from": "advance_character",
+            "outcome": "advanced",
+            "to": "receive_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:93910b03868722a2c5e9fb624ace66bd32c925463c52eaa1c2950672d8a43692",
+            "digest": "sha256:d1900325e172123fe2e5ebf3cbf4ff7a96afbe36fdc45e6e34c330338aafdb53"
+          },
+          {
+            "seq": 29,
+            "from": "receive_character",
+            "outcome": "character_received",
+            "to": "dispatch_worker",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:d1900325e172123fe2e5ebf3cbf4ff7a96afbe36fdc45e6e34c330338aafdb53",
+            "digest": "sha256:c3ff99970bc368813b5db841da12253ba9e52a4357e20fcf4b2a4bf5ba25393f"
+          },
+          {
+            "seq": 30,
+            "from": "dispatch_worker",
+            "outcome": "worker_returned",
+            "to": "check_execution",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:c3ff99970bc368813b5db841da12253ba9e52a4357e20fcf4b2a4bf5ba25393f",
+            "digest": "sha256:0d7e89750d97d0ff7e15c7799d5ec24c85591125bf62e9e812f06c92798783df"
+          },
+          {
+            "seq": 31,
+            "from": "check_execution",
+            "outcome": "program_ran",
+            "to": "advance_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:0d7e89750d97d0ff7e15c7799d5ec24c85591125bf62e9e812f06c92798783df",
+            "digest": "sha256:13f771f55982ac1748b1aa18abd2d0c5fa8a336767d55fe75f011e9be06021a9"
+          },
+          {
+            "seq": 32,
+            "from": "advance_character",
+            "outcome": "advanced",
+            "to": "receive_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:13f771f55982ac1748b1aa18abd2d0c5fa8a336767d55fe75f011e9be06021a9",
+            "digest": "sha256:0b1b7e0d19fc39b29a73fc8bf11f03bd121f1445a647c8ac1481dcd76b90c0e3"
+          },
+          {
+            "seq": 33,
+            "from": "receive_character",
+            "outcome": "character_received",
+            "to": "dispatch_worker",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:0b1b7e0d19fc39b29a73fc8bf11f03bd121f1445a647c8ac1481dcd76b90c0e3",
+            "digest": "sha256:5c03c875b8ad54b7cd271534497ef88f29a2c0bf3d4b1024d366f4ae18001659"
+          },
+          {
+            "seq": 34,
+            "from": "dispatch_worker",
+            "outcome": "worker_returned",
+            "to": "check_execution",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:5c03c875b8ad54b7cd271534497ef88f29a2c0bf3d4b1024d366f4ae18001659",
+            "digest": "sha256:22ef6372ad8847a000e589dd460281e0f0316d9ff288beed9ffa33357ce011e7"
+          },
+          {
+            "seq": 35,
+            "from": "check_execution",
+            "outcome": "program_ran",
+            "to": "advance_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:22ef6372ad8847a000e589dd460281e0f0316d9ff288beed9ffa33357ce011e7",
+            "digest": "sha256:5f5aeba302cf48d76a07ea39da4304b8e4f93bce38054a206185d23023caa907"
+          },
+          {
+            "seq": 36,
+            "from": "advance_character",
+            "outcome": "advanced",
+            "to": "receive_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:5f5aeba302cf48d76a07ea39da4304b8e4f93bce38054a206185d23023caa907",
+            "digest": "sha256:8b2ed3b5843afd63bf49669c301332356355a12e7a70706d4bb92a3f88eabfb7"
+          },
+          {
+            "seq": 37,
+            "from": "receive_character",
+            "outcome": "character_received",
+            "to": "dispatch_worker",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:8b2ed3b5843afd63bf49669c301332356355a12e7a70706d4bb92a3f88eabfb7",
+            "digest": "sha256:a4b5bc0ec5e80fde9f57165a8a77edac58c1a8ed40aa06d89e4d4ff35b9b8e70"
+          },
+          {
+            "seq": 38,
+            "from": "dispatch_worker",
+            "outcome": "worker_returned",
+            "to": "check_execution",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:a4b5bc0ec5e80fde9f57165a8a77edac58c1a8ed40aa06d89e4d4ff35b9b8e70",
+            "digest": "sha256:727cb794cc65cc4c14fa3a551e76e130d9fd003ef5a69f6a896e585c80d42093"
+          },
+          {
+            "seq": 39,
+            "from": "check_execution",
+            "outcome": "program_ran",
+            "to": "advance_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:727cb794cc65cc4c14fa3a551e76e130d9fd003ef5a69f6a896e585c80d42093",
+            "digest": "sha256:89fd1f6e57210f1f6d3ae6eefeef1b52ab71bed5cfffff06c480243cdac9edde"
+          },
+          {
+            "seq": 40,
+            "from": "advance_character",
+            "outcome": "advanced",
+            "to": "receive_character",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:89fd1f6e57210f1f6d3ae6eefeef1b52ab71bed5cfffff06c480243cdac9edde",
+            "digest": "sha256:b30f65270c84e110329881cf9cd918a99c70e6ecd25c7a495bbd1b0c052c9c5a"
+          },
+          {
+            "seq": 41,
+            "from": "receive_character",
+            "outcome": "input_exhausted",
+            "to": "run_oracle",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:b30f65270c84e110329881cf9cd918a99c70e6ecd25c7a495bbd1b0c052c9c5a",
+            "digest": "sha256:892d6cd4517bad796561322ec291027055cc538f7dbf204a31decb545d2fc78a"
+          },
+          {
+            "seq": 42,
+            "from": "run_oracle",
+            "outcome": "audit_passed",
+            "to": "passed",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:892d6cd4517bad796561322ec291027055cc538f7dbf204a31decb545d2fc78a",
+            "digest": "sha256:c7db8fd3ab35fbfadb03b9498197c3e5a2f30c14a895ef2b0fbc5ba17511d106"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "receive_character": 11,
+          "dispatch_worker": 10,
+          "check_execution": 10,
+          "advance_character": 10,
+          "run_oracle": 1
+        },
+        "started_at": "<TIME>"
+      },
+      "tickets/current.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:2968cd9eadf8778bc5f222a66a318d23aab87ef9c614a296bc1c2abe443fe9c1",
+        "cursor": "dispatch_worker",
+        "word": "Strawberry",
+        "state": {
+          "index": 9
+        },
+        "allowed_outcomes": [
+          "dispatch_failed",
+          "worker_returned"
+        ],
+        "evidence_dir": "<CASE>/run/evidence"
+      }
+    },
+    "oracle_probe": {
+      "exit_code": 0,
+      "stdout": {
+        "outcome": "audit_passed",
+        "evidence": {
+          "integrity": [],
+          "correctness": [],
+          "characters": 10,
+          "matches": 3
+        }
+      },
+      "stderr": ""
+    }
+  }
+]

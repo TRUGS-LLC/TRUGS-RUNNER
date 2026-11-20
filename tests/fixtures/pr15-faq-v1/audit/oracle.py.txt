@@ -1,0 +1,69 @@
+# Copyright 2026 TRUGS LLC
+# SPDX-License-Identifier: Apache-2.0
+
+"""Decide whether the committed answer is the FAQ entry for the question.
+
+The condition is stated once, in the FAQ TRUG the worker was shown: the entry whose
+`question` equals the input question, compared case-insensitively with whitespace
+collapsed. The oracle reads the committed programme state and that TRUG, and runs
+nothing the worker produced.
+
+  integrity   — the committed answer names an entry in the FAQ TRUG
+  completion  — it is the entry whose question is the input question
+
+AGENT developer SHALL VALIDATE RECORD answer SUBJECT_TO INTERFACE oracle.
+"""
+
+import json
+import sys
+from pathlib import Path
+
+
+def _normal(text: str) -> str:
+    return " ".join(text.casefold().split())
+
+
+request = json.load(sys.stdin)
+question = request["word"]
+answer = request["state"].get("answer")
+
+try:
+    faq = json.loads(
+        (Path(__file__).resolve().parent.parent / "faq.trug.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    by_id = {node["id"]: node["properties"]["question"] for node in faq["nodes"]}
+except (OSError, ValueError, KeyError, TypeError) as exc:
+    print(
+        json.dumps({"outcome": "audit_unavailable", "evidence": {"reason": str(exc)}})
+    )
+    raise SystemExit(0)
+
+integrity: list[str] = []
+completion: list[str] = []
+expected = sorted(
+    node_id for node_id, text in by_id.items() if _normal(text) == _normal(question)
+)
+
+if not isinstance(answer, str) or answer not in by_id:
+    integrity.append(f"the committed answer {answer!r} names no FAQ entry")
+elif answer not in expected:
+    completion.append(
+        f"the committed answer is {answer!r}; the question calls for {expected}"
+    )
+
+outcome = "audit_passed" if not integrity and not completion else "audit_failed"
+print(
+    json.dumps(
+        {
+            "outcome": outcome,
+            "evidence": {
+                "integrity": integrity,
+                "completion": completion,
+                "answer": answer,
+                "expected": expected,
+            },
+        }
+    )
+)

@@ -1,0 +1,8 @@
+{
+  "action_id": "evaluate",
+  "action_kind": "person",
+  "prompt": "Evaluate the bound draft.",
+  "response_contract": {
+    "description": "Submit a JSON value for the declared gate."
+  }
+}

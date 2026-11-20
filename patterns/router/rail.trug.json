@@ -1,0 +1,509 @@
+{
+  "dimension": "control",
+  "dimensions": {
+    "control": {
+      "description": "Authored rail"
+    }
+  },
+  "edges": [
+    {
+      "from_id": "propose",
+      "id": "propose-route-uppercase",
+      "properties": {
+        "on": "uppercase"
+      },
+      "relation": "ROUTES",
+      "to_id": "uppercase"
+    },
+    {
+      "from_id": "propose",
+      "id": "propose-route-reverse",
+      "properties": {
+        "on": "reverse"
+      },
+      "relation": "ROUTES",
+      "to_id": "reverse"
+    },
+    {
+      "from_id": "propose",
+      "id": "propose-route-refused",
+      "properties": {
+        "on": "refused"
+      },
+      "relation": "ROUTES",
+      "to_id": "refused"
+    },
+    {
+      "from_id": "actor",
+      "relation": "MAY",
+      "to_id": "propose-endpoint"
+    },
+    {
+      "from_id": "propose",
+      "relation": "TO",
+      "to_id": "propose-endpoint"
+    },
+    {
+      "from_id": "bound-input",
+      "id": "propose-input-request",
+      "properties": {
+        "name": "request",
+        "path": [],
+        "source": "run_input"
+      },
+      "relation": "BINDS",
+      "to_id": "propose"
+    },
+    {
+      "from_id": "uppercase",
+      "id": "uppercase-route-valid",
+      "properties": {
+        "on": "valid"
+      },
+      "relation": "ROUTES",
+      "to_id": "routed"
+    },
+    {
+      "from_id": "uppercase",
+      "id": "uppercase-route-invalid",
+      "properties": {
+        "on": "invalid"
+      },
+      "relation": "ROUTES",
+      "to_id": "refused"
+    },
+    {
+      "from_id": "actor",
+      "relation": "MAY",
+      "to_id": "uppercase-endpoint"
+    },
+    {
+      "from_id": "uppercase",
+      "relation": "TO",
+      "to_id": "uppercase-endpoint"
+    },
+    {
+      "from_id": "bound-input",
+      "id": "uppercase-input-request",
+      "properties": {
+        "name": "request",
+        "path": [],
+        "source": "run_input"
+      },
+      "relation": "BINDS",
+      "to_id": "uppercase"
+    },
+    {
+      "from_id": "reverse",
+      "id": "reverse-route-valid",
+      "properties": {
+        "on": "valid"
+      },
+      "relation": "ROUTES",
+      "to_id": "routed"
+    },
+    {
+      "from_id": "reverse",
+      "id": "reverse-route-invalid",
+      "properties": {
+        "on": "invalid"
+      },
+      "relation": "ROUTES",
+      "to_id": "refused"
+    },
+    {
+      "from_id": "actor",
+      "relation": "MAY",
+      "to_id": "reverse-endpoint"
+    },
+    {
+      "from_id": "reverse",
+      "relation": "TO",
+      "to_id": "reverse-endpoint"
+    },
+    {
+      "from_id": "bound-input",
+      "id": "reverse-input-request",
+      "properties": {
+        "name": "request",
+        "path": [],
+        "source": "run_input"
+      },
+      "relation": "BINDS",
+      "to_id": "reverse"
+    }
+  ],
+  "name": "router",
+  "nodes": [
+    {
+      "contains": [
+        "actor",
+        "bound-input",
+        "propose-endpoint",
+        "propose",
+        "propose-gate",
+        "uppercase-endpoint",
+        "uppercase",
+        "uppercase-gate",
+        "reverse-endpoint",
+        "reverse",
+        "reverse-gate",
+        "routed",
+        "refused"
+      ],
+      "dimension": "control",
+      "id": "root",
+      "metric_level": "BASE_PIPELINE",
+      "parent_id": null,
+      "properties": {
+        "actor": "actor",
+        "entry": "propose",
+        "max_steps": 100,
+        "state": {},
+        "state_rules": {},
+        "step_protocol_version": 2
+      },
+      "type": "PIPELINE"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "actor",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {},
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "bound-input",
+      "metric_level": "BASE_RECORD",
+      "parent_id": "root",
+      "properties": {},
+      "type": "RECORD"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "propose-endpoint",
+      "metric_level": "BASE_ENDPOINT",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:888821a197bd3293ecadf1c73e14e9a856d4fb40298a85e618743f17b2826fe3",
+        "path": "endpoints/propose.py"
+      },
+      "type": "ENDPOINT"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "propose",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "action_kind": "program",
+        "command_surface": {
+          "bindings": [
+            "propose-input-request"
+          ],
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [],
+          "harness": null,
+          "instruction_files": [],
+          "memory": [],
+          "model": null,
+          "skills": [],
+          "tools": []
+        },
+        "gate_id": "propose-gate",
+        "kind": "observation",
+        "result_schema": {
+          "type": "string"
+        }
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "propose-gate",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "edge": "propose-route-uppercase",
+              "id": "propose-case-uppercase",
+              "outcome": "uppercase",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [],
+                        "source": "result"
+                      },
+                      "schema": {
+                        "value": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "in": {
+                      "field": {
+                        "path": [],
+                        "source": "result"
+                      },
+                      "set": {
+                        "value": [
+                          "uppercase"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "edge": "propose-route-reverse",
+              "id": "propose-case-reverse",
+              "outcome": "reverse",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [],
+                        "source": "result"
+                      },
+                      "schema": {
+                        "value": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "in": {
+                      "field": {
+                        "path": [],
+                        "source": "result"
+                      },
+                      "set": {
+                        "value": [
+                          "reverse"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "edge": "propose-route-refused",
+              "id": "propose-case-refused",
+              "outcome": "refused",
+              "predicate": {
+                "otherwise": true
+              }
+            }
+          ]
+        }
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "uppercase-endpoint",
+      "metric_level": "BASE_ENDPOINT",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:385e4fc90ba18e0360dbf11175558c7954917083601e4b7a74a47f950ba56bb0",
+        "path": "endpoints/uppercase.py"
+      },
+      "type": "ENDPOINT"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "uppercase",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "action_kind": "tool",
+        "command_surface": {
+          "bindings": [
+            "uppercase-input-request"
+          ],
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [],
+          "harness": null,
+          "instruction_files": [],
+          "memory": [],
+          "model": null,
+          "skills": [],
+          "tools": []
+        },
+        "gate_id": "uppercase-gate",
+        "kind": "observation",
+        "result_schema": {
+          "type": "string"
+        }
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "uppercase-gate",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "edge": "uppercase-route-valid",
+              "id": "uppercase-case-valid",
+              "outcome": "valid",
+              "predicate": {
+                "schema_valid": {
+                  "field": {
+                    "path": [],
+                    "source": "result"
+                  },
+                  "schema": {
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "edge": "uppercase-route-invalid",
+              "id": "uppercase-case-invalid",
+              "outcome": "invalid",
+              "predicate": {
+                "otherwise": true
+              }
+            }
+          ]
+        }
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "reverse-endpoint",
+      "metric_level": "BASE_ENDPOINT",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:21257d5e332dbfe009d8f417a94ec121c816719f917f4702b43384cca525a9c1",
+        "path": "endpoints/reverse.py"
+      },
+      "type": "ENDPOINT"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "reverse",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "action_kind": "tool",
+        "command_surface": {
+          "bindings": [
+            "reverse-input-request"
+          ],
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [],
+          "harness": null,
+          "instruction_files": [],
+          "memory": [],
+          "model": null,
+          "skills": [],
+          "tools": []
+        },
+        "gate_id": "reverse-gate",
+        "kind": "observation",
+        "result_schema": {
+          "type": "string"
+        }
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "reverse-gate",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "edge": "reverse-route-valid",
+              "id": "reverse-case-valid",
+              "outcome": "valid",
+              "predicate": {
+                "schema_valid": {
+                  "field": {
+                    "path": [],
+                    "source": "result"
+                  },
+                  "schema": {
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "edge": "reverse-route-invalid",
+              "id": "reverse-case-invalid",
+              "outcome": "invalid",
+              "predicate": {
+                "otherwise": true
+              }
+            }
+          ]
+        }
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "routed",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "kind": "terminal"
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "refused",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "kind": "terminal"
+      },
+      "type": "PARTY"
+    }
+  ],
+  "type": "PROJECT",
+  "version": "1.0.0"
+}

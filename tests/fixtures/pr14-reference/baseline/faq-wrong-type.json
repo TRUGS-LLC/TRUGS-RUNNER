@@ -1,0 +1,84 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "run",
+      "<CASE>/faq-answer/faq-answer.trug.json",
+      "--word",
+      "How do I reset my password?",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "capability 'ask_worker' proposed 'reset_password' for 'answer', which names no node in 'faq' carrying 'answer' of type 'RECORD'\n",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "faq_answer_control_surface",
+          "path": "<CASE>/faq-answer/faq-answer.trug.json",
+          "install_root": "<CASE>/faq-answer",
+          "source_sha256": "sha256:d9ac648ca67aa610b411aca4ba383eeedb9edc5e5d42377dea41a28eec0fa0ad"
+        },
+        "word": "How do I reset my password?",
+        "state": {
+          "answer": null
+        },
+        "cursor": "choose_answer",
+        "phase": "halted",
+        "steps": 0,
+        "returns": {},
+        "observation": null,
+        "events": [],
+        "refusals": [
+          {
+            "seq": 1,
+            "node": "choose_answer",
+            "reason": "capability 'ask_worker' proposed 'reset_password' for 'answer', which names no node in 'faq' carrying 'answer' of type 'RECORD'",
+            "actor": "orchestrator",
+            "capability": "ask_worker",
+            "intent": {
+              "node": "choose_answer",
+              "capability": "ask_worker",
+              "digest": "sha256:90f8010c6f40ca329ab8da9ec6a64670469d3b7dbbd11d2ac9d081b961efbf7b",
+              "attempt": 1,
+              "at": "<TIME>"
+            },
+            "key": "answer",
+            "data": "faq",
+            "proposed": "reset_password",
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:ba48ed3e8299ae70bc64fdc85607755c18aef00b7b05e36a963b134641e2e0f8"
+          }
+        ],
+        "intent": null,
+        "invocations": {
+          "choose_answer": 1
+        },
+        "started_at": "<TIME>",
+        "halt_reason": "capability_result_refused",
+        "halt_node": "choose_answer"
+      }
+    },
+    "oracle_probe": {
+      "exit_code": 0,
+      "stdout": {
+        "outcome": "audit_failed",
+        "evidence": {
+          "integrity": [
+            "the committed answer None names no FAQ entry"
+          ],
+          "completion": [],
+          "answer": null,
+          "expected": [
+            "reset_password"
+          ]
+        }
+      },
+      "stderr": ""
+    }
+  }
+]

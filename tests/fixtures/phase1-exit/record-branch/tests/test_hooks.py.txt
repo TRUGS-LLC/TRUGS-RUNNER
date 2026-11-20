@@ -1,0 +1,340 @@
+# Copyright 2026 TRUGS LLC
+# SPDX-License-Identifier: Apache-2.0
+
+"""Bounded hook prototype: byte compatibility, parity and veto placement."""
+
+import importlib.util
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from uuid import UUID
+
+import pytest
+
+from executable_trug import hooks, rail
+
+ROOT = Path(__file__).resolve().parents[1]
+EXAMPLE = ROOT / "examples/faq-answer"
+GRAPH = EXAMPLE / "faq-answer.trug.json"
+QUESTION = "How do I reset my password?"
+BASE = "6c3da128cdd1aaefc2ab9f874155be423b0eb0dd"
+
+
+def drive(engine, run_dir):
+    while engine.read_state(run_dir)["phase"] == "running":
+        view = engine.surface(run_dir)
+        observed = view["observed_outcome"]
+        if observed is None:
+            observed = engine.execute(run_dir)["observed_outcome"]
+        engine.transition(run_dir, observed)
+    return engine.read_state(run_dir)
+
+
+@pytest.fixture(autouse=True)
+def deterministic(monkeypatch):
+    monkeypatch.delenv(hooks.CONFIG_ENV, raising=False)
+    monkeypatch.setenv(
+        "EXECUTABLE_TRUG_AGENT",
+        f"{sys.executable} {EXAMPLE / 'workers/deterministic_worker.py'}",
+    )
+    monkeypatch.setattr(rail, "_now", lambda: "2026-10-06T00:00:00+00:00")
+    monkeypatch.setattr(rail.uuid, "uuid4", lambda: UUID(int=1))
+
+
+def binding(tmp_path, monkeypatch, point=None, outcome="allow", body=None, timeout=5):
+    path = tmp_path / "hook.py"
+    path.write_text(
+        body
+        or (
+            "import json,sys\nv=json.load(sys.stdin)\n"
+            f"o={outcome!r} if v['hook']=={point!r} else 'allow'\n"
+            "print(json.dumps({'outcome':o,'reason_code':"
+            "None if o=='allow' else 'test_policy','detail_ref':None}))\n"
+        )
+    )
+    config = tmp_path / "hook.json"
+    config.write_text(
+        json.dumps({"id": "test", "path": "hook.py", "timeout_seconds": timeout})
+    )
+    monkeypatch.setenv(hooks.CONFIG_ENV, str(config))
+
+
+@pytest.mark.parametrize(
+    "question,flags",
+    [
+        (QUESTION, ""),
+        ("When are you open?", ""),
+        ("What is your refund policy?", ""),
+        ("How do I contact support?", ""),
+        (QUESTION, "--off-faq"),
+        (QUESTION, "--wrong"),
+        ("Unknown question", ""),
+    ],
+)
+def test_every_no_plugin_commit_is_byte_identical_to_base(
+    tmp_path, monkeypatch, question, flags
+):
+    monkeypatch.setenv(
+        "EXECUTABLE_TRUG_AGENT",
+        f"{sys.executable} {EXAMPLE / 'workers/deterministic_worker.py'} {flags}",
+    )
+    source = subprocess.run(
+        ["git", "show", f"{BASE}:src/executable_trug/rail.py"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    path = tmp_path / "baseline_rail.py"
+    path.write_text(source)
+    spec = importlib.util.spec_from_file_location("executable_trug.baseline_rail", path)
+    baseline = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(baseline)
+    monkeypatch.setattr(baseline, "_now", rail._now)
+    run_dir = tmp_path / "run"
+    traces = []
+    for engine in (baseline, rail):
+        snapshots = []
+        original = engine.commit_state
+
+        def capture(target, state, original=original, snapshots=snapshots):
+            original(target, state)
+            snapshots.append((target / "run.json").read_bytes())
+
+        with monkeypatch.context() as local:
+            local.setattr(engine, "commit_state", capture)
+            engine.start(GRAPH, EXAMPLE, question, run_dir)
+            try:
+                drive(engine, run_dir)
+            except engine.RailError:
+                assert engine.read_state(run_dir)["phase"] == "halted"
+        traces.append(snapshots)
+        shutil.rmtree(run_dir)
+    assert len(traces[0]) >= 3
+    assert traces[0] == traces[1]
+
+
+def test_do_nothing_changes_only_identity_and_allow_outcomes(tmp_path, monkeypatch):
+    run_dir = tmp_path / "run"
+    rail.start(GRAPH, EXAMPLE, QUESTION, run_dir)
+    plain = drive(rail, run_dir)
+    shutil.rmtree(run_dir)
+    monkeypatch.setenv(hooks.CONFIG_ENV, str(ROOT / "skeleton/allow_hook.json"))
+    rail.start(GRAPH, EXAMPLE, QUESTION, run_dir)
+    enabled = drive(rail, run_dir)
+    metadata = enabled.pop(hooks.MEMBER)
+    assert plain == enabled
+    assert plain["cursor"] == "passed"
+    assert plain["events"][-1]["outcome"] == "audit_passed"
+    assert metadata["plugin"]["id"] == "do-nothing"
+    assert all(o["outcome"] == "allow" for o in metadata["outcomes"])
+    assert [o["hook"] for o in metadata["outcomes"]] == ["admit_rail"] + 2 * [
+        "admit_rail",
+        "before_step",
+        "before_launch",
+        "after_result",
+        "admit_rail",
+        "at_gate",
+        "on_transition",
+    ] + ["on_terminal"]
+
+
+@pytest.mark.parametrize(
+    "point",
+    [
+        "admit_rail",
+        "before_step",
+        "before_launch",
+        "after_result",
+        "at_gate",
+        "on_transition",
+    ],
+)
+@pytest.mark.parametrize("outcome", ["refuse", "stop"])
+def test_veto_placement(tmp_path, monkeypatch, point, outcome):
+    binding(tmp_path, monkeypatch, point, outcome)
+    run_dir = tmp_path / "run"
+    if point == "admit_rail":
+        with pytest.raises(
+            rail.RailError,
+            match=f"hook_{'refused' if outcome == 'refuse' else 'stopped'}",
+        ):
+            rail.start(GRAPH, EXAMPLE, QUESTION, run_dir)
+        state = rail.read_state(run_dir)
+        assert state["phase"] == "failed_start" and state["cursor"] is None
+        assert state["invocations"] == {}
+        assert rail.surface(run_dir)["cursor"] is None
+        return
+    rail.start(GRAPH, EXAMPLE, QUESTION, run_dir)
+    with pytest.raises(rail.RailError, match="hook_"):
+        drive(rail, run_dir)
+    state = rail.read_state(run_dir)
+    halted = outcome == "stop" or point in ("before_launch", "after_result")
+    assert state["phase"] == ("halted" if halted else "running")
+    assert state["cursor"] == "choose_answer" and state["events"] == []
+    assert state["state"] == {
+        "answer": "reset_password" if point in ("at_gate", "on_transition") else None
+    }
+    assert (state["intent"] is not None) == (point == "before_launch")
+    assert (state["observation"] is not None) == (point in ("at_gate", "on_transition"))
+    points = [o["hook"] for o in state[hooks.MEMBER]["outcomes"]]
+    assert points[-(2 if halted else 1) :] == (
+        ["on_refusal", "on_halt"] if halted else ["on_refusal"]
+    )
+    if not halted:
+        monkeypatch.delenv(hooks.CONFIG_ENV)
+        # Existing binding stays frozen, even after operator defaults change.
+        with pytest.raises(rail.RailError, match="hook_refused"):
+            drive(rail, run_dir)
+
+
+@pytest.mark.parametrize(
+    "body,reason,timeout",
+    [
+        ("raise RuntimeError('failed')\n", "hook_crashed", 5),
+        ("pass\n", "hook_response_missing", 5),
+        ("print('{}')\n", "hook_return_invalid", 5),
+        ("import time\ntime.sleep(2)\n", "hook_timed_out", 0.05),
+        (
+            'print(\'{"outcome":"allow","reason_code":null,"detail_ref":null,"state":{}}\')\n',
+            "hook_return_invalid",
+            5,
+        ),
+    ],
+)
+def test_adapter_failure_is_recorded_without_recursive_notifications(
+    tmp_path, monkeypatch, body, reason, timeout
+):
+    binding(tmp_path, monkeypatch, body=body, timeout=timeout)
+    with pytest.raises(rail.RailError, match=reason):
+        rail.start(GRAPH, EXAMPLE, QUESTION, tmp_path / "run")
+    state = rail.read_state(tmp_path / "run")
+    assert state["phase"] == "failed_start"
+    assert [o["hook"] for o in state[hooks.MEMBER]["outcomes"]] == ["admit_rail"]
+
+
+@pytest.mark.parametrize("outcome", ["refuse", "stop"])
+def test_terminal_notification_preserves_terminal_and_is_not_replayed(
+    tmp_path, monkeypatch, outcome
+):
+    binding(tmp_path, monkeypatch, "on_terminal", outcome)
+    run_dir = tmp_path / "run"
+    rail.start(GRAPH, EXAMPLE, QUESTION, run_dir)
+    if outcome == "stop":
+        with pytest.raises(rail.RailError, match="hook_stopped"):
+            drive(rail, run_dir)
+    else:
+        drive(rail, run_dir)
+    assert rail.read_state(run_dir)["phase"] == "terminal"
+    original = (run_dir / "run.json").read_bytes()
+    rail.surface(run_dir)
+    drive(rail, run_dir)
+    assert (run_dir / "run.json").read_bytes() == original
+
+
+def test_pinned_plugin_is_used_after_source_and_defaults_change(tmp_path, monkeypatch):
+    binding(tmp_path, monkeypatch)
+    run_dir = tmp_path / "run"
+    rail.start(GRAPH, EXAMPLE, QUESTION, run_dir)
+    (tmp_path / "hook.py").write_text("raise RuntimeError('changed')\n")
+    monkeypatch.setenv(hooks.CONFIG_ENV, "/missing/config")
+    assert drive(rail, run_dir)["phase"] == "terminal"
+
+
+def test_changed_captured_plugin_stops_before_action(tmp_path, monkeypatch):
+    binding(tmp_path, monkeypatch)
+    run_dir = tmp_path / "run"
+    rail.start(GRAPH, EXAMPLE, QUESTION, run_dir)
+    (run_dir / hooks.BUNDLE).write_text("raise RuntimeError('changed')\n")
+    with pytest.raises(rail.RailError, match="hook_identity_mismatch"):
+        rail.execute(run_dir)
+    state = rail.read_state(run_dir)
+    assert state["phase"] == "halted" and state["invocations"] == {}
+
+
+def test_terminal_notification_runs_after_durable_transition(tmp_path, monkeypatch):
+    binding(tmp_path, monkeypatch)
+    real_call = hooks.call
+
+    def call(run_dir, state, point, **proposed):
+        if point == "on_terminal":
+            committed = rail.read_state(run_dir)
+            assert committed["phase"] == "terminal"
+            assert committed["cursor"] == "passed"
+            assert committed["events"] == state["events"]
+        return real_call(run_dir, state, point, **proposed)
+
+    monkeypatch.setattr(hooks, "call", call)
+    rail.start(GRAPH, EXAMPLE, QUESTION, tmp_path / "run")
+    assert drive(rail, tmp_path / "run")["phase"] == "terminal"
+
+
+@pytest.mark.parametrize("point", ["on_refusal", "on_halt"])
+@pytest.mark.parametrize("outcome", ["refuse", "stop"])
+def test_notifications_cannot_replace_original_halt(
+    tmp_path, monkeypatch, point, outcome
+):
+    binding(tmp_path, monkeypatch, point, outcome)
+    monkeypatch.setenv(
+        "EXECUTABLE_TRUG_AGENT",
+        f"{sys.executable} {EXAMPLE / 'workers/deterministic_worker.py'} --off-faq",
+    )
+    run_dir = tmp_path / "run"
+    rail.start(GRAPH, EXAMPLE, QUESTION, run_dir)
+    with pytest.raises(rail.RailError, match="names no node"):
+        drive(rail, run_dir)
+    state = rail.read_state(run_dir)
+    assert state["phase"] == "halted"
+    assert state["halt_reason"] == "capability_result_refused"
+    assert len(state["refusals"]) == 1
+    assert [o["hook"] for o in state[hooks.MEMBER]["outcomes"]][-2:] == [
+        "on_refusal",
+        "on_halt",
+    ]
+
+
+def test_invalid_operator_configuration_has_no_runnable_position(tmp_path, monkeypatch):
+    config = tmp_path / "invalid.json"
+    config.write_text('{"id":"test","path":"hook.py","timeout_seconds":0}')
+    monkeypatch.setenv(hooks.CONFIG_ENV, str(config))
+    with pytest.raises(rail.RailError, match="hook_configuration_invalid"):
+        rail.start(GRAPH, EXAMPLE, QUESTION, tmp_path / "run")
+    state = rail.read_state(tmp_path / "run")
+    assert state["phase"] == "failed_start" and state["cursor"] is None
+    assert state["invocations"] == {} and state["events"] == []
+
+
+def test_notification_failure_preserves_cause_and_skips_later_notification(
+    tmp_path, monkeypatch
+):
+    binding(
+        tmp_path,
+        monkeypatch,
+        body="import json,sys\nv=json.load(sys.stdin)\nif v['hook']=='on_refusal': raise RuntimeError('failed')\nprint(json.dumps({'outcome':'allow','reason_code':None,'detail_ref':None}))\n",
+    )
+    monkeypatch.setenv(
+        "EXECUTABLE_TRUG_AGENT",
+        f"{sys.executable} {EXAMPLE / 'workers/deterministic_worker.py'} --off-faq",
+    )
+    run_dir = tmp_path / "run"
+    rail.start(GRAPH, EXAMPLE, QUESTION, run_dir)
+    with pytest.raises(rail.RailError, match="hook_crashed"):
+        drive(rail, run_dir)
+    state = rail.read_state(run_dir)
+    assert state["halt_reason"] == "capability_result_refused"
+    assert len(state["refusals"]) == 1
+    points = [o["hook"] for o in state[hooks.MEMBER]["outcomes"]]
+    assert points[-1] == "on_refusal" and "on_halt" not in points
+
+
+def test_allow_hook_cannot_mutate_engine_view(tmp_path, monkeypatch):
+    binding(
+        tmp_path,
+        monkeypatch,
+        body="import json,sys\nv=json.load(sys.stdin)\nv['position']['state']['answer']='not_in_the_faq'\nprint(json.dumps({'outcome':'allow','reason_code':None,'detail_ref':None}))\n",
+    )
+    run_dir = tmp_path / "run"
+    rail.start(GRAPH, EXAMPLE, QUESTION, run_dir)
+    assert drive(rail, run_dir)["state"] == {"answer": "reset_password"}

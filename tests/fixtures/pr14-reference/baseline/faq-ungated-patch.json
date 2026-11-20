@@ -1,0 +1,86 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "run",
+      "<CASE>/faq-answer/faq-answer.trug.json",
+      "--word",
+      "How do I reset my password?",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "capability 'oracle' tried to set ['answer'], which only a node gated on it may set\n",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "faq_answer_control_surface",
+          "path": "<CASE>/faq-answer/faq-answer.trug.json",
+          "install_root": "<CASE>/faq-answer",
+          "source_sha256": "sha256:fcaf88c4d225ec4d7cacb992172d26bdf5e3b60fc2c32640ae72483e7d8340f3"
+        },
+        "word": "How do I reset my password?",
+        "state": {
+          "answer": "reset_password"
+        },
+        "cursor": "check_answer",
+        "phase": "halted",
+        "steps": 1,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "choose_answer",
+            "outcome": "answer_proposed",
+            "to": "check_answer",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:79cf260eb0a809cdb84e8a000608f8acb2d9c3351c2f3d4280cc35e3a8d8b3af"
+          }
+        ],
+        "refusals": [
+          {
+            "seq": 1,
+            "node": "check_answer",
+            "reason": "capability 'oracle' tried to set ['answer'], which only a node gated on it may set",
+            "actor": "orchestrator",
+            "capability": "oracle",
+            "intent": {
+              "node": "check_answer",
+              "capability": "oracle",
+              "digest": "sha256:28d0b909ee56ea342cd0f2a03e147f394def4375f938a8a31f82e9c9e97942aa",
+              "attempt": 1,
+              "at": "<TIME>"
+            },
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:24c2b5905d2db33f2e991a0027ce3617092ef0646f5b4e23f8aa7195c65e3c32"
+          }
+        ],
+        "intent": null,
+        "invocations": {
+          "choose_answer": 1,
+          "check_answer": 1
+        },
+        "started_at": "<TIME>",
+        "halt_reason": "capability_result_refused",
+        "halt_node": "check_answer"
+      }
+    },
+    "oracle_probe": {
+      "exit_code": 0,
+      "stdout": {
+        "outcome": "audit_passed",
+        "state": {
+          "answer": "reset_password"
+        }
+      },
+      "stderr": ""
+    }
+  }
+]

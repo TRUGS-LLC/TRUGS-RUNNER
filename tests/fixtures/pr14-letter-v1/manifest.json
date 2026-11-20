@@ -1,0 +1,17 @@
+{
+  "purpose": "Historical v1 negative and reference coverage; not used by v2 starts.",
+  "files": {
+    "CONTRACT.trl.txt": "9b17d976bdc085c381bfb9228ad064982a5cea8c42a9b889cf5c44df3bc5093a",
+    "README.md.txt": "7067e691eb771c879f8c92796a8469daf0e002495e67520378cd650140475786",
+    "audit/oracle.py.txt": "ab1137255bce665484be8187b5d60e1c42f22eaa85d1236093c4eab4d6129941",
+    "capabilities/advance_index.py.txt": "d8083910c8d90149e4e427c83f485cc911a18470a2310655378cf6e8c8b2b756",
+    "capabilities/check_receipt.py.txt": "7ec75be32ca9339372f06620e38ea74203e85011d359e299fbd2f5ac88a3ef1a",
+    "capabilities/dispatch_agent.py.txt": "b18346a8c8970a01c2dd990519646cafa24636329a0b3928cd635a4c2edcd6ab",
+    "capabilities/read_character.py.txt": "cfe567827c7f36c8d0813df0b00037760d643d31db0c6d39bcd638bb6d6064de",
+    "letter-classification.trug.json.txt": "44eaae02ebcf245dac23f473096ea77f98235a38bfba30178fff06adb90a0b29",
+    "result-programs/_receipt.py.txt": "99433b4f1ea0874df902eabed6dcadcec091a9768b861c71956e9de31581e852",
+    "result-programs/record_not_r.py.txt": "25bf2e6e971577eebaf4bf5f6f92e6c35e0a5e22cb60c05eaebd276bd9841811",
+    "result-programs/record_r.py.txt": "86d7db72f0ac0f8df43fcca7ff1240b798aa262001c8abc08dc7a4d8a8b363fa",
+    "workers/deterministic_worker.py.txt": "9a38943c5b4cac8043527313ef25bda5ae5126ca3f2733b182044539075252fd"
+  }
+}

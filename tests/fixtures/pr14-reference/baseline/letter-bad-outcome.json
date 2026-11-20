@@ -1,0 +1,88 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "run",
+      "<CASE>/letter-classification/letter-classification.trug.json",
+      "--word",
+      "Strawberry",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "capability 'read_character' returned outcome 'wat', which 'receive_character' cannot produce; it declares ['character_received', 'input_exhausted']\n",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "letter_classification_control_surface",
+          "path": "<CASE>/letter-classification/letter-classification.trug.json",
+          "install_root": "<CASE>/letter-classification",
+          "source_sha256": "sha256:2fcc4ba051dbecc5350d2396762babb0f12d0025281b0d0265500d4368e8cda3"
+        },
+        "word": "Strawberry",
+        "state": {
+          "index": 0
+        },
+        "cursor": "receive_character",
+        "phase": "halted",
+        "steps": 0,
+        "returns": {},
+        "observation": null,
+        "events": [],
+        "refusals": [
+          {
+            "seq": 1,
+            "node": "receive_character",
+            "reason": "capability 'read_character' returned outcome 'wat', which 'receive_character' cannot produce; it declares ['character_received', 'input_exhausted']",
+            "actor": "orchestrator",
+            "capability": "read_character",
+            "intent": {
+              "node": "receive_character",
+              "capability": "read_character",
+              "digest": "sha256:12d5f0a56cc5d9d4518452e651ff376cfa4423c8fb1d0f4ecb73d8e3f1f652c5",
+              "attempt": 1,
+              "at": "<TIME>"
+            },
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:66a3454461c8168ce7555ec8e4f0b01789429a9df9b01b4c3ec6a720665e5827"
+          }
+        ],
+        "intent": null,
+        "invocations": {
+          "receive_character": 1
+        },
+        "started_at": "<TIME>",
+        "halt_reason": "capability_result_refused",
+        "halt_node": "receive_character"
+      }
+    },
+    "oracle_probe": {
+      "exit_code": 0,
+      "stdout": {
+        "outcome": "audit_failed",
+        "evidence": {
+          "integrity": [
+            "no receipt for index 0",
+            "no receipt for index 1",
+            "no receipt for index 2",
+            "no receipt for index 3",
+            "no receipt for index 4",
+            "no receipt for index 5",
+            "no receipt for index 6",
+            "no receipt for index 7",
+            "no receipt for index 8",
+            "no receipt for index 9"
+          ],
+          "correctness": [],
+          "characters": 10,
+          "matches": 3
+        }
+      },
+      "stderr": ""
+    }
+  }
+]

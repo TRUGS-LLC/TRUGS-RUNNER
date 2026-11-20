@@ -1,0 +1,48 @@
+{
+  "protocol_version": 1,
+  "run_id": "c2f2faa2-6522-4c63-a87c-9f8162f08619",
+  "program": {
+    "name": "faq_answer_control_surface",
+    "path": "/reference/examples/faq-answer/faq-answer.trug.json",
+    "install_root": "/reference/examples/faq-answer",
+    "source_sha256": "sha256:d79f91d1ef4d445096683260aab243833acb07f2720724444407bb627a2e9d11"
+  },
+  "word": "When are you open?",
+  "state": {
+    "answer": "opening_hours"
+  },
+  "cursor": "passed",
+  "phase": "terminal",
+  "steps": 2,
+  "returns": {},
+  "observation": null,
+  "events": [
+    {
+      "seq": 1,
+      "from": "choose_answer",
+      "outcome": "answer_proposed",
+      "to": "check_answer",
+      "selected": false,
+      "at": "2026-10-06T23:36:49+00:00",
+      "previous": null,
+      "digest": "sha256:5646adf5923f61aed1d160bc1ae864eb9853f64f5e852df819ff0c9732f585a1"
+    },
+    {
+      "seq": 2,
+      "from": "check_answer",
+      "outcome": "audit_passed",
+      "to": "passed",
+      "selected": false,
+      "at": "2026-10-06T23:36:49+00:00",
+      "previous": "sha256:5646adf5923f61aed1d160bc1ae864eb9853f64f5e852df819ff0c9732f585a1",
+      "digest": "sha256:00830e9e91f936ed19d4ae118b714bdedf545a1850adc157639945a8c1ec3105"
+    }
+  ],
+  "refusals": [],
+  "intent": null,
+  "invocations": {
+    "choose_answer": 1,
+    "check_answer": 1
+  },
+  "started_at": "2026-10-06T23:36:45+00:00"
+}

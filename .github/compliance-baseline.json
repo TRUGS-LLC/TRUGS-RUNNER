@@ -1,0 +1,12 @@
+{
+  "compliance_percent": 71.36,
+  "files_checked": 42,
+  "functions_checked": 64,
+  "tests_checked": 83,
+  "nodes_checked": 0,
+  "trug_files_checked": 9,
+  "violation_count": 63,
+  "violations_by_rule": {
+    "C2": 63
+  }
+}

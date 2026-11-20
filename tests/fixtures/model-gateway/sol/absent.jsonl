@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"synthetic-thread"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"answer","type":"agent_message","text":"{\"result\":7}"}}
+{"type":"turn.completed"}

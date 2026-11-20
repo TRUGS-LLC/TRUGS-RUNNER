@@ -1,0 +1,207 @@
+{
+  "representation_version": 2,
+  "authority": "Retained stage-1 parity checks",
+  "boundary": "SPEC/SPEC-261003-run-record.md",
+  "preserved_for_every_case": [
+    "CLI exit status",
+    "saved admitted-run state",
+    "cursor and phase",
+    "transition count",
+    "returns and invocation counters",
+    "every authored route and selected flag",
+    "oracle probe including integrity/completion reasons",
+    "standalone and adapter-subrun domain results"
+  ],
+  "cases": [
+    "development-accept",
+    "development-audit-refused",
+    "development-audit-wrong",
+    "development-buildability-contradictory-specifications",
+    "development-buildability-impossible-frozen-environment",
+    "development-buildability-unavailable-authority",
+    "development-buildability-unavailable-capability",
+    "development-buildability-unmeasurable-specification",
+    "development-child-failure",
+    "development-illegal-owner",
+    "development-invalid-payload",
+    "development-invalid-project",
+    "development-invalid-request",
+    "development-invalid-response-audit",
+    "development-invalid-response-code",
+    "development-invalid-response-discussion",
+    "development-invalid-response-feasibility",
+    "development-invalid-response-propose",
+    "development-invalid-response-recommend",
+    "development-invalid-response-spec",
+    "development-pause-resume",
+    "development-repair",
+    "development-replan",
+    "development-role-audit",
+    "development-role-code",
+    "development-role-discussion",
+    "development-role-feasibility",
+    "development-role-propose",
+    "development-role-recommend",
+    "development-role-spec",
+    "development-skip-exploration",
+    "development-stop",
+    "development-unicode-audit",
+    "development-unicode-code",
+    "development-unicode-discussion",
+    "development-unicode-feasibility",
+    "development-unicode-propose",
+    "development-unicode-recommend",
+    "development-unicode-spec",
+    "development-wrong-role-audit",
+    "development-wrong-role-code",
+    "development-wrong-role-discussion",
+    "development-wrong-role-feasibility",
+    "development-wrong-role-propose",
+    "development-wrong-role-recommend",
+    "development-wrong-role-spec",
+    "faq-budget",
+    "faq-correct-contact_support",
+    "faq-correct-opening_hours",
+    "faq-correct-refund_policy",
+    "faq-correct-reset_password",
+    "faq-malformed-empty-key",
+    "faq-malformed-empty-type",
+    "faq-malformed-gate-not-to-data",
+    "faq-malformed-initial-value-not-admitted",
+    "faq-malformed-keyless",
+    "faq-malformed-misspelt-property",
+    "faq-malformed-no-properties",
+    "faq-malformed-no-requires",
+    "faq-malformed-other-edge-to-data",
+    "faq-malformed-properties-not-an-object",
+    "faq-malformed-second-gate-on-the-key",
+    "faq-malformed-undeclared-key",
+    "faq-missing-property",
+    "faq-non-string",
+    "faq-off-faq",
+    "faq-oracle-unavailable",
+    "faq-ungated-patch",
+    "faq-unknown",
+    "faq-unresolved",
+    "faq-wrong-type",
+    "faq-wrong",
+    "letter-bad-outcome",
+    "letter-budget",
+    "letter-correct-",
+    "letter-correct-Blueberry",
+    "letter-correct-R",
+    "letter-correct-Strawberry",
+    "letter-correct-rrr",
+    "letter-forbidden",
+    "letter-missing-receipt",
+    "letter-no-permission",
+    "letter-oracle-unavailable",
+    "letter-preempted-receipt",
+    "letter-resume-absent",
+    "letter-resume-cursor",
+    "letter-resume-observed",
+    "letter-resume-terminal",
+    "letter-tampered-receipt",
+    "letter-unconfigured",
+    "letter-undeclared-state",
+    "letter-unresolved",
+    "letter-wrong"
+  ],
+  "new_cases": [
+    "letter-installed-edit",
+    "letter-captured-edit",
+    "letter-append-merge",
+    "letter-legacy-refusal",
+    "faq-binary-diagnostics"
+  ],
+  "reviewed_domain_deltas": {
+    "development-invalid-response-audit": {
+      "field": "final run.state.response",
+      "before": "rejected nonempty role response retained by v1 shallow merge",
+      "after": {},
+      "basis": "J \u00a72 replace; plan PR13 whole-object workflow/response replacement. Terminal response_invalid and error kind/message remain unchanged."
+    },
+    "development-invalid-response-code": {
+      "field": "final run.state.response",
+      "before": "rejected nonempty role response retained by v1 shallow merge",
+      "after": {},
+      "basis": "J \u00a72 replace; plan PR13 whole-object workflow/response replacement. Terminal response_invalid and error kind/message remain unchanged."
+    },
+    "development-invalid-response-discussion": {
+      "field": "final run.state.response",
+      "before": "rejected nonempty role response retained by v1 shallow merge",
+      "after": {},
+      "basis": "J \u00a72 replace; plan PR13 whole-object workflow/response replacement. Terminal response_invalid and error kind/message remain unchanged."
+    },
+    "development-invalid-response-feasibility": {
+      "field": "final run.state.response",
+      "before": "rejected nonempty role response retained by v1 shallow merge",
+      "after": {},
+      "basis": "J \u00a72 replace; plan PR13 whole-object workflow/response replacement. Terminal response_invalid and error kind/message remain unchanged."
+    },
+    "development-invalid-response-propose": {
+      "field": "final run.state.response",
+      "before": "rejected nonempty role response retained by v1 shallow merge",
+      "after": {},
+      "basis": "J \u00a72 replace; plan PR13 whole-object workflow/response replacement. Terminal response_invalid and error kind/message remain unchanged."
+    },
+    "development-invalid-response-recommend": {
+      "field": "final run.state.response",
+      "before": "rejected nonempty role response retained by v1 shallow merge",
+      "after": {},
+      "basis": "J \u00a72 replace; plan PR13 whole-object workflow/response replacement. Terminal response_invalid and error kind/message remain unchanged."
+    },
+    "development-invalid-response-spec": {
+      "field": "final run.state.response",
+      "before": "rejected nonempty role response retained by v1 shallow merge",
+      "after": {},
+      "basis": "J \u00a72 replace; plan PR13 whole-object workflow/response replacement. Terminal response_invalid and error kind/message remain unchanged."
+    }
+  },
+  "reviewed_representation_deltas": [
+    {
+      "before": "run.json and separate event/refusal hashes",
+      "after": "versioned unified entry log, checked head and byte-envelope content refs",
+      "basis": "R \u00a7\u00a72\u20135, \u00a712.7"
+    },
+    {
+      "before": "live installation binding",
+      "after": "verified retained snapshot/rail byte and semantic identities",
+      "basis": "S \u00a7\u00a71\u20135, \u00a78"
+    },
+    {
+      "before": "no run.json on admission failure",
+      "after": "failed_start with null position, detail ref and returned head",
+      "basis": "R \u00a712.7; plan \u00a75 FAQ malformed-*"
+    },
+    {
+      "before": "inline invocation intent and post-start mutable state edits",
+      "after": "valid test prefixes and content-backed observations; returned heads",
+      "basis": "R \u00a712.7 W; J \u00a7\u00a76\u20137"
+    },
+    {
+      "before": "workflow trace child_run only",
+      "after": "same role-slot locator plus verified child_head (not native family)",
+      "basis": "plan \u00a71 compatibility adapter and PR13"
+    },
+    {
+      "before": "no archived accepted observations or stderr",
+      "after": "accepted/rejected responses, original raw result transport, diagnostics and evidence manifests",
+      "basis": "R \u00a7\u00a75\u20136, \u00a712.7"
+    }
+  ],
+  "normalization": [
+    "run UUIDs and operation UUIDs by relative record/first-entry identity",
+    "entry timestamps only",
+    "snapshot store, command paths, request compatibility paths and transcript locators in identified transport envelopes",
+    "original chain/content/head/snapshot validation first; rebuild dependent objects, entry hashes and heads",
+    "exact raw JSON token replacement only where transport fields change; preserve whitespace and other bytes",
+    "worker transcript command header only; preserve worker output/stderr bytes",
+    "receipt checksum separately verified/rebuilt if valid; deliberately bad checksums remain bad"
+  ],
+  "limits": [
+    "Historical run.json has no archived intermediate states; compare all saved historical checkpoints/routes, retain every new entry in new goldens.",
+    "No native family, hooks, live model, hosted call or provider HTTP/body equivalence.",
+    "Prototype source is retained as inert text acceptance material, never imported."
+  ]
+}

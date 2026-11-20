@@ -1,0 +1,32 @@
+{
+  "representation_version": 2,
+  "checkpoints": [
+    {
+      "module": "executable_trug",
+      "arguments": [
+        "resume",
+        "--run-dir",
+        "<CASE>/run"
+      ],
+      "exit_code": 2,
+      "stdout": {
+        "error": "record_corrupt",
+        "evidence": {
+          "corruption_reason": "storage_or_layout",
+          "run_locator": "<CASE>/run",
+          "sequence": null,
+          "last_verified_head": null,
+          "os_code": 2,
+          "detail": "[Errno 2] storage_object_invalid"
+        }
+      },
+      "stderr": "",
+      "files": {
+        "representation_version": 2,
+        "runs": {},
+        "objects": {},
+        "receipt_checks": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,1023 @@
+{
+  "dimension": "control",
+  "dimensions": {
+    "control": {
+      "description": "Authored rail"
+    }
+  },
+  "edges": [
+    {
+      "from_id": "draft",
+      "id": "draft-route-review",
+      "properties": {
+        "on": "review"
+      },
+      "relation": "ROUTES",
+      "to_id": "evaluate"
+    },
+    {
+      "from_id": "actor",
+      "relation": "MAY",
+      "to_id": "draft-endpoint"
+    },
+    {
+      "from_id": "draft",
+      "relation": "TO",
+      "to_id": "draft-endpoint"
+    },
+    {
+      "from_id": "bound-input",
+      "id": "draft-input-task",
+      "properties": {
+        "name": "task",
+        "path": [],
+        "source": "run_input"
+      },
+      "relation": "BINDS",
+      "to_id": "draft"
+    },
+    {
+      "from_id": "bound-input",
+      "id": "draft-input-review",
+      "properties": {
+        "name": "review",
+        "path": [],
+        "selector": "reviewed_input",
+        "source": "recorded"
+      },
+      "relation": "BINDS",
+      "to_id": "draft"
+    },
+    {
+      "from_id": "evaluate",
+      "id": "evaluate-route-accept",
+      "properties": {
+        "on": "accept"
+      },
+      "relation": "ROUTES",
+      "to_id": "accepted"
+    },
+    {
+      "from_id": "evaluate",
+      "id": "evaluate-route-deny",
+      "properties": {
+        "on": "deny"
+      },
+      "relation": "RETURNS_TO",
+      "to_id": "draft"
+    },
+    {
+      "from_id": "evaluate",
+      "id": "evaluate-route-accept_limit",
+      "properties": {
+        "on": "accept_limit"
+      },
+      "relation": "ROUTES",
+      "to_id": "summary"
+    },
+    {
+      "from_id": "evaluate",
+      "id": "evaluate-route-deny_limit",
+      "properties": {
+        "on": "deny_limit"
+      },
+      "relation": "ROUTES",
+      "to_id": "summary"
+    },
+    {
+      "from_id": "actor",
+      "relation": "MAY",
+      "to_id": "evaluate-endpoint"
+    },
+    {
+      "from_id": "evaluate",
+      "relation": "TO",
+      "to_id": "evaluate-endpoint"
+    },
+    {
+      "from_id": "bound-input",
+      "id": "evaluate-input-draft",
+      "properties": {
+        "name": "draft",
+        "path": [],
+        "selector": "latest_result",
+        "source": "recorded"
+      },
+      "relation": "BINDS",
+      "to_id": "evaluate"
+    },
+    {
+      "from_id": "summary",
+      "id": "summary-route-review",
+      "properties": {
+        "on": "review"
+      },
+      "relation": "ROUTES",
+      "to_id": "pause"
+    },
+    {
+      "from_id": "actor",
+      "relation": "MAY",
+      "to_id": "summary-endpoint"
+    },
+    {
+      "from_id": "summary",
+      "relation": "TO",
+      "to_id": "summary-endpoint"
+    },
+    {
+      "from_id": "bound-input",
+      "id": "summary-input-rounds",
+      "properties": {
+        "name": "rounds",
+        "path": [],
+        "selector": "reviewed_rounds",
+        "source": "recorded"
+      },
+      "relation": "BINDS",
+      "to_id": "summary"
+    },
+    {
+      "from_id": "pause",
+      "id": "pause-route-accept",
+      "properties": {
+        "on": "accept"
+      },
+      "relation": "ROUTES",
+      "to_id": "accepted"
+    },
+    {
+      "from_id": "pause",
+      "id": "pause-route-restart",
+      "properties": {
+        "on": "restart"
+      },
+      "relation": "RETURNS_TO",
+      "to_id": "draft"
+    },
+    {
+      "from_id": "pause",
+      "id": "pause-route-refuse",
+      "properties": {
+        "on": "refuse"
+      },
+      "relation": "ROUTES",
+      "to_id": "ended"
+    },
+    {
+      "from_id": "actor",
+      "relation": "MAY",
+      "to_id": "pause-endpoint"
+    },
+    {
+      "from_id": "pause",
+      "relation": "TO",
+      "to_id": "pause-endpoint"
+    },
+    {
+      "from_id": "bound-input",
+      "id": "pause-input-summary",
+      "properties": {
+        "name": "summary",
+        "path": [],
+        "selector": "latest_result",
+        "source": "recorded"
+      },
+      "relation": "BINDS",
+      "to_id": "pause"
+    }
+  ],
+  "name": "evaluator-optimizer",
+  "nodes": [
+    {
+      "contains": [
+        "actor",
+        "bound-input",
+        "draft-endpoint",
+        "early-accept-draft-script",
+        "early-accept-summary-script",
+        "exact-tokens-draft-script",
+        "exact-tokens-summary-script",
+        "feedback-accept-draft-script",
+        "feedback-accept-summary-script",
+        "limit-accept-end-draft-script",
+        "limit-accept-end-summary-script",
+        "limit-deny-accept-draft-script",
+        "limit-deny-accept-summary-script",
+        "restart-accept-draft-script",
+        "restart-accept-summary-script",
+        "restart-limit-end-draft-script",
+        "restart-limit-end-summary-script",
+        "scenarios",
+        "stop-evaluate-draft-script",
+        "stop-evaluate-summary-script",
+        "stop-pause-draft-script",
+        "stop-pause-summary-script",
+        "stub-source",
+        "draft",
+        "draft-gate",
+        "evaluate-endpoint",
+        "evaluate",
+        "evaluate-gate",
+        "summary-endpoint",
+        "summary",
+        "summary-gate",
+        "pause-endpoint",
+        "pause",
+        "pause-gate",
+        "accepted",
+        "ended"
+      ],
+      "dimension": "control",
+      "id": "root",
+      "metric_level": "BASE_PIPELINE",
+      "parent_id": null,
+      "properties": {
+        "actor": "actor",
+        "discussion": {
+          "acceptance": "ACCEPT",
+          "command": "DISCUSS",
+          "model": "draft",
+          "pause": "pause",
+          "person": "evaluate",
+          "restart": "pause-route-restart",
+          "summary": "summary"
+        },
+        "discussion_limit": 3,
+        "entry": "draft",
+        "max_steps": 100,
+        "state": {},
+        "state_rules": {},
+        "step_protocol_version": 2
+      },
+      "type": "PIPELINE"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "actor",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {},
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "bound-input",
+      "metric_level": "BASE_RECORD",
+      "parent_id": "root",
+      "properties": {},
+      "type": "RECORD"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "draft-endpoint",
+      "metric_level": "BASE_ENDPOINT",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:5998bfbfa952fd9edf4331deb63c1af6b58ec80f62e858c33b4c976825f149d4",
+        "path": "endpoints/draft.json"
+      },
+      "type": "ENDPOINT"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "early-accept-draft-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:323194b9ddf33de6c8d9fe9846470b91e1c5bd83e807f10f97fe4fc4818d24ad",
+        "path": "offline/early-accept-draft-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "early-accept-summary-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:fb2989323b717f2e869a06272d8ee4b35b4e516d6a555f4ce3d19f9ee3606ff0",
+        "path": "offline/early-accept-summary-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "exact-tokens-draft-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:bc6be6ad775923d2f72ace3ce7e53cea610a2c576adfb71496caf7a444126dcd",
+        "path": "offline/exact-tokens-draft-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "exact-tokens-summary-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:edca18fc90018b751fabe2b13f08b316cb3b347a3712fe11ec9f8449320e7dc2",
+        "path": "offline/exact-tokens-summary-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "feedback-accept-draft-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:975ffe1457a8a293b4d789859da4492b7d9e92bac028384264fa33eb9d698858",
+        "path": "offline/feedback-accept-draft-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "feedback-accept-summary-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:fb2989323b717f2e869a06272d8ee4b35b4e516d6a555f4ce3d19f9ee3606ff0",
+        "path": "offline/feedback-accept-summary-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "limit-accept-end-draft-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:9de22d682ae951791f0f40f04e7fbe19744d357ff892fe9a51b287d8217c57aa",
+        "path": "offline/limit-accept-end-draft-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "limit-accept-end-summary-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:cf890ee60487356406b335cb6dea686ee2b8716f7b7744626b9b6bb4d18f12bf",
+        "path": "offline/limit-accept-end-summary-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "limit-deny-accept-draft-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:fe2dada31026f1ebf3735eb6cb34aacde01edbceb324cac46d092a1092a5614c",
+        "path": "offline/limit-deny-accept-draft-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "limit-deny-accept-summary-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:6960830e841e08f8b92960cbd7018f123159e8d14ee1f246a91e99cd93e56514",
+        "path": "offline/limit-deny-accept-summary-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "restart-accept-draft-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:def30f5e5cb99a7ba2c4a07d2ef73455d24bc7eb40b3bc870e46b64fa1b36bec",
+        "path": "offline/restart-accept-draft-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "restart-accept-summary-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:af3a545f830a5cdcf071ec8c64fac2c602cd4b39d1f9f208305b2fe92c3f8a5c",
+        "path": "offline/restart-accept-summary-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "restart-limit-end-draft-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:3d4f09dfc7540f03b91a40452a12bd5ace4cb9bfa11b7d7376d1bb5a5e695747",
+        "path": "offline/restart-limit-end-draft-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "restart-limit-end-summary-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:6e1c6cd334cc049a0624bc9add1daa8b8e2cf77319fa6ff1607a31b63ce502a0",
+        "path": "offline/restart-limit-end-summary-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "scenarios",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:6a0e8916dbddd804db26098d5fcfaa7149bedc936ba1b1135f16258ca7e2afc3",
+        "path": "offline/scenarios.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "stop-evaluate-draft-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:add72c00398d475698e3237248b61f2a0b96b15d68ef2c4aed209c03ade8e93f",
+        "path": "offline/stop-evaluate-draft-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "stop-evaluate-summary-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:fb2989323b717f2e869a06272d8ee4b35b4e516d6a555f4ce3d19f9ee3606ff0",
+        "path": "offline/stop-evaluate-summary-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "stop-pause-draft-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:aac197f3d4d7d2471260f39838c6d6c0f9788e4bff0404fa9ffa87b1eb68d35e",
+        "path": "offline/stop-pause-draft-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "stop-pause-summary-script",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:fcc36b04d8cec5e1221e6ee9d61aae3d3c02eb7afffc086002b213e3027573b8",
+        "path": "offline/stop-pause-summary-script.json"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "stub-source",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:d2e175db0735c8a258aae3e082572ce0191f392552153621c3646e64f94b014e",
+        "path": "offline/stub-source.txt"
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "draft",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "action_kind": "model",
+        "command_surface": {
+          "bindings": [
+            "draft-input-task",
+            "draft-input-review"
+          ],
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "early-accept-draft-script",
+            "early-accept-summary-script",
+            "exact-tokens-draft-script",
+            "exact-tokens-summary-script",
+            "feedback-accept-draft-script",
+            "feedback-accept-summary-script",
+            "limit-accept-end-draft-script",
+            "limit-accept-end-summary-script",
+            "limit-deny-accept-draft-script",
+            "limit-deny-accept-summary-script",
+            "restart-accept-draft-script",
+            "restart-accept-summary-script",
+            "restart-limit-end-draft-script",
+            "restart-limit-end-summary-script",
+            "scenarios",
+            "stop-evaluate-draft-script",
+            "stop-evaluate-summary-script",
+            "stop-pause-draft-script",
+            "stop-pause-summary-script",
+            "stub-source"
+          ],
+          "harness": null,
+          "instruction_files": [],
+          "memory": [],
+          "model": "offline-model",
+          "skills": [],
+          "tools": []
+        },
+        "gate_id": "draft-gate",
+        "kind": "observation",
+        "result_schema": {
+          "required": [
+            "text"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "draft-gate",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "edge": "draft-route-review",
+              "id": "draft-case-review",
+              "outcome": "review",
+              "predicate": {
+                "otherwise": true
+              }
+            }
+          ]
+        }
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "evaluate-endpoint",
+      "metric_level": "BASE_ENDPOINT",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:7c2d4ec7cdc360b313b40213d44351265433943aa8f8d803e69982610e9295ea",
+        "path": "endpoints/evaluate.json"
+      },
+      "type": "ENDPOINT"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "evaluate",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "action_kind": "person",
+        "command_surface": {
+          "bindings": [
+            "evaluate-input-draft"
+          ],
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [],
+          "harness": null,
+          "instruction_files": [],
+          "memory": [],
+          "model": null,
+          "skills": [],
+          "tools": []
+        },
+        "gate_id": "evaluate-gate",
+        "kind": "decision",
+        "result_schema": true
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "evaluate-gate",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "edge": "evaluate-route-accept",
+              "id": "evaluate-case-accept",
+              "outcome": "accept",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [
+                          "completed_rounds"
+                        ],
+                        "source": "runner_evidence"
+                      },
+                      "schema": {
+                        "value": {
+                          "maximum": 2,
+                          "minimum": 1,
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [],
+                        "source": "person_input"
+                      },
+                      "schema": {
+                        "value": {
+                          "const": "ACCEPT"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "edge": "evaluate-route-deny",
+              "id": "evaluate-case-deny",
+              "outcome": "deny",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [
+                          "completed_rounds"
+                        ],
+                        "source": "runner_evidence"
+                      },
+                      "schema": {
+                        "value": {
+                          "maximum": 2,
+                          "minimum": 1,
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [],
+                        "source": "person_input"
+                      },
+                      "schema": {
+                        "value": {
+                          "not": {
+                            "const": "ACCEPT"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "edge": "evaluate-route-accept_limit",
+              "id": "evaluate-case-accept_limit",
+              "outcome": "accept_limit",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [
+                          "completed_rounds"
+                        ],
+                        "source": "runner_evidence"
+                      },
+                      "schema": {
+                        "value": {
+                          "maximum": 3,
+                          "minimum": 3,
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [],
+                        "source": "person_input"
+                      },
+                      "schema": {
+                        "value": {
+                          "const": "ACCEPT"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "edge": "evaluate-route-deny_limit",
+              "id": "evaluate-case-deny_limit",
+              "outcome": "deny_limit",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [
+                          "completed_rounds"
+                        ],
+                        "source": "runner_evidence"
+                      },
+                      "schema": {
+                        "value": {
+                          "maximum": 3,
+                          "minimum": 3,
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [],
+                        "source": "person_input"
+                      },
+                      "schema": {
+                        "value": {
+                          "not": {
+                            "const": "ACCEPT"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "summary-endpoint",
+      "metric_level": "BASE_ENDPOINT",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:f20128653f154be3f1384fc48e827c3f85ed016ac423f3a850d95de90e6a58bd",
+        "path": "endpoints/summary.json"
+      },
+      "type": "ENDPOINT"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "summary",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "action_kind": "model",
+        "command_surface": {
+          "bindings": [
+            "summary-input-rounds"
+          ],
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "early-accept-draft-script",
+            "early-accept-summary-script",
+            "exact-tokens-draft-script",
+            "exact-tokens-summary-script",
+            "feedback-accept-draft-script",
+            "feedback-accept-summary-script",
+            "limit-accept-end-draft-script",
+            "limit-accept-end-summary-script",
+            "limit-deny-accept-draft-script",
+            "limit-deny-accept-summary-script",
+            "restart-accept-draft-script",
+            "restart-accept-summary-script",
+            "restart-limit-end-draft-script",
+            "restart-limit-end-summary-script",
+            "scenarios",
+            "stop-evaluate-draft-script",
+            "stop-evaluate-summary-script",
+            "stop-pause-draft-script",
+            "stop-pause-summary-script",
+            "stub-source"
+          ],
+          "harness": null,
+          "instruction_files": [],
+          "memory": [],
+          "model": "offline-model",
+          "skills": [],
+          "tools": []
+        },
+        "gate_id": "summary-gate",
+        "kind": "observation",
+        "result_schema": {
+          "required": [
+            "text"
+          ],
+          "type": "object"
+        }
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "summary-gate",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "edge": "summary-route-review",
+              "id": "summary-case-review",
+              "outcome": "review",
+              "predicate": {
+                "otherwise": true
+              }
+            }
+          ]
+        }
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "pause-endpoint",
+      "metric_level": "BASE_ENDPOINT",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:97abda32ff2ed6f18e9099a9e6e6afe0b7ae71f11ae79bc083558f862fa515af",
+        "path": "endpoints/pause.json"
+      },
+      "type": "ENDPOINT"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "pause",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "action_kind": "person",
+        "command_surface": {
+          "bindings": [
+            "pause-input-summary"
+          ],
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [],
+          "harness": null,
+          "instruction_files": [],
+          "memory": [],
+          "model": null,
+          "skills": [],
+          "tools": []
+        },
+        "gate_id": "pause-gate",
+        "kind": "decision",
+        "result_schema": true
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "pause-gate",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "edge": "pause-route-accept",
+              "id": "pause-case-accept",
+              "outcome": "accept",
+              "predicate": {
+                "equals": {
+                  "constant": {
+                    "value": "ACCEPT"
+                  },
+                  "field": {
+                    "path": [],
+                    "source": "person_input"
+                  }
+                }
+              }
+            },
+            {
+              "edge": "pause-route-restart",
+              "id": "pause-case-restart",
+              "outcome": "restart",
+              "predicate": {
+                "equals": {
+                  "constant": {
+                    "value": "DISCUSS"
+                  },
+                  "field": {
+                    "path": [],
+                    "source": "person_input"
+                  }
+                }
+              }
+            },
+            {
+              "edge": "pause-route-refuse",
+              "id": "pause-case-refuse",
+              "outcome": "refuse",
+              "predicate": {
+                "otherwise": true
+              }
+            }
+          ]
+        }
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "accepted",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "kind": "terminal"
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "ended",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "kind": "terminal"
+      },
+      "type": "PARTY"
+    }
+  ],
+  "type": "PROJECT",
+  "version": "1.0.0"
+}

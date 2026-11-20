@@ -1,0 +1,982 @@
+{
+  "name": "development_orchestration_code_role",
+  "version": "0.1.0",
+  "type": "PROJECT",
+  "dimension": "control",
+  "dimensions": {
+    "control": {
+      "description": "a trust-local executable development control surface",
+      "base_level": "BASE"
+    }
+  },
+  "capabilities": {
+    "extensions": [],
+    "vocabularies": [
+      "core_v2.0.0"
+    ],
+    "profiles": [
+      "executable-trug.control-surface.v1"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "programme",
+      "type": "PIPELINE",
+      "properties": {
+        "label": "standalone code role",
+        "entry": "load_request",
+        "max_steps": 3,
+        "actor": "orchestrator",
+        "state": {
+          "expected_role": "code",
+          "error": {},
+          "request": {},
+          "response": {}
+        },
+        "state_rules": {
+          "expected_role": {
+            "schema": {
+              "type": "string"
+            },
+            "merge": "replace"
+          },
+          "error": {
+            "schema": {
+              "type": "object"
+            },
+            "merge": "replace"
+          },
+          "request": {
+            "schema": {
+              "type": "object"
+            },
+            "merge": "replace"
+          },
+          "response": {
+            "schema": {
+              "type": "object"
+            },
+            "merge": "replace"
+          }
+        },
+        "step_protocol_version": 2
+      },
+      "parent_id": null,
+      "contains": [
+        "owner",
+        "orchestrator",
+        "role_worker",
+        "role_contract",
+        "role_request",
+        "role_response",
+        "role_runtime",
+        "load_request",
+        "execute_role",
+        "validate_response",
+        "buildable",
+        "contradictory_specifications",
+        "unmeasurable_specification",
+        "impossible_under_frozen_inputs_or_environment",
+        "unavailable_authority_or_capability",
+        "needs_input",
+        "refused",
+        "inconclusive",
+        "invalid_request",
+        "role_failed",
+        "response_invalid",
+        "capabilities_package",
+        "protocol_helper",
+        "bound_values",
+        "load_request-gate",
+        "execute_role-gate",
+        "validate_response-gate"
+      ],
+      "metric_level": "HECTO_PIPELINE",
+      "dimension": "control"
+    },
+    {
+      "id": "owner",
+      "type": "PRINCIPAL",
+      "properties": {
+        "label": "owner"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_PRINCIPAL",
+      "dimension": "control"
+    },
+    {
+      "id": "orchestrator",
+      "type": "PARTY",
+      "properties": {
+        "label": "orchestrator"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_PARTY",
+      "dimension": "control"
+    },
+    {
+      "id": "role_worker",
+      "type": "AGENT",
+      "properties": {
+        "label": "role worker"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_AGENT",
+      "dimension": "control"
+    },
+    {
+      "id": "role_contract",
+      "type": "INTERFACE",
+      "properties": {
+        "label": "role contract"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_INTERFACE",
+      "dimension": "control"
+    },
+    {
+      "id": "role_request",
+      "type": "RECORD",
+      "properties": {
+        "label": "role request"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "role_response",
+      "type": "RECORD",
+      "properties": {
+        "label": "role response"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "role_runtime",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "the shared provider-neutral role protocol fixture",
+        "path": "capabilities/role_runtime.py",
+        "digest": "sha256:955ced0a039f80f4b18806d8fb56d89a1e87743b39d82deae8543d01b07469b1"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "load_request",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "load the closed role request",
+        "kind": "observation",
+        "operation": "RECEIVE",
+        "outcomes": [
+          "request_loaded",
+          "invalid_request"
+        ],
+        "action_kind": "program",
+        "gate_id": "load_request-gate",
+        "safe_to_repeat": false,
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "role_runtime",
+            "capabilities_package",
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "load_request-document",
+            "load_request-expected_role"
+          ]
+        },
+        "timeout_seconds": 30
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "execute_role",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run code through the shared role protocol",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "response_returned",
+          "role_failed"
+        ],
+        "action_kind": "program",
+        "gate_id": "execute_role-gate",
+        "safe_to_repeat": false,
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "role_runtime",
+            "capabilities_package",
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "execute_role-request",
+            "execute_role-expected_role"
+          ]
+        },
+        "timeout_seconds": 30
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "validate_response",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "validate the code response",
+        "kind": "observation",
+        "operation": "VALIDATE",
+        "outcomes": [
+          "buildable",
+          "contradictory_specifications",
+          "unmeasurable_specification",
+          "impossible_under_frozen_inputs_or_environment",
+          "unavailable_authority_or_capability",
+          "needs_input",
+          "refused",
+          "inconclusive",
+          "response_invalid"
+        ],
+        "action_kind": "program",
+        "gate_id": "validate_response-gate",
+        "safe_to_repeat": false,
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "role_runtime",
+            "capabilities_package",
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "validate_response-request",
+            "validate_response-response"
+          ]
+        },
+        "timeout_seconds": 30
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "buildable",
+      "type": "STAGE",
+      "properties": {
+        "label": "code ended with buildable",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "contradictory_specifications",
+      "type": "STAGE",
+      "properties": {
+        "label": "code ended with contradictory_specifications",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "unmeasurable_specification",
+      "type": "STAGE",
+      "properties": {
+        "label": "code ended with unmeasurable_specification",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "impossible_under_frozen_inputs_or_environment",
+      "type": "STAGE",
+      "properties": {
+        "label": "code ended with impossible_under_frozen_inputs_or_environment",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "unavailable_authority_or_capability",
+      "type": "STAGE",
+      "properties": {
+        "label": "code ended with unavailable_authority_or_capability",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "needs_input",
+      "type": "STAGE",
+      "properties": {
+        "label": "code ended with needs_input",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "refused",
+      "type": "STAGE",
+      "properties": {
+        "label": "code ended with refused",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "inconclusive",
+      "type": "STAGE",
+      "properties": {
+        "label": "code ended with inconclusive",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "invalid_request",
+      "type": "STAGE",
+      "properties": {
+        "label": "code ended with invalid_request",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "role_failed",
+      "type": "STAGE",
+      "properties": {
+        "label": "code ended with role_failed",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "response_invalid",
+      "type": "STAGE",
+      "properties": {
+        "label": "code ended with response_invalid",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "capabilities_package",
+      "type": "DATA",
+      "properties": {
+        "path": "capabilities/__init__.py",
+        "digest": "sha256:f8e79cbe60319643f38b5ea73b4b7a0db3fa5154c37844fa680c9cb452659a66"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "protocol_helper",
+      "type": "DATA",
+      "properties": {
+        "path": "capabilities/protocol.py",
+        "digest": "sha256:f359c53683580d3062c0a8f5997b25895599e1b3d94c2a53d4d72b819ec6b36e"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "bound_values",
+      "type": "RECORD",
+      "properties": {
+        "label": "bound values"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "load_request-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "load_request-request_loaded-case",
+              "outcome": "request_loaded",
+              "edge": "load_request-request_loaded-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "request_loaded"
+                  }
+                }
+              }
+            },
+            {
+              "id": "load_request-invalid_request-case",
+              "outcome": "invalid_request",
+              "edge": "load_request-invalid_request-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "invalid_request"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "execute_role-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "execute_role-response_returned-case",
+              "outcome": "response_returned",
+              "edge": "execute_role-response_returned-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "response_returned"
+                  }
+                }
+              }
+            },
+            {
+              "id": "execute_role-role_failed-case",
+              "outcome": "role_failed",
+              "edge": "execute_role-role_failed-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "role_failed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "validate_response-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "validate_response-buildable-case",
+              "outcome": "buildable",
+              "edge": "validate_response-buildable-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "buildable"
+                  }
+                }
+              }
+            },
+            {
+              "id": "validate_response-contradictory_specifications-case",
+              "outcome": "contradictory_specifications",
+              "edge": "validate_response-contradictory_specifications-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "contradictory_specifications"
+                  }
+                }
+              }
+            },
+            {
+              "id": "validate_response-unmeasurable_specification-case",
+              "outcome": "unmeasurable_specification",
+              "edge": "validate_response-unmeasurable_specification-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "unmeasurable_specification"
+                  }
+                }
+              }
+            },
+            {
+              "id": "validate_response-impossible_under_frozen_inputs_or_environment-case",
+              "outcome": "impossible_under_frozen_inputs_or_environment",
+              "edge": "validate_response-impossible_under_frozen_inputs_or_environment-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "impossible_under_frozen_inputs_or_environment"
+                  }
+                }
+              }
+            },
+            {
+              "id": "validate_response-unavailable_authority_or_capability-case",
+              "outcome": "unavailable_authority_or_capability",
+              "edge": "validate_response-unavailable_authority_or_capability-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "unavailable_authority_or_capability"
+                  }
+                }
+              }
+            },
+            {
+              "id": "validate_response-needs_input-case",
+              "outcome": "needs_input",
+              "edge": "validate_response-needs_input-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "needs_input"
+                  }
+                }
+              }
+            },
+            {
+              "id": "validate_response-refused-case",
+              "outcome": "refused",
+              "edge": "validate_response-refused-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "refused"
+                  }
+                }
+              }
+            },
+            {
+              "id": "validate_response-inconclusive-case",
+              "outcome": "inconclusive",
+              "edge": "validate_response-inconclusive-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "inconclusive"
+                  }
+                }
+              }
+            },
+            {
+              "id": "validate_response-response_invalid-case",
+              "outcome": "response_invalid",
+              "edge": "validate_response-response_invalid-route",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "response_invalid"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    }
+  ],
+  "edges": [
+    {
+      "from_id": "load_request",
+      "to_id": "execute_role",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "request_loaded"
+      },
+      "id": "load_request-request_loaded-route"
+    },
+    {
+      "from_id": "load_request",
+      "to_id": "invalid_request",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "invalid_request"
+      },
+      "id": "load_request-invalid_request-route"
+    },
+    {
+      "from_id": "execute_role",
+      "to_id": "validate_response",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "response_returned"
+      },
+      "id": "execute_role-response_returned-route"
+    },
+    {
+      "from_id": "execute_role",
+      "to_id": "role_failed",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "role_failed"
+      },
+      "id": "execute_role-role_failed-route"
+    },
+    {
+      "from_id": "validate_response",
+      "to_id": "buildable",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "buildable"
+      },
+      "id": "validate_response-buildable-route"
+    },
+    {
+      "from_id": "validate_response",
+      "to_id": "contradictory_specifications",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "contradictory_specifications"
+      },
+      "id": "validate_response-contradictory_specifications-route"
+    },
+    {
+      "from_id": "validate_response",
+      "to_id": "unmeasurable_specification",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "unmeasurable_specification"
+      },
+      "id": "validate_response-unmeasurable_specification-route"
+    },
+    {
+      "from_id": "validate_response",
+      "to_id": "impossible_under_frozen_inputs_or_environment",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "impossible_under_frozen_inputs_or_environment"
+      },
+      "id": "validate_response-impossible_under_frozen_inputs_or_environment-route"
+    },
+    {
+      "from_id": "validate_response",
+      "to_id": "unavailable_authority_or_capability",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "unavailable_authority_or_capability"
+      },
+      "id": "validate_response-unavailable_authority_or_capability-route"
+    },
+    {
+      "from_id": "validate_response",
+      "to_id": "needs_input",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "needs_input"
+      },
+      "id": "validate_response-needs_input-route"
+    },
+    {
+      "from_id": "validate_response",
+      "to_id": "refused",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "refused"
+      },
+      "id": "validate_response-refused-route"
+    },
+    {
+      "from_id": "validate_response",
+      "to_id": "inconclusive",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "inconclusive"
+      },
+      "id": "validate_response-inconclusive-route"
+    },
+    {
+      "from_id": "validate_response",
+      "to_id": "response_invalid",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "response_invalid"
+      },
+      "id": "validate_response-response_invalid-route"
+    },
+    {
+      "from_id": "load_request",
+      "to_id": "role_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "execute_role",
+      "to_id": "role_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "validate_response",
+      "to_id": "role_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "role_runtime",
+      "relation": "MAY"
+    },
+    {
+      "from_id": "owner",
+      "to_id": "programme",
+      "relation": "GOVERNS"
+    },
+    {
+      "from_id": "role_worker",
+      "to_id": "role_contract",
+      "relation": "IMPLEMENTS"
+    },
+    {
+      "from_id": "role_worker",
+      "to_id": "orchestrator",
+      "relation": "ON_BEHALF_OF"
+    },
+    {
+      "from_id": "execute_role",
+      "to_id": "role_contract",
+      "relation": "SUBJECT_TO"
+    },
+    {
+      "id": "load_request-document",
+      "from_id": "bound_values",
+      "to_id": "load_request",
+      "relation": "BINDS",
+      "properties": {
+        "name": "document",
+        "source": "run_input",
+        "path": []
+      }
+    },
+    {
+      "id": "load_request-expected_role",
+      "from_id": "bound_values",
+      "to_id": "load_request",
+      "relation": "BINDS",
+      "properties": {
+        "name": "expected_role",
+        "source": "state",
+        "path": [
+          "expected_role"
+        ]
+      }
+    },
+    {
+      "id": "execute_role-request",
+      "from_id": "bound_values",
+      "to_id": "execute_role",
+      "relation": "BINDS",
+      "properties": {
+        "name": "request",
+        "source": "state",
+        "path": [
+          "request"
+        ]
+      }
+    },
+    {
+      "id": "execute_role-expected_role",
+      "from_id": "bound_values",
+      "to_id": "execute_role",
+      "relation": "BINDS",
+      "properties": {
+        "name": "expected_role",
+        "source": "state",
+        "path": [
+          "expected_role"
+        ]
+      }
+    },
+    {
+      "id": "validate_response-request",
+      "from_id": "bound_values",
+      "to_id": "validate_response",
+      "relation": "BINDS",
+      "properties": {
+        "name": "request",
+        "source": "state",
+        "path": [
+          "request"
+        ]
+      }
+    },
+    {
+      "id": "validate_response-response",
+      "from_id": "bound_values",
+      "to_id": "validate_response",
+      "relation": "BINDS",
+      "properties": {
+        "name": "response",
+        "source": "state",
+        "path": [
+          "response"
+        ]
+      }
+    }
+  ]
+}

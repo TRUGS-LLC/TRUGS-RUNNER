@@ -1,0 +1,17 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "run",
+      "<CASE>/faq-answer/faq-answer.trug.json",
+      "--word",
+      "How do I reset my password?",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "graph is inadmissible:\n  gate 'choose_answer'->'faq' gates 'reply', which the root does not declare\n",
+    "files": {}
+  }
+]

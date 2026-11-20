@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+# Copyright 2026 TRUGS LLC
+# SPDX-License-Identifier: Apache-2.0
+"""Local test-only images: pinned preparation, offline build, identity-checked run."""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / 'tests/container'
+STATE = ROOT / '.test-container'
+SHA = re.compile(r'[0-9a-f]{64}\Z')
+BASE = re.compile(r'python@sha256:([0-9a-f]{64})\Z')
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def execute(args, **kwargs):
+    return subprocess.run(args, check=True, text=True, **kwargs)
+
+
+def output(args):
+    return execute(args, capture_output=True).stdout.strip()
+
+
+def read_lock(version):
+    lock = json.loads((CONFIG / 'images.lock.json').read_text())
+    row = lock['python'][version]
+    match = BASE.fullmatch(row.get('base_image') or '')
+    if row.get('unresolved') or not match:
+        raise ValueError('UNRESOLVED prerequisites for Python ' + version + ': ' + repr(row.get('unresolved')))
+    if lock['platform'] != 'linux/amd64':
+        raise ValueError('unsupported platform: expected reviewed linux/amd64 wheel set')
+    manifest = CONFIG / row['manifest_file']
+    if digest(manifest) != match[1]:
+        raise ValueError('base manifest digest mismatch')
+    metadata = json.loads(manifest.read_bytes())
+    if metadata.get('mediaType') not in {'application/vnd.docker.distribution.manifest.v2+json', 'application/vnd.oci.image.manifest.v1+json'}:
+        raise ValueError('retain a platform manifest, not a floating tag or multi-platform index')
+    requirements = (CONFIG / row.get('requirements_file', 'requirements.lock')).read_text()
+    packages = {}
+    for line in requirements.splitlines():
+        if not line or line.startswith('#'):
+            continue
+        match = re.fullmatch(r'([a-z0-9-]+)==([^ ]+) ((?:--hash=sha256:[0-9a-f]{64} ?)+)', line)
+        if not match or match[1] in packages:
+            raise ValueError('unlocked dependency: ' + line)
+        packages[match[1]] = (match[2], re.findall(r'--hash=sha256:([0-9a-f]{64})', match[3]))
+    inventory = {}
+    for line in (CONFIG / row.get('inventory_file', 'artifacts.sha256')).read_text().splitlines():
+        checksum, package = line.split('  ')
+        if not SHA.fullmatch(checksum):
+            raise ValueError('invalid artifact checksum')
+        inventory.setdefault(package, []).append(checksum)
+    if inventory != {n+'=='+v: hashes for n, (v, hashes) in packages.items()}:
+        raise ValueError('requirements and artifact inventory disagree')
+    for artifact in row['os_artifacts']:
+        if not SHA.fullmatch(artifact.get('sha256') or '') or not artifact.get('version') or not artifact.get('url'):
+            raise ValueError('unlocked OS artifact')
+    return lock, row, packages
+
+
+def verify_artifacts(directory, row, packages):
+    import email
+    import zipfile
+
+    observed = {}
+    for path in sorted((directory / 'wheels').iterdir()):
+        if path.is_symlink() or path.suffix != '.whl':
+            raise ValueError('unexpected wheel artifact')
+        with zipfile.ZipFile(path) as archive:
+            names = [n for n in archive.namelist() if n.endswith('.dist-info/METADATA') and n.count('/') == 1]
+            if len(names) != 1:
+                raise ValueError('ambiguous wheel metadata')
+            meta = email.message_from_bytes(archive.read(names[0]))
+        name = re.sub('[-_.]+', '-', meta['Name']).lower()
+        if name in observed or name not in packages:
+            raise ValueError('extra or duplicate wheel: ' + name)
+        version, hashes = packages[name]
+        if meta['Version'] != version or digest(path) not in hashes:
+            raise ValueError('artifact hash/version mismatch: ' + name)
+        observed[name] = digest(path)
+    if set(observed) != set(packages):
+        raise ValueError('missing wheel artifacts')
+    expected = {a['file']: a for a in row['os_artifacts']}
+    if {p.name for p in (directory / 'os').iterdir()} != set(expected):
+        raise ValueError('OS artifact inventory mismatch')
+    for name, artifact in expected.items():
+        path = directory / 'os' / name
+        if path.is_symlink() or digest(path) != artifact['sha256']:
+            raise ValueError('OS artifact hash mismatch')
+    if (directory / 'requirements.lock').read_bytes() != (CONFIG / row.get('requirements_file', 'requirements.lock')).read_bytes():
+        raise ValueError('prepared requirements moved')
+    inventory = directory / 'artifacts.sha256'
+    if inventory.read_bytes() != (CONFIG / row.get('inventory_file', 'artifacts.sha256')).read_bytes():
+        raise ValueError('prepared artifact inventory moved')
+
+
+def source_files():
+    # No git history needed; exclude only disposable local/build outputs and secrets.
+    excluded = {'.agents', '.codex', '.aws', '.ssh', '.git', '.test-container', '.venv', '__pycache__', '.pytest_cache', '.ruff_cache', 'build', 'dist'}
+    for path in sorted(ROOT.rglob('*')):
+        relative = path.relative_to(ROOT)
+        if any(part in excluded or part.endswith('.egg-info') for part in relative.parts):
+            continue
+        if path.is_symlink():
+            raise ValueError('symlink in checkout input: ' + str(relative))
+        if path.is_file():
+            if path.name.startswith('.env') or path.suffix in {'.pyc', '.pyo'}:
+                raise ValueError('unexpected secret/cache in checkout: ' + str(relative))
+            yield path, relative
+
+
+def checkout_identity():
+    records = [{'path': str(r), 'sha256': digest(p), 'mode': p.stat().st_mode & 0o777} for p, r in source_files()]
+    raw = json.dumps(records, sort_keys=True, separators=(',', ':')).encode()
+    return hashlib.sha256(raw).hexdigest(), records
+
+
+def config_identity():
+    return {str(p.relative_to(CONFIG)): digest(p) for p in sorted(CONFIG.rglob('*')) if p.is_file() and '__pycache__' not in p.parts}
+
+
+def prepare(version, lock, row):
+    directory = STATE / version / 'prerequisites'
+    if directory.exists():
+        shutil.rmtree(directory)
+    (directory / 'wheels').mkdir(parents=True)
+    (directory / 'os').mkdir()
+    shutil.copyfile(CONFIG / row.get('requirements_file', 'requirements.lock'), directory / 'requirements.lock')
+    shutil.copyfile(CONFIG / row.get('inventory_file', 'artifacts.sha256'), directory / 'artifacts.sha256')
+    execute(['docker', 'pull', '--platform', lock['platform'], row['base_image']])
+    # Run pinned-base pip only to download: host packages/venvs never enter the closure.
+    execute(['docker', 'run', '--rm', '--pull=never', '--platform', lock['platform'], '--user', str(os.getuid())+':'+str(os.getgid()), '--mount', 'type=bind,src='+str(directory)+',dst=/prerequisites', row['base_image'], 'python', '-m', 'pip', 'download', '--only-binary=:all:', '--no-deps', '--require-hashes', '-r', '/prerequisites/requirements.lock', '-d', '/prerequisites/wheels'])
+    for artifact in row['os_artifacts']:
+        with urllib.request.urlopen(artifact['url'], timeout=60) as response:
+            (directory / 'os' / artifact['file']).write_bytes(response.read())
+
+
+def build(version, lock, row, packages):
+    directory = STATE / version
+    prerequisites = directory / 'prerequisites'
+    verify_artifacts(prerequisites, row, packages)
+    identity, records = checkout_identity()
+    configuration = config_identity()
+    with tempfile.TemporaryDirectory(prefix='trugs-container-') as temporary:
+        context = Path(temporary)
+        shutil.copytree(prerequisites, context / 'prerequisites')
+        verify_artifacts(context / 'prerequisites', row, packages)
+        for path, relative in source_files():
+            target = context / 'checkout' / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, target)
+        # Hash copied inputs, rejecting a checkout changed across the copy gap.
+        if any(digest(context / 'checkout' / r['path']) != r['sha256'] or (context / 'checkout' / r['path']).stat().st_mode & 0o777 != r['mode'] for r in records) or checkout_identity()[0] != identity:
+            raise ValueError('checkout changed during image build preparation')
+        head = output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'])
+        iid = context / 'image.id'
+        execute(['docker', 'build', '--network=none', '--pull=false', '--platform', lock['platform'], '--build-arg', 'BASE_IMAGE='+row['base_image'], '--iidfile', str(iid), '-f', str(context / 'checkout/tests/container/Dockerfile'), str(context)])
+        image = iid.read_text().strip()
+        if not re.fullmatch('sha256:[0-9a-f]{64}', image) or output(['docker', 'image', 'inspect', '--format', '{{.Id}}', image]) != image:
+            raise ValueError('built image identity mismatch')
+    if checkout_identity()[0] != identity or config_identity() != configuration or output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD']) != head:
+        raise ValueError('checkout/config changed across image build; rebuild required')
+    evidence = {'python': version, 'platform': lock['platform'], 'base_image': row['base_image'], 'identity_kind': 'local-config-digest', 'image_id': image, 'checkout_sha256': identity, 'config_sha256': configuration, 'source_inventory': records, 'head': head}
+    (directory / 'build.json').write_text(json.dumps(evidence, indent=2)+'\n')
+    print(json.dumps(evidence | {'source_inventory': 'see build.json'}))
+
+
+def run(version, lock, row, command):
+    directory = STATE / version
+    evidence = json.loads((directory / 'build.json').read_text())
+    if evidence['checkout_sha256'] != checkout_identity()[0] or evidence['config_sha256'] != config_identity() or evidence['base_image'] != row['base_image'] or evidence['platform'] != lock['platform'] or evidence['head'] != output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD']):
+        raise ValueError('checkout/locks changed: rebuild image')
+    image = evidence['image_id']
+    # Fresh inspect immediately before every launch, never a mutable tag.
+    if output(['docker', 'image', 'inspect', '--format', '{{.Id}}', image]) != image:
+        raise ValueError('local image ID changed')
+    volume = output(['docker', 'volume', 'create'])
+    args = ['docker', 'run', '--rm', '--network=none', '--pull=never', '--platform', lock['platform'], '--read-only', '--user', '65532:65532', '--cap-drop=ALL', '--security-opt=no-new-privileges', '--tmpfs', '/tmp:rw,nosuid,nodev,size=256m', '--mount', 'type=volume,src='+volume+',dst=/work', image, *command]
+    try:
+        print(json.dumps({'command': args, 'evidence': evidence | {'source_inventory': 'see build.json'}}), flush=True)
+        result = subprocess.run(args, check=False)
+        return result.returncode
+    finally:
+        execute(['docker', 'volume', 'rm', volume])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('operation', choices=('prepare', 'build', 'run'))
+    parser.add_argument('--python', choices=('3.11', '3.13', '3.14'), required=True)
+    arguments = sys.argv[1:]
+    separator = arguments.index('--') if '--' in arguments else len(arguments)
+    options = parser.parse_args(arguments[:separator])
+    command = arguments[separator+1:]
+    if options.operation == 'run' and not command:
+        parser.error('run requires -- COMMAND')
+    if options.operation != 'run' and command:
+        parser.error('only run accepts a command')
+    lock, row, packages = read_lock(options.python)
+    if options.operation == 'prepare':
+        prepare(options.python, lock, row)
+        verify_artifacts(STATE / options.python / 'prerequisites', row, packages)
+    elif options.operation == 'build':
+        build(options.python, lock, row, packages)
+    else:
+        return run(options.python, lock, row, command)
+    return 0
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+        print('test-container refused: '+str(error), file=sys.stderr)
+        sys.exit(2)

@@ -1,0 +1,102 @@
+{
+  "protocol": "executable-trug.role-registry.v1",
+  "roles": {
+    "discussion": {
+      "graph": "role-discussion.trug.json",
+      "sha256": "sha256:e2a386923235bdca321ce54f136d2fde1b8b53c42ae73f3404c788c01330d89d",
+      "terminals": [
+        "completed",
+        "needs_input",
+        "refused",
+        "inconclusive",
+        "invalid_request",
+        "role_failed",
+        "response_invalid"
+      ]
+    },
+    "recommend": {
+      "graph": "role-recommend.trug.json",
+      "sha256": "sha256:f52c81242f94b0a4d7ef6fb8a96065d53b7a3a8baa2e7d733b43595aae1b9666",
+      "terminals": [
+        "completed",
+        "needs_input",
+        "refused",
+        "inconclusive",
+        "invalid_request",
+        "role_failed",
+        "response_invalid"
+      ]
+    },
+    "propose": {
+      "graph": "role-propose.trug.json",
+      "sha256": "sha256:d6e055a054e6187374ed301640a92ce8f55305375d569039d9d97ff1c8d84788",
+      "terminals": [
+        "completed",
+        "needs_input",
+        "refused",
+        "inconclusive",
+        "invalid_request",
+        "role_failed",
+        "response_invalid"
+      ]
+    },
+    "feasibility": {
+      "graph": "role-feasibility.trug.json",
+      "sha256": "sha256:160ad62afea1adaf24f7531bd5e4eef2fde8e9e9cd57a469abe429e4e07df78d",
+      "terminals": [
+        "completed",
+        "needs_input",
+        "refused",
+        "inconclusive",
+        "invalid_request",
+        "role_failed",
+        "response_invalid"
+      ]
+    },
+    "spec": {
+      "graph": "role-spec.trug.json",
+      "sha256": "sha256:ce56232bbaafe88642dcf9bd72d03973a9d9faa2f254531fed6ff30da6e685a2",
+      "terminals": [
+        "completed",
+        "needs_input",
+        "refused",
+        "inconclusive",
+        "invalid_request",
+        "role_failed",
+        "response_invalid"
+      ]
+    },
+    "code": {
+      "graph": "role-code.trug.json",
+      "sha256": "sha256:74028229546668395f43f5add3204c85172ca9c80342e05aae61e724b0c84231",
+      "terminals": [
+        "buildable",
+        "contradictory_specifications",
+        "unmeasurable_specification",
+        "impossible_under_frozen_inputs_or_environment",
+        "unavailable_authority_or_capability",
+        "needs_input",
+        "refused",
+        "inconclusive",
+        "invalid_request",
+        "role_failed",
+        "response_invalid"
+      ]
+    },
+    "audit": {
+      "graph": "role-audit.trug.json",
+      "sha256": "sha256:76d51be466a8671e0eee6bd47fe8f0fcf521cd8f5e7fe802bfd4dc2afc81d1bc",
+      "terminals": [
+        "accept",
+        "repair_required",
+        "replan_required",
+        "needs_input",
+        "refused",
+        "inconclusive",
+        "invalid_request",
+        "role_failed",
+        "response_invalid"
+      ]
+    }
+  }
+}

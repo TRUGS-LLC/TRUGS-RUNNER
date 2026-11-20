@@ -1,0 +1,311 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "run",
+      "<CASE>/letter-classification/letter-classification.trug.json",
+      "--word",
+      "Strawberry",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "the step budget of 2 is exhausted\n",
+    "files": {
+      "evidence/receipt-000000.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:b51ab89cf05ce2c44a59f4c7525725bc491870024a2fdf2744e55c195df20616",
+        "index": 0,
+        "character": "S",
+        "program": "record_not_r",
+        "digest": "sha256:5d67255604b5aa7da53d6a0835b5c6fbe1efce63cf165fd7d3caaba6abf1aa11"
+      },
+      "evidence/worker-000000.log": "$ <PYTHON> <CASE>/letter-classification/workers/deterministic_worker.py\n\n--- stdout ---\nCHOICE: record_not_r\n\n--- stderr ---\n\n",
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "letter_classification_control_surface",
+          "path": "<CASE>/letter-classification/letter-classification.trug.json",
+          "install_root": "<CASE>/letter-classification",
+          "source_sha256": "sha256:b51ab89cf05ce2c44a59f4c7525725bc491870024a2fdf2744e55c195df20616"
+        },
+        "word": "Strawberry",
+        "state": {
+          "index": 0
+        },
+        "cursor": "check_execution",
+        "phase": "halted",
+        "steps": 2,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "receive_character",
+            "outcome": "character_received",
+            "to": "dispatch_worker",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:8b3bf4d1844f2eeb87572f5696dc97d134de218799368514b1f2be5c67194d0c"
+          },
+          {
+            "seq": 2,
+            "from": "dispatch_worker",
+            "outcome": "worker_returned",
+            "to": "check_execution",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:8b3bf4d1844f2eeb87572f5696dc97d134de218799368514b1f2be5c67194d0c",
+            "digest": "sha256:7136e8d13439a30ac8a068cbf8bda5f7d49f54901ed5dea1b6e20294d17dd5d4"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "receive_character": 1,
+          "dispatch_worker": 1
+        },
+        "started_at": "<TIME>",
+        "halt_reason": "step_budget_exceeded",
+        "halt_node": "check_execution"
+      },
+      "tickets/current.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:b51ab89cf05ce2c44a59f4c7525725bc491870024a2fdf2744e55c195df20616",
+        "cursor": "dispatch_worker",
+        "word": "Strawberry",
+        "state": {
+          "index": 0
+        },
+        "allowed_outcomes": [
+          "dispatch_failed",
+          "worker_returned"
+        ],
+        "evidence_dir": "<CASE>/run/evidence"
+      }
+    }
+  },
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "resume",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 21,
+    "stdout": {
+      "protocol_version": 1,
+      "run_id": "<RUN:run.json>",
+      "phase": "halted",
+      "cursor": "check_execution",
+      "kind": "observation",
+      "operation": "VALIDATE",
+      "capability": {
+        "id": "check_receipt",
+        "path": "capabilities/check_receipt.py",
+        "digest": "sha256:ef63246061448680470e200ee223cbe4de18f4cf8a6c2096eb53359fa3aac107"
+      },
+      "allowed_outcomes": [
+        "program_missing",
+        "program_ran"
+      ],
+      "observed_outcome": null,
+      "steps": 2,
+      "halt_reason": "step_budget_exceeded",
+      "halt_node": "check_execution",
+      "intent": null,
+      "word": "Strawberry",
+      "programme_state": {
+        "index": 0
+      }
+    },
+    "stderr": "",
+    "files": {
+      "evidence/receipt-000000.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:b51ab89cf05ce2c44a59f4c7525725bc491870024a2fdf2744e55c195df20616",
+        "index": 0,
+        "character": "S",
+        "program": "record_not_r",
+        "digest": "sha256:5d67255604b5aa7da53d6a0835b5c6fbe1efce63cf165fd7d3caaba6abf1aa11"
+      },
+      "evidence/worker-000000.log": "$ <PYTHON> <CASE>/letter-classification/workers/deterministic_worker.py\n\n--- stdout ---\nCHOICE: record_not_r\n\n--- stderr ---\n\n",
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "letter_classification_control_surface",
+          "path": "<CASE>/letter-classification/letter-classification.trug.json",
+          "install_root": "<CASE>/letter-classification",
+          "source_sha256": "sha256:b51ab89cf05ce2c44a59f4c7525725bc491870024a2fdf2744e55c195df20616"
+        },
+        "word": "Strawberry",
+        "state": {
+          "index": 0
+        },
+        "cursor": "check_execution",
+        "phase": "halted",
+        "steps": 2,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "receive_character",
+            "outcome": "character_received",
+            "to": "dispatch_worker",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:8b3bf4d1844f2eeb87572f5696dc97d134de218799368514b1f2be5c67194d0c"
+          },
+          {
+            "seq": 2,
+            "from": "dispatch_worker",
+            "outcome": "worker_returned",
+            "to": "check_execution",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:8b3bf4d1844f2eeb87572f5696dc97d134de218799368514b1f2be5c67194d0c",
+            "digest": "sha256:7136e8d13439a30ac8a068cbf8bda5f7d49f54901ed5dea1b6e20294d17dd5d4"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "receive_character": 1,
+          "dispatch_worker": 1
+        },
+        "started_at": "<TIME>",
+        "halt_reason": "step_budget_exceeded",
+        "halt_node": "check_execution"
+      },
+      "tickets/current.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:b51ab89cf05ce2c44a59f4c7525725bc491870024a2fdf2744e55c195df20616",
+        "cursor": "dispatch_worker",
+        "word": "Strawberry",
+        "state": {
+          "index": 0
+        },
+        "allowed_outcomes": [
+          "dispatch_failed",
+          "worker_returned"
+        ],
+        "evidence_dir": "<CASE>/run/evidence"
+      }
+    }
+  },
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "execute",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "the run is halted\n",
+    "files": {
+      "evidence/receipt-000000.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:b51ab89cf05ce2c44a59f4c7525725bc491870024a2fdf2744e55c195df20616",
+        "index": 0,
+        "character": "S",
+        "program": "record_not_r",
+        "digest": "sha256:5d67255604b5aa7da53d6a0835b5c6fbe1efce63cf165fd7d3caaba6abf1aa11"
+      },
+      "evidence/worker-000000.log": "$ <PYTHON> <CASE>/letter-classification/workers/deterministic_worker.py\n\n--- stdout ---\nCHOICE: record_not_r\n\n--- stderr ---\n\n",
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "letter_classification_control_surface",
+          "path": "<CASE>/letter-classification/letter-classification.trug.json",
+          "install_root": "<CASE>/letter-classification",
+          "source_sha256": "sha256:b51ab89cf05ce2c44a59f4c7525725bc491870024a2fdf2744e55c195df20616"
+        },
+        "word": "Strawberry",
+        "state": {
+          "index": 0
+        },
+        "cursor": "check_execution",
+        "phase": "halted",
+        "steps": 2,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "receive_character",
+            "outcome": "character_received",
+            "to": "dispatch_worker",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:8b3bf4d1844f2eeb87572f5696dc97d134de218799368514b1f2be5c67194d0c"
+          },
+          {
+            "seq": 2,
+            "from": "dispatch_worker",
+            "outcome": "worker_returned",
+            "to": "check_execution",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:8b3bf4d1844f2eeb87572f5696dc97d134de218799368514b1f2be5c67194d0c",
+            "digest": "sha256:7136e8d13439a30ac8a068cbf8bda5f7d49f54901ed5dea1b6e20294d17dd5d4"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "receive_character": 1,
+          "dispatch_worker": 1
+        },
+        "started_at": "<TIME>",
+        "halt_reason": "step_budget_exceeded",
+        "halt_node": "check_execution"
+      },
+      "tickets/current.json": {
+        "run_id": "<RUN:run.json>",
+        "graph_sha256": "sha256:b51ab89cf05ce2c44a59f4c7525725bc491870024a2fdf2744e55c195df20616",
+        "cursor": "dispatch_worker",
+        "word": "Strawberry",
+        "state": {
+          "index": 0
+        },
+        "allowed_outcomes": [
+          "dispatch_failed",
+          "worker_returned"
+        ],
+        "evidence_dir": "<CASE>/run/evidence"
+      }
+    },
+    "oracle_probe": {
+      "exit_code": 0,
+      "stdout": {
+        "outcome": "audit_failed",
+        "evidence": {
+          "integrity": [
+            "no receipt for index 1",
+            "no receipt for index 2",
+            "no receipt for index 3",
+            "no receipt for index 4",
+            "no receipt for index 5",
+            "no receipt for index 6",
+            "no receipt for index 7",
+            "no receipt for index 8",
+            "no receipt for index 9"
+          ],
+          "correctness": [],
+          "characters": 10,
+          "matches": 3
+        }
+      },
+      "stderr": ""
+    }
+  }
+]

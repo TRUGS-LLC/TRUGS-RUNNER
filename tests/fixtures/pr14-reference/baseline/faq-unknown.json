@@ -1,0 +1,88 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "run",
+      "<CASE>/faq-answer/faq-answer.trug.json",
+      "--word",
+      "What is the meaning of life?",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 21,
+    "stdout": {
+      "protocol_version": 1,
+      "run_id": "<RUN:run.json>",
+      "phase": "terminal",
+      "cursor": "failed",
+      "kind": "terminal",
+      "operation": null,
+      "capability": null,
+      "allowed_outcomes": [],
+      "observed_outcome": null,
+      "steps": 1,
+      "halt_reason": null,
+      "halt_node": null,
+      "intent": null,
+      "word": "What is the meaning of life?",
+      "programme_state": {
+        "answer": null
+      }
+    },
+    "stderr": "",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "faq_answer_control_surface",
+          "path": "<CASE>/faq-answer/faq-answer.trug.json",
+          "install_root": "<CASE>/faq-answer",
+          "source_sha256": "sha256:d79f91d1ef4d445096683260aab243833acb07f2720724444407bb627a2e9d11"
+        },
+        "word": "What is the meaning of life?",
+        "state": {
+          "answer": null
+        },
+        "cursor": "failed",
+        "phase": "terminal",
+        "steps": 1,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "choose_answer",
+            "outcome": "dispatch_failed",
+            "to": "failed",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:2ba9875aadad24f32873a12c107afdbfd53a47d9f0df9f9128b9b8726d941b4c"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "choose_answer": 1
+        },
+        "started_at": "<TIME>"
+      }
+    },
+    "oracle_probe": {
+      "exit_code": 0,
+      "stdout": {
+        "outcome": "audit_failed",
+        "evidence": {
+          "integrity": [
+            "the committed answer None names no FAQ entry"
+          ],
+          "completion": [],
+          "answer": null,
+          "expected": []
+        }
+      },
+      "stderr": ""
+    }
+  }
+]

@@ -1,0 +1,311 @@
+{
+  "representation_version": 2,
+  "checkpoints": [
+    {
+      "module": "executable_trug",
+      "arguments": [
+        "run",
+        "<CASE>/development-orchestration/role-feasibility.trug.json",
+        "--word",
+        "{\n  \"request_id\": \"sha256:b432f61add248e08e5f8fe64f0d4fe7d6b1fac7c2787a0eee64ae534c6b17929\",\n  \"protocol\": \"executable-trug.role.v1\",\n  \"role\": \"spec\",\n  \"subject\": \"public-greeting-example\",\n  \"task\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n  \"context\": [\n    {\n      \"id\": \"role:discussion\",\n      \"kind\": \"role_response\",\n      \"value\": {\n        \"role\": \"discussion\",\n        \"response\": {\n          \"protocol\": \"executable-trug.role.v1\",\n          \"request_id\": \"sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412\",\n          \"role\": \"discussion\",\n          \"status\": \"completed\",\n          \"result\": {\n            \"message\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n            \"facts\": [\n              \"The candidate is represented as inert JSON text changes.\",\n              \"The example runs without a live model or repository write.\"\n            ],\n            \"inferences\": [\n              \"A deterministic fixture can prove the orchestration mechanics.\"\n            ],\n            \"preferences\": [\n              \"Keep the example small and independently checkable.\"\n            ],\n            \"open_questions\": []\n          },\n          \"issues\": [],\n          \"limitations\": [\n            \"A deterministic fixture produced this discussion turn; no model was measured.\"\n          ]\n        }\n      }\n    },\n    {\n      \"id\": \"role:recommend\",\n      \"kind\": \"role_response\",\n      \"value\": {\n        \"role\": \"recommend\",\n        \"response\": {\n          \"protocol\": \"executable-trug.role.v1\",\n          \"request_id\": \"sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4\",\n          \"role\": \"recommend\",\n          \"status\": \"completed\",\n          \"result\": {\n            \"question\": \"What is the smallest useful implementation?\",\n            \"primary\": \"Create one typed greeting function and check its exact bytes.\",\n            \"confidence_percent\": 92,\n            \"confidence_label\": \"High\",\n            \"basis\": [\n              \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n              \"The candidate is represented as inert JSON text changes.\",\n              \"The example runs without a live model or repository write.\"\n            ],\n            \"strongest_alternative\": {\n              \"option\": \"Build a multi-file web application.\",\n              \"why_it_loses\": \"It adds unrelated behavior to a control-plane demonstration.\"\n            },\n            \"next_action\": \"Form a bounded proposal for the one-file candidate.\"\n          },\n          \"issues\": [],\n          \"limitations\": [\n            \"This is a recommendation, not a human decision.\"\n          ]\n        }\n      }\n    },\n    {\n      \"id\": \"role:propose\",\n      \"kind\": \"role_response\",\n      \"value\": {\n        \"role\": \"propose\",\n        \"response\": {\n          \"protocol\": \"executable-trug.role.v1\",\n          \"request_id\": \"sha256:5b2ff48eee72e50aed267dadf7882f4a40c024fbc867685442716aa0c632754b\",\n          \"role\": \"propose\",\n          \"status\": \"completed\",\n          \"result\": {\n            \"description\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n            \"mode\": \"greenfield\",\n            \"scope\": [\n              \"Represent one proposed Python file as data.\"\n            ],\n            \"reused_materials\": [\n              \"The executable TRUG rail and role protocol.\"\n            ],\n            \"out_of_scope\": [\n              \"Writing to a repository.\",\n              \"Calling a live model.\"\n            ],\n            \"assumptions\": [\n              \"Python 3.11 or newer is available.\"\n            ],\n            \"success_description\": \"The audit role independently finds every specification satisfied.\",\n            \"nonclaims\": [\n              \"This proposal is not authority, code, acceptance, or a security claim.\"\n            ]\n          },\n          \"issues\": [],\n          \"limitations\": []\n        }\n      }\n    },\n    {\n      \"id\": \"role:feasibility\",\n      \"kind\": \"role_response\",\n      \"value\": {\n        \"role\": \"feasibility\",\n        \"response\": {\n          \"protocol\": \"executable-trug.role.v1\",\n          \"request_id\": \"sha256:d5fa7d4dec5e0eac0ff5927e5ef3a598e1c00e0c828d1e8a7aa7d8a3b30ea4f5\",\n          \"role\": \"feasibility\",\n          \"status\": \"completed\",\n          \"result\": {\n            \"search_mode\": \"caller_asserted\",\n            \"surfaces\": [\n              {\n                \"name\": \"executable TRUG rail\",\n                \"kind\": \"runtime\",\n                \"status\": \"EXISTS\",\n                \"evidence\": \"The installed public runtime admits and runs the graph.\",\n                \"reuse\": true\n              },\n              {\n                \"name\": \"greeting candidate\",\n                \"kind\": \"artifact\",\n                \"status\": \"ABSENT\",\n                \"evidence\": \"The fixture begins with no proposed greeting file.\",\n                \"reuse\": false\n              }\n            ],\n            \"unresolved\": [],\n            \"already_exists\": [\n              \"executable TRUG rail\"\n            ],\n            \"must_build\": [\n              \"greeting candidate\"\n            ],\n            \"reconciled_objective\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\"\n          },\n          \"issues\": [],\n          \"limitations\": []\n        }\n      }\n    }\n  ],\n  \"limits\": {\n    \"max_output_bytes\": 1048576\n  },\n  \"input\": {\n    \"reconciled_objective\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n    \"specifications\": [\n      {\n        \"id\": \"S1\",\n        \"proposition\": \"The proposed src/hello.py bytes equal the requested implementation.\",\n        \"check\": {\n          \"kind\": \"file_text_equals\",\n          \"path\": \"src/hello.py\",\n          \"expected\": \"def greet(name: str) -> str:\\n    return f\\\"Hello, {name}!\\\"\\n\"\n        },\n        \"requires\": {\n          \"frozen_inputs\": [\n            \"objective\"\n          ],\n          \"environment\": [\n            \"python>=3.11\"\n          ],\n          \"capabilities\": [\n            \"propose_text_change\"\n          ],\n          \"authority\": [\n            \"local_fixture_candidate\"\n          ]\n        }\n      },\n      {\n        \"id\": \"S2\",\n        \"proposition\": \"The proposed module defines greet.\",\n        \"check\": {\n          \"kind\": \"file_contains\",\n          \"path\": \"src/hello.py\",\n          \"expected\": \"def greet\"\n        },\n        \"requires\": {\n          \"frozen_inputs\": [],\n          \"environment\": [],\n          \"capabilities\": [],\n          \"authority\": []\n        }\n      }\n    ]\n  }\n}\n",
+        "--run-dir",
+        "<CASE>/run"
+      ],
+      "exit_code": 21,
+      "stdout": {
+        "head": {
+          "run_id": "<RUN:run>",
+          "record_version": 1,
+          "sequence": 3,
+          "entry_digest": "tci1-sha256-76f25e954365f6508e5c7788db9bd167ce94c3d485676ea834ee85ec64b7fe96"
+        },
+        "status": "terminal",
+        "position": {
+          "cursor": "invalid_request",
+          "halt_node": null,
+          "halt_reason": null,
+          "invocations": {
+            "load_request": 1
+          },
+          "pending_intent": null,
+          "pending_observation": null,
+          "phase": "terminal",
+          "returns": {},
+          "state_ref": {
+            "object_id": "tci1-sha256-9ef69c2f0201783aa62bf1c423fc63b3cb2dadbf25c74a9262bdbe6596048a52",
+            "codec": "json-utf8-v1",
+            "byte_length": 155,
+            "media_type": "application/json"
+          },
+          "steps": 1
+        },
+        "programme_state": {
+          "expected_role": "feasibility",
+          "error": {
+            "kind": "invalid_request",
+            "message": "request names role 'spec', expected 'feasibility'"
+          },
+          "request": {},
+          "response": {}
+        },
+        "word": "{\n  \"request_id\": \"sha256:b432f61add248e08e5f8fe64f0d4fe7d6b1fac7c2787a0eee64ae534c6b17929\",\n  \"protocol\": \"executable-trug.role.v1\",\n  \"role\": \"spec\",\n  \"subject\": \"public-greeting-example\",\n  \"task\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n  \"context\": [\n    {\n      \"id\": \"role:discussion\",\n      \"kind\": \"role_response\",\n      \"value\": {\n        \"role\": \"discussion\",\n        \"response\": {\n          \"protocol\": \"executable-trug.role.v1\",\n          \"request_id\": \"sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412\",\n          \"role\": \"discussion\",\n          \"status\": \"completed\",\n          \"result\": {\n            \"message\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n            \"facts\": [\n              \"The candidate is represented as inert JSON text changes.\",\n              \"The example runs without a live model or repository write.\"\n            ],\n            \"inferences\": [\n              \"A deterministic fixture can prove the orchestration mechanics.\"\n            ],\n            \"preferences\": [\n              \"Keep the example small and independently checkable.\"\n            ],\n            \"open_questions\": []\n          },\n          \"issues\": [],\n          \"limitations\": [\n            \"A deterministic fixture produced this discussion turn; no model was measured.\"\n          ]\n        }\n      }\n    },\n    {\n      \"id\": \"role:recommend\",\n      \"kind\": \"role_response\",\n      \"value\": {\n        \"role\": \"recommend\",\n        \"response\": {\n          \"protocol\": \"executable-trug.role.v1\",\n          \"request_id\": \"sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4\",\n          \"role\": \"recommend\",\n          \"status\": \"completed\",\n          \"result\": {\n            \"question\": \"What is the smallest useful implementation?\",\n            \"primary\": \"Create one typed greeting function and check its exact bytes.\",\n            \"confidence_percent\": 92,\n            \"confidence_label\": \"High\",\n            \"basis\": [\n              \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n              \"The candidate is represented as inert JSON text changes.\",\n              \"The example runs without a live model or repository write.\"\n            ],\n            \"strongest_alternative\": {\n              \"option\": \"Build a multi-file web application.\",\n              \"why_it_loses\": \"It adds unrelated behavior to a control-plane demonstration.\"\n            },\n            \"next_action\": \"Form a bounded proposal for the one-file candidate.\"\n          },\n          \"issues\": [],\n          \"limitations\": [\n            \"This is a recommendation, not a human decision.\"\n          ]\n        }\n      }\n    },\n    {\n      \"id\": \"role:propose\",\n      \"kind\": \"role_response\",\n      \"value\": {\n        \"role\": \"propose\",\n        \"response\": {\n          \"protocol\": \"executable-trug.role.v1\",\n          \"request_id\": \"sha256:5b2ff48eee72e50aed267dadf7882f4a40c024fbc867685442716aa0c632754b\",\n          \"role\": \"propose\",\n          \"status\": \"completed\",\n          \"result\": {\n            \"description\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n            \"mode\": \"greenfield\",\n            \"scope\": [\n              \"Represent one proposed Python file as data.\"\n            ],\n            \"reused_materials\": [\n              \"The executable TRUG rail and role protocol.\"\n            ],\n            \"out_of_scope\": [\n              \"Writing to a repository.\",\n              \"Calling a live model.\"\n            ],\n            \"assumptions\": [\n              \"Python 3.11 or newer is available.\"\n            ],\n            \"success_description\": \"The audit role independently finds every specification satisfied.\",\n            \"nonclaims\": [\n              \"This proposal is not authority, code, acceptance, or a security claim.\"\n            ]\n          },\n          \"issues\": [],\n          \"limitations\": []\n        }\n      }\n    },\n    {\n      \"id\": \"role:feasibility\",\n      \"kind\": \"role_response\",\n      \"value\": {\n        \"role\": \"feasibility\",\n        \"response\": {\n          \"protocol\": \"executable-trug.role.v1\",\n          \"request_id\": \"sha256:d5fa7d4dec5e0eac0ff5927e5ef3a598e1c00e0c828d1e8a7aa7d8a3b30ea4f5\",\n          \"role\": \"feasibility\",\n          \"status\": \"completed\",\n          \"result\": {\n            \"search_mode\": \"caller_asserted\",\n            \"surfaces\": [\n              {\n                \"name\": \"executable TRUG rail\",\n                \"kind\": \"runtime\",\n                \"status\": \"EXISTS\",\n                \"evidence\": \"The installed public runtime admits and runs the graph.\",\n                \"reuse\": true\n              },\n              {\n                \"name\": \"greeting candidate\",\n                \"kind\": \"artifact\",\n                \"status\": \"ABSENT\",\n                \"evidence\": \"The fixture begins with no proposed greeting file.\",\n                \"reuse\": false\n              }\n            ],\n            \"unresolved\": [],\n            \"already_exists\": [\n              \"executable TRUG rail\"\n            ],\n            \"must_build\": [\n              \"greeting candidate\"\n            ],\n            \"reconciled_objective\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\"\n          },\n          \"issues\": [],\n          \"limitations\": []\n        }\n      }\n    }\n  ],\n  \"limits\": {\n    \"max_output_bytes\": 1048576\n  },\n  \"input\": {\n    \"reconciled_objective\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n    \"specifications\": [\n      {\n        \"id\": \"S1\",\n        \"proposition\": \"The proposed src/hello.py bytes equal the requested implementation.\",\n        \"check\": {\n          \"kind\": \"file_text_equals\",\n          \"path\": \"src/hello.py\",\n          \"expected\": \"def greet(name: str) -> str:\\n    return f\\\"Hello, {name}!\\\"\\n\"\n        },\n        \"requires\": {\n          \"frozen_inputs\": [\n            \"objective\"\n          ],\n          \"environment\": [\n            \"python>=3.11\"\n          ],\n          \"capabilities\": [\n            \"propose_text_change\"\n          ],\n          \"authority\": [\n            \"local_fixture_candidate\"\n          ]\n        }\n      },\n      {\n        \"id\": \"S2\",\n        \"proposition\": \"The proposed module defines greet.\",\n        \"check\": {\n          \"kind\": \"file_contains\",\n          \"path\": \"src/hello.py\",\n          \"expected\": \"def greet\"\n        },\n        \"requires\": {\n          \"frozen_inputs\": [],\n          \"environment\": [],\n          \"capabilities\": [],\n          \"authority\": []\n        }\n      }\n    ]\n  }\n}\n",
+        "content_status": "available",
+        "content_evidence": {},
+        "chain_integrity": true,
+        "recorded": false,
+        "sequence_interval": null
+      },
+      "stderr": "",
+      "files": {
+        "representation_version": 2,
+        "runs": {
+          "run": {
+            "entries": [
+              {
+                "at": "<TIME>",
+                "data": {
+                  "input_ref": {
+                    "object_id": "tci1-sha256-3093c9c74e1127884195c5fe4a7d0d16c41423eb5df82b5f5a2e20d5442e0e8a",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 7290,
+                    "media_type": "application/json"
+                  },
+                  "parent": null,
+                  "position": {
+                    "cursor": "load_request",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {},
+                    "pending_intent": null,
+                    "pending_observation": null,
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-8de97f350cada017d9a3d7f7ac3f113af94179e0dd6099eb7245ba29d437b94e",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 69,
+                      "media_type": "application/json"
+                    },
+                    "steps": 0
+                  },
+                  "program": {
+                    "name": "development_orchestration_feasibility_role",
+                    "rail_bytes_sha256": "sha256:160ad62afea1adaf24f7531bd5e4eef2fde8e9e9cd57a469abe429e4e07df78d",
+                    "rail_id": "tci1-sha256-9a2332ff18c6c5456de079d18b0b7f3f7276f57a7738b4f799dda5894d8ee370",
+                    "rail_l1": "tci1-sha256-2b1176c31192c514b968eda97bcb200c92b405ccd559a8afc1f435bac56dc0f7",
+                    "rail_path": "role-feasibility.trug.json",
+                    "snapshot_id": "tci1-sha256-b3bf461837c2c26c2c7f1f4a77ae658916148b0e645f77dfa319a1b7b70574b8",
+                    "snapshot_store": "<CASE>/store"
+                  },
+                  "step_protocol_version": 1
+                },
+                "digest": "tci1-sha256-c26c4686df131f5b7f567ff5035cf73139db1a48059249bd2c43c843356ce4d8",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "start",
+                "operation_id": "<OP:run:0>",
+                "previous": null,
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 0
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "attempt": 1,
+                  "capability": "role_runtime",
+                  "capability_bytes_sha256": "sha256:2c7d939987fa61200fe7350d9c5bd1ca2186b005afe1a1d64f0ce515af28bca6",
+                  "node": "load_request",
+                  "position": {
+                    "cursor": "load_request",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "load_request": 1
+                    },
+                    "pending_intent": "self",
+                    "pending_observation": null,
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-8de97f350cada017d9a3d7f7ac3f113af94179e0dd6099eb7245ba29d437b94e",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 69,
+                      "media_type": "application/json"
+                    },
+                    "steps": 0
+                  },
+                  "request_ref": {
+                    "object_id": "tci1-sha256-f7d0dc3af57e2ff9ab8c98dfa79f01c0869b572cc2b939d888c972c52f7a319f",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 7751,
+                    "media_type": "application/json"
+                  }
+                },
+                "digest": "tci1-sha256-cd21f1a8433e65ca19c18e0586c43b9bd302e090ee14288b84c66cec3aeb07c1",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "step_intent",
+                "operation_id": "<OP:run:1>",
+                "previous": "tci1-sha256-c26c4686df131f5b7f567ff5035cf73139db1a48059249bd2c43c843356ce4d8",
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 1
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "capability": "role_runtime",
+                  "diagnostics_ref": {
+                    "object_id": "tci1-sha256-7562136d287e9aa8e6ff3d6ce9ac7367c949ea0c704af2820e392832fc5217bb",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 431,
+                    "media_type": "application/json"
+                  },
+                  "evidence_manifest_ref": {
+                    "object_id": "tci1-sha256-3ac1a65cdb59094d2e2852c6ab0c82ca02f90a412daef57f1b7c008d7b477879",
+                    "codec": "evidence-manifest-v1",
+                    "byte_length": 2,
+                    "media_type": "application/json"
+                  },
+                  "intent_digest": "tci1-sha256-cd21f1a8433e65ca19c18e0586c43b9bd302e090ee14288b84c66cec3aeb07c1",
+                  "node": "load_request",
+                  "outcome": "invalid_request",
+                  "position": {
+                    "cursor": "load_request",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "load_request": 1
+                    },
+                    "pending_intent": null,
+                    "pending_observation": "self",
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-9ef69c2f0201783aa62bf1c423fc63b3cb2dadbf25c74a9262bdbe6596048a52",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 155,
+                      "media_type": "application/json"
+                    },
+                    "steps": 0
+                  },
+                  "response_ref": {
+                    "object_id": "tci1-sha256-99acf45e3cc5424635b30b6f06159298fe64d8d86c1a4052276bc9176abac397",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 210,
+                    "media_type": "application/json"
+                  }
+                },
+                "digest": "tci1-sha256-e5533a99f3b945b93ab62daf06b8318a308cd752c570080e2222b6290eebecbe",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "observation",
+                "operation_id": "<OP:run:1>",
+                "previous": "tci1-sha256-cd21f1a8433e65ca19c18e0586c43b9bd302e090ee14288b84c66cec3aeb07c1",
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 2
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "from": "load_request",
+                  "observation_digest": "tci1-sha256-e5533a99f3b945b93ab62daf06b8318a308cd752c570080e2222b6290eebecbe",
+                  "outcome": "invalid_request",
+                  "position": {
+                    "cursor": "invalid_request",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "load_request": 1
+                    },
+                    "pending_intent": null,
+                    "pending_observation": null,
+                    "phase": "terminal",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-9ef69c2f0201783aa62bf1c423fc63b3cb2dadbf25c74a9262bdbe6596048a52",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 155,
+                      "media_type": "application/json"
+                    },
+                    "steps": 1
+                  },
+                  "selected": false,
+                  "to": "invalid_request"
+                },
+                "digest": "tci1-sha256-76f25e954365f6508e5c7788db9bd167ce94c3d485676ea834ee85ec64b7fe96",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "transition",
+                "operation_id": "<OP:run:3>",
+                "previous": "tci1-sha256-e5533a99f3b945b93ab62daf06b8318a308cd752c570080e2222b6290eebecbe",
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 3
+              }
+            ],
+            "head": {
+              "run_id": "<RUN:run>",
+              "record_version": 1,
+              "sequence": 3,
+              "entry_digest": "tci1-sha256-76f25e954365f6508e5c7788db9bd167ce94c3d485676ea834ee85ec64b7fe96"
+            },
+            "content_status": "available",
+            "snapshot_failure": null,
+            "published_objects": [
+              "tci1-sha256-3093c9c74e1127884195c5fe4a7d0d16c41423eb5df82b5f5a2e20d5442e0e8a",
+              "tci1-sha256-3ac1a65cdb59094d2e2852c6ab0c82ca02f90a412daef57f1b7c008d7b477879",
+              "tci1-sha256-7562136d287e9aa8e6ff3d6ce9ac7367c949ea0c704af2820e392832fc5217bb",
+              "tci1-sha256-8de97f350cada017d9a3d7f7ac3f113af94179e0dd6099eb7245ba29d437b94e",
+              "tci1-sha256-99acf45e3cc5424635b30b6f06159298fe64d8d86c1a4052276bc9176abac397",
+              "tci1-sha256-9ef69c2f0201783aa62bf1c423fc63b3cb2dadbf25c74a9262bdbe6596048a52",
+              "tci1-sha256-c7d93faf936dc133408ab1f7acd1f3304de5111542fbf4f32271d6278d8ea53c",
+              "tci1-sha256-f7d0dc3af57e2ff9ab8c98dfa79f01c0869b572cc2b939d888c972c52f7a319f"
+            ]
+          }
+        },
+        "objects": {
+          "tci1-sha256-3093c9c74e1127884195c5fe4a7d0d16c41423eb5df82b5f5a2e20d5442e0e8a": {
+            "bytes_base64": "IntcbiAgXCJyZXF1ZXN0X2lkXCI6IFwic2hhMjU2OmI0MzJmNjFhZGQyNDhlMDhlNWY4ZmU2NGYwZDRmZTdkNmIxZmFjN2MyNzg3YTBlZWU2NGFlNTM0YzZiMTc5MjlcIixcbiAgXCJwcm90b2NvbFwiOiBcImV4ZWN1dGFibGUtdHJ1Zy5yb2xlLnYxXCIsXG4gIFwicm9sZVwiOiBcInNwZWNcIixcbiAgXCJzdWJqZWN0XCI6IFwicHVibGljLWdyZWV0aW5nLWV4YW1wbGVcIixcbiAgXCJ0YXNrXCI6IFwiUHJvZHVjZSBhIHNtYWxsIFB5dGhvbiBncmVldGluZyBmdW5jdGlvbiB0aGF0IGV4YWN0bHkgc2F0aXNmaWVzIHRoZSBzdXBwbGllZCBjaGVja3MuXCIsXG4gIFwiY29udGV4dFwiOiBbXG4gICAge1xuICAgICAgXCJpZFwiOiBcInJvbGU6ZGlzY3Vzc2lvblwiLFxuICAgICAgXCJraW5kXCI6IFwicm9sZV9yZXNwb25zZVwiLFxuICAgICAgXCJ2YWx1ZVwiOiB7XG4gICAgICAgIFwicm9sZVwiOiBcImRpc2N1c3Npb25cIixcbiAgICAgICAgXCJyZXNwb25zZVwiOiB7XG4gICAgICAgICAgXCJwcm90b2NvbFwiOiBcImV4ZWN1dGFibGUtdHJ1Zy5yb2xlLnYxXCIsXG4gICAgICAgICAgXCJyZXF1ZXN0X2lkXCI6IFwic2hhMjU2OjljODBmODJlNWUyYTg4ZWRjYWQ3OWY1NjZkNTkwZDExNWQ2ZjQ1ZGNhYWVmOTQ4NjM5MGFiYWMwYzYyNDg0MTJcIixcbiAgICAgICAgICBcInJvbGVcIjogXCJkaXNjdXNzaW9uXCIsXG4gICAgICAgICAgXCJzdGF0dXNcIjogXCJjb21wbGV0ZWRcIixcbiAgICAgICAgICBcInJlc3VsdFwiOiB7XG4gICAgICAgICAgICBcIm1lc3NhZ2VcIjogXCJQcm9kdWNlIGEgc21hbGwgUHl0aG9uIGdyZWV0aW5nIGZ1bmN0aW9uIHRoYXQgZXhhY3RseSBzYXRpc2ZpZXMgdGhlIHN1cHBsaWVkIGNoZWNrcy5cIixcbiAgICAgICAgICAgIFwiZmFjdHNcIjogW1xuICAgICAgICAgICAgICBcIlRoZSBjYW5kaWRhdGUgaXMgcmVwcmVzZW50ZWQgYXMgaW5lcnQgSlNPTiB0ZXh0IGNoYW5nZXMuXCIsXG4gICAgICAgICAgICAgIFwiVGhlIGV4YW1wbGUgcnVucyB3aXRob3V0IGEgbGl2ZSBtb2RlbCBvciByZXBvc2l0b3J5IHdyaXRlLlwiXG4gICAgICAgICAgICBdLFxuICAgICAgICAgICAgXCJpbmZlcmVuY2VzXCI6IFtcbiAgICAgICAgICAgICAgXCJBIGRldGVybWluaXN0aWMgZml4dHVyZSBjYW4gcHJvdmUgdGhlIG9yY2hlc3RyYXRpb24gbWVjaGFuaWNzLlwiXG4gICAgICAgICAgICBdLFxuICAgICAgICAgICAgXCJwcmVmZXJlbmNlc1wiOiBbXG4gICAgICAgICAgICAgIFwiS2VlcCB0aGUgZXhhbXBsZSBzbWFsbCBhbmQgaW5kZXBlbmRlbnRseSBjaGVja2FibGUuXCJcbiAgICAgICAgICAgIF0sXG4gICAgICAgICAgICBcIm9wZW5fcXVlc3Rpb25zXCI6IFtdXG4gICAgICAgICAgfSxcbiAgICAgICAgICBcImlzc3Vlc1wiOiBbXSxcbiAgICAgICAgICBcImxpbWl0YXRpb25zXCI6IFtcbiAgICAgICAgICAgIFwiQSBkZXRlcm1pbmlzdGljIGZpeHR1cmUgcHJvZHVjZWQgdGhpcyBkaXNjdXNzaW9uIHR1cm47IG5vIG1vZGVsIHdhcyBtZWFzdXJlZC5cIlxuICAgICAgICAgIF1cbiAgICAgICAgfVxuICAgICAgfVxuICAgIH0sXG4gICAge1xuICAgICAgXCJpZFwiOiBcInJvbGU6cmVjb21tZW5kXCIsXG4gICAgICBcImtpbmRcIjogXCJyb2xlX3Jlc3BvbnNlXCIsXG4gICAgICBcInZhbHVlXCI6IHtcbiAgICAgICAgXCJyb2xlXCI6IFwicmVjb21tZW5kXCIsXG4gICAgICAgIFwicmVzcG9uc2VcIjoge1xuICAgICAgICAgIFwicHJvdG9jb2xcIjogXCJleGVjdXRhYmxlLXRydWcucm9sZS52MVwiLFxuICAgICAgICAgIFwicmVxdWVzdF9pZFwiOiBcInNoYTI1Njo4MGM4ZTJhM2I3ZTk3NmY5ODdhMjIwMTBiNmE1NjE3Y2I3Njk0OGVhNjRiZDQyODZhNDUzMDg0Yjc1OTU4YWQ0XCIsXG4gICAgICAgICAgXCJyb2xlXCI6IFwicmVjb21tZW5kXCIsXG4gICAgICAgICAgXCJzdGF0dXNcIjogXCJjb21wbGV0ZWRcIixcbiAgICAgICAgICBcInJlc3VsdFwiOiB7XG4gICAgICAgICAgICBcInF1ZXN0aW9uXCI6IFwiV2hhdCBpcyB0aGUgc21hbGxlc3QgdXNlZnVsIGltcGxlbWVudGF0aW9uP1wiLFxuICAgICAgICAgICAgXCJwcmltYXJ5XCI6IFwiQ3JlYXRlIG9uZSB0eXBlZCBncmVldGluZyBmdW5jdGlvbiBhbmQgY2hlY2sgaXRzIGV4YWN0IGJ5dGVzLlwiLFxuICAgICAgICAgICAgXCJjb25maWRlbmNlX3BlcmNlbnRcIjogOTIsXG4gICAgICAgICAgICBcImNvbmZpZGVuY2VfbGFiZWxcIjogXCJIaWdoXCIsXG4gICAgICAgICAgICBcImJhc2lzXCI6IFtcbiAgICAgICAgICAgICAgXCJQcm9kdWNlIGEgc21hbGwgUHl0aG9uIGdyZWV0aW5nIGZ1bmN0aW9uIHRoYXQgZXhhY3RseSBzYXRpc2ZpZXMgdGhlIHN1cHBsaWVkIGNoZWNrcy5cIixcbiAgICAgICAgICAgICAgXCJUaGUgY2FuZGlkYXRlIGlzIHJlcHJlc2VudGVkIGFzIGluZXJ0IEpTT04gdGV4dCBjaGFuZ2VzLlwiLFxuICAgICAgICAgICAgICBcIlRoZSBleGFtcGxlIHJ1bnMgd2l0aG91dCBhIGxpdmUgbW9kZWwgb3IgcmVwb3NpdG9yeSB3cml0ZS5cIlxuICAgICAgICAgICAgXSxcbiAgICAgICAgICAgIFwic3Ryb25nZXN0X2FsdGVybmF0aXZlXCI6IHtcbiAgICAgICAgICAgICAgXCJvcHRpb25cIjogXCJCdWlsZCBhIG11bHRpLWZpbGUgd2ViIGFwcGxpY2F0aW9uLlwiLFxuICAgICAgICAgICAgICBcIndoeV9pdF9sb3Nlc1wiOiBcIkl0IGFkZHMgdW5yZWxhdGVkIGJlaGF2aW9yIHRvIGEgY29udHJvbC1wbGFuZSBkZW1vbnN0cmF0aW9uLlwiXG4gICAgICAgICAgICB9LFxuICAgICAgICAgICAgXCJuZXh0X2FjdGlvblwiOiBcIkZvcm0gYSBib3VuZGVkIHByb3Bvc2FsIGZvciB0aGUgb25lLWZpbGUgY2FuZGlkYXRlLlwiXG4gICAgICAgICAgfSxcbiAgICAgICAgICBcImlzc3Vlc1wiOiBbXSxcbiAgICAgICAgICBcImxpbWl0YXRpb25zXCI6IFtcbiAgICAgICAgICAgIFwiVGhpcyBpcyBhIHJlY29tbWVuZGF0aW9uLCBub3QgYSBodW1hbiBkZWNpc2lvbi5cIlxuICAgICAgICAgIF1cbiAgICAgICAgfVxuICAgICAgfVxuICAgIH0sXG4gICAge1xuICAgICAgXCJpZFwiOiBcInJvbGU6cHJvcG9zZVwiLFxuICAgICAgXCJraW5kXCI6IFwicm9sZV9yZXNwb25zZVwiLFxuICAgICAgXCJ2YWx1ZVwiOiB7XG4gICAgICAgIFwicm9sZVwiOiBcInByb3Bvc2VcIixcbiAgICAgICAgXCJyZXNwb25zZVwiOiB7XG4gICAgICAgICAgXCJwcm90b2NvbFwiOiBcImV4ZWN1dGFibGUtdHJ1Zy5yb2xlLnYxXCIsXG4gICAgICAgICAgXCJyZXF1ZXN0X2lkXCI6IFwic2hhMjU2OjViMmZmNDhlZWU3MmU1MGFlZDI2N2RhZGY3ODgyZjRhNDBjMDI0ZmJjODY3Njg1NDQyNzE2YWEwYzYzMjc1NGJcIixcbiAgICAgICAgICBcInJvbGVcIjogXCJwcm9wb3NlXCIsXG4gICAgICAgICAgXCJzdGF0dXNcIjogXCJjb21wbGV0ZWRcIixcbiAgICAgICAgICBcInJlc3VsdFwiOiB7XG4gICAgICAgICAgICBcImRlc2NyaXB0aW9uXCI6IFwiUHJvZHVjZSBhIHNtYWxsIFB5dGhvbiBncmVldGluZyBmdW5jdGlvbiB0aGF0IGV4YWN0bHkgc2F0aXNmaWVzIHRoZSBzdXBwbGllZCBjaGVja3MuXCIsXG4gICAgICAgICAgICBcIm1vZGVcIjogXCJncmVlbmZpZWxkXCIsXG4gICAgICAgICAgICBcInNjb3BlXCI6IFtcbiAgICAgICAgICAgICAgXCJSZXByZXNlbnQgb25lIHByb3Bvc2VkIFB5dGhvbiBmaWxlIGFzIGRhdGEuXCJcbiAgICAgICAgICAgIF0sXG4gICAgICAgICAgICBcInJldXNlZF9tYXRlcmlhbHNcIjogW1xuICAgICAgICAgICAgICBcIlRoZSBleGVjdXRhYmxlIFRSVUcgcmFpbCBhbmQgcm9sZSBwcm90b2NvbC5cIlxuICAgICAgICAgICAgXSxcbiAgICAgICAgICAgIFwib3V0X29mX3Njb3BlXCI6IFtcbiAgICAgICAgICAgICAgXCJXcml0aW5nIHRvIGEgcmVwb3NpdG9yeS5cIixcbiAgICAgICAgICAgICAgXCJDYWxsaW5nIGEgbGl2ZSBtb2RlbC5cIlxuICAgICAgICAgICAgXSxcbiAgICAgICAgICAgIFwiYXNzdW1wdGlvbnNcIjogW1xuICAgICAgICAgICAgICBcIlB5dGhvbiAzLjExIG9yIG5ld2VyIGlzIGF2YWlsYWJsZS5cIlxuICAgICAgICAgICAgXSxcbiAgICAgICAgICAgIFwic3VjY2Vzc19kZXNjcmlwdGlvblwiOiBcIlRoZSBhdWRpdCByb2xlIGluZGVwZW5kZW50bHkgZmluZHMgZXZlcnkgc3BlY2lmaWNhdGlvbiBzYXRpc2ZpZWQuXCIsXG4gICAgICAgICAgICBcIm5vbmNsYWltc1wiOiBbXG4gICAgICAgICAgICAgIFwiVGhpcyBwcm9wb3NhbCBpcyBub3QgYXV0aG9yaXR5LCBjb2RlLCBhY2NlcHRhbmNlLCBvciBhIHNlY3VyaXR5IGNsYWltLlwiXG4gICAgICAgICAgICBdXG4gICAgICAgICAgfSxcbiAgICAgICAgICBcImlzc3Vlc1wiOiBbXSxcbiAgICAgICAgICBcImxpbWl0YXRpb25zXCI6IFtdXG4gICAgICAgIH1cbiAgICAgIH1cbiAgICB9LFxuICAgIHtcbiAgICAgIFwiaWRcIjogXCJyb2xlOmZlYXNpYmlsaXR5XCIsXG4gICAgICBcImtpbmRcIjogXCJyb2xlX3Jlc3BvbnNlXCIsXG4gICAgICBcInZhbHVlXCI6IHtcbiAgICAgICAgXCJyb2xlXCI6IFwiZmVhc2liaWxpdHlcIixcbiAgICAgICAgXCJyZXNwb25zZVwiOiB7XG4gICAgICAgICAgXCJwcm90b2NvbFwiOiBcImV4ZWN1dGFibGUtdHJ1Zy5yb2xlLnYxXCIsXG4gICAgICAgICAgXCJyZXF1ZXN0X2lkXCI6IFwic2hhMjU2OmQ1ZmE3ZDRkZWM1ZTBlYWMwZmY1OTI3ZTVlZjNhNTk4ZTFjMDBlMGM4MjhkMWU4YTdhYTdkOGEzYjMwZWE0ZjVcIixcbiAgICAgICAgICBcInJvbGVcIjogXCJmZWFzaWJpbGl0eVwiLFxuICAgICAgICAgIFwic3RhdHVzXCI6IFwiY29tcGxldGVkXCIsXG4gICAgICAgICAgXCJyZXN1bHRcIjoge1xuICAgICAgICAgICAgXCJzZWFyY2hfbW9kZVwiOiBcImNhbGxlcl9hc3NlcnRlZFwiLFxuICAgICAgICAgICAgXCJzdXJmYWNlc1wiOiBbXG4gICAgICAgICAgICAgIHtcbiAgICAgICAgICAgICAgICBcIm5hbWVcIjogXCJleGVjdXRhYmxlIFRSVUcgcmFpbFwiLFxuICAgICAgICAgICAgICAgIFwia2luZFwiOiBcInJ1bnRpbWVcIixcbiAgICAgICAgICAgICAgICBcInN0YXR1c1wiOiBcIkVYSVNUU1wiLFxuICAgICAgICAgICAgICAgIFwiZXZpZGVuY2VcIjogXCJUaGUgaW5zdGFsbGVkIHB1YmxpYyBydW50aW1lIGFkbWl0cyBhbmQgcnVucyB0aGUgZ3JhcGguXCIsXG4gICAgICAgICAgICAgICAgXCJyZXVzZVwiOiB0cnVlXG4gICAgICAgICAgICAgIH0sXG4gICAgICAgICAgICAgIHtcbiAgICAgICAgICAgICAgICBcIm5hbWVcIjogXCJncmVldGluZyBjYW5kaWRhdGVcIixcbiAgICAgICAgICAgICAgICBcImtpbmRcIjogXCJhcnRpZmFjdFwiLFxuICAgICAgICAgICAgICAgIFwic3RhdHVzXCI6IFwiQUJTRU5UXCIsXG4gICAgICAgICAgICAgICAgXCJldmlkZW5jZVwiOiBcIlRoZSBmaXh0dXJlIGJlZ2lucyB3aXRoIG5vIHByb3Bvc2VkIGdyZWV0aW5nIGZpbGUuXCIsXG4gICAgICAgICAgICAgICAgXCJyZXVzZVwiOiBmYWxzZVxuICAgICAgICAgICAgICB9XG4gICAgICAgICAgICBdLFxuICAgICAgICAgICAgXCJ1bnJlc29sdmVkXCI6IFtdLFxuICAgICAgICAgICAgXCJhbHJlYWR5X2V4aXN0c1wiOiBbXG4gICAgICAgICAgICAgIFwiZXhlY3V0YWJsZSBUUlVHIHJhaWxcIlxuICAgICAgICAgICAgXSxcbiAgICAgICAgICAgIFwibXVzdF9idWlsZFwiOiBbXG4gICAgICAgICAgICAgIFwiZ3JlZXRpbmcgY2FuZGlkYXRlXCJcbiAgICAgICAgICAgIF0sXG4gICAgICAgICAgICBcInJlY29uY2lsZWRfb2JqZWN0aXZlXCI6IFwiUHJvZHVjZSBhIHNtYWxsIFB5dGhvbiBncmVldGluZyBmdW5jdGlvbiB0aGF0IGV4YWN0bHkgc2F0aXNmaWVzIHRoZSBzdXBwbGllZCBjaGVja3MuXCJcbiAgICAgICAgICB9LFxuICAgICAgICAgIFwiaXNzdWVzXCI6IFtdLFxuICAgICAgICAgIFwibGltaXRhdGlvbnNcIjogW11cbiAgICAgICAgfVxuICAgICAgfVxuICAgIH1cbiAgXSxcbiAgXCJsaW1pdHNcIjoge1xuICAgIFwibWF4X291dHB1dF9ieXRlc1wiOiAxMDQ4NTc2XG4gIH0sXG4gIFwiaW5wdXRcIjoge1xuICAgIFwicmVjb25jaWxlZF9vYmplY3RpdmVcIjogXCJQcm9kdWNlIGEgc21hbGwgUHl0aG9uIGdyZWV0aW5nIGZ1bmN0aW9uIHRoYXQgZXhhY3RseSBzYXRpc2ZpZXMgdGhlIHN1cHBsaWVkIGNoZWNrcy5cIixcbiAgICBcInNwZWNpZmljYXRpb25zXCI6IFtcbiAgICAgIHtcbiAgICAgICAgXCJpZFwiOiBcIlMxXCIsXG4gICAgICAgIFwicHJvcG9zaXRpb25cIjogXCJUaGUgcHJvcG9zZWQgc3JjL2hlbGxvLnB5IGJ5dGVzIGVxdWFsIHRoZSByZXF1ZXN0ZWQgaW1wbGVtZW50YXRpb24uXCIsXG4gICAgICAgIFwiY2hlY2tcIjoge1xuICAgICAgICAgIFwia2luZFwiOiBcImZpbGVfdGV4dF9lcXVhbHNcIixcbiAgICAgICAgICBcInBhdGhcIjogXCJzcmMvaGVsbG8ucHlcIixcbiAgICAgICAgICBcImV4cGVjdGVkXCI6IFwiZGVmIGdyZWV0KG5hbWU6IHN0cikgLT4gc3RyOlxcbiAgICByZXR1cm4gZlxcXCJIZWxsbywge25hbWV9IVxcXCJcXG5cIlxuICAgICAgICB9LFxuICAgICAgICBcInJlcXVpcmVzXCI6IHtcbiAgICAgICAgICBcImZyb3plbl9pbnB1dHNcIjogW1xuICAgICAgICAgICAgXCJvYmplY3RpdmVcIlxuICAgICAgICAgIF0sXG4gICAgICAgICAgXCJlbnZpcm9ubWVudFwiOiBbXG4gICAgICAgICAgICBcInB5dGhvbj49My4xMVwiXG4gICAgICAgICAgXSxcbiAgICAgICAgICBcImNhcGFiaWxpdGllc1wiOiBbXG4gICAgICAgICAgICBcInByb3Bvc2VfdGV4dF9jaGFuZ2VcIlxuICAgICAgICAgIF0sXG4gICAgICAgICAgXCJhdXRob3JpdHlcIjogW1xuICAgICAgICAgICAgXCJsb2NhbF9maXh0dXJlX2NhbmRpZGF0ZVwiXG4gICAgICAgICAgXVxuICAgICAgICB9XG4gICAgICB9LFxuICAgICAge1xuICAgICAgICBcImlkXCI6IFwiUzJcIixcbiAgICAgICAgXCJwcm9wb3NpdGlvblwiOiBcIlRoZSBwcm9wb3NlZCBtb2R1bGUgZGVmaW5lcyBncmVldC5cIixcbiAgICAgICAgXCJjaGVja1wiOiB7XG4gICAgICAgICAgXCJraW5kXCI6IFwiZmlsZV9jb250YWluc1wiLFxuICAgICAgICAgIFwicGF0aFwiOiBcInNyYy9oZWxsby5weVwiLFxuICAgICAgICAgIFwiZXhwZWN0ZWRcIjogXCJkZWYgZ3JlZXRcIlxuICAgICAgICB9LFxuICAgICAgICBcInJlcXVpcmVzXCI6IHtcbiAgICAgICAgICBcImZyb3plbl9pbnB1dHNcIjogW10sXG4gICAgICAgICAgXCJlbnZpcm9ubWVudFwiOiBbXSxcbiAgICAgICAgICBcImNhcGFiaWxpdGllc1wiOiBbXSxcbiAgICAgICAgICBcImF1dGhvcml0eVwiOiBbXVxuICAgICAgICB9XG4gICAgICB9XG4gICAgXVxuICB9XG59XG4i",
+            "byte_length": 7290
+          },
+          "tci1-sha256-8de97f350cada017d9a3d7f7ac3f113af94179e0dd6099eb7245ba29d437b94e": {
+            "bytes_base64": "eyJleHBlY3RlZF9yb2xlIjoiZmVhc2liaWxpdHkiLCJlcnJvciI6e30sInJlcXVlc3QiOnt9LCJyZXNwb25zZSI6e319",
+            "byte_length": 69
+          },
+          "tci1-sha256-f7d0dc3af57e2ff9ab8c98dfa79f01c0869b572cc2b939d888c972c52f7a319f": {
+            "bytes_base64": "eyJydW5faWQiOiI8UlVOOnJ1bj4iLCJncmFwaF9zaGEyNTYiOiJzaGEyNTY6MTYwYWQ2MmFmZWExYWRhZjI0Zjc1MzFiZDVlNGVlZjJmZGU4ZTllOWNkNTdhNDY5YWJlNDI5ZTRlMDdkZjc4ZCIsImN1cnNvciI6ImxvYWRfcmVxdWVzdCIsIndvcmQiOiJ7XG4gIFwicmVxdWVzdF9pZFwiOiBcInNoYTI1NjpiNDMyZjYxYWRkMjQ4ZTA4ZTVmOGZlNjRmMGQ0ZmU3ZDZiMWZhYzdjMjc4N2EwZWVlNjRhZTUzNGM2YjE3OTI5XCIsXG4gIFwicHJvdG9jb2xcIjogXCJleGVjdXRhYmxlLXRydWcucm9sZS52MVwiLFxuICBcInJvbGVcIjogXCJzcGVjXCIsXG4gIFwic3ViamVjdFwiOiBcInB1YmxpYy1ncmVldGluZy1leGFtcGxlXCIsXG4gIFwidGFza1wiOiBcIlByb2R1Y2UgYSBzbWFsbCBQeXRob24gZ3JlZXRpbmcgZnVuY3Rpb24gdGhhdCBleGFjdGx5IHNhdGlzZmllcyB0aGUgc3VwcGxpZWQgY2hlY2tzLlwiLFxuICBcImNvbnRleHRcIjogW1xuICAgIHtcbiAgICAgIFwiaWRcIjogXCJyb2xlOmRpc2N1c3Npb25cIixcbiAgICAgIFwia2luZFwiOiBcInJvbGVfcmVzcG9uc2VcIixcbiAgICAgIFwidmFsdWVcIjoge1xuICAgICAgICBcInJvbGVcIjogXCJkaXNjdXNzaW9uXCIsXG4gICAgICAgIFwicmVzcG9uc2VcIjoge1xuICAgICAgICAgIFwicHJvdG9jb2xcIjogXCJleGVjdXRhYmxlLXRydWcucm9sZS52MVwiLFxuICAgICAgICAgIFwicmVxdWVzdF9pZFwiOiBcInNoYTI1Njo5YzgwZjgyZTVlMmE4OGVkY2FkNzlmNTY2ZDU5MGQxMTVkNmY0NWRjYWFlZjk0ODYzOTBhYmFjMGM2MjQ4NDEyXCIsXG4gICAgICAgICAgXCJyb2xlXCI6IFwiZGlzY3Vzc2lvblwiLFxuICAgICAgICAgIFwic3RhdHVzXCI6IFwiY29tcGxldGVkXCIsXG4gICAgICAgICAgXCJyZXN1bHRcIjoge1xuICAgICAgICAgICAgXCJtZXNzYWdlXCI6IFwiUHJvZHVjZSBhIHNtYWxsIFB5dGhvbiBncmVldGluZyBmdW5jdGlvbiB0aGF0IGV4YWN0bHkgc2F0aXNmaWVzIHRoZSBzdXBwbGllZCBjaGVja3MuXCIsXG4gICAgICAgICAgICBcImZhY3RzXCI6IFtcbiAgICAgICAgICAgICAgXCJUaGUgY2FuZGlkYXRlIGlzIHJlcHJlc2VudGVkIGFzIGluZXJ0IEpTT04gdGV4dCBjaGFuZ2VzLlwiLFxuICAgICAgICAgICAgICBcIlRoZSBleGFtcGxlIHJ1bnMgd2l0aG91dCBhIGxpdmUgbW9kZWwgb3IgcmVwb3NpdG9yeSB3cml0ZS5cIlxuICAgICAgICAgICAgXSxcbiAgICAgICAgICAgIFwiaW5mZXJlbmNlc1wiOiBbXG4gICAgICAgICAgICAgIFwiQSBkZXRlcm1pbmlzdGljIGZpeHR1cmUgY2FuIHByb3ZlIHRoZSBvcmNoZXN0cmF0aW9uIG1lY2hhbmljcy5cIlxuICAgICAgICAgICAgXSxcbiAgICAgICAgICAgIFwicHJlZmVyZW5jZXNcIjogW1xuICAgICAgICAgICAgICBcIktlZXAgdGhlIGV4YW1wbGUgc21hbGwgYW5kIGluZGVwZW5kZW50bHkgY2hlY2thYmxlLlwiXG4gICAgICAgICAgICBdLFxuICAgICAgICAgICAgXCJvcGVuX3F1ZXN0aW9uc1wiOiBbXVxuICAgICAgICAgIH0sXG4gICAgICAgICAgXCJpc3N1ZXNcIjogW10sXG4gICAgICAgICAgXCJsaW1pdGF0aW9uc1wiOiBbXG4gICAgICAgICAgICBcIkEgZGV0ZXJtaW5pc3RpYyBmaXh0dXJlIHByb2R1Y2VkIHRoaXMgZGlzY3Vzc2lvbiB0dXJuOyBubyBtb2RlbCB3YXMgbWVhc3VyZWQuXCJcbiAgICAgICAgICBdXG4gICAgICAgIH1cbiAgICAgIH1cbiAgICB9LFxuICAgIHtcbiAgICAgIFwiaWRcIjogXCJyb2xlOnJlY29tbWVuZFwiLFxuICAgICAgXCJraW5kXCI6IFwicm9sZV9yZXNwb25zZVwiLFxuICAgICAgXCJ2YWx1ZVwiOiB7XG4gICAgICAgIFwicm9sZVwiOiBcInJlY29tbWVuZFwiLFxuICAgICAgICBcInJlc3BvbnNlXCI6IHtcbiAgICAgICAgICBcInByb3RvY29sXCI6IFwiZXhlY3V0YWJsZS10cnVnLnJvbGUudjFcIixcbiAgICAgICAgICBcInJlcXVlc3RfaWRcIjogXCJzaGEyNTY6ODBjOGUyYTNiN2U5NzZmOTg3YTIyMDEwYjZhNTYxN2NiNzY5NDhlYTY0YmQ0Mjg2YTQ1MzA4NGI3NTk1OGFkNFwiLFxuICAgICAgICAgIFwicm9sZVwiOiBcInJlY29tbWVuZFwiLFxuICAgICAgICAgIFwic3RhdHVzXCI6IFwiY29tcGxldGVkXCIsXG4gICAgICAgICAgXCJyZXN1bHRcIjoge1xuICAgICAgICAgICAgXCJxdWVzdGlvblwiOiBcIldoYXQgaXMgdGhlIHNtYWxsZXN0IHVzZWZ1bCBpbXBsZW1lbnRhdGlvbj9cIixcbiAgICAgICAgICAgIFwicHJpbWFyeVwiOiBcIkNyZWF0ZSBvbmUgdHlwZWQgZ3JlZXRpbmcgZnVuY3Rpb24gYW5kIGNoZWNrIGl0cyBleGFjdCBieXRlcy5cIixcbiAgICAgICAgICAgIFwiY29uZmlkZW5jZV9wZXJjZW50XCI6IDkyLFxuICAgICAgICAgICAgXCJjb25maWRlbmNlX2xhYmVsXCI6IFwiSGlnaFwiLFxuICAgICAgICAgICAgXCJiYXNpc1wiOiBbXG4gICAgICAgICAgICAgIFwiUHJvZHVjZSBhIHNtYWxsIFB5dGhvbiBncmVldGluZyBmdW5jdGlvbiB0aGF0IGV4YWN0bHkgc2F0aXNmaWVzIHRoZSBzdXBwbGllZCBjaGVja3MuXCIsXG4gICAgICAgICAgICAgIFwiVGhlIGNhbmRpZGF0ZSBpcyByZXByZXNlbnRlZCBhcyBpbmVydCBKU09OIHRleHQgY2hhbmdlcy5cIixcbiAgICAgICAgICAgICAgXCJUaGUgZXhhbXBsZSBydW5zIHdpdGhvdXQgYSBsaXZlIG1vZGVsIG9yIHJlcG9zaXRvcnkgd3JpdGUuXCJcbiAgICAgICAgICAgIF0sXG4gICAgICAgICAgICBcInN0cm9uZ2VzdF9hbHRlcm5hdGl2ZVwiOiB7XG4gICAgICAgICAgICAgIFwib3B0aW9uXCI6IFwiQnVpbGQgYSBtdWx0aS1maWxlIHdlYiBhcHBsaWNhdGlvbi5cIixcbiAgICAgICAgICAgICAgXCJ3aHlfaXRfbG9zZXNcIjogXCJJdCBhZGRzIHVucmVsYXRlZCBiZWhhdmlvciB0byBhIGNvbnRyb2wtcGxhbmUgZGVtb25zdHJhdGlvbi5cIlxuICAgICAgICAgICAgfSxcbiAgICAgICAgICAgIFwibmV4dF9hY3Rpb25cIjogXCJGb3JtIGEgYm91bmRlZCBwcm9wb3NhbCBmb3IgdGhlIG9uZS1maWxlIGNhbmRpZGF0ZS5cIlxuICAgICAgICAgIH0sXG4gICAgICAgICAgXCJpc3N1ZXNcIjogW10sXG4gICAgICAgICAgXCJsaW1pdGF0aW9uc1wiOiBbXG4gICAgICAgICAgICBcIlRoaXMgaXMgYSByZWNvbW1lbmRhdGlvbiwgbm90IGEgaHVtYW4gZGVjaXNpb24uXCJcbiAgICAgICAgICBdXG4gICAgICAgIH1cbiAgICAgIH1cbiAgICB9LFxuICAgIHtcbiAgICAgIFwiaWRcIjogXCJyb2xlOnByb3Bvc2VcIixcbiAgICAgIFwia2luZFwiOiBcInJvbGVfcmVzcG9uc2VcIixcbiAgICAgIFwidmFsdWVcIjoge1xuICAgICAgICBcInJvbGVcIjogXCJwcm9wb3NlXCIsXG4gICAgICAgIFwicmVzcG9uc2VcIjoge1xuICAgICAgICAgIFwicHJvdG9jb2xcIjogXCJleGVjdXRhYmxlLXRydWcucm9sZS52MVwiLFxuICAgICAgICAgIFwicmVxdWVzdF9pZFwiOiBcInNoYTI1Njo1YjJmZjQ4ZWVlNzJlNTBhZWQyNjdkYWRmNzg4MmY0YTQwYzAyNGZiYzg2NzY4NTQ0MjcxNmFhMGM2MzI3NTRiXCIsXG4gICAgICAgICAgXCJyb2xlXCI6IFwicHJvcG9zZVwiLFxuICAgICAgICAgIFwic3RhdHVzXCI6IFwiY29tcGxldGVkXCIsXG4gICAgICAgICAgXCJyZXN1bHRcIjoge1xuICAgICAgICAgICAgXCJkZXNjcmlwdGlvblwiOiBcIlByb2R1Y2UgYSBzbWFsbCBQeXRob24gZ3JlZXRpbmcgZnVuY3Rpb24gdGhhdCBleGFjdGx5IHNhdGlzZmllcyB0aGUgc3VwcGxpZWQgY2hlY2tzLlwiLFxuICAgICAgICAgICAgXCJtb2RlXCI6IFwiZ3JlZW5maWVsZFwiLFxuICAgICAgICAgICAgXCJzY29wZVwiOiBbXG4gICAgICAgICAgICAgIFwiUmVwcmVzZW50IG9uZSBwcm9wb3NlZCBQeXRob24gZmlsZSBhcyBkYXRhLlwiXG4gICAgICAgICAgICBdLFxuICAgICAgICAgICAgXCJyZXVzZWRfbWF0ZXJpYWxzXCI6IFtcbiAgICAgICAgICAgICAgXCJUaGUgZXhlY3V0YWJsZSBUUlVHIHJhaWwgYW5kIHJvbGUgcHJvdG9jb2wuXCJcbiAgICAgICAgICAgIF0sXG4gICAgICAgICAgICBcIm91dF9vZl9zY29wZVwiOiBbXG4gICAgICAgICAgICAgIFwiV3JpdGluZyB0byBhIHJlcG9zaXRvcnkuXCIsXG4gICAgICAgICAgICAgIFwiQ2FsbGluZyBhIGxpdmUgbW9kZWwuXCJcbiAgICAgICAgICAgIF0sXG4gICAgICAgICAgICBcImFzc3VtcHRpb25zXCI6IFtcbiAgICAgICAgICAgICAgXCJQeXRob24gMy4xMSBvciBuZXdlciBpcyBhdmFpbGFibGUuXCJcbiAgICAgICAgICAgIF0sXG4gICAgICAgICAgICBcInN1Y2Nlc3NfZGVzY3JpcHRpb25cIjogXCJUaGUgYXVkaXQgcm9sZSBpbmRlcGVuZGVudGx5IGZpbmRzIGV2ZXJ5IHNwZWNpZmljYXRpb24gc2F0aXNmaWVkLlwiLFxuICAgICAgICAgICAgXCJub25jbGFpbXNcIjogW1xuICAgICAgICAgICAgICBcIlRoaXMgcHJvcG9zYWwgaXMgbm90IGF1dGhvcml0eSwgY29kZSwgYWNjZXB0YW5jZSwgb3IgYSBzZWN1cml0eSBjbGFpbS5cIlxuICAgICAgICAgICAgXVxuICAgICAgICAgIH0sXG4gICAgICAgICAgXCJpc3N1ZXNcIjogW10sXG4gICAgICAgICAgXCJsaW1pdGF0aW9uc1wiOiBbXVxuICAgICAgICB9XG4gICAgICB9XG4gICAgfSxcbiAgICB7XG4gICAgICBcImlkXCI6IFwicm9sZTpmZWFzaWJpbGl0eVwiLFxuICAgICAgXCJraW5kXCI6IFwicm9sZV9yZXNwb25zZVwiLFxuICAgICAgXCJ2YWx1ZVwiOiB7XG4gICAgICAgIFwicm9sZVwiOiBcImZlYXNpYmlsaXR5XCIsXG4gICAgICAgIFwicmVzcG9uc2VcIjoge1xuICAgICAgICAgIFwicHJvdG9jb2xcIjogXCJleGVjdXRhYmxlLXRydWcucm9sZS52MVwiLFxuICAgICAgICAgIFwicmVxdWVzdF9pZFwiOiBcInNoYTI1NjpkNWZhN2Q0ZGVjNWUwZWFjMGZmNTkyN2U1ZWYzYTU5OGUxYzAwZTBjODI4ZDFlOGE3YWE3ZDhhM2IzMGVhNGY1XCIsXG4gICAgICAgICAgXCJyb2xlXCI6IFwiZmVhc2liaWxpdHlcIixcbiAgICAgICAgICBcInN0YXR1c1wiOiBcImNvbXBsZXRlZFwiLFxuICAgICAgICAgIFwicmVzdWx0XCI6IHtcbiAgICAgICAgICAgIFwic2VhcmNoX21vZGVcIjogXCJjYWxsZXJfYXNzZXJ0ZWRcIixcbiAgICAgICAgICAgIFwic3VyZmFjZXNcIjogW1xuICAgICAgICAgICAgICB7XG4gICAgICAgICAgICAgICAgXCJuYW1lXCI6IFwiZXhlY3V0YWJsZSBUUlVHIHJhaWxcIixcbiAgICAgICAgICAgICAgICBcImtpbmRcIjogXCJydW50aW1lXCIsXG4gICAgICAgICAgICAgICAgXCJzdGF0dXNcIjogXCJFWElTVFNcIixcbiAgICAgICAgICAgICAgICBcImV2aWRlbmNlXCI6IFwiVGhlIGluc3RhbGxlZCBwdWJsaWMgcnVudGltZSBhZG1pdHMgYW5kIHJ1bnMgdGhlIGdyYXBoLlwiLFxuICAgICAgICAgICAgICAgIFwicmV1c2VcIjogdHJ1ZVxuICAgICAgICAgICAgICB9LFxuICAgICAgICAgICAgICB7XG4gICAgICAgICAgICAgICAgXCJuYW1lXCI6IFwiZ3JlZXRpbmcgY2FuZGlkYXRlXCIsXG4gICAgICAgICAgICAgICAgXCJraW5kXCI6IFwiYXJ0aWZhY3RcIixcbiAgICAgICAgICAgICAgICBcInN0YXR1c1wiOiBcIkFCU0VOVFwiLFxuICAgICAgICAgICAgICAgIFwiZXZpZGVuY2VcIjogXCJUaGUgZml4dHVyZSBiZWdpbnMgd2l0aCBubyBwcm9wb3NlZCBncmVldGluZyBmaWxlLlwiLFxuICAgICAgICAgICAgICAgIFwicmV1c2VcIjogZmFsc2VcbiAgICAgICAgICAgICAgfVxuICAgICAgICAgICAgXSxcbiAgICAgICAgICAgIFwidW5yZXNvbHZlZFwiOiBbXSxcbiAgICAgICAgICAgIFwiYWxyZWFkeV9leGlzdHNcIjogW1xuICAgICAgICAgICAgICBcImV4ZWN1dGFibGUgVFJVRyByYWlsXCJcbiAgICAgICAgICAgIF0sXG4gICAgICAgICAgICBcIm11c3RfYnVpbGRcIjogW1xuICAgICAgICAgICAgICBcImdyZWV0aW5nIGNhbmRpZGF0ZVwiXG4gICAgICAgICAgICBdLFxuICAgICAgICAgICAgXCJyZWNvbmNpbGVkX29iamVjdGl2ZVwiOiBcIlByb2R1Y2UgYSBzbWFsbCBQeXRob24gZ3JlZXRpbmcgZnVuY3Rpb24gdGhhdCBleGFjdGx5IHNhdGlzZmllcyB0aGUgc3VwcGxpZWQgY2hlY2tzLlwiXG4gICAgICAgICAgfSxcbiAgICAgICAgICBcImlzc3Vlc1wiOiBbXSxcbiAgICAgICAgICBcImxpbWl0YXRpb25zXCI6IFtdXG4gICAgICAgIH1cbiAgICAgIH1cbiAgICB9XG4gIF0sXG4gIFwibGltaXRzXCI6IHtcbiAgICBcIm1heF9vdXRwdXRfYnl0ZXNcIjogMTA0ODU3NlxuICB9LFxuICBcImlucHV0XCI6IHtcbiAgICBcInJlY29uY2lsZWRfb2JqZWN0aXZlXCI6IFwiUHJvZHVjZSBhIHNtYWxsIFB5dGhvbiBncmVldGluZyBmdW5jdGlvbiB0aGF0IGV4YWN0bHkgc2F0aXNmaWVzIHRoZSBzdXBwbGllZCBjaGVja3MuXCIsXG4gICAgXCJzcGVjaWZpY2F0aW9uc1wiOiBbXG4gICAgICB7XG4gICAgICAgIFwiaWRcIjogXCJTMVwiLFxuICAgICAgICBcInByb3Bvc2l0aW9uXCI6IFwiVGhlIHByb3Bvc2VkIHNyYy9oZWxsby5weSBieXRlcyBlcXVhbCB0aGUgcmVxdWVzdGVkIGltcGxlbWVudGF0aW9uLlwiLFxuICAgICAgICBcImNoZWNrXCI6IHtcbiAgICAgICAgICBcImtpbmRcIjogXCJmaWxlX3RleHRfZXF1YWxzXCIsXG4gICAgICAgICAgXCJwYXRoXCI6IFwic3JjL2hlbGxvLnB5XCIsXG4gICAgICAgICAgXCJleHBlY3RlZFwiOiBcImRlZiBncmVldChuYW1lOiBzdHIpIC0+IHN0cjpcXG4gICAgcmV0dXJuIGZcXFwiSGVsbG8sIHtuYW1lfSFcXFwiXFxuXCJcbiAgICAgICAgfSxcbiAgICAgICAgXCJyZXF1aXJlc1wiOiB7XG4gICAgICAgICAgXCJmcm96ZW5faW5wdXRzXCI6IFtcbiAgICAgICAgICAgIFwib2JqZWN0aXZlXCJcbiAgICAgICAgICBdLFxuICAgICAgICAgIFwiZW52aXJvbm1lbnRcIjogW1xuICAgICAgICAgICAgXCJweXRob24+PTMuMTFcIlxuICAgICAgICAgIF0sXG4gICAgICAgICAgXCJjYXBhYmlsaXRpZXNcIjogW1xuICAgICAgICAgICAgXCJwcm9wb3NlX3RleHRfY2hhbmdlXCJcbiAgICAgICAgICBdLFxuICAgICAgICAgIFwiYXV0aG9yaXR5XCI6IFtcbiAgICAgICAgICAgIFwibG9jYWxfZml4dHVyZV9jYW5kaWRhdGVcIlxuICAgICAgICAgIF1cbiAgICAgICAgfVxuICAgICAgfSxcbiAgICAgIHtcbiAgICAgICAgXCJpZFwiOiBcIlMyXCIsXG4gICAgICAgIFwicHJvcG9zaXRpb25cIjogXCJUaGUgcHJvcG9zZWQgbW9kdWxlIGRlZmluZXMgZ3JlZXQuXCIsXG4gICAgICAgIFwiY2hlY2tcIjoge1xuICAgICAgICAgIFwia2luZFwiOiBcImZpbGVfY29udGFpbnNcIixcbiAgICAgICAgICBcInBhdGhcIjogXCJzcmMvaGVsbG8ucHlcIixcbiAgICAgICAgICBcImV4cGVjdGVkXCI6IFwiZGVmIGdyZWV0XCJcbiAgICAgICAgfSxcbiAgICAgICAgXCJyZXF1aXJlc1wiOiB7XG4gICAgICAgICAgXCJmcm96ZW5faW5wdXRzXCI6IFtdLFxuICAgICAgICAgIFwiZW52aXJvbm1lbnRcIjogW10sXG4gICAgICAgICAgXCJjYXBhYmlsaXRpZXNcIjogW10sXG4gICAgICAgICAgXCJhdXRob3JpdHlcIjogW11cbiAgICAgICAgfVxuICAgICAgfVxuICAgIF1cbiAgfVxufVxuIiwic3RhdGUiOnsiZXhwZWN0ZWRfcm9sZSI6ImZlYXNpYmlsaXR5IiwiZXJyb3IiOnt9LCJyZXF1ZXN0Ijp7fSwicmVzcG9uc2UiOnt9fSwiYWxsb3dlZF9vdXRjb21lcyI6WyJpbnZhbGlkX3JlcXVlc3QiLCJyZXF1ZXN0X2xvYWRlZCJdLCJldmlkZW5jZV9kaXIiOiI8Q0FTRT4vcnVuL2NvbnRlbnQvZXZpZGVuY2UiLCJfY29tcGF0aWJpbGl0eSI6eyJydW5fZGlyIjoiPENBU0U+L3J1biIsImV2aWRlbmNlX2RpciI6IjxDQVNFPi9ydW4vY29udGVudC9ldmlkZW5jZSIsInRpY2tldHNfZGlyIjoiPENBU0U+L3J1bi9jb250ZW50L2V2aWRlbmNlL3RpY2tldHMifX0=",
+            "byte_length": 7751
+          },
+          "tci1-sha256-7562136d287e9aa8e6ff3d6ce9ac7367c949ea0c704af2820e392832fc5217bb": {
+            "bytes_base64": "eyJleGl0X2NvZGUiOjAsInNpZ25hbCI6bnVsbCwidGltZWRfb3V0IjpmYWxzZSwidGltZW91dF9zZWNvbmRzIjozMDAsImZhaWx1cmVfY29kZSI6bnVsbCwiZmFpbHVyZV9yZWFzb24iOiIiLCJzdGRlcnJfYmFzZTY0IjoiIiwic3RkZXJyX2J5dGVzX3NlZW4iOjAsInN0ZGVycl9ieXRlc19rZXB0IjowLCJzdGRlcnJfdHJ1bmNhdGVkIjpmYWxzZSwiY2FwdHVyZV9jb21wbGV0ZSI6dHJ1ZSwiZmFpbHVyZV9yZWFzb25fYnl0ZXNfc2VlbiI6MCwiZmFpbHVyZV9yZWFzb25fYnl0ZXNfa2VwdCI6MCwiZmFpbHVyZV9yZWFzb25fdHJ1bmNhdGVkIjpmYWxzZSwib3JpZ2luIjoiY2FwYWJpbGl0eSIsImludGVudF9kaWdlc3QiOiJ0Y2kxLXNoYTI1Ni1jZDIxZjFhODQzM2U2NWNhMTljMThlMDU4NmM0M2I5YmQzMDJlMDkwZWUxNDI4OGI4NGM2NmNlYzNhZWIwN2MxIn0=",
+            "byte_length": 431
+          },
+          "tci1-sha256-3ac1a65cdb59094d2e2852c6ab0c82ca02f90a412daef57f1b7c008d7b477879": {
+            "bytes_base64": "W10=",
+            "byte_length": 2
+          },
+          "tci1-sha256-9ef69c2f0201783aa62bf1c423fc63b3cb2dadbf25c74a9262bdbe6596048a52": {
+            "bytes_base64": "eyJleHBlY3RlZF9yb2xlIjoiZmVhc2liaWxpdHkiLCJlcnJvciI6eyJraW5kIjoiaW52YWxpZF9yZXF1ZXN0IiwibWVzc2FnZSI6InJlcXVlc3QgbmFtZXMgcm9sZSAnc3BlYycsIGV4cGVjdGVkICdmZWFzaWJpbGl0eScifSwicmVxdWVzdCI6e30sInJlc3BvbnNlIjp7fX0=",
+            "byte_length": 155
+          },
+          "tci1-sha256-99acf45e3cc5424635b30b6f06159298fe64d8d86c1a4052276bc9176abac397": {
+            "bytes_base64": "eyJldmlkZW5jZSI6eyJyZWFzb24iOiJyZXF1ZXN0IG5hbWVzIHJvbGUgJ3NwZWMnLCBleHBlY3RlZCAnZmVhc2liaWxpdHknIn0sIm91dGNvbWUiOiJpbnZhbGlkX3JlcXVlc3QiLCJzdGF0ZSI6eyJlcnJvciI6eyJraW5kIjoiaW52YWxpZF9yZXF1ZXN0IiwibWVzc2FnZSI6InJlcXVlc3QgbmFtZXMgcm9sZSAnc3BlYycsIGV4cGVjdGVkICdmZWFzaWJpbGl0eScifX19",
+            "byte_length": 210
+          },
+          "tci1-sha256-c7d93faf936dc133408ab1f7acd1f3304de5111542fbf4f32271d6278d8ea53c": {
+            "bytes_base64": "eyJldmlkZW5jZSI6eyJyZWFzb24iOiJyZXF1ZXN0IG5hbWVzIHJvbGUgJ3NwZWMnLCBleHBlY3RlZCAnZmVhc2liaWxpdHknIn0sIm91dGNvbWUiOiJpbnZhbGlkX3JlcXVlc3QiLCJzdGF0ZSI6eyJlcnJvciI6eyJraW5kIjoiaW52YWxpZF9yZXF1ZXN0IiwibWVzc2FnZSI6InJlcXVlc3QgbmFtZXMgcm9sZSAnc3BlYycsIGV4cGVjdGVkICdmZWFzaWJpbGl0eScifX19Cg==",
+            "byte_length": 211
+          }
+        },
+        "receipt_checks": {}
+      }
+    }
+  ]
+}

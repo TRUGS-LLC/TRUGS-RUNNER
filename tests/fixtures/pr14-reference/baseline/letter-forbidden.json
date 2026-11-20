@@ -1,0 +1,77 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "run",
+      "<CASE>/letter-classification/letter-classification.trug.json",
+      "--word",
+      "Strawberry",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "a SHALL_NOT edge forbids 'orchestrator' to invoke 'read_character'\n",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "letter_classification_control_surface",
+          "path": "<CASE>/letter-classification/letter-classification.trug.json",
+          "install_root": "<CASE>/letter-classification",
+          "source_sha256": "sha256:8326e1f975535a542c856e2c6000d3c2ba199a4ded9f70ebebb47804aba999be"
+        },
+        "word": "Strawberry",
+        "state": {
+          "index": 0
+        },
+        "cursor": "receive_character",
+        "phase": "running",
+        "steps": 0,
+        "returns": {},
+        "observation": null,
+        "events": [],
+        "refusals": [
+          {
+            "seq": 1,
+            "node": "receive_character",
+            "reason": "a SHALL_NOT edge forbids 'orchestrator' to invoke 'read_character'",
+            "actor": "orchestrator",
+            "capability": "read_character",
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:3853d0f64c75dbcb7152d48f2f17f371d5516894364b5aa7ba9e1bc3a4bb8bcc"
+          }
+        ],
+        "intent": null,
+        "invocations": {},
+        "started_at": "<TIME>"
+      }
+    },
+    "oracle_probe": {
+      "exit_code": 0,
+      "stdout": {
+        "outcome": "audit_failed",
+        "evidence": {
+          "integrity": [
+            "no receipt for index 0",
+            "no receipt for index 1",
+            "no receipt for index 2",
+            "no receipt for index 3",
+            "no receipt for index 4",
+            "no receipt for index 5",
+            "no receipt for index 6",
+            "no receipt for index 7",
+            "no receipt for index 8",
+            "no receipt for index 9"
+          ],
+          "correctness": [],
+          "characters": 10,
+          "matches": 3
+        }
+      },
+      "stderr": ""
+    }
+  }
+]

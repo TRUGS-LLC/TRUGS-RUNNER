@@ -1,0 +1,13 @@
+{
+  "action_id": "summary",
+  "action_kind": "model",
+  "prompt": "Summarize the reviewed rounds.",
+  "response_contract": {
+    "result_schema": {
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    }
+  }
+}

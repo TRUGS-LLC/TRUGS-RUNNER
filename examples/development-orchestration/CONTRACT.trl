@@ -1,0 +1,8 @@
+PARTY orchestrator MAY DELEGATE STAGE role TO AGENT role_worker.
+AGENT role_worker SHALL RETURN RECORD role_response.
+AGENT role_worker SHALL_NOT WRITE RECORD owner_acceptance.
+PARTY orchestrator SHALL VALIDATE RECORD role_request SUBJECT_TO INTERFACE unicode_scalar_policy.
+PARTY orchestrator SHALL REJECT RECORD surrogate_code_point SUBJECT_TO INTERFACE unicode_scalar_policy.
+PARTY orchestrator SHALL VALIDATE RECORD role_response SUBJECT_TO INTERFACE unicode_scalar_policy.
+PARTY orchestrator SHALL VALIDATE RECORD role_response SUBJECT_TO INTERFACE role_protocol.
+PRINCIPAL owner SHALL ADMINISTER PIPELINE development_orchestration.

@@ -1,0 +1,649 @@
+{
+  "dimension": "control",
+  "dimensions": {
+    "control": {
+      "description": "Authored rail"
+    }
+  },
+  "edges": [
+    {
+      "from_id": "plan",
+      "id": "plan-route-act",
+      "properties": {
+        "on": "act"
+      },
+      "relation": "ROUTES",
+      "to_id": "act"
+    },
+    {
+      "from_id": "plan",
+      "id": "plan-route-done",
+      "properties": {
+        "on": "done"
+      },
+      "relation": "ROUTES",
+      "to_id": "finished"
+    },
+    {
+      "from_id": "plan",
+      "id": "plan-route-refused",
+      "properties": {
+        "on": "refused"
+      },
+      "relation": "ROUTES",
+      "to_id": "refused"
+    },
+    {
+      "from_id": "actor",
+      "relation": "MAY",
+      "to_id": "plan-endpoint"
+    },
+    {
+      "from_id": "plan",
+      "relation": "TO",
+      "to_id": "plan-endpoint"
+    },
+    {
+      "from_id": "bound-input",
+      "id": "plan-input-request",
+      "properties": {
+        "name": "request",
+        "path": [],
+        "source": "run_input"
+      },
+      "relation": "BINDS",
+      "to_id": "plan"
+    },
+    {
+      "from_id": "bound-input",
+      "id": "plan-input-index",
+      "properties": {
+        "name": "index",
+        "path": [
+          "proposal_index"
+        ],
+        "source": "state"
+      },
+      "relation": "BINDS",
+      "to_id": "plan"
+    },
+    {
+      "from_id": "act",
+      "id": "act-route-repeat",
+      "properties": {
+        "on": "repeat"
+      },
+      "relation": "RETURNS_TO",
+      "to_id": "plan"
+    },
+    {
+      "from_id": "act",
+      "id": "act-route-limit",
+      "properties": {
+        "on": "limit"
+      },
+      "relation": "ROUTES",
+      "to_id": "decide"
+    },
+    {
+      "from_id": "act",
+      "id": "act-route-invalid",
+      "properties": {
+        "on": "invalid"
+      },
+      "relation": "ROUTES",
+      "to_id": "refused"
+    },
+    {
+      "from_id": "actor",
+      "relation": "MAY",
+      "to_id": "act-endpoint"
+    },
+    {
+      "from_id": "act",
+      "relation": "TO",
+      "to_id": "act-endpoint"
+    },
+    {
+      "from_id": "bound-input",
+      "id": "act-input-request",
+      "properties": {
+        "name": "request",
+        "path": [],
+        "source": "run_input"
+      },
+      "relation": "BINDS",
+      "to_id": "act"
+    },
+    {
+      "from_id": "decide",
+      "id": "decide-route-finish",
+      "properties": {
+        "on": "finish"
+      },
+      "relation": "ROUTES",
+      "to_id": "finished"
+    },
+    {
+      "from_id": "decide",
+      "id": "decide-route-end",
+      "properties": {
+        "on": "end"
+      },
+      "relation": "ROUTES",
+      "to_id": "ended"
+    },
+    {
+      "from_id": "decide",
+      "id": "decide-route-refused",
+      "properties": {
+        "on": "refused"
+      },
+      "relation": "ROUTES",
+      "to_id": "refused"
+    },
+    {
+      "from_id": "actor",
+      "relation": "MAY",
+      "to_id": "decide-endpoint"
+    },
+    {
+      "from_id": "decide",
+      "relation": "TO",
+      "to_id": "decide-endpoint"
+    },
+    {
+      "from_id": "bound-input",
+      "id": "decide-input-request",
+      "properties": {
+        "name": "request",
+        "path": [],
+        "source": "run_input"
+      },
+      "relation": "BINDS",
+      "to_id": "decide"
+    }
+  ],
+  "name": "bounded-tool-loop",
+  "nodes": [
+    {
+      "contains": [
+        "actor",
+        "bound-input",
+        "plan-endpoint",
+        "plan",
+        "plan-gate",
+        "act-endpoint",
+        "act",
+        "act-gate",
+        "decide-endpoint",
+        "decide",
+        "decide-gate",
+        "finished",
+        "ended",
+        "refused"
+      ],
+      "dimension": "control",
+      "id": "root",
+      "metric_level": "BASE_PIPELINE",
+      "parent_id": null,
+      "properties": {
+        "actor": "actor",
+        "entry": "plan",
+        "max_steps": 100,
+        "state": {
+          "proposal_index": 0
+        },
+        "state_rules": {
+          "proposal_index": {
+            "merge": "replace",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        },
+        "step_protocol_version": 2
+      },
+      "type": "PIPELINE"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "actor",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {},
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "bound-input",
+      "metric_level": "BASE_RECORD",
+      "parent_id": "root",
+      "properties": {},
+      "type": "RECORD"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "plan-endpoint",
+      "metric_level": "BASE_ENDPOINT",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:f4dead9e137f276900b1cccc36a528af76605a07d14c9781cc10212d2672fdcd",
+        "path": "endpoints/plan.py"
+      },
+      "type": "ENDPOINT"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "plan",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "action_kind": "program",
+        "command_surface": {
+          "bindings": [
+            "plan-input-request",
+            "plan-input-index"
+          ],
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [],
+          "harness": null,
+          "instruction_files": [],
+          "memory": [],
+          "model": null,
+          "skills": [],
+          "tools": []
+        },
+        "gate_id": "plan-gate",
+        "kind": "observation",
+        "result_schema": {
+          "type": "string"
+        }
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "plan-gate",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "edge": "plan-route-act",
+              "id": "plan-case-act",
+              "outcome": "act",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [],
+                        "source": "result"
+                      },
+                      "schema": {
+                        "value": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "in": {
+                      "field": {
+                        "path": [],
+                        "source": "result"
+                      },
+                      "set": {
+                        "value": [
+                          "act"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "edge": "plan-route-done",
+              "id": "plan-case-done",
+              "outcome": "done",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [],
+                        "source": "result"
+                      },
+                      "schema": {
+                        "value": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "in": {
+                      "field": {
+                        "path": [],
+                        "source": "result"
+                      },
+                      "set": {
+                        "value": [
+                          "done"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "edge": "plan-route-refused",
+              "id": "plan-case-refused",
+              "outcome": "refused",
+              "predicate": {
+                "otherwise": true
+              }
+            }
+          ]
+        }
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "act-endpoint",
+      "metric_level": "BASE_ENDPOINT",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:c8cc8891e3b227a206c05812862d3a7764e5ec82a33fd1709022546be45f0f93",
+        "path": "endpoints/act.py"
+      },
+      "type": "ENDPOINT"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "act",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "action_kind": "tool",
+        "bound": 2,
+        "command_surface": {
+          "bindings": [
+            "act-input-request"
+          ],
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [],
+          "harness": null,
+          "instruction_files": [],
+          "memory": [],
+          "model": null,
+          "skills": [],
+          "tools": []
+        },
+        "gate_id": "act-gate",
+        "kind": "observation",
+        "result_schema": {
+          "type": "string"
+        }
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "act-gate",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "edge": "act-route-repeat",
+              "id": "act-case-repeat",
+              "outcome": "repeat",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [
+                          "return_counts",
+                          "act"
+                        ],
+                        "source": "runner_evidence"
+                      },
+                      "schema": {
+                        "value": {
+                          "maximum": 1,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [],
+                        "source": "result"
+                      },
+                      "schema": {
+                        "value": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "edge": "act-route-limit",
+              "id": "act-case-limit",
+              "outcome": "limit",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [
+                          "return_counts",
+                          "act"
+                        ],
+                        "source": "runner_evidence"
+                      },
+                      "schema": {
+                        "value": {
+                          "maximum": 2,
+                          "minimum": 2,
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [],
+                        "source": "result"
+                      },
+                      "schema": {
+                        "value": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "edge": "act-route-invalid",
+              "id": "act-case-invalid",
+              "outcome": "invalid",
+              "predicate": {
+                "schema_valid": {
+                  "field": {
+                    "path": [],
+                    "source": "result"
+                  },
+                  "schema": {
+                    "value": {
+                      "not": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "decide-endpoint",
+      "metric_level": "BASE_ENDPOINT",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:4b361e93bf87c533a5180b05168fa36f3a01ff098f60be33974ab08cb2546106",
+        "path": "endpoints/decide.json"
+      },
+      "type": "ENDPOINT"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "decide",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "action_kind": "person",
+        "command_surface": {
+          "bindings": [
+            "decide-input-request"
+          ],
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [],
+          "harness": null,
+          "instruction_files": [],
+          "memory": [],
+          "model": null,
+          "skills": [],
+          "tools": []
+        },
+        "gate_id": "decide-gate",
+        "kind": "decision",
+        "result_schema": true
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "decide-gate",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "edge": "decide-route-finish",
+              "id": "decide-case-finish",
+              "outcome": "finish",
+              "predicate": {
+                "equals": {
+                  "constant": {
+                    "value": "FINISH"
+                  },
+                  "field": {
+                    "path": [],
+                    "source": "person_input"
+                  }
+                }
+              }
+            },
+            {
+              "edge": "decide-route-end",
+              "id": "decide-case-end",
+              "outcome": "end",
+              "predicate": {
+                "equals": {
+                  "constant": {
+                    "value": "END"
+                  },
+                  "field": {
+                    "path": [],
+                    "source": "person_input"
+                  }
+                }
+              }
+            },
+            {
+              "edge": "decide-route-refused",
+              "id": "decide-case-refused",
+              "outcome": "refused",
+              "predicate": {
+                "otherwise": true
+              }
+            }
+          ]
+        }
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "finished",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "kind": "terminal"
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "ended",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "kind": "terminal"
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "refused",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "kind": "terminal"
+      },
+      "type": "PARTY"
+    }
+  ],
+  "type": "PROJECT",
+  "version": "1.0.0"
+}

@@ -1,0 +1,1 @@
+{"action_id": "act", "action_kind": "model", "prompt": "Return the bound data value as result. Leave state unchanged.", "response_contract": {"type": "integer"}}

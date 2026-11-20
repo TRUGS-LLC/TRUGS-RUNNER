@@ -1,0 +1,101 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "run",
+      "<CASE>/faq-answer/faq-answer.trug.json",
+      "--word",
+      "How do I reset my password?",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 21,
+    "stdout": {
+      "protocol_version": 1,
+      "run_id": "<RUN:run.json>",
+      "phase": "terminal",
+      "cursor": "failed",
+      "kind": "terminal",
+      "operation": null,
+      "capability": null,
+      "allowed_outcomes": [],
+      "observed_outcome": null,
+      "steps": 2,
+      "halt_reason": null,
+      "halt_node": null,
+      "intent": null,
+      "word": "How do I reset my password?",
+      "programme_state": {
+        "answer": "opening_hours"
+      }
+    },
+    "stderr": "",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "faq_answer_control_surface",
+          "path": "<CASE>/faq-answer/faq-answer.trug.json",
+          "install_root": "<CASE>/faq-answer",
+          "source_sha256": "sha256:d79f91d1ef4d445096683260aab243833acb07f2720724444407bb627a2e9d11"
+        },
+        "word": "How do I reset my password?",
+        "state": {
+          "answer": "opening_hours"
+        },
+        "cursor": "failed",
+        "phase": "terminal",
+        "steps": 2,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "choose_answer",
+            "outcome": "answer_proposed",
+            "to": "check_answer",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:79cf260eb0a809cdb84e8a000608f8acb2d9c3351c2f3d4280cc35e3a8d8b3af"
+          },
+          {
+            "seq": 2,
+            "from": "check_answer",
+            "outcome": "audit_failed",
+            "to": "failed",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:79cf260eb0a809cdb84e8a000608f8acb2d9c3351c2f3d4280cc35e3a8d8b3af",
+            "digest": "sha256:6f1bcdeee453729d94eb8adce3a993c3a7a2a3ba79b32f734957cad4e29a412d"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "choose_answer": 1,
+          "check_answer": 1
+        },
+        "started_at": "<TIME>"
+      }
+    },
+    "oracle_probe": {
+      "exit_code": 0,
+      "stdout": {
+        "outcome": "audit_failed",
+        "evidence": {
+          "integrity": [],
+          "completion": [
+            "the committed answer is 'opening_hours'; the question calls for ['reset_password']"
+          ],
+          "answer": "opening_hours",
+          "expected": [
+            "reset_password"
+          ]
+        }
+      },
+      "stderr": ""
+    }
+  }
+]

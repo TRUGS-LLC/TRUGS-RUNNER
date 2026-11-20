@@ -1,0 +1,61 @@
+{
+  "representation_version": 3,
+  "runs": {
+    "run": {
+      "entries": [
+        {
+          "at": "<TIME>",
+          "data": {
+            "attempted_operation": "start",
+            "candidate": {
+              "rail_id": "tci1-sha256-34cbe00eaef6e932d6f8a4d3993552d4311107dcc9fa709c5a14b514aff3731c",
+              "rail_path": "faq-answer.trug.json",
+              "snapshot_id": null
+            },
+            "detail_ref": {
+              "object_id": "tci1-sha256-a0362422703b7a452138bc5cfa02e8b7b9c22a7b0d5e7de8b10999968d774408",
+              "codec": "json-utf8-v1",
+              "byte_length": 515,
+              "media_type": "application/json"
+            },
+            "parent": null,
+            "reason_code": "snapshot_start_refused"
+          },
+          "digest": "tci1-sha256-eb00d2fedf8e71f51d1595aed28d79b094a1b30656e19f17f411adfb2209b137",
+          "extensions": {},
+          "format": "executable-trug.run-record",
+          "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+          "kind": "failed_start",
+          "operation_id": "<OP:run:0>",
+          "previous": null,
+          "record_version": 1,
+          "run_id": "<RUN:run>",
+          "seq": 0
+        }
+      ],
+      "head": {
+        "run_id": "<RUN:run>",
+        "record_version": 1,
+        "sequence": 0,
+        "entry_digest": "tci1-sha256-eb00d2fedf8e71f51d1595aed28d79b094a1b30656e19f17f411adfb2209b137"
+      },
+      "content_status": "available",
+      "published_objects": [
+        "tci1-sha256-a0362422703b7a452138bc5cfa02e8b7b9c22a7b0d5e7de8b10999968d774408"
+      ]
+    }
+  },
+  "objects": {
+    "tci1-sha256-a0362422703b7a452138bc5cfa02e8b7b9c22a7b0d5e7de8b10999968d774408": {
+      "bytes_base64": "eyJtZXNzYWdlIjoic25hcHNob3QgY2FwdHVyZSByZWZ1c2VkOiBzbmFwc2hvdCBhZG1pc3Npb24gcmVmdXNlZDogY2hlY2s9J3JhaWxfYWRtaXNzaW9uJywgcmVsYXRpdmVfcGF0aD0ndHJlZS8uJywgbWlzc2luZ19vcl91bnJlYWRhYmxlPVwiZ2F0ZSAnY2hvb3NlX2Fuc3dlcictPidmYXEnIG5hbWVzIG5vIHN0YXRlIGtleSBpbiBwcm9wZXJ0aWVzLmtleVwiIiwiY2hlY2siOiJyYWlsX2FkbWlzc2lvbiIsInJlbGF0aXZlX3BhdGgiOiJ0cmVlLy4iLCJleHBlY3RlZCI6bnVsbCwib2JzZXJ2ZWQiOm51bGwsIm1pc3Npbmdfb3JfdW5yZWFkYWJsZSI6ImdhdGUgJ2Nob29zZV9hbnN3ZXInLT4nZmFxJyBuYW1lcyBubyBzdGF0ZSBrZXkgaW4gcHJvcGVydGllcy5rZXkiLCJjaXRhdGlvbnMiOlsiU1BFQy9TUEVDLTI2MTAwNS1hY3Rpb25zLWdhdGVzLWFuZC1zdGVwLXByb3RvY29sLm1kIMKnwqcyLDUsOCIsIlNQRUMvU1BFQy0yNjEwMDMtc25hcHNob3QtaWRlbnRpdHktcGlubmluZy5tZCDCp8KnMuKAkzUiXX0=",
+      "byte_length": 515
+    }
+  },
+  "operations": [
+    {
+      "operation": "start",
+      "error": "snapshot_start_refused"
+    }
+  ],
+  "returned_heads": []
+}

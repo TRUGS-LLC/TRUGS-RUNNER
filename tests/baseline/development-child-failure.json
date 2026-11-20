@@ -1,0 +1,1036 @@
+{
+  "representation_version": 2,
+  "checkpoints": [
+    {
+      "module": "development_orchestration",
+      "arguments": [
+        "orchestrate",
+        "--input",
+        "<CASE>/project.json",
+        "--run-dir",
+        "<CASE>/run"
+      ],
+      "exit_code": 21,
+      "stdout": {
+        "child_failure": {
+          "error": {
+            "kind": "role_failed",
+            "message": "discussion.input is missing ['facts']"
+          },
+          "role": "discussion",
+          "terminal": "role_failed"
+        },
+        "cursor": "halted",
+        "events": [
+          {
+            "from": "route_input",
+            "observation_digest": "tci1-sha256-3a056014f6d2f1e2732fff72064f935570db75b692969578d0fc750223b3cd5d",
+            "outcome": "exploration_requested",
+            "position": {
+              "cursor": "discussion",
+              "halt_node": null,
+              "halt_reason": null,
+              "invocations": {
+                "route_input": 1
+              },
+              "pending_intent": null,
+              "pending_observation": null,
+              "phase": "running",
+              "returns": {},
+              "state_ref": {
+                "object_id": "tci1-sha256-d038a8644eabfecaef114a02da94b2df3899bb28318c0591bd4f2af9acfa46c2",
+                "codec": "json-utf8-v1",
+                "byte_length": 2430,
+                "media_type": "application/json"
+              },
+              "steps": 1
+            },
+            "selected": false,
+            "to": "discussion"
+          },
+          {
+            "from": "discussion",
+            "observation_digest": "tci1-sha256-0fb917ba0c5fb8bd039d83a90d028d7dd6da577f78285a977664e547f077bdb9",
+            "outcome": "failed",
+            "position": {
+              "cursor": "halted",
+              "halt_node": null,
+              "halt_reason": null,
+              "invocations": {
+                "discussion": 1,
+                "route_input": 1
+              },
+              "pending_intent": null,
+              "pending_observation": null,
+              "phase": "terminal",
+              "returns": {},
+              "state_ref": {
+                "object_id": "tci1-sha256-305e3e9008d4175990815a190b8f16730435b352312bad19cfa0bf491f9c6698",
+                "codec": "json-utf8-v1",
+                "byte_length": 2555,
+                "media_type": "application/json"
+              },
+              "steps": 2
+            },
+            "selected": false,
+            "to": "halted"
+          }
+        ],
+        "head": {
+          "entry_digest": "tci1-sha256-e42dff863f1a377eec54bf4a4d1ac4364ea74d723da900f0ace5c6e48e410c77",
+          "record_version": 1,
+          "run_id": "<RUN:run>",
+          "sequence": 6
+        },
+        "protocol": "executable-trug.development-run.v1",
+        "review": {},
+        "status": "terminal",
+        "steps": 2,
+        "workflow": {
+          "project": {
+            "discussion": {
+              "inferences": [
+                "A deterministic fixture can prove the orchestration mechanics."
+              ],
+              "open_questions": [],
+              "preferences": [
+                "Keep the example small and independently checkable."
+              ]
+            },
+            "environment": {
+              "authority": [
+                "local_fixture_candidate"
+              ],
+              "capabilities": [
+                "propose_text_change"
+              ],
+              "environment": [
+                "python>=3.11"
+              ],
+              "frozen_inputs": [
+                "objective"
+              ]
+            },
+            "explore": true,
+            "fixture_changes": [
+              {
+                "content": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+                "operation": "create",
+                "path": "src/hello.py"
+              }
+            ],
+            "objective": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+            "proposal": {
+              "assumptions": [
+                "Python 3.11 or newer is available."
+              ],
+              "mode": "greenfield",
+              "out_of_scope": [
+                "Writing to a repository.",
+                "Calling a live model."
+              ],
+              "reused_materials": [
+                "The executable TRUG rail and role protocol."
+              ],
+              "scope": [
+                "Represent one proposed Python file as data."
+              ],
+              "success_description": "The audit role independently finds every specification satisfied."
+            },
+            "protocol": "executable-trug.development-project.v1",
+            "recommendation": {
+              "confidence_percent": 92,
+              "next_action": "Form a bounded proposal for the one-file candidate.",
+              "primary": "Create one typed greeting function and check its exact bytes.",
+              "question": "What is the smallest useful implementation?",
+              "strongest_alternative": {
+                "option": "Build a multi-file web application.",
+                "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+              }
+            },
+            "specifications": [
+              {
+                "check": {
+                  "expected": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+                  "kind": "file_text_equals",
+                  "path": "src/hello.py"
+                },
+                "id": "S1",
+                "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+                "requires": {
+                  "authority": [
+                    "local_fixture_candidate"
+                  ],
+                  "capabilities": [
+                    "propose_text_change"
+                  ],
+                  "environment": [
+                    "python>=3.11"
+                  ],
+                  "frozen_inputs": [
+                    "objective"
+                  ]
+                }
+              },
+              {
+                "check": {
+                  "expected": "def greet",
+                  "kind": "file_contains",
+                  "path": "src/hello.py"
+                },
+                "id": "S2",
+                "proposition": "The proposed module defines greet.",
+                "requires": {
+                  "authority": [],
+                  "capabilities": [],
+                  "environment": [],
+                  "frozen_inputs": []
+                }
+              }
+            ],
+            "subject": "public-greeting-example",
+            "surfaces": [
+              {
+                "evidence": "The installed public runtime admits and runs the graph.",
+                "kind": "runtime",
+                "name": "executable TRUG rail",
+                "status": "EXISTS"
+              },
+              {
+                "evidence": "The fixture begins with no proposed greeting file.",
+                "kind": "artifact",
+                "name": "greeting candidate",
+                "status": "ABSENT"
+              }
+            ]
+          },
+          "responses": {},
+          "trace": []
+        }
+      },
+      "stderr": "",
+      "files": {
+        "representation_version": 2,
+        "runs": {
+          "run/roles/01-discussion": {
+            "entries": [
+              {
+                "at": "<TIME>",
+                "data": {
+                  "input_ref": {
+                    "object_id": "tci1-sha256-d8299cea26cc427fcc9b373a7e86ec670728fba8d92c5ce6d861c72126e83a3d",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 546,
+                    "media_type": "application/json"
+                  },
+                  "parent": null,
+                  "position": {
+                    "cursor": "load_request",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {},
+                    "pending_intent": null,
+                    "pending_observation": null,
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-cb6618ab54bed42f772784cb1acd799f2da5b301a924f952d848f359d4f8ea11",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 68,
+                      "media_type": "application/json"
+                    },
+                    "steps": 0
+                  },
+                  "program": {
+                    "name": "development_orchestration_discussion_role",
+                    "rail_bytes_sha256": "sha256:e2a386923235bdca321ce54f136d2fde1b8b53c42ae73f3404c788c01330d89d",
+                    "rail_id": "tci1-sha256-f5571050dbf9df3b0f0ade04deba6c543ba62a8137c12ed27cb93de93fd591d9",
+                    "rail_l1": "tci1-sha256-046ce645145a1de9c4c486eadd73d1b6b7012fc999c82d3cc44f01a80f509747",
+                    "rail_path": "role-discussion.trug.json",
+                    "snapshot_id": "tci1-sha256-e27b01260fc2ccdd21fefece353e626a7834afda3bed7c1a97ea68096bde7334",
+                    "snapshot_store": "<CASE>/store"
+                  },
+                  "step_protocol_version": 1
+                },
+                "digest": "tci1-sha256-16f33a84e7248b7f7f715fc03a5659268e4672a58ea94bf54a714b8b9fdb77ad",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "start",
+                "operation_id": "<OP:run/roles/01-discussion:0>",
+                "previous": null,
+                "record_version": 1,
+                "run_id": "<RUN:run/roles/01-discussion>",
+                "seq": 0
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "attempt": 1,
+                  "capability": "role_runtime",
+                  "capability_bytes_sha256": "sha256:2c7d939987fa61200fe7350d9c5bd1ca2186b005afe1a1d64f0ce515af28bca6",
+                  "node": "load_request",
+                  "position": {
+                    "cursor": "load_request",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "load_request": 1
+                    },
+                    "pending_intent": "self",
+                    "pending_observation": null,
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-cb6618ab54bed42f772784cb1acd799f2da5b301a924f952d848f359d4f8ea11",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 68,
+                      "media_type": "application/json"
+                    },
+                    "steps": 0
+                  },
+                  "request_ref": {
+                    "object_id": "tci1-sha256-c521a4ccde756200b73390b4b9f2d1b6f4a659cedafbb95bc45e6060a40b1148",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 1106,
+                    "media_type": "application/json"
+                  }
+                },
+                "digest": "tci1-sha256-1cf7cb183b02a590ea9f13c12e55dd75577fd1f3526a616b8491510daf4aef63",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "step_intent",
+                "operation_id": "<OP:run/roles/01-discussion:1>",
+                "previous": "tci1-sha256-16f33a84e7248b7f7f715fc03a5659268e4672a58ea94bf54a714b8b9fdb77ad",
+                "record_version": 1,
+                "run_id": "<RUN:run/roles/01-discussion>",
+                "seq": 1
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "capability": "role_runtime",
+                  "diagnostics_ref": {
+                    "object_id": "tci1-sha256-417aadf422eb447011fcb6a7ce2237f67b911d8bf6ff145b1bac271055566a01",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 431,
+                    "media_type": "application/json"
+                  },
+                  "evidence_manifest_ref": {
+                    "object_id": "tci1-sha256-3ac1a65cdb59094d2e2852c6ab0c82ca02f90a412daef57f1b7c008d7b477879",
+                    "codec": "evidence-manifest-v1",
+                    "byte_length": 2,
+                    "media_type": "application/json"
+                  },
+                  "intent_digest": "tci1-sha256-1cf7cb183b02a590ea9f13c12e55dd75577fd1f3526a616b8491510daf4aef63",
+                  "node": "load_request",
+                  "outcome": "request_loaded",
+                  "position": {
+                    "cursor": "load_request",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "load_request": 1
+                    },
+                    "pending_intent": null,
+                    "pending_observation": "self",
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-8f9e4f69921174035e4ecfc0a52e63b9a462583163c14c430917a452aa5b0673",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 572,
+                      "media_type": "application/json"
+                    },
+                    "steps": 0
+                  },
+                  "response_ref": {
+                    "object_id": "tci1-sha256-5251bfbf50432c039ea203468ce1d70c4c4a90c526e342653c608f0f0c1ade9e",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 679,
+                    "media_type": "application/json"
+                  }
+                },
+                "digest": "tci1-sha256-55e4ea2dded6e8685e58b8d0249eb8982a66c27b6e684df064d0c31765f9a2cd",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "observation",
+                "operation_id": "<OP:run/roles/01-discussion:1>",
+                "previous": "tci1-sha256-1cf7cb183b02a590ea9f13c12e55dd75577fd1f3526a616b8491510daf4aef63",
+                "record_version": 1,
+                "run_id": "<RUN:run/roles/01-discussion>",
+                "seq": 2
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "from": "load_request",
+                  "observation_digest": "tci1-sha256-55e4ea2dded6e8685e58b8d0249eb8982a66c27b6e684df064d0c31765f9a2cd",
+                  "outcome": "request_loaded",
+                  "position": {
+                    "cursor": "execute_role",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "load_request": 1
+                    },
+                    "pending_intent": null,
+                    "pending_observation": null,
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-8f9e4f69921174035e4ecfc0a52e63b9a462583163c14c430917a452aa5b0673",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 572,
+                      "media_type": "application/json"
+                    },
+                    "steps": 1
+                  },
+                  "selected": false,
+                  "to": "execute_role"
+                },
+                "digest": "tci1-sha256-0f5c6e361d924b1a2623e092410ddab53720e5c21ed91195d773716aed130573",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "transition",
+                "operation_id": "<OP:run/roles/01-discussion:3>",
+                "previous": "tci1-sha256-55e4ea2dded6e8685e58b8d0249eb8982a66c27b6e684df064d0c31765f9a2cd",
+                "record_version": 1,
+                "run_id": "<RUN:run/roles/01-discussion>",
+                "seq": 3
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "attempt": 1,
+                  "capability": "role_runtime",
+                  "capability_bytes_sha256": "sha256:2c7d939987fa61200fe7350d9c5bd1ca2186b005afe1a1d64f0ce515af28bca6",
+                  "node": "execute_role",
+                  "position": {
+                    "cursor": "execute_role",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "execute_role": 1,
+                      "load_request": 1
+                    },
+                    "pending_intent": "self",
+                    "pending_observation": null,
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-8f9e4f69921174035e4ecfc0a52e63b9a462583163c14c430917a452aa5b0673",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 572,
+                      "media_type": "application/json"
+                    },
+                    "steps": 1
+                  },
+                  "request_ref": {
+                    "object_id": "tci1-sha256-42b7bc964e9f3f1b3091fe9ae4936f1125ebbb4b5c76552711a9c47a2b173871",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 1609,
+                    "media_type": "application/json"
+                  }
+                },
+                "digest": "tci1-sha256-41dbe3b8b652924245388ef0d3057e3ed2287f373cd4e1abe0e5f1d21f94436c",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "step_intent",
+                "operation_id": "<OP:run/roles/01-discussion:4>",
+                "previous": "tci1-sha256-0f5c6e361d924b1a2623e092410ddab53720e5c21ed91195d773716aed130573",
+                "record_version": 1,
+                "run_id": "<RUN:run/roles/01-discussion>",
+                "seq": 4
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "capability": "role_runtime",
+                  "diagnostics_ref": {
+                    "object_id": "tci1-sha256-36a2db02da5fc6526b855de619696ad33ddeab2c3cea64437d81e4bb1c1a7d0b",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 431,
+                    "media_type": "application/json"
+                  },
+                  "evidence_manifest_ref": {
+                    "object_id": "tci1-sha256-3ac1a65cdb59094d2e2852c6ab0c82ca02f90a412daef57f1b7c008d7b477879",
+                    "codec": "evidence-manifest-v1",
+                    "byte_length": 2,
+                    "media_type": "application/json"
+                  },
+                  "intent_digest": "tci1-sha256-41dbe3b8b652924245388ef0d3057e3ed2287f373cd4e1abe0e5f1d21f94436c",
+                  "node": "execute_role",
+                  "outcome": "role_failed",
+                  "position": {
+                    "cursor": "execute_role",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "execute_role": 1,
+                      "load_request": 1
+                    },
+                    "pending_intent": null,
+                    "pending_observation": "self",
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-31bc795e2c0f6b780b96e89eea36f041b01e20bbd966d221bf3a36396dbf320e",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 642,
+                      "media_type": "application/json"
+                    },
+                    "steps": 1
+                  },
+                  "response_ref": {
+                    "object_id": "tci1-sha256-60d4e9846777e8b8f2db5d2283edbf1de5854626e349e0474de81c0c462f1a90",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 178,
+                    "media_type": "application/json"
+                  }
+                },
+                "digest": "tci1-sha256-2d5dfb3f40440a6950c5ca149d4c4a5c69214eed53d95b00a11bbc12b50baff2",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "observation",
+                "operation_id": "<OP:run/roles/01-discussion:4>",
+                "previous": "tci1-sha256-41dbe3b8b652924245388ef0d3057e3ed2287f373cd4e1abe0e5f1d21f94436c",
+                "record_version": 1,
+                "run_id": "<RUN:run/roles/01-discussion>",
+                "seq": 5
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "from": "execute_role",
+                  "observation_digest": "tci1-sha256-2d5dfb3f40440a6950c5ca149d4c4a5c69214eed53d95b00a11bbc12b50baff2",
+                  "outcome": "role_failed",
+                  "position": {
+                    "cursor": "role_failed",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "execute_role": 1,
+                      "load_request": 1
+                    },
+                    "pending_intent": null,
+                    "pending_observation": null,
+                    "phase": "terminal",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-31bc795e2c0f6b780b96e89eea36f041b01e20bbd966d221bf3a36396dbf320e",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 642,
+                      "media_type": "application/json"
+                    },
+                    "steps": 2
+                  },
+                  "selected": false,
+                  "to": "role_failed"
+                },
+                "digest": "tci1-sha256-f4c3d78f56aaf0d39eb0c19193c7ef3ad68f571cd7447b4d767801f0b2a27487",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "transition",
+                "operation_id": "<OP:run/roles/01-discussion:6>",
+                "previous": "tci1-sha256-2d5dfb3f40440a6950c5ca149d4c4a5c69214eed53d95b00a11bbc12b50baff2",
+                "record_version": 1,
+                "run_id": "<RUN:run/roles/01-discussion>",
+                "seq": 6
+              }
+            ],
+            "head": {
+              "run_id": "<RUN:run/roles/01-discussion>",
+              "record_version": 1,
+              "sequence": 6,
+              "entry_digest": "tci1-sha256-f4c3d78f56aaf0d39eb0c19193c7ef3ad68f571cd7447b4d767801f0b2a27487"
+            },
+            "content_status": "available",
+            "snapshot_failure": null,
+            "published_objects": [
+              "tci1-sha256-31bc795e2c0f6b780b96e89eea36f041b01e20bbd966d221bf3a36396dbf320e",
+              "tci1-sha256-36a2db02da5fc6526b855de619696ad33ddeab2c3cea64437d81e4bb1c1a7d0b",
+              "tci1-sha256-3ac1a65cdb59094d2e2852c6ab0c82ca02f90a412daef57f1b7c008d7b477879",
+              "tci1-sha256-417aadf422eb447011fcb6a7ce2237f67b911d8bf6ff145b1bac271055566a01",
+              "tci1-sha256-42b7bc964e9f3f1b3091fe9ae4936f1125ebbb4b5c76552711a9c47a2b173871",
+              "tci1-sha256-4499cd0a5fdce90b5b0bf79da1379ef86a1cbb729f0968d76a674a6dbe01179b",
+              "tci1-sha256-5251bfbf50432c039ea203468ce1d70c4c4a90c526e342653c608f0f0c1ade9e",
+              "tci1-sha256-60d4e9846777e8b8f2db5d2283edbf1de5854626e349e0474de81c0c462f1a90",
+              "tci1-sha256-6f3bbc6d61738b572c708c42dd310ae5fc29f3ba9cea5cc2831fcda461bc8fd2",
+              "tci1-sha256-8f9e4f69921174035e4ecfc0a52e63b9a462583163c14c430917a452aa5b0673",
+              "tci1-sha256-c521a4ccde756200b73390b4b9f2d1b6f4a659cedafbb95bc45e6060a40b1148",
+              "tci1-sha256-cb6618ab54bed42f772784cb1acd799f2da5b301a924f952d848f359d4f8ea11",
+              "tci1-sha256-d8299cea26cc427fcc9b373a7e86ec670728fba8d92c5ce6d861c72126e83a3d"
+            ]
+          },
+          "run": {
+            "entries": [
+              {
+                "at": "<TIME>",
+                "data": {
+                  "input_ref": {
+                    "object_id": "tci1-sha256-9b81c3bbf3b9ba04e3803a41eb5202ca2f4023982e7ac3b9ad167a934abfde49",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 2582,
+                    "media_type": "application/json"
+                  },
+                  "parent": null,
+                  "position": {
+                    "cursor": "route_input",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {},
+                    "pending_intent": null,
+                    "pending_observation": null,
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-b5d7d811fb88659c8759776f9acc59b4f2a200eab3888067e0c136049257583e",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 46,
+                      "media_type": "application/json"
+                    },
+                    "steps": 0
+                  },
+                  "program": {
+                    "name": "development_orchestration_composed",
+                    "rail_bytes_sha256": "sha256:36d1d957042620e80af42dd7ff16f7e94dabf61b1826027e4f73814763d1b2e5",
+                    "rail_id": "tci1-sha256-408f04d1d7844f664bee7d900701912b5207df2b1b637bebc08c68c0deb07b13",
+                    "rail_l1": "tci1-sha256-8d441e749e4f2831c2aa8cb8b2cbd3eb9c016297e2ad473e47f579788e9baa33",
+                    "rail_path": "development-orchestration.trug.json",
+                    "snapshot_id": "tci1-sha256-23e66f5f23f624aaf70f4333237f11122f2b83361bb14471a6a4b58af1b741ff",
+                    "snapshot_store": "<CASE>/store"
+                  },
+                  "step_protocol_version": 1
+                },
+                "digest": "tci1-sha256-25478cc2e1b8ef65cb1629e902a07ed1e21979a1d7ddb39fbd353ee1bd1340b1",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "start",
+                "operation_id": "<OP:run:0>",
+                "previous": null,
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 0
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "attempt": 1,
+                  "capability": "orchestration_runtime",
+                  "capability_bytes_sha256": "sha256:43b77269794feaeb797b48bbdd72c4d00f0aeb8a9bb2197e894c5342c8aa17ec",
+                  "node": "route_input",
+                  "position": {
+                    "cursor": "route_input",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "route_input": 1
+                    },
+                    "pending_intent": "self",
+                    "pending_observation": null,
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-b5d7d811fb88659c8759776f9acc59b4f2a200eab3888067e0c136049257583e",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 46,
+                      "media_type": "application/json"
+                    },
+                    "steps": 0
+                  },
+                  "request_ref": {
+                    "object_id": "tci1-sha256-740c51978a751c911bda34a43dfbc3c5ac3f3c2ebbf5d1277a7c9c9e2d17b380",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 3043,
+                    "media_type": "application/json"
+                  }
+                },
+                "digest": "tci1-sha256-5439b025ec43f94f16c9b97ad784e843a58679b73755683de71a8151c0b25254",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "step_intent",
+                "operation_id": "<OP:run:1>",
+                "previous": "tci1-sha256-25478cc2e1b8ef65cb1629e902a07ed1e21979a1d7ddb39fbd353ee1bd1340b1",
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 1
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "capability": "orchestration_runtime",
+                  "diagnostics_ref": {
+                    "object_id": "tci1-sha256-63ab6ebfe9e7eda06951f48cead47e181d3277cf68e9d70a1f3231d4abe394a2",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 431,
+                    "media_type": "application/json"
+                  },
+                  "evidence_manifest_ref": {
+                    "object_id": "tci1-sha256-3ac1a65cdb59094d2e2852c6ab0c82ca02f90a412daef57f1b7c008d7b477879",
+                    "codec": "evidence-manifest-v1",
+                    "byte_length": 2,
+                    "media_type": "application/json"
+                  },
+                  "intent_digest": "tci1-sha256-5439b025ec43f94f16c9b97ad784e843a58679b73755683de71a8151c0b25254",
+                  "node": "route_input",
+                  "outcome": "exploration_requested",
+                  "position": {
+                    "cursor": "route_input",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "route_input": 1
+                    },
+                    "pending_intent": null,
+                    "pending_observation": "self",
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-d038a8644eabfecaef114a02da94b2df3899bb28318c0591bd4f2af9acfa46c2",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 2430,
+                      "media_type": "application/json"
+                    },
+                    "steps": 0
+                  },
+                  "response_ref": {
+                    "object_id": "tci1-sha256-f5b2bd156c3a33d78297b47e69ba7bf2b66ea8712054b9237673b5c4a2491bac",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 2562,
+                    "media_type": "application/json"
+                  }
+                },
+                "digest": "tci1-sha256-3a056014f6d2f1e2732fff72064f935570db75b692969578d0fc750223b3cd5d",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "observation",
+                "operation_id": "<OP:run:1>",
+                "previous": "tci1-sha256-5439b025ec43f94f16c9b97ad784e843a58679b73755683de71a8151c0b25254",
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 2
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "from": "route_input",
+                  "observation_digest": "tci1-sha256-3a056014f6d2f1e2732fff72064f935570db75b692969578d0fc750223b3cd5d",
+                  "outcome": "exploration_requested",
+                  "position": {
+                    "cursor": "discussion",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "route_input": 1
+                    },
+                    "pending_intent": null,
+                    "pending_observation": null,
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-d038a8644eabfecaef114a02da94b2df3899bb28318c0591bd4f2af9acfa46c2",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 2430,
+                      "media_type": "application/json"
+                    },
+                    "steps": 1
+                  },
+                  "selected": false,
+                  "to": "discussion"
+                },
+                "digest": "tci1-sha256-e78f0ceba07779411692707e817714db0b782bb5e82d211578bb42adda73e17f",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "transition",
+                "operation_id": "<OP:run:3>",
+                "previous": "tci1-sha256-3a056014f6d2f1e2732fff72064f935570db75b692969578d0fc750223b3cd5d",
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 3
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "attempt": 1,
+                  "capability": "orchestration_runtime",
+                  "capability_bytes_sha256": "sha256:43b77269794feaeb797b48bbdd72c4d00f0aeb8a9bb2197e894c5342c8aa17ec",
+                  "node": "discussion",
+                  "position": {
+                    "cursor": "discussion",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "discussion": 1,
+                      "route_input": 1
+                    },
+                    "pending_intent": "self",
+                    "pending_observation": null,
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-d038a8644eabfecaef114a02da94b2df3899bb28318c0591bd4f2af9acfa46c2",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 2430,
+                      "media_type": "application/json"
+                    },
+                    "steps": 1
+                  },
+                  "request_ref": {
+                    "object_id": "tci1-sha256-d0c7476579c20fff11677bf55b011c6f3f2e309835cd0f8efe193da7baaef8e1",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 5427,
+                    "media_type": "application/json"
+                  }
+                },
+                "digest": "tci1-sha256-cc6c8e3b9f805339a5181ca4ab6056023a1612c880e29ca79dc6e7a06981f2bd",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "step_intent",
+                "operation_id": "<OP:run:4>",
+                "previous": "tci1-sha256-e78f0ceba07779411692707e817714db0b782bb5e82d211578bb42adda73e17f",
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 4
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "capability": "orchestration_runtime",
+                  "diagnostics_ref": {
+                    "object_id": "tci1-sha256-a4c333b635d904ce785ef520d272a6c638c55beb1154297c62a800025a20b752",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 431,
+                    "media_type": "application/json"
+                  },
+                  "evidence_manifest_ref": {
+                    "object_id": "tci1-sha256-3ac1a65cdb59094d2e2852c6ab0c82ca02f90a412daef57f1b7c008d7b477879",
+                    "codec": "evidence-manifest-v1",
+                    "byte_length": 2,
+                    "media_type": "application/json"
+                  },
+                  "intent_digest": "tci1-sha256-cc6c8e3b9f805339a5181ca4ab6056023a1612c880e29ca79dc6e7a06981f2bd",
+                  "node": "discussion",
+                  "outcome": "failed",
+                  "position": {
+                    "cursor": "discussion",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "discussion": 1,
+                      "route_input": 1
+                    },
+                    "pending_intent": null,
+                    "pending_observation": "self",
+                    "phase": "running",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-305e3e9008d4175990815a190b8f16730435b352312bad19cfa0bf491f9c6698",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 2555,
+                      "media_type": "application/json"
+                    },
+                    "steps": 1
+                  },
+                  "response_ref": {
+                    "object_id": "tci1-sha256-22ca92450a9ff47643bb278c8bbfb5fd0b53ea8ca7e560088c37f8d61451e498",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 313,
+                    "media_type": "application/json"
+                  }
+                },
+                "digest": "tci1-sha256-0fb917ba0c5fb8bd039d83a90d028d7dd6da577f78285a977664e547f077bdb9",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "observation",
+                "operation_id": "<OP:run:4>",
+                "previous": "tci1-sha256-cc6c8e3b9f805339a5181ca4ab6056023a1612c880e29ca79dc6e7a06981f2bd",
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 5
+              },
+              {
+                "at": "<TIME>",
+                "data": {
+                  "from": "discussion",
+                  "observation_digest": "tci1-sha256-0fb917ba0c5fb8bd039d83a90d028d7dd6da577f78285a977664e547f077bdb9",
+                  "outcome": "failed",
+                  "position": {
+                    "cursor": "halted",
+                    "halt_node": null,
+                    "halt_reason": null,
+                    "invocations": {
+                      "discussion": 1,
+                      "route_input": 1
+                    },
+                    "pending_intent": null,
+                    "pending_observation": null,
+                    "phase": "terminal",
+                    "returns": {},
+                    "state_ref": {
+                      "object_id": "tci1-sha256-305e3e9008d4175990815a190b8f16730435b352312bad19cfa0bf491f9c6698",
+                      "codec": "json-utf8-v1",
+                      "byte_length": 2555,
+                      "media_type": "application/json"
+                    },
+                    "steps": 2
+                  },
+                  "selected": false,
+                  "to": "halted"
+                },
+                "digest": "tci1-sha256-e42dff863f1a377eec54bf4a4d1ac4364ea74d723da900f0ace5c6e48e410c77",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "transition",
+                "operation_id": "<OP:run:6>",
+                "previous": "tci1-sha256-0fb917ba0c5fb8bd039d83a90d028d7dd6da577f78285a977664e547f077bdb9",
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 6
+              }
+            ],
+            "head": {
+              "run_id": "<RUN:run>",
+              "record_version": 1,
+              "sequence": 6,
+              "entry_digest": "tci1-sha256-e42dff863f1a377eec54bf4a4d1ac4364ea74d723da900f0ace5c6e48e410c77"
+            },
+            "content_status": "available",
+            "snapshot_failure": null,
+            "published_objects": [
+              "tci1-sha256-22ca92450a9ff47643bb278c8bbfb5fd0b53ea8ca7e560088c37f8d61451e498",
+              "tci1-sha256-305e3e9008d4175990815a190b8f16730435b352312bad19cfa0bf491f9c6698",
+              "tci1-sha256-3ac1a65cdb59094d2e2852c6ab0c82ca02f90a412daef57f1b7c008d7b477879",
+              "tci1-sha256-59eba6d0d4169477b140cab4ed38cb5f18ac1843b978aa46e4433f7718179ab2",
+              "tci1-sha256-63ab6ebfe9e7eda06951f48cead47e181d3277cf68e9d70a1f3231d4abe394a2",
+              "tci1-sha256-740c51978a751c911bda34a43dfbc3c5ac3f3c2ebbf5d1277a7c9c9e2d17b380",
+              "tci1-sha256-95ec1bad6856bf5dd2febc727509f90bd5d9564429a7005e1bce4d67433f04ac",
+              "tci1-sha256-9b81c3bbf3b9ba04e3803a41eb5202ca2f4023982e7ac3b9ad167a934abfde49",
+              "tci1-sha256-a4c333b635d904ce785ef520d272a6c638c55beb1154297c62a800025a20b752",
+              "tci1-sha256-b5d7d811fb88659c8759776f9acc59b4f2a200eab3888067e0c136049257583e",
+              "tci1-sha256-d038a8644eabfecaef114a02da94b2df3899bb28318c0591bd4f2af9acfa46c2",
+              "tci1-sha256-d0c7476579c20fff11677bf55b011c6f3f2e309835cd0f8efe193da7baaef8e1",
+              "tci1-sha256-f5b2bd156c3a33d78297b47e69ba7bf2b66ea8712054b9237673b5c4a2491bac"
+            ]
+          }
+        },
+        "objects": {
+          "tci1-sha256-d8299cea26cc427fcc9b373a7e86ec670728fba8d92c5ce6d861c72126e83a3d": {
+            "bytes_base64": "IntcImNvbnRleHRcIjpbXSxcImlucHV0XCI6e1wiaW5mZXJlbmNlc1wiOltcIkEgZGV0ZXJtaW5pc3RpYyBmaXh0dXJlIGNhbiBwcm92ZSB0aGUgb3JjaGVzdHJhdGlvbiBtZWNoYW5pY3MuXCJdLFwib3Blbl9xdWVzdGlvbnNcIjpbXSxcInByZWZlcmVuY2VzXCI6W1wiS2VlcCB0aGUgZXhhbXBsZSBzbWFsbCBhbmQgaW5kZXBlbmRlbnRseSBjaGVja2FibGUuXCJdfSxcImxpbWl0c1wiOntcIm1heF9vdXRwdXRfYnl0ZXNcIjoxMDQ4NTc2fSxcInByb3RvY29sXCI6XCJleGVjdXRhYmxlLXRydWcucm9sZS52MVwiLFwicmVxdWVzdF9pZFwiOlwic2hhMjU2OjhkMjc1MDIxM2M4MzMyZjhmODAzOTExMTQ4M2MyZThiZjk3OTE4NDAxZTdkY2RlNGY1ZWIzOGZmNDk1ODY5ODhcIixcInJvbGVcIjpcImRpc2N1c3Npb25cIixcInN1YmplY3RcIjpcInB1YmxpYy1ncmVldGluZy1leGFtcGxlXCIsXCJ0YXNrXCI6XCJQcm9kdWNlIGEgc21hbGwgUHl0aG9uIGdyZWV0aW5nIGZ1bmN0aW9uIHRoYXQgZXhhY3RseSBzYXRpc2ZpZXMgdGhlIHN1cHBsaWVkIGNoZWNrcy5cIn0i",
+            "byte_length": 546
+          },
+          "tci1-sha256-cb6618ab54bed42f772784cb1acd799f2da5b301a924f952d848f359d4f8ea11": {
+            "bytes_base64": "eyJleHBlY3RlZF9yb2xlIjoiZGlzY3Vzc2lvbiIsImVycm9yIjp7fSwicmVxdWVzdCI6e30sInJlc3BvbnNlIjp7fX0=",
+            "byte_length": 68
+          },
+          "tci1-sha256-c521a4ccde756200b73390b4b9f2d1b6f4a659cedafbb95bc45e6060a40b1148": {
+            "bytes_base64": "eyJydW5faWQiOiI8UlVOOnJ1bi9yb2xlcy8wMS1kaXNjdXNzaW9uPiIsImdyYXBoX3NoYTI1NiI6InNoYTI1NjplMmEzODY5MjMyMzViZGNhMzIxY2U1NGYxMzZkMmZkZTFiOGI1M2M0MmFlNzNmMzQwNGM3ODhjMDEzMzBkODlkIiwiY3Vyc29yIjoibG9hZF9yZXF1ZXN0Iiwid29yZCI6IntcImNvbnRleHRcIjpbXSxcImlucHV0XCI6e1wiaW5mZXJlbmNlc1wiOltcIkEgZGV0ZXJtaW5pc3RpYyBmaXh0dXJlIGNhbiBwcm92ZSB0aGUgb3JjaGVzdHJhdGlvbiBtZWNoYW5pY3MuXCJdLFwib3Blbl9xdWVzdGlvbnNcIjpbXSxcInByZWZlcmVuY2VzXCI6W1wiS2VlcCB0aGUgZXhhbXBsZSBzbWFsbCBhbmQgaW5kZXBlbmRlbnRseSBjaGVja2FibGUuXCJdfSxcImxpbWl0c1wiOntcIm1heF9vdXRwdXRfYnl0ZXNcIjoxMDQ4NTc2fSxcInByb3RvY29sXCI6XCJleGVjdXRhYmxlLXRydWcucm9sZS52MVwiLFwicmVxdWVzdF9pZFwiOlwic2hhMjU2OjhkMjc1MDIxM2M4MzMyZjhmODAzOTExMTQ4M2MyZThiZjk3OTE4NDAxZTdkY2RlNGY1ZWIzOGZmNDk1ODY5ODhcIixcInJvbGVcIjpcImRpc2N1c3Npb25cIixcInN1YmplY3RcIjpcInB1YmxpYy1ncmVldGluZy1leGFtcGxlXCIsXCJ0YXNrXCI6XCJQcm9kdWNlIGEgc21hbGwgUHl0aG9uIGdyZWV0aW5nIGZ1bmN0aW9uIHRoYXQgZXhhY3RseSBzYXRpc2ZpZXMgdGhlIHN1cHBsaWVkIGNoZWNrcy5cIn0iLCJzdGF0ZSI6eyJleHBlY3RlZF9yb2xlIjoiZGlzY3Vzc2lvbiIsImVycm9yIjp7fSwicmVxdWVzdCI6e30sInJlc3BvbnNlIjp7fX0sImFsbG93ZWRfb3V0Y29tZXMiOlsiaW52YWxpZF9yZXF1ZXN0IiwicmVxdWVzdF9sb2FkZWQiXSwiZXZpZGVuY2VfZGlyIjoiPENBU0U+L3J1bi9yb2xlcy8wMS1kaXNjdXNzaW9uL2NvbnRlbnQvZXZpZGVuY2UiLCJfY29tcGF0aWJpbGl0eSI6eyJydW5fZGlyIjoiPENBU0U+L3J1bi9yb2xlcy8wMS1kaXNjdXNzaW9uIiwiZXZpZGVuY2VfZGlyIjoiPENBU0U+L3J1bi9yb2xlcy8wMS1kaXNjdXNzaW9uL2NvbnRlbnQvZXZpZGVuY2UiLCJ0aWNrZXRzX2RpciI6IjxDQVNFPi9ydW4vcm9sZXMvMDEtZGlzY3Vzc2lvbi9jb250ZW50L2V2aWRlbmNlL3RpY2tldHMifX0=",
+            "byte_length": 1106
+          },
+          "tci1-sha256-417aadf422eb447011fcb6a7ce2237f67b911d8bf6ff145b1bac271055566a01": {
+            "bytes_base64": "eyJleGl0X2NvZGUiOjAsInNpZ25hbCI6bnVsbCwidGltZWRfb3V0IjpmYWxzZSwidGltZW91dF9zZWNvbmRzIjozMDAsImZhaWx1cmVfY29kZSI6bnVsbCwiZmFpbHVyZV9yZWFzb24iOiIiLCJzdGRlcnJfYmFzZTY0IjoiIiwic3RkZXJyX2J5dGVzX3NlZW4iOjAsInN0ZGVycl9ieXRlc19rZXB0IjowLCJzdGRlcnJfdHJ1bmNhdGVkIjpmYWxzZSwiY2FwdHVyZV9jb21wbGV0ZSI6dHJ1ZSwiZmFpbHVyZV9yZWFzb25fYnl0ZXNfc2VlbiI6MCwiZmFpbHVyZV9yZWFzb25fYnl0ZXNfa2VwdCI6MCwiZmFpbHVyZV9yZWFzb25fdHJ1bmNhdGVkIjpmYWxzZSwib3JpZ2luIjoiY2FwYWJpbGl0eSIsImludGVudF9kaWdlc3QiOiJ0Y2kxLXNoYTI1Ni0xY2Y3Y2IxODNiMDJhNTkwZWE5ZjEzYzEyZTU1ZGQ3NTU3N2ZkMWYzNTI2YTYxNmI4NDkxNTEwZGFmNGFlZjYzIn0=",
+            "byte_length": 431
+          },
+          "tci1-sha256-3ac1a65cdb59094d2e2852c6ab0c82ca02f90a412daef57f1b7c008d7b477879": {
+            "bytes_base64": "W10=",
+            "byte_length": 2
+          },
+          "tci1-sha256-8f9e4f69921174035e4ecfc0a52e63b9a462583163c14c430917a452aa5b0673": {
+            "bytes_base64": "eyJleHBlY3RlZF9yb2xlIjoiZGlzY3Vzc2lvbiIsImVycm9yIjp7fSwicmVxdWVzdCI6eyJjb250ZXh0IjpbXSwiaW5wdXQiOnsiaW5mZXJlbmNlcyI6WyJBIGRldGVybWluaXN0aWMgZml4dHVyZSBjYW4gcHJvdmUgdGhlIG9yY2hlc3RyYXRpb24gbWVjaGFuaWNzLiJdLCJvcGVuX3F1ZXN0aW9ucyI6W10sInByZWZlcmVuY2VzIjpbIktlZXAgdGhlIGV4YW1wbGUgc21hbGwgYW5kIGluZGVwZW5kZW50bHkgY2hlY2thYmxlLiJdfSwibGltaXRzIjp7Im1heF9vdXRwdXRfYnl0ZXMiOjEwNDg1NzZ9LCJwcm90b2NvbCI6ImV4ZWN1dGFibGUtdHJ1Zy5yb2xlLnYxIiwicmVxdWVzdF9pZCI6InNoYTI1Njo4ZDI3NTAyMTNjODMzMmY4ZjgwMzkxMTE0ODNjMmU4YmY5NzkxODQwMWU3ZGNkZTRmNWViMzhmZjQ5NTg2OTg4Iiwicm9sZSI6ImRpc2N1c3Npb24iLCJzdWJqZWN0IjoicHVibGljLWdyZWV0aW5nLWV4YW1wbGUiLCJ0YXNrIjoiUHJvZHVjZSBhIHNtYWxsIFB5dGhvbiBncmVldGluZyBmdW5jdGlvbiB0aGF0IGV4YWN0bHkgc2F0aXNmaWVzIHRoZSBzdXBwbGllZCBjaGVja3MuIn0sInJlc3BvbnNlIjp7fX0=",
+            "byte_length": 572
+          },
+          "tci1-sha256-5251bfbf50432c039ea203468ce1d70c4c4a90c526e342653c608f0f0c1ade9e": {
+            "bytes_base64": "eyJldmlkZW5jZSI6eyJyZXF1ZXN0X3NoYTI1NiI6InNoYTI1NjpiZjJkOTZkN2FlNmZiOTZjYWRlMzZhZjc5YjA3ZWU0ZTAyMzM4ODMxNmZhMWMzNGQ2MWY3NGUwMzJhNWE2ODg3Iiwicm9sZSI6ImRpc2N1c3Npb24ifSwib3V0Y29tZSI6InJlcXVlc3RfbG9hZGVkIiwic3RhdGUiOnsicmVxdWVzdCI6eyJjb250ZXh0IjpbXSwiaW5wdXQiOnsiaW5mZXJlbmNlcyI6WyJBIGRldGVybWluaXN0aWMgZml4dHVyZSBjYW4gcHJvdmUgdGhlIG9yY2hlc3RyYXRpb24gbWVjaGFuaWNzLiJdLCJvcGVuX3F1ZXN0aW9ucyI6W10sInByZWZlcmVuY2VzIjpbIktlZXAgdGhlIGV4YW1wbGUgc21hbGwgYW5kIGluZGVwZW5kZW50bHkgY2hlY2thYmxlLiJdfSwibGltaXRzIjp7Im1heF9vdXRwdXRfYnl0ZXMiOjEwNDg1NzZ9LCJwcm90b2NvbCI6ImV4ZWN1dGFibGUtdHJ1Zy5yb2xlLnYxIiwicmVxdWVzdF9pZCI6InNoYTI1Njo4ZDI3NTAyMTNjODMzMmY4ZjgwMzkxMTE0ODNjMmU4YmY5NzkxODQwMWU3ZGNkZTRmNWViMzhmZjQ5NTg2OTg4Iiwicm9sZSI6ImRpc2N1c3Npb24iLCJzdWJqZWN0IjoicHVibGljLWdyZWV0aW5nLWV4YW1wbGUiLCJ0YXNrIjoiUHJvZHVjZSBhIHNtYWxsIFB5dGhvbiBncmVldGluZyBmdW5jdGlvbiB0aGF0IGV4YWN0bHkgc2F0aXNmaWVzIHRoZSBzdXBwbGllZCBjaGVja3MuIn19fQ==",
+            "byte_length": 679
+          },
+          "tci1-sha256-42b7bc964e9f3f1b3091fe9ae4936f1125ebbb4b5c76552711a9c47a2b173871": {
+            "bytes_base64": "eyJydW5faWQiOiI8UlVOOnJ1bi9yb2xlcy8wMS1kaXNjdXNzaW9uPiIsImdyYXBoX3NoYTI1NiI6InNoYTI1NjplMmEzODY5MjMyMzViZGNhMzIxY2U1NGYxMzZkMmZkZTFiOGI1M2M0MmFlNzNmMzQwNGM3ODhjMDEzMzBkODlkIiwiY3Vyc29yIjoiZXhlY3V0ZV9yb2xlIiwid29yZCI6IntcImNvbnRleHRcIjpbXSxcImlucHV0XCI6e1wiaW5mZXJlbmNlc1wiOltcIkEgZGV0ZXJtaW5pc3RpYyBmaXh0dXJlIGNhbiBwcm92ZSB0aGUgb3JjaGVzdHJhdGlvbiBtZWNoYW5pY3MuXCJdLFwib3Blbl9xdWVzdGlvbnNcIjpbXSxcInByZWZlcmVuY2VzXCI6W1wiS2VlcCB0aGUgZXhhbXBsZSBzbWFsbCBhbmQgaW5kZXBlbmRlbnRseSBjaGVja2FibGUuXCJdfSxcImxpbWl0c1wiOntcIm1heF9vdXRwdXRfYnl0ZXNcIjoxMDQ4NTc2fSxcInByb3RvY29sXCI6XCJleGVjdXRhYmxlLXRydWcucm9sZS52MVwiLFwicmVxdWVzdF9pZFwiOlwic2hhMjU2OjhkMjc1MDIxM2M4MzMyZjhmODAzOTExMTQ4M2MyZThiZjk3OTE4NDAxZTdkY2RlNGY1ZWIzOGZmNDk1ODY5ODhcIixcInJvbGVcIjpcImRpc2N1c3Npb25cIixcInN1YmplY3RcIjpcInB1YmxpYy1ncmVldGluZy1leGFtcGxlXCIsXCJ0YXNrXCI6XCJQcm9kdWNlIGEgc21hbGwgUHl0aG9uIGdyZWV0aW5nIGZ1bmN0aW9uIHRoYXQgZXhhY3RseSBzYXRpc2ZpZXMgdGhlIHN1cHBsaWVkIGNoZWNrcy5cIn0iLCJzdGF0ZSI6eyJleHBlY3RlZF9yb2xlIjoiZGlzY3Vzc2lvbiIsImVycm9yIjp7fSwicmVxdWVzdCI6eyJjb250ZXh0IjpbXSwiaW5wdXQiOnsiaW5mZXJlbmNlcyI6WyJBIGRldGVybWluaXN0aWMgZml4dHVyZSBjYW4gcHJvdmUgdGhlIG9yY2hlc3RyYXRpb24gbWVjaGFuaWNzLiJdLCJvcGVuX3F1ZXN0aW9ucyI6W10sInByZWZlcmVuY2VzIjpbIktlZXAgdGhlIGV4YW1wbGUgc21hbGwgYW5kIGluZGVwZW5kZW50bHkgY2hlY2thYmxlLiJdfSwibGltaXRzIjp7Im1heF9vdXRwdXRfYnl0ZXMiOjEwNDg1NzZ9LCJwcm90b2NvbCI6ImV4ZWN1dGFibGUtdHJ1Zy5yb2xlLnYxIiwicmVxdWVzdF9pZCI6InNoYTI1Njo4ZDI3NTAyMTNjODMzMmY4ZjgwMzkxMTE0ODNjMmU4YmY5NzkxODQwMWU3ZGNkZTRmNWViMzhmZjQ5NTg2OTg4Iiwicm9sZSI6ImRpc2N1c3Npb24iLCJzdWJqZWN0IjoicHVibGljLWdyZWV0aW5nLWV4YW1wbGUiLCJ0YXNrIjoiUHJvZHVjZSBhIHNtYWxsIFB5dGhvbiBncmVldGluZyBmdW5jdGlvbiB0aGF0IGV4YWN0bHkgc2F0aXNmaWVzIHRoZSBzdXBwbGllZCBjaGVja3MuIn0sInJlc3BvbnNlIjp7fX0sImFsbG93ZWRfb3V0Y29tZXMiOlsicmVzcG9uc2VfcmV0dXJuZWQiLCJyb2xlX2ZhaWxlZCJdLCJldmlkZW5jZV9kaXIiOiI8Q0FTRT4vcnVuL3JvbGVzLzAxLWRpc2N1c3Npb24vY29udGVudC9ldmlkZW5jZSIsIl9jb21wYXRpYmlsaXR5Ijp7InJ1bl9kaXIiOiI8Q0FTRT4vcnVuL3JvbGVzLzAxLWRpc2N1c3Npb24iLCJldmlkZW5jZV9kaXIiOiI8Q0FTRT4vcnVuL3JvbGVzLzAxLWRpc2N1c3Npb24vY29udGVudC9ldmlkZW5jZSIsInRpY2tldHNfZGlyIjoiPENBU0U+L3J1bi9yb2xlcy8wMS1kaXNjdXNzaW9uL2NvbnRlbnQvZXZpZGVuY2UvdGlja2V0cyJ9fQ==",
+            "byte_length": 1609
+          },
+          "tci1-sha256-36a2db02da5fc6526b855de619696ad33ddeab2c3cea64437d81e4bb1c1a7d0b": {
+            "bytes_base64": "eyJleGl0X2NvZGUiOjAsInNpZ25hbCI6bnVsbCwidGltZWRfb3V0IjpmYWxzZSwidGltZW91dF9zZWNvbmRzIjozMDAsImZhaWx1cmVfY29kZSI6bnVsbCwiZmFpbHVyZV9yZWFzb24iOiIiLCJzdGRlcnJfYmFzZTY0IjoiIiwic3RkZXJyX2J5dGVzX3NlZW4iOjAsInN0ZGVycl9ieXRlc19rZXB0IjowLCJzdGRlcnJfdHJ1bmNhdGVkIjpmYWxzZSwiY2FwdHVyZV9jb21wbGV0ZSI6dHJ1ZSwiZmFpbHVyZV9yZWFzb25fYnl0ZXNfc2VlbiI6MCwiZmFpbHVyZV9yZWFzb25fYnl0ZXNfa2VwdCI6MCwiZmFpbHVyZV9yZWFzb25fdHJ1bmNhdGVkIjpmYWxzZSwib3JpZ2luIjoiY2FwYWJpbGl0eSIsImludGVudF9kaWdlc3QiOiJ0Y2kxLXNoYTI1Ni00MWRiZTNiOGI2NTI5MjQyNDUzODhlZjBkMzA1N2UzZWQyMjg3ZjM3M2NkNGUxYWJlMGU1ZjFkMjFmOTQ0MzZjIn0=",
+            "byte_length": 431
+          },
+          "tci1-sha256-31bc795e2c0f6b780b96e89eea36f041b01e20bbd966d221bf3a36396dbf320e": {
+            "bytes_base64": "eyJleHBlY3RlZF9yb2xlIjoiZGlzY3Vzc2lvbiIsImVycm9yIjp7ImtpbmQiOiJyb2xlX2ZhaWxlZCIsIm1lc3NhZ2UiOiJkaXNjdXNzaW9uLmlucHV0IGlzIG1pc3NpbmcgWydmYWN0cyddIn0sInJlcXVlc3QiOnsiY29udGV4dCI6W10sImlucHV0Ijp7ImluZmVyZW5jZXMiOlsiQSBkZXRlcm1pbmlzdGljIGZpeHR1cmUgY2FuIHByb3ZlIHRoZSBvcmNoZXN0cmF0aW9uIG1lY2hhbmljcy4iXSwib3Blbl9xdWVzdGlvbnMiOltdLCJwcmVmZXJlbmNlcyI6WyJLZWVwIHRoZSBleGFtcGxlIHNtYWxsIGFuZCBpbmRlcGVuZGVudGx5IGNoZWNrYWJsZS4iXX0sImxpbWl0cyI6eyJtYXhfb3V0cHV0X2J5dGVzIjoxMDQ4NTc2fSwicHJvdG9jb2wiOiJleGVjdXRhYmxlLXRydWcucm9sZS52MSIsInJlcXVlc3RfaWQiOiJzaGEyNTY6OGQyNzUwMjEzYzgzMzJmOGY4MDM5MTExNDgzYzJlOGJmOTc5MTg0MDFlN2RjZGU0ZjVlYjM4ZmY0OTU4Njk4OCIsInJvbGUiOiJkaXNjdXNzaW9uIiwic3ViamVjdCI6InB1YmxpYy1ncmVldGluZy1leGFtcGxlIiwidGFzayI6IlByb2R1Y2UgYSBzbWFsbCBQeXRob24gZ3JlZXRpbmcgZnVuY3Rpb24gdGhhdCBleGFjdGx5IHNhdGlzZmllcyB0aGUgc3VwcGxpZWQgY2hlY2tzLiJ9LCJyZXNwb25zZSI6e319",
+            "byte_length": 642
+          },
+          "tci1-sha256-60d4e9846777e8b8f2db5d2283edbf1de5854626e349e0474de81c0c462f1a90": {
+            "bytes_base64": "eyJldmlkZW5jZSI6eyJyZWFzb24iOiJkaXNjdXNzaW9uLmlucHV0IGlzIG1pc3NpbmcgWydmYWN0cyddIn0sIm91dGNvbWUiOiJyb2xlX2ZhaWxlZCIsInN0YXRlIjp7ImVycm9yIjp7ImtpbmQiOiJyb2xlX2ZhaWxlZCIsIm1lc3NhZ2UiOiJkaXNjdXNzaW9uLmlucHV0IGlzIG1pc3NpbmcgWydmYWN0cyddIn19fQ==",
+            "byte_length": 178
+          },
+          "tci1-sha256-4499cd0a5fdce90b5b0bf79da1379ef86a1cbb729f0968d76a674a6dbe01179b": {
+            "bytes_base64": "eyJldmlkZW5jZSI6eyJyZXF1ZXN0X3NoYTI1NiI6InNoYTI1NjpiZjJkOTZkN2FlNmZiOTZjYWRlMzZhZjc5YjA3ZWU0ZTAyMzM4ODMxNmZhMWMzNGQ2MWY3NGUwMzJhNWE2ODg3Iiwicm9sZSI6ImRpc2N1c3Npb24ifSwib3V0Y29tZSI6InJlcXVlc3RfbG9hZGVkIiwic3RhdGUiOnsicmVxdWVzdCI6eyJjb250ZXh0IjpbXSwiaW5wdXQiOnsiaW5mZXJlbmNlcyI6WyJBIGRldGVybWluaXN0aWMgZml4dHVyZSBjYW4gcHJvdmUgdGhlIG9yY2hlc3RyYXRpb24gbWVjaGFuaWNzLiJdLCJvcGVuX3F1ZXN0aW9ucyI6W10sInByZWZlcmVuY2VzIjpbIktlZXAgdGhlIGV4YW1wbGUgc21hbGwgYW5kIGluZGVwZW5kZW50bHkgY2hlY2thYmxlLiJdfSwibGltaXRzIjp7Im1heF9vdXRwdXRfYnl0ZXMiOjEwNDg1NzZ9LCJwcm90b2NvbCI6ImV4ZWN1dGFibGUtdHJ1Zy5yb2xlLnYxIiwicmVxdWVzdF9pZCI6InNoYTI1Njo4ZDI3NTAyMTNjODMzMmY4ZjgwMzkxMTE0ODNjMmU4YmY5NzkxODQwMWU3ZGNkZTRmNWViMzhmZjQ5NTg2OTg4Iiwicm9sZSI6ImRpc2N1c3Npb24iLCJzdWJqZWN0IjoicHVibGljLWdyZWV0aW5nLWV4YW1wbGUiLCJ0YXNrIjoiUHJvZHVjZSBhIHNtYWxsIFB5dGhvbiBncmVldGluZyBmdW5jdGlvbiB0aGF0IGV4YWN0bHkgc2F0aXNmaWVzIHRoZSBzdXBwbGllZCBjaGVja3MuIn19fQo=",
+            "byte_length": 680
+          },
+          "tci1-sha256-6f3bbc6d61738b572c708c42dd310ae5fc29f3ba9cea5cc2831fcda461bc8fd2": {
+            "bytes_base64": "eyJldmlkZW5jZSI6eyJyZWFzb24iOiJkaXNjdXNzaW9uLmlucHV0IGlzIG1pc3NpbmcgWydmYWN0cyddIn0sIm91dGNvbWUiOiJyb2xlX2ZhaWxlZCIsInN0YXRlIjp7ImVycm9yIjp7ImtpbmQiOiJyb2xlX2ZhaWxlZCIsIm1lc3NhZ2UiOiJkaXNjdXNzaW9uLmlucHV0IGlzIG1pc3NpbmcgWydmYWN0cyddIn19fQo=",
+            "byte_length": 179
+          },
+          "tci1-sha256-9b81c3bbf3b9ba04e3803a41eb5202ca2f4023982e7ac3b9ad167a934abfde49": {
+            "bytes_base64": "IntcImRpc2N1c3Npb25cIjp7XCJpbmZlcmVuY2VzXCI6W1wiQSBkZXRlcm1pbmlzdGljIGZpeHR1cmUgY2FuIHByb3ZlIHRoZSBvcmNoZXN0cmF0aW9uIG1lY2hhbmljcy5cIl0sXCJvcGVuX3F1ZXN0aW9uc1wiOltdLFwicHJlZmVyZW5jZXNcIjpbXCJLZWVwIHRoZSBleGFtcGxlIHNtYWxsIGFuZCBpbmRlcGVuZGVudGx5IGNoZWNrYWJsZS5cIl19LFwiZW52aXJvbm1lbnRcIjp7XCJhdXRob3JpdHlcIjpbXCJsb2NhbF9maXh0dXJlX2NhbmRpZGF0ZVwiXSxcImNhcGFiaWxpdGllc1wiOltcInByb3Bvc2VfdGV4dF9jaGFuZ2VcIl0sXCJlbnZpcm9ubWVudFwiOltcInB5dGhvbj49My4xMVwiXSxcImZyb3plbl9pbnB1dHNcIjpbXCJvYmplY3RpdmVcIl19LFwiZXhwbG9yZVwiOnRydWUsXCJmaXh0dXJlX2NoYW5nZXNcIjpbe1wiY29udGVudFwiOlwiZGVmIGdyZWV0KG5hbWU6IHN0cikgLT4gc3RyOlxcbiAgICByZXR1cm4gZlxcXCJIZWxsbywge25hbWV9IVxcXCJcXG5cIixcIm9wZXJhdGlvblwiOlwiY3JlYXRlXCIsXCJwYXRoXCI6XCJzcmMvaGVsbG8ucHlcIn1dLFwib2JqZWN0aXZlXCI6XCJQcm9kdWNlIGEgc21hbGwgUHl0aG9uIGdyZWV0aW5nIGZ1bmN0aW9uIHRoYXQgZXhhY3RseSBzYXRpc2ZpZXMgdGhlIHN1cHBsaWVkIGNoZWNrcy5cIixcInByb3Bvc2FsXCI6e1wiYXNzdW1wdGlvbnNcIjpbXCJQeXRob24gMy4xMSBvciBuZXdlciBpcyBhdmFpbGFibGUuXCJdLFwibW9kZVwiOlwiZ3JlZW5maWVsZFwiLFwib3V0X29mX3Njb3BlXCI6W1wiV3JpdGluZyB0byBhIHJlcG9zaXRvcnkuXCIsXCJDYWxsaW5nIGEgbGl2ZSBtb2RlbC5cIl0sXCJyZXVzZWRfbWF0ZXJpYWxzXCI6W1wiVGhlIGV4ZWN1dGFibGUgVFJVRyByYWlsIGFuZCByb2xlIHByb3RvY29sLlwiXSxcInNjb3BlXCI6W1wiUmVwcmVzZW50IG9uZSBwcm9wb3NlZCBQeXRob24gZmlsZSBhcyBkYXRhLlwiXSxcInN1Y2Nlc3NfZGVzY3JpcHRpb25cIjpcIlRoZSBhdWRpdCByb2xlIGluZGVwZW5kZW50bHkgZmluZHMgZXZlcnkgc3BlY2lmaWNhdGlvbiBzYXRpc2ZpZWQuXCJ9LFwicHJvdG9jb2xcIjpcImV4ZWN1dGFibGUtdHJ1Zy5kZXZlbG9wbWVudC1wcm9qZWN0LnYxXCIsXCJyZWNvbW1lbmRhdGlvblwiOntcImNvbmZpZGVuY2VfcGVyY2VudFwiOjkyLFwibmV4dF9hY3Rpb25cIjpcIkZvcm0gYSBib3VuZGVkIHByb3Bvc2FsIGZvciB0aGUgb25lLWZpbGUgY2FuZGlkYXRlLlwiLFwicHJpbWFyeVwiOlwiQ3JlYXRlIG9uZSB0eXBlZCBncmVldGluZyBmdW5jdGlvbiBhbmQgY2hlY2sgaXRzIGV4YWN0IGJ5dGVzLlwiLFwicXVlc3Rpb25cIjpcIldoYXQgaXMgdGhlIHNtYWxsZXN0IHVzZWZ1bCBpbXBsZW1lbnRhdGlvbj9cIixcInN0cm9uZ2VzdF9hbHRlcm5hdGl2ZVwiOntcIm9wdGlvblwiOlwiQnVpbGQgYSBtdWx0aS1maWxlIHdlYiBhcHBsaWNhdGlvbi5cIixcIndoeV9pdF9sb3Nlc1wiOlwiSXQgYWRkcyB1bnJlbGF0ZWQgYmVoYXZpb3IgdG8gYSBjb250cm9sLXBsYW5lIGRlbW9uc3RyYXRpb24uXCJ9fSxcInNwZWNpZmljYXRpb25zXCI6W3tcImNoZWNrXCI6e1wiZXhwZWN0ZWRcIjpcImRlZiBncmVldChuYW1lOiBzdHIpIC0+IHN0cjpcXG4gICAgcmV0dXJuIGZcXFwiSGVsbG8sIHtuYW1lfSFcXFwiXFxuXCIsXCJraW5kXCI6XCJmaWxlX3RleHRfZXF1YWxzXCIsXCJwYXRoXCI6XCJzcmMvaGVsbG8ucHlcIn0sXCJpZFwiOlwiUzFcIixcInByb3Bvc2l0aW9uXCI6XCJUaGUgcHJvcG9zZWQgc3JjL2hlbGxvLnB5IGJ5dGVzIGVxdWFsIHRoZSByZXF1ZXN0ZWQgaW1wbGVtZW50YXRpb24uXCIsXCJyZXF1aXJlc1wiOntcImF1dGhvcml0eVwiOltcImxvY2FsX2ZpeHR1cmVfY2FuZGlkYXRlXCJdLFwiY2FwYWJpbGl0aWVzXCI6W1wicHJvcG9zZV90ZXh0X2NoYW5nZVwiXSxcImVudmlyb25tZW50XCI6W1wicHl0aG9uPj0zLjExXCJdLFwiZnJvemVuX2lucHV0c1wiOltcIm9iamVjdGl2ZVwiXX19LHtcImNoZWNrXCI6e1wiZXhwZWN0ZWRcIjpcImRlZiBncmVldFwiLFwia2luZFwiOlwiZmlsZV9jb250YWluc1wiLFwicGF0aFwiOlwic3JjL2hlbGxvLnB5XCJ9LFwiaWRcIjpcIlMyXCIsXCJwcm9wb3NpdGlvblwiOlwiVGhlIHByb3Bvc2VkIG1vZHVsZSBkZWZpbmVzIGdyZWV0LlwiLFwicmVxdWlyZXNcIjp7XCJhdXRob3JpdHlcIjpbXSxcImNhcGFiaWxpdGllc1wiOltdLFwiZW52aXJvbm1lbnRcIjpbXSxcImZyb3plbl9pbnB1dHNcIjpbXX19XSxcInN1YmplY3RcIjpcInB1YmxpYy1ncmVldGluZy1leGFtcGxlXCIsXCJzdXJmYWNlc1wiOlt7XCJldmlkZW5jZVwiOlwiVGhlIGluc3RhbGxlZCBwdWJsaWMgcnVudGltZSBhZG1pdHMgYW5kIHJ1bnMgdGhlIGdyYXBoLlwiLFwia2luZFwiOlwicnVudGltZVwiLFwibmFtZVwiOlwiZXhlY3V0YWJsZSBUUlVHIHJhaWxcIixcInN0YXR1c1wiOlwiRVhJU1RTXCJ9LHtcImV2aWRlbmNlXCI6XCJUaGUgZml4dHVyZSBiZWdpbnMgd2l0aCBubyBwcm9wb3NlZCBncmVldGluZyBmaWxlLlwiLFwia2luZFwiOlwiYXJ0aWZhY3RcIixcIm5hbWVcIjpcImdyZWV0aW5nIGNhbmRpZGF0ZVwiLFwic3RhdHVzXCI6XCJBQlNFTlRcIn1dfSI=",
+            "byte_length": 2582
+          },
+          "tci1-sha256-b5d7d811fb88659c8759776f9acc59b4f2a200eab3888067e0c136049257583e": {
+            "bytes_base64": "eyJ3b3JrZmxvdyI6e30sInJldmlldyI6e30sImNoaWxkX2ZhaWx1cmUiOnt9fQ==",
+            "byte_length": 46
+          },
+          "tci1-sha256-740c51978a751c911bda34a43dfbc3c5ac3f3c2ebbf5d1277a7c9c9e2d17b380": {
+            "bytes_base64": "eyJydW5faWQiOiI8UlVOOnJ1bj4iLCJncmFwaF9zaGEyNTYiOiJzaGEyNTY6MzZkMWQ5NTcwNDI2MjBlODBhZjQyZGQ3ZmYxNmY3ZTk0ZGFiZjYxYjE4MjYwMjdlNGY3MzgxNDc2M2QxYjJlNSIsImN1cnNvciI6InJvdXRlX2lucHV0Iiwid29yZCI6IntcImRpc2N1c3Npb25cIjp7XCJpbmZlcmVuY2VzXCI6W1wiQSBkZXRlcm1pbmlzdGljIGZpeHR1cmUgY2FuIHByb3ZlIHRoZSBvcmNoZXN0cmF0aW9uIG1lY2hhbmljcy5cIl0sXCJvcGVuX3F1ZXN0aW9uc1wiOltdLFwicHJlZmVyZW5jZXNcIjpbXCJLZWVwIHRoZSBleGFtcGxlIHNtYWxsIGFuZCBpbmRlcGVuZGVudGx5IGNoZWNrYWJsZS5cIl19LFwiZW52aXJvbm1lbnRcIjp7XCJhdXRob3JpdHlcIjpbXCJsb2NhbF9maXh0dXJlX2NhbmRpZGF0ZVwiXSxcImNhcGFiaWxpdGllc1wiOltcInByb3Bvc2VfdGV4dF9jaGFuZ2VcIl0sXCJlbnZpcm9ubWVudFwiOltcInB5dGhvbj49My4xMVwiXSxcImZyb3plbl9pbnB1dHNcIjpbXCJvYmplY3RpdmVcIl19LFwiZXhwbG9yZVwiOnRydWUsXCJmaXh0dXJlX2NoYW5nZXNcIjpbe1wiY29udGVudFwiOlwiZGVmIGdyZWV0KG5hbWU6IHN0cikgLT4gc3RyOlxcbiAgICByZXR1cm4gZlxcXCJIZWxsbywge25hbWV9IVxcXCJcXG5cIixcIm9wZXJhdGlvblwiOlwiY3JlYXRlXCIsXCJwYXRoXCI6XCJzcmMvaGVsbG8ucHlcIn1dLFwib2JqZWN0aXZlXCI6XCJQcm9kdWNlIGEgc21hbGwgUHl0aG9uIGdyZWV0aW5nIGZ1bmN0aW9uIHRoYXQgZXhhY3RseSBzYXRpc2ZpZXMgdGhlIHN1cHBsaWVkIGNoZWNrcy5cIixcInByb3Bvc2FsXCI6e1wiYXNzdW1wdGlvbnNcIjpbXCJQeXRob24gMy4xMSBvciBuZXdlciBpcyBhdmFpbGFibGUuXCJdLFwibW9kZVwiOlwiZ3JlZW5maWVsZFwiLFwib3V0X29mX3Njb3BlXCI6W1wiV3JpdGluZyB0byBhIHJlcG9zaXRvcnkuXCIsXCJDYWxsaW5nIGEgbGl2ZSBtb2RlbC5cIl0sXCJyZXVzZWRfbWF0ZXJpYWxzXCI6W1wiVGhlIGV4ZWN1dGFibGUgVFJVRyByYWlsIGFuZCByb2xlIHByb3RvY29sLlwiXSxcInNjb3BlXCI6W1wiUmVwcmVzZW50IG9uZSBwcm9wb3NlZCBQeXRob24gZmlsZSBhcyBkYXRhLlwiXSxcInN1Y2Nlc3NfZGVzY3JpcHRpb25cIjpcIlRoZSBhdWRpdCByb2xlIGluZGVwZW5kZW50bHkgZmluZHMgZXZlcnkgc3BlY2lmaWNhdGlvbiBzYXRpc2ZpZWQuXCJ9LFwicHJvdG9jb2xcIjpcImV4ZWN1dGFibGUtdHJ1Zy5kZXZlbG9wbWVudC1wcm9qZWN0LnYxXCIsXCJyZWNvbW1lbmRhdGlvblwiOntcImNvbmZpZGVuY2VfcGVyY2VudFwiOjkyLFwibmV4dF9hY3Rpb25cIjpcIkZvcm0gYSBib3VuZGVkIHByb3Bvc2FsIGZvciB0aGUgb25lLWZpbGUgY2FuZGlkYXRlLlwiLFwicHJpbWFyeVwiOlwiQ3JlYXRlIG9uZSB0eXBlZCBncmVldGluZyBmdW5jdGlvbiBhbmQgY2hlY2sgaXRzIGV4YWN0IGJ5dGVzLlwiLFwicXVlc3Rpb25cIjpcIldoYXQgaXMgdGhlIHNtYWxsZXN0IHVzZWZ1bCBpbXBsZW1lbnRhdGlvbj9cIixcInN0cm9uZ2VzdF9hbHRlcm5hdGl2ZVwiOntcIm9wdGlvblwiOlwiQnVpbGQgYSBtdWx0aS1maWxlIHdlYiBhcHBsaWNhdGlvbi5cIixcIndoeV9pdF9sb3Nlc1wiOlwiSXQgYWRkcyB1bnJlbGF0ZWQgYmVoYXZpb3IgdG8gYSBjb250cm9sLXBsYW5lIGRlbW9uc3RyYXRpb24uXCJ9fSxcInNwZWNpZmljYXRpb25zXCI6W3tcImNoZWNrXCI6e1wiZXhwZWN0ZWRcIjpcImRlZiBncmVldChuYW1lOiBzdHIpIC0+IHN0cjpcXG4gICAgcmV0dXJuIGZcXFwiSGVsbG8sIHtuYW1lfSFcXFwiXFxuXCIsXCJraW5kXCI6XCJmaWxlX3RleHRfZXF1YWxzXCIsXCJwYXRoXCI6XCJzcmMvaGVsbG8ucHlcIn0sXCJpZFwiOlwiUzFcIixcInByb3Bvc2l0aW9uXCI6XCJUaGUgcHJvcG9zZWQgc3JjL2hlbGxvLnB5IGJ5dGVzIGVxdWFsIHRoZSByZXF1ZXN0ZWQgaW1wbGVtZW50YXRpb24uXCIsXCJyZXF1aXJlc1wiOntcImF1dGhvcml0eVwiOltcImxvY2FsX2ZpeHR1cmVfY2FuZGlkYXRlXCJdLFwiY2FwYWJpbGl0aWVzXCI6W1wicHJvcG9zZV90ZXh0X2NoYW5nZVwiXSxcImVudmlyb25tZW50XCI6W1wicHl0aG9uPj0zLjExXCJdLFwiZnJvemVuX2lucHV0c1wiOltcIm9iamVjdGl2ZVwiXX19LHtcImNoZWNrXCI6e1wiZXhwZWN0ZWRcIjpcImRlZiBncmVldFwiLFwia2luZFwiOlwiZmlsZV9jb250YWluc1wiLFwicGF0aFwiOlwic3JjL2hlbGxvLnB5XCJ9LFwiaWRcIjpcIlMyXCIsXCJwcm9wb3NpdGlvblwiOlwiVGhlIHByb3Bvc2VkIG1vZHVsZSBkZWZpbmVzIGdyZWV0LlwiLFwicmVxdWlyZXNcIjp7XCJhdXRob3JpdHlcIjpbXSxcImNhcGFiaWxpdGllc1wiOltdLFwiZW52aXJvbm1lbnRcIjpbXSxcImZyb3plbl9pbnB1dHNcIjpbXX19XSxcInN1YmplY3RcIjpcInB1YmxpYy1ncmVldGluZy1leGFtcGxlXCIsXCJzdXJmYWNlc1wiOlt7XCJldmlkZW5jZVwiOlwiVGhlIGluc3RhbGxlZCBwdWJsaWMgcnVudGltZSBhZG1pdHMgYW5kIHJ1bnMgdGhlIGdyYXBoLlwiLFwia2luZFwiOlwicnVudGltZVwiLFwibmFtZVwiOlwiZXhlY3V0YWJsZSBUUlVHIHJhaWxcIixcInN0YXR1c1wiOlwiRVhJU1RTXCJ9LHtcImV2aWRlbmNlXCI6XCJUaGUgZml4dHVyZSBiZWdpbnMgd2l0aCBubyBwcm9wb3NlZCBncmVldGluZyBmaWxlLlwiLFwia2luZFwiOlwiYXJ0aWZhY3RcIixcIm5hbWVcIjpcImdyZWV0aW5nIGNhbmRpZGF0ZVwiLFwic3RhdHVzXCI6XCJBQlNFTlRcIn1dfSIsInN0YXRlIjp7IndvcmtmbG93Ijp7fSwicmV2aWV3Ijp7fSwiY2hpbGRfZmFpbHVyZSI6e319LCJhbGxvd2VkX291dGNvbWVzIjpbImV4cGxvcmF0aW9uX3JlcXVlc3RlZCIsImludmFsaWRfcmVxdWVzdCIsInByb3Bvc2FsX3JlYWR5Il0sImV2aWRlbmNlX2RpciI6IjxDQVNFPi9ydW4vY29udGVudC9ldmlkZW5jZSIsIl9jb21wYXRpYmlsaXR5Ijp7InJ1bl9kaXIiOiI8Q0FTRT4vcnVuIiwiZXZpZGVuY2VfZGlyIjoiPENBU0U+L3J1bi9jb250ZW50L2V2aWRlbmNlIiwidGlja2V0c19kaXIiOiI8Q0FTRT4vcnVuL2NvbnRlbnQvZXZpZGVuY2UvdGlja2V0cyJ9fQ==",
+            "byte_length": 3043
+          },
+          "tci1-sha256-63ab6ebfe9e7eda06951f48cead47e181d3277cf68e9d70a1f3231d4abe394a2": {
+            "bytes_base64": "eyJleGl0X2NvZGUiOjAsInNpZ25hbCI6bnVsbCwidGltZWRfb3V0IjpmYWxzZSwidGltZW91dF9zZWNvbmRzIjozMDAsImZhaWx1cmVfY29kZSI6bnVsbCwiZmFpbHVyZV9yZWFzb24iOiIiLCJzdGRlcnJfYmFzZTY0IjoiIiwic3RkZXJyX2J5dGVzX3NlZW4iOjAsInN0ZGVycl9ieXRlc19rZXB0IjowLCJzdGRlcnJfdHJ1bmNhdGVkIjpmYWxzZSwiY2FwdHVyZV9jb21wbGV0ZSI6dHJ1ZSwiZmFpbHVyZV9yZWFzb25fYnl0ZXNfc2VlbiI6MCwiZmFpbHVyZV9yZWFzb25fYnl0ZXNfa2VwdCI6MCwiZmFpbHVyZV9yZWFzb25fdHJ1bmNhdGVkIjpmYWxzZSwib3JpZ2luIjoiY2FwYWJpbGl0eSIsImludGVudF9kaWdlc3QiOiJ0Y2kxLXNoYTI1Ni01NDM5YjAyNWVjNDNmOTRmMTZjOWI5N2FkNzg0ZTg0M2E1ODY3OWI3Mzc1NTY4M2RlNzFhODE1MWMwYjI1MjU0In0=",
+            "byte_length": 431
+          },
+          "tci1-sha256-d038a8644eabfecaef114a02da94b2df3899bb28318c0591bd4f2af9acfa46c2": {
+            "bytes_base64": "eyJ3b3JrZmxvdyI6eyJwcm9qZWN0Ijp7ImRpc2N1c3Npb24iOnsiaW5mZXJlbmNlcyI6WyJBIGRldGVybWluaXN0aWMgZml4dHVyZSBjYW4gcHJvdmUgdGhlIG9yY2hlc3RyYXRpb24gbWVjaGFuaWNzLiJdLCJvcGVuX3F1ZXN0aW9ucyI6W10sInByZWZlcmVuY2VzIjpbIktlZXAgdGhlIGV4YW1wbGUgc21hbGwgYW5kIGluZGVwZW5kZW50bHkgY2hlY2thYmxlLiJdfSwiZW52aXJvbm1lbnQiOnsiYXV0aG9yaXR5IjpbImxvY2FsX2ZpeHR1cmVfY2FuZGlkYXRlIl0sImNhcGFiaWxpdGllcyI6WyJwcm9wb3NlX3RleHRfY2hhbmdlIl0sImVudmlyb25tZW50IjpbInB5dGhvbj49My4xMSJdLCJmcm96ZW5faW5wdXRzIjpbIm9iamVjdGl2ZSJdfSwiZXhwbG9yZSI6dHJ1ZSwiZml4dHVyZV9jaGFuZ2VzIjpbeyJjb250ZW50IjoiZGVmIGdyZWV0KG5hbWU6IHN0cikgLT4gc3RyOlxuICAgIHJldHVybiBmXCJIZWxsbywge25hbWV9IVwiXG4iLCJvcGVyYXRpb24iOiJjcmVhdGUiLCJwYXRoIjoic3JjL2hlbGxvLnB5In1dLCJvYmplY3RpdmUiOiJQcm9kdWNlIGEgc21hbGwgUHl0aG9uIGdyZWV0aW5nIGZ1bmN0aW9uIHRoYXQgZXhhY3RseSBzYXRpc2ZpZXMgdGhlIHN1cHBsaWVkIGNoZWNrcy4iLCJwcm9wb3NhbCI6eyJhc3N1bXB0aW9ucyI6WyJQeXRob24gMy4xMSBvciBuZXdlciBpcyBhdmFpbGFibGUuIl0sIm1vZGUiOiJncmVlbmZpZWxkIiwib3V0X29mX3Njb3BlIjpbIldyaXRpbmcgdG8gYSByZXBvc2l0b3J5LiIsIkNhbGxpbmcgYSBsaXZlIG1vZGVsLiJdLCJyZXVzZWRfbWF0ZXJpYWxzIjpbIlRoZSBleGVjdXRhYmxlIFRSVUcgcmFpbCBhbmQgcm9sZSBwcm90b2NvbC4iXSwic2NvcGUiOlsiUmVwcmVzZW50IG9uZSBwcm9wb3NlZCBQeXRob24gZmlsZSBhcyBkYXRhLiJdLCJzdWNjZXNzX2Rlc2NyaXB0aW9uIjoiVGhlIGF1ZGl0IHJvbGUgaW5kZXBlbmRlbnRseSBmaW5kcyBldmVyeSBzcGVjaWZpY2F0aW9uIHNhdGlzZmllZC4ifSwicHJvdG9jb2wiOiJleGVjdXRhYmxlLXRydWcuZGV2ZWxvcG1lbnQtcHJvamVjdC52MSIsInJlY29tbWVuZGF0aW9uIjp7ImNvbmZpZGVuY2VfcGVyY2VudCI6OTIsIm5leHRfYWN0aW9uIjoiRm9ybSBhIGJvdW5kZWQgcHJvcG9zYWwgZm9yIHRoZSBvbmUtZmlsZSBjYW5kaWRhdGUuIiwicHJpbWFyeSI6IkNyZWF0ZSBvbmUgdHlwZWQgZ3JlZXRpbmcgZnVuY3Rpb24gYW5kIGNoZWNrIGl0cyBleGFjdCBieXRlcy4iLCJxdWVzdGlvbiI6IldoYXQgaXMgdGhlIHNtYWxsZXN0IHVzZWZ1bCBpbXBsZW1lbnRhdGlvbj8iLCJzdHJvbmdlc3RfYWx0ZXJuYXRpdmUiOnsib3B0aW9uIjoiQnVpbGQgYSBtdWx0aS1maWxlIHdlYiBhcHBsaWNhdGlvbi4iLCJ3aHlfaXRfbG9zZXMiOiJJdCBhZGRzIHVucmVsYXRlZCBiZWhhdmlvciB0byBhIGNvbnRyb2wtcGxhbmUgZGVtb25zdHJhdGlvbi4ifX0sInNwZWNpZmljYXRpb25zIjpbeyJjaGVjayI6eyJleHBlY3RlZCI6ImRlZiBncmVldChuYW1lOiBzdHIpIC0+IHN0cjpcbiAgICByZXR1cm4gZlwiSGVsbG8sIHtuYW1lfSFcIlxuIiwia2luZCI6ImZpbGVfdGV4dF9lcXVhbHMiLCJwYXRoIjoic3JjL2hlbGxvLnB5In0sImlkIjoiUzEiLCJwcm9wb3NpdGlvbiI6IlRoZSBwcm9wb3NlZCBzcmMvaGVsbG8ucHkgYnl0ZXMgZXF1YWwgdGhlIHJlcXVlc3RlZCBpbXBsZW1lbnRhdGlvbi4iLCJyZXF1aXJlcyI6eyJhdXRob3JpdHkiOlsibG9jYWxfZml4dHVyZV9jYW5kaWRhdGUiXSwiY2FwYWJpbGl0aWVzIjpbInByb3Bvc2VfdGV4dF9jaGFuZ2UiXSwiZW52aXJvbm1lbnQiOlsicHl0aG9uPj0zLjExIl0sImZyb3plbl9pbnB1dHMiOlsib2JqZWN0aXZlIl19fSx7ImNoZWNrIjp7ImV4cGVjdGVkIjoiZGVmIGdyZWV0Iiwia2luZCI6ImZpbGVfY29udGFpbnMiLCJwYXRoIjoic3JjL2hlbGxvLnB5In0sImlkIjoiUzIiLCJwcm9wb3NpdGlvbiI6IlRoZSBwcm9wb3NlZCBtb2R1bGUgZGVmaW5lcyBncmVldC4iLCJyZXF1aXJlcyI6eyJhdXRob3JpdHkiOltdLCJjYXBhYmlsaXRpZXMiOltdLCJlbnZpcm9ubWVudCI6W10sImZyb3plbl9pbnB1dHMiOltdfX1dLCJzdWJqZWN0IjoicHVibGljLWdyZWV0aW5nLWV4YW1wbGUiLCJzdXJmYWNlcyI6W3siZXZpZGVuY2UiOiJUaGUgaW5zdGFsbGVkIHB1YmxpYyBydW50aW1lIGFkbWl0cyBhbmQgcnVucyB0aGUgZ3JhcGguIiwia2luZCI6InJ1bnRpbWUiLCJuYW1lIjoiZXhlY3V0YWJsZSBUUlVHIHJhaWwiLCJzdGF0dXMiOiJFWElTVFMifSx7ImV2aWRlbmNlIjoiVGhlIGZpeHR1cmUgYmVnaW5zIHdpdGggbm8gcHJvcG9zZWQgZ3JlZXRpbmcgZmlsZS4iLCJraW5kIjoiYXJ0aWZhY3QiLCJuYW1lIjoiZ3JlZXRpbmcgY2FuZGlkYXRlIiwic3RhdHVzIjoiQUJTRU5UIn1dfSwicmVzcG9uc2VzIjp7fSwidHJhY2UiOltdfSwicmV2aWV3Ijp7fSwiY2hpbGRfZmFpbHVyZSI6e319",
+            "byte_length": 2430
+          },
+          "tci1-sha256-f5b2bd156c3a33d78297b47e69ba7bf2b66ea8712054b9237673b5c4a2491bac": {
+            "bytes_base64": "eyJldmlkZW5jZSI6eyJleHBsb3JlIjp0cnVlLCJwcm9qZWN0X3NoYTI1NiI6InNoYTI1NjoxNmY2ZmQ0MzlhZjliYzI2ZGEyNDMyZGVjOTIwMGIzNmI5YzdkOWI2ZWI3YWQzMmE0MzY1OTAxMTZmZWY1OTg0In0sIm91dGNvbWUiOiJleHBsb3JhdGlvbl9yZXF1ZXN0ZWQiLCJzdGF0ZSI6eyJ3b3JrZmxvdyI6eyJwcm9qZWN0Ijp7ImRpc2N1c3Npb24iOnsiaW5mZXJlbmNlcyI6WyJBIGRldGVybWluaXN0aWMgZml4dHVyZSBjYW4gcHJvdmUgdGhlIG9yY2hlc3RyYXRpb24gbWVjaGFuaWNzLiJdLCJvcGVuX3F1ZXN0aW9ucyI6W10sInByZWZlcmVuY2VzIjpbIktlZXAgdGhlIGV4YW1wbGUgc21hbGwgYW5kIGluZGVwZW5kZW50bHkgY2hlY2thYmxlLiJdfSwiZW52aXJvbm1lbnQiOnsiYXV0aG9yaXR5IjpbImxvY2FsX2ZpeHR1cmVfY2FuZGlkYXRlIl0sImNhcGFiaWxpdGllcyI6WyJwcm9wb3NlX3RleHRfY2hhbmdlIl0sImVudmlyb25tZW50IjpbInB5dGhvbj49My4xMSJdLCJmcm96ZW5faW5wdXRzIjpbIm9iamVjdGl2ZSJdfSwiZXhwbG9yZSI6dHJ1ZSwiZml4dHVyZV9jaGFuZ2VzIjpbeyJjb250ZW50IjoiZGVmIGdyZWV0KG5hbWU6IHN0cikgLT4gc3RyOlxuICAgIHJldHVybiBmXCJIZWxsbywge25hbWV9IVwiXG4iLCJvcGVyYXRpb24iOiJjcmVhdGUiLCJwYXRoIjoic3JjL2hlbGxvLnB5In1dLCJvYmplY3RpdmUiOiJQcm9kdWNlIGEgc21hbGwgUHl0aG9uIGdyZWV0aW5nIGZ1bmN0aW9uIHRoYXQgZXhhY3RseSBzYXRpc2ZpZXMgdGhlIHN1cHBsaWVkIGNoZWNrcy4iLCJwcm9wb3NhbCI6eyJhc3N1bXB0aW9ucyI6WyJQeXRob24gMy4xMSBvciBuZXdlciBpcyBhdmFpbGFibGUuIl0sIm1vZGUiOiJncmVlbmZpZWxkIiwib3V0X29mX3Njb3BlIjpbIldyaXRpbmcgdG8gYSByZXBvc2l0b3J5LiIsIkNhbGxpbmcgYSBsaXZlIG1vZGVsLiJdLCJyZXVzZWRfbWF0ZXJpYWxzIjpbIlRoZSBleGVjdXRhYmxlIFRSVUcgcmFpbCBhbmQgcm9sZSBwcm90b2NvbC4iXSwic2NvcGUiOlsiUmVwcmVzZW50IG9uZSBwcm9wb3NlZCBQeXRob24gZmlsZSBhcyBkYXRhLiJdLCJzdWNjZXNzX2Rlc2NyaXB0aW9uIjoiVGhlIGF1ZGl0IHJvbGUgaW5kZXBlbmRlbnRseSBmaW5kcyBldmVyeSBzcGVjaWZpY2F0aW9uIHNhdGlzZmllZC4ifSwicHJvdG9jb2wiOiJleGVjdXRhYmxlLXRydWcuZGV2ZWxvcG1lbnQtcHJvamVjdC52MSIsInJlY29tbWVuZGF0aW9uIjp7ImNvbmZpZGVuY2VfcGVyY2VudCI6OTIsIm5leHRfYWN0aW9uIjoiRm9ybSBhIGJvdW5kZWQgcHJvcG9zYWwgZm9yIHRoZSBvbmUtZmlsZSBjYW5kaWRhdGUuIiwicHJpbWFyeSI6IkNyZWF0ZSBvbmUgdHlwZWQgZ3JlZXRpbmcgZnVuY3Rpb24gYW5kIGNoZWNrIGl0cyBleGFjdCBieXRlcy4iLCJxdWVzdGlvbiI6IldoYXQgaXMgdGhlIHNtYWxsZXN0IHVzZWZ1bCBpbXBsZW1lbnRhdGlvbj8iLCJzdHJvbmdlc3RfYWx0ZXJuYXRpdmUiOnsib3B0aW9uIjoiQnVpbGQgYSBtdWx0aS1maWxlIHdlYiBhcHBsaWNhdGlvbi4iLCJ3aHlfaXRfbG9zZXMiOiJJdCBhZGRzIHVucmVsYXRlZCBiZWhhdmlvciB0byBhIGNvbnRyb2wtcGxhbmUgZGVtb25zdHJhdGlvbi4ifX0sInNwZWNpZmljYXRpb25zIjpbeyJjaGVjayI6eyJleHBlY3RlZCI6ImRlZiBncmVldChuYW1lOiBzdHIpIC0+IHN0cjpcbiAgICByZXR1cm4gZlwiSGVsbG8sIHtuYW1lfSFcIlxuIiwia2luZCI6ImZpbGVfdGV4dF9lcXVhbHMiLCJwYXRoIjoic3JjL2hlbGxvLnB5In0sImlkIjoiUzEiLCJwcm9wb3NpdGlvbiI6IlRoZSBwcm9wb3NlZCBzcmMvaGVsbG8ucHkgYnl0ZXMgZXF1YWwgdGhlIHJlcXVlc3RlZCBpbXBsZW1lbnRhdGlvbi4iLCJyZXF1aXJlcyI6eyJhdXRob3JpdHkiOlsibG9jYWxfZml4dHVyZV9jYW5kaWRhdGUiXSwiY2FwYWJpbGl0aWVzIjpbInByb3Bvc2VfdGV4dF9jaGFuZ2UiXSwiZW52aXJvbm1lbnQiOlsicHl0aG9uPj0zLjExIl0sImZyb3plbl9pbnB1dHMiOlsib2JqZWN0aXZlIl19fSx7ImNoZWNrIjp7ImV4cGVjdGVkIjoiZGVmIGdyZWV0Iiwia2luZCI6ImZpbGVfY29udGFpbnMiLCJwYXRoIjoic3JjL2hlbGxvLnB5In0sImlkIjoiUzIiLCJwcm9wb3NpdGlvbiI6IlRoZSBwcm9wb3NlZCBtb2R1bGUgZGVmaW5lcyBncmVldC4iLCJyZXF1aXJlcyI6eyJhdXRob3JpdHkiOltdLCJjYXBhYmlsaXRpZXMiOltdLCJlbnZpcm9ubWVudCI6W10sImZyb3plbl9pbnB1dHMiOltdfX1dLCJzdWJqZWN0IjoicHVibGljLWdyZWV0aW5nLWV4YW1wbGUiLCJzdXJmYWNlcyI6W3siZXZpZGVuY2UiOiJUaGUgaW5zdGFsbGVkIHB1YmxpYyBydW50aW1lIGFkbWl0cyBhbmQgcnVucyB0aGUgZ3JhcGguIiwia2luZCI6InJ1bnRpbWUiLCJuYW1lIjoiZXhlY3V0YWJsZSBUUlVHIHJhaWwiLCJzdGF0dXMiOiJFWElTVFMifSx7ImV2aWRlbmNlIjoiVGhlIGZpeHR1cmUgYmVnaW5zIHdpdGggbm8gcHJvcG9zZWQgZ3JlZXRpbmcgZmlsZS4iLCJraW5kIjoiYXJ0aWZhY3QiLCJuYW1lIjoiZ3JlZXRpbmcgY2FuZGlkYXRlIiwic3RhdHVzIjoiQUJTRU5UIn1dfSwicmVzcG9uc2VzIjp7fSwidHJhY2UiOltdfX19",
+            "byte_length": 2562
+          },
+          "tci1-sha256-d0c7476579c20fff11677bf55b011c6f3f2e309835cd0f8efe193da7baaef8e1": {
+            "bytes_base64": "eyJydW5faWQiOiI8UlVOOnJ1bj4iLCJncmFwaF9zaGEyNTYiOiJzaGEyNTY6MzZkMWQ5NTcwNDI2MjBlODBhZjQyZGQ3ZmYxNmY3ZTk0ZGFiZjYxYjE4MjYwMjdlNGY3MzgxNDc2M2QxYjJlNSIsImN1cnNvciI6ImRpc2N1c3Npb24iLCJ3b3JkIjoie1wiZGlzY3Vzc2lvblwiOntcImluZmVyZW5jZXNcIjpbXCJBIGRldGVybWluaXN0aWMgZml4dHVyZSBjYW4gcHJvdmUgdGhlIG9yY2hlc3RyYXRpb24gbWVjaGFuaWNzLlwiXSxcIm9wZW5fcXVlc3Rpb25zXCI6W10sXCJwcmVmZXJlbmNlc1wiOltcIktlZXAgdGhlIGV4YW1wbGUgc21hbGwgYW5kIGluZGVwZW5kZW50bHkgY2hlY2thYmxlLlwiXX0sXCJlbnZpcm9ubWVudFwiOntcImF1dGhvcml0eVwiOltcImxvY2FsX2ZpeHR1cmVfY2FuZGlkYXRlXCJdLFwiY2FwYWJpbGl0aWVzXCI6W1wicHJvcG9zZV90ZXh0X2NoYW5nZVwiXSxcImVudmlyb25tZW50XCI6W1wicHl0aG9uPj0zLjExXCJdLFwiZnJvemVuX2lucHV0c1wiOltcIm9iamVjdGl2ZVwiXX0sXCJleHBsb3JlXCI6dHJ1ZSxcImZpeHR1cmVfY2hhbmdlc1wiOlt7XCJjb250ZW50XCI6XCJkZWYgZ3JlZXQobmFtZTogc3RyKSAtPiBzdHI6XFxuICAgIHJldHVybiBmXFxcIkhlbGxvLCB7bmFtZX0hXFxcIlxcblwiLFwib3BlcmF0aW9uXCI6XCJjcmVhdGVcIixcInBhdGhcIjpcInNyYy9oZWxsby5weVwifV0sXCJvYmplY3RpdmVcIjpcIlByb2R1Y2UgYSBzbWFsbCBQeXRob24gZ3JlZXRpbmcgZnVuY3Rpb24gdGhhdCBleGFjdGx5IHNhdGlzZmllcyB0aGUgc3VwcGxpZWQgY2hlY2tzLlwiLFwicHJvcG9zYWxcIjp7XCJhc3N1bXB0aW9uc1wiOltcIlB5dGhvbiAzLjExIG9yIG5ld2VyIGlzIGF2YWlsYWJsZS5cIl0sXCJtb2RlXCI6XCJncmVlbmZpZWxkXCIsXCJvdXRfb2Zfc2NvcGVcIjpbXCJXcml0aW5nIHRvIGEgcmVwb3NpdG9yeS5cIixcIkNhbGxpbmcgYSBsaXZlIG1vZGVsLlwiXSxcInJldXNlZF9tYXRlcmlhbHNcIjpbXCJUaGUgZXhlY3V0YWJsZSBUUlVHIHJhaWwgYW5kIHJvbGUgcHJvdG9jb2wuXCJdLFwic2NvcGVcIjpbXCJSZXByZXNlbnQgb25lIHByb3Bvc2VkIFB5dGhvbiBmaWxlIGFzIGRhdGEuXCJdLFwic3VjY2Vzc19kZXNjcmlwdGlvblwiOlwiVGhlIGF1ZGl0IHJvbGUgaW5kZXBlbmRlbnRseSBmaW5kcyBldmVyeSBzcGVjaWZpY2F0aW9uIHNhdGlzZmllZC5cIn0sXCJwcm90b2NvbFwiOlwiZXhlY3V0YWJsZS10cnVnLmRldmVsb3BtZW50LXByb2plY3QudjFcIixcInJlY29tbWVuZGF0aW9uXCI6e1wiY29uZmlkZW5jZV9wZXJjZW50XCI6OTIsXCJuZXh0X2FjdGlvblwiOlwiRm9ybSBhIGJvdW5kZWQgcHJvcG9zYWwgZm9yIHRoZSBvbmUtZmlsZSBjYW5kaWRhdGUuXCIsXCJwcmltYXJ5XCI6XCJDcmVhdGUgb25lIHR5cGVkIGdyZWV0aW5nIGZ1bmN0aW9uIGFuZCBjaGVjayBpdHMgZXhhY3QgYnl0ZXMuXCIsXCJxdWVzdGlvblwiOlwiV2hhdCBpcyB0aGUgc21hbGxlc3QgdXNlZnVsIGltcGxlbWVudGF0aW9uP1wiLFwic3Ryb25nZXN0X2FsdGVybmF0aXZlXCI6e1wib3B0aW9uXCI6XCJCdWlsZCBhIG11bHRpLWZpbGUgd2ViIGFwcGxpY2F0aW9uLlwiLFwid2h5X2l0X2xvc2VzXCI6XCJJdCBhZGRzIHVucmVsYXRlZCBiZWhhdmlvciB0byBhIGNvbnRyb2wtcGxhbmUgZGVtb25zdHJhdGlvbi5cIn19LFwic3BlY2lmaWNhdGlvbnNcIjpbe1wiY2hlY2tcIjp7XCJleHBlY3RlZFwiOlwiZGVmIGdyZWV0KG5hbWU6IHN0cikgLT4gc3RyOlxcbiAgICByZXR1cm4gZlxcXCJIZWxsbywge25hbWV9IVxcXCJcXG5cIixcImtpbmRcIjpcImZpbGVfdGV4dF9lcXVhbHNcIixcInBhdGhcIjpcInNyYy9oZWxsby5weVwifSxcImlkXCI6XCJTMVwiLFwicHJvcG9zaXRpb25cIjpcIlRoZSBwcm9wb3NlZCBzcmMvaGVsbG8ucHkgYnl0ZXMgZXF1YWwgdGhlIHJlcXVlc3RlZCBpbXBsZW1lbnRhdGlvbi5cIixcInJlcXVpcmVzXCI6e1wiYXV0aG9yaXR5XCI6W1wibG9jYWxfZml4dHVyZV9jYW5kaWRhdGVcIl0sXCJjYXBhYmlsaXRpZXNcIjpbXCJwcm9wb3NlX3RleHRfY2hhbmdlXCJdLFwiZW52aXJvbm1lbnRcIjpbXCJweXRob24+PTMuMTFcIl0sXCJmcm96ZW5faW5wdXRzXCI6W1wib2JqZWN0aXZlXCJdfX0se1wiY2hlY2tcIjp7XCJleHBlY3RlZFwiOlwiZGVmIGdyZWV0XCIsXCJraW5kXCI6XCJmaWxlX2NvbnRhaW5zXCIsXCJwYXRoXCI6XCJzcmMvaGVsbG8ucHlcIn0sXCJpZFwiOlwiUzJcIixcInByb3Bvc2l0aW9uXCI6XCJUaGUgcHJvcG9zZWQgbW9kdWxlIGRlZmluZXMgZ3JlZXQuXCIsXCJyZXF1aXJlc1wiOntcImF1dGhvcml0eVwiOltdLFwiY2FwYWJpbGl0aWVzXCI6W10sXCJlbnZpcm9ubWVudFwiOltdLFwiZnJvemVuX2lucHV0c1wiOltdfX1dLFwic3ViamVjdFwiOlwicHVibGljLWdyZWV0aW5nLWV4YW1wbGVcIixcInN1cmZhY2VzXCI6W3tcImV2aWRlbmNlXCI6XCJUaGUgaW5zdGFsbGVkIHB1YmxpYyBydW50aW1lIGFkbWl0cyBhbmQgcnVucyB0aGUgZ3JhcGguXCIsXCJraW5kXCI6XCJydW50aW1lXCIsXCJuYW1lXCI6XCJleGVjdXRhYmxlIFRSVUcgcmFpbFwiLFwic3RhdHVzXCI6XCJFWElTVFNcIn0se1wiZXZpZGVuY2VcIjpcIlRoZSBmaXh0dXJlIGJlZ2lucyB3aXRoIG5vIHByb3Bvc2VkIGdyZWV0aW5nIGZpbGUuXCIsXCJraW5kXCI6XCJhcnRpZmFjdFwiLFwibmFtZVwiOlwiZ3JlZXRpbmcgY2FuZGlkYXRlXCIsXCJzdGF0dXNcIjpcIkFCU0VOVFwifV19Iiwic3RhdGUiOnsid29ya2Zsb3ciOnsicHJvamVjdCI6eyJkaXNjdXNzaW9uIjp7ImluZmVyZW5jZXMiOlsiQSBkZXRlcm1pbmlzdGljIGZpeHR1cmUgY2FuIHByb3ZlIHRoZSBvcmNoZXN0cmF0aW9uIG1lY2hhbmljcy4iXSwib3Blbl9xdWVzdGlvbnMiOltdLCJwcmVmZXJlbmNlcyI6WyJLZWVwIHRoZSBleGFtcGxlIHNtYWxsIGFuZCBpbmRlcGVuZGVudGx5IGNoZWNrYWJsZS4iXX0sImVudmlyb25tZW50Ijp7ImF1dGhvcml0eSI6WyJsb2NhbF9maXh0dXJlX2NhbmRpZGF0ZSJdLCJjYXBhYmlsaXRpZXMiOlsicHJvcG9zZV90ZXh0X2NoYW5nZSJdLCJlbnZpcm9ubWVudCI6WyJweXRob24+PTMuMTEiXSwiZnJvemVuX2lucHV0cyI6WyJvYmplY3RpdmUiXX0sImV4cGxvcmUiOnRydWUsImZpeHR1cmVfY2hhbmdlcyI6W3siY29udGVudCI6ImRlZiBncmVldChuYW1lOiBzdHIpIC0+IHN0cjpcbiAgICByZXR1cm4gZlwiSGVsbG8sIHtuYW1lfSFcIlxuIiwib3BlcmF0aW9uIjoiY3JlYXRlIiwicGF0aCI6InNyYy9oZWxsby5weSJ9XSwib2JqZWN0aXZlIjoiUHJvZHVjZSBhIHNtYWxsIFB5dGhvbiBncmVldGluZyBmdW5jdGlvbiB0aGF0IGV4YWN0bHkgc2F0aXNmaWVzIHRoZSBzdXBwbGllZCBjaGVja3MuIiwicHJvcG9zYWwiOnsiYXNzdW1wdGlvbnMiOlsiUHl0aG9uIDMuMTEgb3IgbmV3ZXIgaXMgYXZhaWxhYmxlLiJdLCJtb2RlIjoiZ3JlZW5maWVsZCIsIm91dF9vZl9zY29wZSI6WyJXcml0aW5nIHRvIGEgcmVwb3NpdG9yeS4iLCJDYWxsaW5nIGEgbGl2ZSBtb2RlbC4iXSwicmV1c2VkX21hdGVyaWFscyI6WyJUaGUgZXhlY3V0YWJsZSBUUlVHIHJhaWwgYW5kIHJvbGUgcHJvdG9jb2wuIl0sInNjb3BlIjpbIlJlcHJlc2VudCBvbmUgcHJvcG9zZWQgUHl0aG9uIGZpbGUgYXMgZGF0YS4iXSwic3VjY2Vzc19kZXNjcmlwdGlvbiI6IlRoZSBhdWRpdCByb2xlIGluZGVwZW5kZW50bHkgZmluZHMgZXZlcnkgc3BlY2lmaWNhdGlvbiBzYXRpc2ZpZWQuIn0sInByb3RvY29sIjoiZXhlY3V0YWJsZS10cnVnLmRldmVsb3BtZW50LXByb2plY3QudjEiLCJyZWNvbW1lbmRhdGlvbiI6eyJjb25maWRlbmNlX3BlcmNlbnQiOjkyLCJuZXh0X2FjdGlvbiI6IkZvcm0gYSBib3VuZGVkIHByb3Bvc2FsIGZvciB0aGUgb25lLWZpbGUgY2FuZGlkYXRlLiIsInByaW1hcnkiOiJDcmVhdGUgb25lIHR5cGVkIGdyZWV0aW5nIGZ1bmN0aW9uIGFuZCBjaGVjayBpdHMgZXhhY3QgYnl0ZXMuIiwicXVlc3Rpb24iOiJXaGF0IGlzIHRoZSBzbWFsbGVzdCB1c2VmdWwgaW1wbGVtZW50YXRpb24/Iiwic3Ryb25nZXN0X2FsdGVybmF0aXZlIjp7Im9wdGlvbiI6IkJ1aWxkIGEgbXVsdGktZmlsZSB3ZWIgYXBwbGljYXRpb24uIiwid2h5X2l0X2xvc2VzIjoiSXQgYWRkcyB1bnJlbGF0ZWQgYmVoYXZpb3IgdG8gYSBjb250cm9sLXBsYW5lIGRlbW9uc3RyYXRpb24uIn19LCJzcGVjaWZpY2F0aW9ucyI6W3siY2hlY2siOnsiZXhwZWN0ZWQiOiJkZWYgZ3JlZXQobmFtZTogc3RyKSAtPiBzdHI6XG4gICAgcmV0dXJuIGZcIkhlbGxvLCB7bmFtZX0hXCJcbiIsImtpbmQiOiJmaWxlX3RleHRfZXF1YWxzIiwicGF0aCI6InNyYy9oZWxsby5weSJ9LCJpZCI6IlMxIiwicHJvcG9zaXRpb24iOiJUaGUgcHJvcG9zZWQgc3JjL2hlbGxvLnB5IGJ5dGVzIGVxdWFsIHRoZSByZXF1ZXN0ZWQgaW1wbGVtZW50YXRpb24uIiwicmVxdWlyZXMiOnsiYXV0aG9yaXR5IjpbImxvY2FsX2ZpeHR1cmVfY2FuZGlkYXRlIl0sImNhcGFiaWxpdGllcyI6WyJwcm9wb3NlX3RleHRfY2hhbmdlIl0sImVudmlyb25tZW50IjpbInB5dGhvbj49My4xMSJdLCJmcm96ZW5faW5wdXRzIjpbIm9iamVjdGl2ZSJdfX0seyJjaGVjayI6eyJleHBlY3RlZCI6ImRlZiBncmVldCIsImtpbmQiOiJmaWxlX2NvbnRhaW5zIiwicGF0aCI6InNyYy9oZWxsby5weSJ9LCJpZCI6IlMyIiwicHJvcG9zaXRpb24iOiJUaGUgcHJvcG9zZWQgbW9kdWxlIGRlZmluZXMgZ3JlZXQuIiwicmVxdWlyZXMiOnsiYXV0aG9yaXR5IjpbXSwiY2FwYWJpbGl0aWVzIjpbXSwiZW52aXJvbm1lbnQiOltdLCJmcm96ZW5faW5wdXRzIjpbXX19XSwic3ViamVjdCI6InB1YmxpYy1ncmVldGluZy1leGFtcGxlIiwic3VyZmFjZXMiOlt7ImV2aWRlbmNlIjoiVGhlIGluc3RhbGxlZCBwdWJsaWMgcnVudGltZSBhZG1pdHMgYW5kIHJ1bnMgdGhlIGdyYXBoLiIsImtpbmQiOiJydW50aW1lIiwibmFtZSI6ImV4ZWN1dGFibGUgVFJVRyByYWlsIiwic3RhdHVzIjoiRVhJU1RTIn0seyJldmlkZW5jZSI6IlRoZSBmaXh0dXJlIGJlZ2lucyB3aXRoIG5vIHByb3Bvc2VkIGdyZWV0aW5nIGZpbGUuIiwia2luZCI6ImFydGlmYWN0IiwibmFtZSI6ImdyZWV0aW5nIGNhbmRpZGF0ZSIsInN0YXR1cyI6IkFCU0VOVCJ9XX0sInJlc3BvbnNlcyI6e30sInRyYWNlIjpbXX0sInJldmlldyI6e30sImNoaWxkX2ZhaWx1cmUiOnt9fSwiYWxsb3dlZF9vdXRjb21lcyI6WyJjb21wbGV0ZWQiLCJmYWlsZWQiLCJpbmNvbmNsdXNpdmUiLCJuZWVkc19pbnB1dCIsInJlZnVzZWQiXSwiZXZpZGVuY2VfZGlyIjoiPENBU0U+L3J1bi9jb250ZW50L2V2aWRlbmNlIiwiX2NvbXBhdGliaWxpdHkiOnsicnVuX2RpciI6IjxDQVNFPi9ydW4iLCJldmlkZW5jZV9kaXIiOiI8Q0FTRT4vcnVuL2NvbnRlbnQvZXZpZGVuY2UiLCJ0aWNrZXRzX2RpciI6IjxDQVNFPi9ydW4vY29udGVudC9ldmlkZW5jZS90aWNrZXRzIn19",
+            "byte_length": 5427
+          },
+          "tci1-sha256-a4c333b635d904ce785ef520d272a6c638c55beb1154297c62a800025a20b752": {
+            "bytes_base64": "eyJleGl0X2NvZGUiOjAsInNpZ25hbCI6bnVsbCwidGltZWRfb3V0IjpmYWxzZSwidGltZW91dF9zZWNvbmRzIjozMDAsImZhaWx1cmVfY29kZSI6bnVsbCwiZmFpbHVyZV9yZWFzb24iOiIiLCJzdGRlcnJfYmFzZTY0IjoiIiwic3RkZXJyX2J5dGVzX3NlZW4iOjAsInN0ZGVycl9ieXRlc19rZXB0IjowLCJzdGRlcnJfdHJ1bmNhdGVkIjpmYWxzZSwiY2FwdHVyZV9jb21wbGV0ZSI6dHJ1ZSwiZmFpbHVyZV9yZWFzb25fYnl0ZXNfc2VlbiI6MCwiZmFpbHVyZV9yZWFzb25fYnl0ZXNfa2VwdCI6MCwiZmFpbHVyZV9yZWFzb25fdHJ1bmNhdGVkIjpmYWxzZSwib3JpZ2luIjoiY2FwYWJpbGl0eSIsImludGVudF9kaWdlc3QiOiJ0Y2kxLXNoYTI1Ni1jYzZjOGUzYjlmODA1MzM5YTUxODFjYTRhYjYwNTYwMjNhMTYxMmM4ODBlMjljYTc5ZGM2ZTdhMDY5ODFmMmJkIn0=",
+            "byte_length": 431
+          },
+          "tci1-sha256-305e3e9008d4175990815a190b8f16730435b352312bad19cfa0bf491f9c6698": {
+            "bytes_base64": "eyJ3b3JrZmxvdyI6eyJwcm9qZWN0Ijp7ImRpc2N1c3Npb24iOnsiaW5mZXJlbmNlcyI6WyJBIGRldGVybWluaXN0aWMgZml4dHVyZSBjYW4gcHJvdmUgdGhlIG9yY2hlc3RyYXRpb24gbWVjaGFuaWNzLiJdLCJvcGVuX3F1ZXN0aW9ucyI6W10sInByZWZlcmVuY2VzIjpbIktlZXAgdGhlIGV4YW1wbGUgc21hbGwgYW5kIGluZGVwZW5kZW50bHkgY2hlY2thYmxlLiJdfSwiZW52aXJvbm1lbnQiOnsiYXV0aG9yaXR5IjpbImxvY2FsX2ZpeHR1cmVfY2FuZGlkYXRlIl0sImNhcGFiaWxpdGllcyI6WyJwcm9wb3NlX3RleHRfY2hhbmdlIl0sImVudmlyb25tZW50IjpbInB5dGhvbj49My4xMSJdLCJmcm96ZW5faW5wdXRzIjpbIm9iamVjdGl2ZSJdfSwiZXhwbG9yZSI6dHJ1ZSwiZml4dHVyZV9jaGFuZ2VzIjpbeyJjb250ZW50IjoiZGVmIGdyZWV0KG5hbWU6IHN0cikgLT4gc3RyOlxuICAgIHJldHVybiBmXCJIZWxsbywge25hbWV9IVwiXG4iLCJvcGVyYXRpb24iOiJjcmVhdGUiLCJwYXRoIjoic3JjL2hlbGxvLnB5In1dLCJvYmplY3RpdmUiOiJQcm9kdWNlIGEgc21hbGwgUHl0aG9uIGdyZWV0aW5nIGZ1bmN0aW9uIHRoYXQgZXhhY3RseSBzYXRpc2ZpZXMgdGhlIHN1cHBsaWVkIGNoZWNrcy4iLCJwcm9wb3NhbCI6eyJhc3N1bXB0aW9ucyI6WyJQeXRob24gMy4xMSBvciBuZXdlciBpcyBhdmFpbGFibGUuIl0sIm1vZGUiOiJncmVlbmZpZWxkIiwib3V0X29mX3Njb3BlIjpbIldyaXRpbmcgdG8gYSByZXBvc2l0b3J5LiIsIkNhbGxpbmcgYSBsaXZlIG1vZGVsLiJdLCJyZXVzZWRfbWF0ZXJpYWxzIjpbIlRoZSBleGVjdXRhYmxlIFRSVUcgcmFpbCBhbmQgcm9sZSBwcm90b2NvbC4iXSwic2NvcGUiOlsiUmVwcmVzZW50IG9uZSBwcm9wb3NlZCBQeXRob24gZmlsZSBhcyBkYXRhLiJdLCJzdWNjZXNzX2Rlc2NyaXB0aW9uIjoiVGhlIGF1ZGl0IHJvbGUgaW5kZXBlbmRlbnRseSBmaW5kcyBldmVyeSBzcGVjaWZpY2F0aW9uIHNhdGlzZmllZC4ifSwicHJvdG9jb2wiOiJleGVjdXRhYmxlLXRydWcuZGV2ZWxvcG1lbnQtcHJvamVjdC52MSIsInJlY29tbWVuZGF0aW9uIjp7ImNvbmZpZGVuY2VfcGVyY2VudCI6OTIsIm5leHRfYWN0aW9uIjoiRm9ybSBhIGJvdW5kZWQgcHJvcG9zYWwgZm9yIHRoZSBvbmUtZmlsZSBjYW5kaWRhdGUuIiwicHJpbWFyeSI6IkNyZWF0ZSBvbmUgdHlwZWQgZ3JlZXRpbmcgZnVuY3Rpb24gYW5kIGNoZWNrIGl0cyBleGFjdCBieXRlcy4iLCJxdWVzdGlvbiI6IldoYXQgaXMgdGhlIHNtYWxsZXN0IHVzZWZ1bCBpbXBsZW1lbnRhdGlvbj8iLCJzdHJvbmdlc3RfYWx0ZXJuYXRpdmUiOnsib3B0aW9uIjoiQnVpbGQgYSBtdWx0aS1maWxlIHdlYiBhcHBsaWNhdGlvbi4iLCJ3aHlfaXRfbG9zZXMiOiJJdCBhZGRzIHVucmVsYXRlZCBiZWhhdmlvciB0byBhIGNvbnRyb2wtcGxhbmUgZGVtb25zdHJhdGlvbi4ifX0sInNwZWNpZmljYXRpb25zIjpbeyJjaGVjayI6eyJleHBlY3RlZCI6ImRlZiBncmVldChuYW1lOiBzdHIpIC0+IHN0cjpcbiAgICByZXR1cm4gZlwiSGVsbG8sIHtuYW1lfSFcIlxuIiwia2luZCI6ImZpbGVfdGV4dF9lcXVhbHMiLCJwYXRoIjoic3JjL2hlbGxvLnB5In0sImlkIjoiUzEiLCJwcm9wb3NpdGlvbiI6IlRoZSBwcm9wb3NlZCBzcmMvaGVsbG8ucHkgYnl0ZXMgZXF1YWwgdGhlIHJlcXVlc3RlZCBpbXBsZW1lbnRhdGlvbi4iLCJyZXF1aXJlcyI6eyJhdXRob3JpdHkiOlsibG9jYWxfZml4dHVyZV9jYW5kaWRhdGUiXSwiY2FwYWJpbGl0aWVzIjpbInByb3Bvc2VfdGV4dF9jaGFuZ2UiXSwiZW52aXJvbm1lbnQiOlsicHl0aG9uPj0zLjExIl0sImZyb3plbl9pbnB1dHMiOlsib2JqZWN0aXZlIl19fSx7ImNoZWNrIjp7ImV4cGVjdGVkIjoiZGVmIGdyZWV0Iiwia2luZCI6ImZpbGVfY29udGFpbnMiLCJwYXRoIjoic3JjL2hlbGxvLnB5In0sImlkIjoiUzIiLCJwcm9wb3NpdGlvbiI6IlRoZSBwcm9wb3NlZCBtb2R1bGUgZGVmaW5lcyBncmVldC4iLCJyZXF1aXJlcyI6eyJhdXRob3JpdHkiOltdLCJjYXBhYmlsaXRpZXMiOltdLCJlbnZpcm9ubWVudCI6W10sImZyb3plbl9pbnB1dHMiOltdfX1dLCJzdWJqZWN0IjoicHVibGljLWdyZWV0aW5nLWV4YW1wbGUiLCJzdXJmYWNlcyI6W3siZXZpZGVuY2UiOiJUaGUgaW5zdGFsbGVkIHB1YmxpYyBydW50aW1lIGFkbWl0cyBhbmQgcnVucyB0aGUgZ3JhcGguIiwia2luZCI6InJ1bnRpbWUiLCJuYW1lIjoiZXhlY3V0YWJsZSBUUlVHIHJhaWwiLCJzdGF0dXMiOiJFWElTVFMifSx7ImV2aWRlbmNlIjoiVGhlIGZpeHR1cmUgYmVnaW5zIHdpdGggbm8gcHJvcG9zZWQgZ3JlZXRpbmcgZmlsZS4iLCJraW5kIjoiYXJ0aWZhY3QiLCJuYW1lIjoiZ3JlZXRpbmcgY2FuZGlkYXRlIiwic3RhdHVzIjoiQUJTRU5UIn1dfSwicmVzcG9uc2VzIjp7fSwidHJhY2UiOltdfSwicmV2aWV3Ijp7fSwiY2hpbGRfZmFpbHVyZSI6eyJlcnJvciI6eyJraW5kIjoicm9sZV9mYWlsZWQiLCJtZXNzYWdlIjoiZGlzY3Vzc2lvbi5pbnB1dCBpcyBtaXNzaW5nIFsnZmFjdHMnXSJ9LCJyb2xlIjoiZGlzY3Vzc2lvbiIsInRlcm1pbmFsIjoicm9sZV9mYWlsZWQifX0=",
+            "byte_length": 2555
+          },
+          "tci1-sha256-22ca92450a9ff47643bb278c8bbfb5fd0b53ea8ca7e560088c37f8d61451e498": {
+            "bytes_base64": "eyJldmlkZW5jZSI6eyJlcnJvciI6eyJraW5kIjoicm9sZV9mYWlsZWQiLCJtZXNzYWdlIjoiZGlzY3Vzc2lvbi5pbnB1dCBpcyBtaXNzaW5nIFsnZmFjdHMnXSJ9LCJyb2xlIjoiZGlzY3Vzc2lvbiIsInRlcm1pbmFsIjoicm9sZV9mYWlsZWQifSwib3V0Y29tZSI6ImZhaWxlZCIsInN0YXRlIjp7ImNoaWxkX2ZhaWx1cmUiOnsiZXJyb3IiOnsia2luZCI6InJvbGVfZmFpbGVkIiwibWVzc2FnZSI6ImRpc2N1c3Npb24uaW5wdXQgaXMgbWlzc2luZyBbJ2ZhY3RzJ10ifSwicm9sZSI6ImRpc2N1c3Npb24iLCJ0ZXJtaW5hbCI6InJvbGVfZmFpbGVkIn19fQ==",
+            "byte_length": 313
+          },
+          "tci1-sha256-59eba6d0d4169477b140cab4ed38cb5f18ac1843b978aa46e4433f7718179ab2": {
+            "bytes_base64": "eyJldmlkZW5jZSI6eyJlcnJvciI6eyJraW5kIjoicm9sZV9mYWlsZWQiLCJtZXNzYWdlIjoiZGlzY3Vzc2lvbi5pbnB1dCBpcyBtaXNzaW5nIFsnZmFjdHMnXSJ9LCJyb2xlIjoiZGlzY3Vzc2lvbiIsInRlcm1pbmFsIjoicm9sZV9mYWlsZWQifSwib3V0Y29tZSI6ImZhaWxlZCIsInN0YXRlIjp7ImNoaWxkX2ZhaWx1cmUiOnsiZXJyb3IiOnsia2luZCI6InJvbGVfZmFpbGVkIiwibWVzc2FnZSI6ImRpc2N1c3Npb24uaW5wdXQgaXMgbWlzc2luZyBbJ2ZhY3RzJ10ifSwicm9sZSI6ImRpc2N1c3Npb24iLCJ0ZXJtaW5hbCI6InJvbGVfZmFpbGVkIn19fQo=",
+            "byte_length": 314
+          },
+          "tci1-sha256-95ec1bad6856bf5dd2febc727509f90bd5d9564429a7005e1bce4d67433f04ac": {
+            "bytes_base64": "eyJldmlkZW5jZSI6eyJleHBsb3JlIjp0cnVlLCJwcm9qZWN0X3NoYTI1NiI6InNoYTI1NjoxNmY2ZmQ0MzlhZjliYzI2ZGEyNDMyZGVjOTIwMGIzNmI5YzdkOWI2ZWI3YWQzMmE0MzY1OTAxMTZmZWY1OTg0In0sIm91dGNvbWUiOiJleHBsb3JhdGlvbl9yZXF1ZXN0ZWQiLCJzdGF0ZSI6eyJ3b3JrZmxvdyI6eyJwcm9qZWN0Ijp7ImRpc2N1c3Npb24iOnsiaW5mZXJlbmNlcyI6WyJBIGRldGVybWluaXN0aWMgZml4dHVyZSBjYW4gcHJvdmUgdGhlIG9yY2hlc3RyYXRpb24gbWVjaGFuaWNzLiJdLCJvcGVuX3F1ZXN0aW9ucyI6W10sInByZWZlcmVuY2VzIjpbIktlZXAgdGhlIGV4YW1wbGUgc21hbGwgYW5kIGluZGVwZW5kZW50bHkgY2hlY2thYmxlLiJdfSwiZW52aXJvbm1lbnQiOnsiYXV0aG9yaXR5IjpbImxvY2FsX2ZpeHR1cmVfY2FuZGlkYXRlIl0sImNhcGFiaWxpdGllcyI6WyJwcm9wb3NlX3RleHRfY2hhbmdlIl0sImVudmlyb25tZW50IjpbInB5dGhvbj49My4xMSJdLCJmcm96ZW5faW5wdXRzIjpbIm9iamVjdGl2ZSJdfSwiZXhwbG9yZSI6dHJ1ZSwiZml4dHVyZV9jaGFuZ2VzIjpbeyJjb250ZW50IjoiZGVmIGdyZWV0KG5hbWU6IHN0cikgLT4gc3RyOlxuICAgIHJldHVybiBmXCJIZWxsbywge25hbWV9IVwiXG4iLCJvcGVyYXRpb24iOiJjcmVhdGUiLCJwYXRoIjoic3JjL2hlbGxvLnB5In1dLCJvYmplY3RpdmUiOiJQcm9kdWNlIGEgc21hbGwgUHl0aG9uIGdyZWV0aW5nIGZ1bmN0aW9uIHRoYXQgZXhhY3RseSBzYXRpc2ZpZXMgdGhlIHN1cHBsaWVkIGNoZWNrcy4iLCJwcm9wb3NhbCI6eyJhc3N1bXB0aW9ucyI6WyJQeXRob24gMy4xMSBvciBuZXdlciBpcyBhdmFpbGFibGUuIl0sIm1vZGUiOiJncmVlbmZpZWxkIiwib3V0X29mX3Njb3BlIjpbIldyaXRpbmcgdG8gYSByZXBvc2l0b3J5LiIsIkNhbGxpbmcgYSBsaXZlIG1vZGVsLiJdLCJyZXVzZWRfbWF0ZXJpYWxzIjpbIlRoZSBleGVjdXRhYmxlIFRSVUcgcmFpbCBhbmQgcm9sZSBwcm90b2NvbC4iXSwic2NvcGUiOlsiUmVwcmVzZW50IG9uZSBwcm9wb3NlZCBQeXRob24gZmlsZSBhcyBkYXRhLiJdLCJzdWNjZXNzX2Rlc2NyaXB0aW9uIjoiVGhlIGF1ZGl0IHJvbGUgaW5kZXBlbmRlbnRseSBmaW5kcyBldmVyeSBzcGVjaWZpY2F0aW9uIHNhdGlzZmllZC4ifSwicHJvdG9jb2wiOiJleGVjdXRhYmxlLXRydWcuZGV2ZWxvcG1lbnQtcHJvamVjdC52MSIsInJlY29tbWVuZGF0aW9uIjp7ImNvbmZpZGVuY2VfcGVyY2VudCI6OTIsIm5leHRfYWN0aW9uIjoiRm9ybSBhIGJvdW5kZWQgcHJvcG9zYWwgZm9yIHRoZSBvbmUtZmlsZSBjYW5kaWRhdGUuIiwicHJpbWFyeSI6IkNyZWF0ZSBvbmUgdHlwZWQgZ3JlZXRpbmcgZnVuY3Rpb24gYW5kIGNoZWNrIGl0cyBleGFjdCBieXRlcy4iLCJxdWVzdGlvbiI6IldoYXQgaXMgdGhlIHNtYWxsZXN0IHVzZWZ1bCBpbXBsZW1lbnRhdGlvbj8iLCJzdHJvbmdlc3RfYWx0ZXJuYXRpdmUiOnsib3B0aW9uIjoiQnVpbGQgYSBtdWx0aS1maWxlIHdlYiBhcHBsaWNhdGlvbi4iLCJ3aHlfaXRfbG9zZXMiOiJJdCBhZGRzIHVucmVsYXRlZCBiZWhhdmlvciB0byBhIGNvbnRyb2wtcGxhbmUgZGVtb25zdHJhdGlvbi4ifX0sInNwZWNpZmljYXRpb25zIjpbeyJjaGVjayI6eyJleHBlY3RlZCI6ImRlZiBncmVldChuYW1lOiBzdHIpIC0+IHN0cjpcbiAgICByZXR1cm4gZlwiSGVsbG8sIHtuYW1lfSFcIlxuIiwia2luZCI6ImZpbGVfdGV4dF9lcXVhbHMiLCJwYXRoIjoic3JjL2hlbGxvLnB5In0sImlkIjoiUzEiLCJwcm9wb3NpdGlvbiI6IlRoZSBwcm9wb3NlZCBzcmMvaGVsbG8ucHkgYnl0ZXMgZXF1YWwgdGhlIHJlcXVlc3RlZCBpbXBsZW1lbnRhdGlvbi4iLCJyZXF1aXJlcyI6eyJhdXRob3JpdHkiOlsibG9jYWxfZml4dHVyZV9jYW5kaWRhdGUiXSwiY2FwYWJpbGl0aWVzIjpbInByb3Bvc2VfdGV4dF9jaGFuZ2UiXSwiZW52aXJvbm1lbnQiOlsicHl0aG9uPj0zLjExIl0sImZyb3plbl9pbnB1dHMiOlsib2JqZWN0aXZlIl19fSx7ImNoZWNrIjp7ImV4cGVjdGVkIjoiZGVmIGdyZWV0Iiwia2luZCI6ImZpbGVfY29udGFpbnMiLCJwYXRoIjoic3JjL2hlbGxvLnB5In0sImlkIjoiUzIiLCJwcm9wb3NpdGlvbiI6IlRoZSBwcm9wb3NlZCBtb2R1bGUgZGVmaW5lcyBncmVldC4iLCJyZXF1aXJlcyI6eyJhdXRob3JpdHkiOltdLCJjYXBhYmlsaXRpZXMiOltdLCJlbnZpcm9ubWVudCI6W10sImZyb3plbl9pbnB1dHMiOltdfX1dLCJzdWJqZWN0IjoicHVibGljLWdyZWV0aW5nLWV4YW1wbGUiLCJzdXJmYWNlcyI6W3siZXZpZGVuY2UiOiJUaGUgaW5zdGFsbGVkIHB1YmxpYyBydW50aW1lIGFkbWl0cyBhbmQgcnVucyB0aGUgZ3JhcGguIiwia2luZCI6InJ1bnRpbWUiLCJuYW1lIjoiZXhlY3V0YWJsZSBUUlVHIHJhaWwiLCJzdGF0dXMiOiJFWElTVFMifSx7ImV2aWRlbmNlIjoiVGhlIGZpeHR1cmUgYmVnaW5zIHdpdGggbm8gcHJvcG9zZWQgZ3JlZXRpbmcgZmlsZS4iLCJraW5kIjoiYXJ0aWZhY3QiLCJuYW1lIjoiZ3JlZXRpbmcgY2FuZGlkYXRlIiwic3RhdHVzIjoiQUJTRU5UIn1dfSwicmVzcG9uc2VzIjp7fSwidHJhY2UiOltdfX19Cg==",
+            "byte_length": 2563
+          }
+        },
+        "receipt_checks": {}
+      }
+    }
+  ]
+}

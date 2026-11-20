@@ -1,0 +1,22 @@
+{
+  "support/scripted_model.py": "d2e175db0735c8a258aae3e082572ce0191f392552153621c3646e64f94b014e",
+  "fixtures/actions-v2/rails/model.json": "38cc096f442db8baf486d1202fb9bff68fcdc4ba2ce503452622d5e235751b78",
+  "fixtures/actions-v2/models/success.json": "96352ca45000fdb85c74506145549c01fd570d3e593afa4cde19f9c878c26404",
+  "fixtures/actions-v2/discussion/declared-summary-script.json": "6810d7ad06b8aa7a85339a3a7f3501f22fc368d8d4059c658029207e18e0367d",
+  "fixtures/actions-v2/discussion/declared-turn-script.json": "a6cc5e919cb66a2a287528df55a4fb5c0988b0850df55709b3ad62361a642448",
+  "fixtures/actions-v2/discussion/declared.json": "767e49d5857b791c40f6f3b709d001f458cf4cfe67c5545e96d17fc1b108fe80",
+  "fixtures/actions-v2/discussion/default-summary-script.json": "1204213b4afb2bb1ad9818b0d6afa3891abaf3c98cc03734ed57c17bfe1b2dd4",
+  "fixtures/actions-v2/discussion/default-turn-script.json": "0a01608a47038aa67464c312408a735366f6ac0ccc0aa90d67c32d2b77c73a6f",
+  "fixtures/actions-v2/discussion/default.json": "5dda83124f6a1acf68803cd22e273825d329a8eb15d069d41cf45a83b663cba3",
+  "fixtures/actions-v2/discussion/endpoint.json": "7ecf79a5a06ebc80e5df90be31cf5a0a1f03d12d4e174a1a0802ccedd9a79cdf",
+  "fixtures/actions-v2/discussion/file.txt": "9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac",
+  "fixtures/actions-v2/discussion/one-summary-script.json": "aa3876c280ba775c62b93c3bac018fb1e3a0813a2bc8502802894ffb3dacebda",
+  "fixtures/actions-v2/discussion/one-turn-script.json": "dc2d4c9bdc699ac6e30861fd33d50ee00b82c0ea69c5d3866e1d9905c604e4cd",
+  "fixtures/actions-v2/discussion/one.json": "e2d51c77f043183b51a5324e257b6bc48c5f14f6346f7582006334fd601e238d",
+  "fixtures/actions-v2/discussion/pause.json": "f58144b92f96c96a1928f050d4c543e3407c47ac7468d0bbd13def42a587c156",
+  "fixtures/actions-v2/discussion/prompt.txt": "ef0843f2780a1d0ba333297ae7e4d3cc1009c4e38bc6406cfded358837a8621d",
+  "fixtures/actions-v2/discussion/review.json": "76a280633af200f850b253d32f56176c91ba94d9fccd89642c64de232b0400d2",
+  "fixtures/actions-v2/discussion/skill.txt": "b6f364815f0ac655fb8baa37821a82b4fb0744d1eaf3f5b67afdc294bf601ac2",
+  "fixtures/actions-v2/discussion/stub-source.py": "d2e175db0735c8a258aae3e082572ce0191f392552153621c3646e64f94b014e",
+  "fixtures/actions-v2/discussion/summary.json": "05af6c1d30b03e40f4cab6068ee2674b1af035f8363550b69da28a53dc31f7ed"
+}

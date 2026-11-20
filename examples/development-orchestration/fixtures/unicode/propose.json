@@ -1,0 +1,45 @@
+{
+  "request_id": "sha256:078b4857094d2e7e371a64516628cd79e91f8c0402ebf6bf94d632ea78794fb5",
+  "protocol": "executable-trug.role.v1",
+  "role": "propose",
+  "subject": "public-greeting-example",
+  "task": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+  "context": [
+    {
+      "id": "unicode-policy",
+      "kind": "json",
+      "value": {
+        "ascii": "plain",
+        "bmp": "caf\u00e9 \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac",
+        "non_bmp": "\ud83d\ude00 \ud834\udd1e",
+        "combining": "e\u0301",
+        "literal_backslash_u": "\\ud800 \\udfff \\ud83d\\ude00",
+        "nested": [
+          {
+            "\u043a\u043b\u044e\u0447": "\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435"
+          }
+        ]
+      }
+    }
+  ],
+  "limits": {
+    "max_output_bytes": 1048576
+  },
+  "input": {
+    "mode": "greenfield",
+    "scope": [
+      "Represent one proposed Python file as data."
+    ],
+    "reused_materials": [
+      "The executable TRUG rail and role protocol."
+    ],
+    "out_of_scope": [
+      "Writing to a repository.",
+      "Calling a live model."
+    ],
+    "assumptions": [
+      "Python 3.11 or newer is available."
+    ],
+    "success_description": "The audit role independently finds every specification satisfied."
+  }
+}

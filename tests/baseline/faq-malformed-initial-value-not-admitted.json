@@ -1,0 +1,111 @@
+{
+  "representation_version": 2,
+  "checkpoints": [
+    {
+      "module": "executable_trug",
+      "arguments": [
+        "run",
+        "<CASE>/faq-answer/faq-answer.trug.json",
+        "--word",
+        "How do I reset my password?",
+        "--run-dir",
+        "<CASE>/run"
+      ],
+      "exit_code": 2,
+      "stdout": {
+        "error": "snapshot_start_refused",
+        "evidence": {
+          "head": {
+            "run_id": "<RUN:run>",
+            "record_version": 1,
+            "sequence": 0,
+            "entry_digest": "tci1-sha256-3d584ec8f6c70bff3a77d1ffbb29a259b83377fd4c2b388480773dcef93dfb38"
+          },
+          "sequence_interval": [
+            0,
+            0
+          ],
+          "recorded": true,
+          "candidate_found": null,
+          "run_locator": "<CASE>/run",
+          "candidate": {
+            "snapshot_id": null,
+            "rail_id": "tci1-sha256-123d095bc8b3cfcfca32bc98bc1659ce01e687e82a4abd26c11fa26cb69a68dc",
+            "rail_path": "faq-answer.trug.json"
+          },
+          "detail": {
+            "message": "snapshot capture refused: snapshot admission refused: check='gate_initial_choice', relative_path='tree/faq.trug.json', expected=['contact_support', 'opening_hours', 'refund_policy', 'reset_password'], observed='not_in_the_faq'",
+            "check": "gate_initial_choice",
+            "relative_path": "tree/faq.trug.json",
+            "expected": [
+              "contact_support",
+              "opening_hours",
+              "refund_policy",
+              "reset_password"
+            ],
+            "observed": "not_in_the_faq",
+            "missing_or_unreadable": null
+          },
+          "position": null
+        }
+      },
+      "stderr": "",
+      "files": {
+        "representation_version": 2,
+        "runs": {
+          "run": {
+            "entries": [
+              {
+                "at": "<TIME>",
+                "data": {
+                  "attempted_operation": "start",
+                  "candidate": {
+                    "rail_id": "tci1-sha256-123d095bc8b3cfcfca32bc98bc1659ce01e687e82a4abd26c11fa26cb69a68dc",
+                    "rail_path": "faq-answer.trug.json",
+                    "snapshot_id": null
+                  },
+                  "detail_ref": {
+                    "object_id": "tci1-sha256-4b7a72f6889b88e708e8280eb056f580724c6846088ca83e7642952d7495a344",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 444,
+                    "media_type": "application/json"
+                  },
+                  "parent": null,
+                  "reason_code": "snapshot_start_refused"
+                },
+                "digest": "tci1-sha256-3d584ec8f6c70bff3a77d1ffbb29a259b83377fd4c2b388480773dcef93dfb38",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "failed_start",
+                "operation_id": "<OP:run:0>",
+                "previous": null,
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 0
+              }
+            ],
+            "head": {
+              "run_id": "<RUN:run>",
+              "record_version": 1,
+              "sequence": 0,
+              "entry_digest": "tci1-sha256-3d584ec8f6c70bff3a77d1ffbb29a259b83377fd4c2b388480773dcef93dfb38"
+            },
+            "content_status": "available",
+            "snapshot_failure": null,
+            "published_objects": [
+              "tci1-sha256-4b7a72f6889b88e708e8280eb056f580724c6846088ca83e7642952d7495a344"
+            ]
+          }
+        },
+        "objects": {
+          "tci1-sha256-4b7a72f6889b88e708e8280eb056f580724c6846088ca83e7642952d7495a344": {
+            "bytes_base64": "eyJtZXNzYWdlIjoic25hcHNob3QgY2FwdHVyZSByZWZ1c2VkOiBzbmFwc2hvdCBhZG1pc3Npb24gcmVmdXNlZDogY2hlY2s9J2dhdGVfaW5pdGlhbF9jaG9pY2UnLCByZWxhdGl2ZV9wYXRoPSd0cmVlL2ZhcS50cnVnLmpzb24nLCBleHBlY3RlZD1bJ2NvbnRhY3Rfc3VwcG9ydCcsICdvcGVuaW5nX2hvdXJzJywgJ3JlZnVuZF9wb2xpY3knLCAncmVzZXRfcGFzc3dvcmQnXSwgb2JzZXJ2ZWQ9J25vdF9pbl90aGVfZmFxJyIsImNoZWNrIjoiZ2F0ZV9pbml0aWFsX2Nob2ljZSIsInJlbGF0aXZlX3BhdGgiOiJ0cmVlL2ZhcS50cnVnLmpzb24iLCJleHBlY3RlZCI6WyJjb250YWN0X3N1cHBvcnQiLCJvcGVuaW5nX2hvdXJzIiwicmVmdW5kX3BvbGljeSIsInJlc2V0X3Bhc3N3b3JkIl0sIm9ic2VydmVkIjoibm90X2luX3RoZV9mYXEiLCJtaXNzaW5nX29yX3VucmVhZGFibGUiOm51bGx9",
+            "byte_length": 444
+          }
+        },
+        "receipt_checks": {}
+      }
+    }
+  ]
+}

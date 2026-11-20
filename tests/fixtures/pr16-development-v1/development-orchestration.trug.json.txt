@@ -1,0 +1,1152 @@
+{
+  "name": "development_orchestration_composed",
+  "version": "0.1.0",
+  "type": "PROJECT",
+  "dimension": "control",
+  "dimensions": {
+    "control": {
+      "description": "a trust-local executable development control surface",
+      "base_level": "BASE"
+    }
+  },
+  "capabilities": {
+    "extensions": [],
+    "vocabularies": [
+      "core_v2.0.0"
+    ],
+    "profiles": [
+      "executable-trug.control-surface.v1"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "programme",
+      "type": "PIPELINE",
+      "properties": {
+        "label": "composed public development orchestration",
+        "entry": "route_input",
+        "max_steps": 20,
+        "actor": "orchestrator",
+        "state": {
+          "workflow": {},
+          "review": {},
+          "child_failure": {}
+        },
+        "state_rules": {
+          "workflow": {
+            "schema": {
+              "type": "object"
+            },
+            "merge": "replace"
+          },
+          "review": {
+            "schema": {
+              "type": "object"
+            },
+            "merge": "replace"
+          },
+          "child_failure": {
+            "schema": {
+              "type": "object"
+            },
+            "merge": "replace"
+          }
+        }
+      },
+      "parent_id": null,
+      "contains": [
+        "owner",
+        "orchestrator",
+        "role_worker",
+        "role_contract",
+        "project_request",
+        "review_packet",
+        "orchestration_runtime",
+        "role_runtime_source",
+        "role_registry",
+        "route_input",
+        "discussion",
+        "recommend",
+        "propose",
+        "feasibility",
+        "spec",
+        "code",
+        "audit",
+        "prepare_review",
+        "owner_after_accept",
+        "owner_after_repair",
+        "owner_after_replan",
+        "accepted",
+        "repair_requested",
+        "replan_requested",
+        "stopped",
+        "halted",
+        "capabilities_package",
+        "child_discussion",
+        "child_recommend",
+        "child_propose",
+        "child_feasibility",
+        "child_spec",
+        "child_code",
+        "child_audit"
+      ],
+      "metric_level": "HECTO_PIPELINE",
+      "dimension": "control"
+    },
+    {
+      "id": "owner",
+      "type": "PRINCIPAL",
+      "properties": {
+        "label": "owner"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_PRINCIPAL",
+      "dimension": "control"
+    },
+    {
+      "id": "orchestrator",
+      "type": "PARTY",
+      "properties": {
+        "label": "orchestrator"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_PARTY",
+      "dimension": "control"
+    },
+    {
+      "id": "role_worker",
+      "type": "AGENT",
+      "properties": {
+        "label": "role worker"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_AGENT",
+      "dimension": "control"
+    },
+    {
+      "id": "role_contract",
+      "type": "INTERFACE",
+      "properties": {
+        "label": "role contract"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_INTERFACE",
+      "dimension": "control"
+    },
+    {
+      "id": "project_request",
+      "type": "RECORD",
+      "properties": {
+        "label": "project request"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "review_packet",
+      "type": "RECORD",
+      "properties": {
+        "label": "review packet"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "orchestration_runtime",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "example-local child TRUG composition adapter",
+        "path": "capabilities/orchestration_runtime.py",
+        "digest": "sha256:3847349ab836be4d4d9365b2f4ceb8bbde680b730d0da1d85640b736a28e9693"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "role_runtime_source",
+      "type": "DATA",
+      "properties": {
+        "label": "shared role protocol implementation",
+        "path": "capabilities/role_runtime.py",
+        "digest": "sha256:bf7f20d5a0c84b002b001be5e6405bc5514d0ad44ddad6f369351308749d3223"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "role_registry",
+      "type": "DATA",
+      "properties": {
+        "label": "pinned standalone role graph registry",
+        "path": "role-registry.json",
+        "digest": "sha256:6f73e7ef5c7fe8d5e7d8ec5b965d9023f264221c0c42c125f62dcc9e4b9fffb8"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "route_input",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "route optional exploration",
+        "kind": "observation",
+        "operation": "RECEIVE",
+        "outcomes": [
+          "exploration_requested",
+          "proposal_ready",
+          "invalid_request"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "discussion",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run the standalone discussion role TRUG",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "completed",
+          "needs_input",
+          "refused",
+          "inconclusive",
+          "failed"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "recommend",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run the standalone recommend role TRUG",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "completed",
+          "needs_input",
+          "refused",
+          "inconclusive",
+          "failed"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "propose",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run the standalone propose role TRUG",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "completed",
+          "needs_input",
+          "refused",
+          "inconclusive",
+          "failed"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "feasibility",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run the standalone feasibility role TRUG",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "completed",
+          "needs_input",
+          "refused",
+          "inconclusive",
+          "failed"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "spec",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run the standalone spec role TRUG",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "completed",
+          "needs_input",
+          "refused",
+          "inconclusive",
+          "failed"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "code",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run the standalone code role TRUG",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "buildable",
+          "contradictory_specifications",
+          "unmeasurable_specification",
+          "impossible_under_frozen_inputs_or_environment",
+          "unavailable_authority_or_capability",
+          "needs_input",
+          "refused",
+          "inconclusive",
+          "failed"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "audit",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run the standalone audit role TRUG",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "accept",
+          "repair_required",
+          "replan_required",
+          "needs_input",
+          "refused",
+          "inconclusive",
+          "failed"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "prepare_review",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "prepare exact evidence for human disposition",
+        "kind": "observation",
+        "operation": "VALIDATE",
+        "outcomes": [
+          "accept_ready",
+          "repair_ready",
+          "replan_ready",
+          "evidence_invalid"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "owner_after_accept",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "human disposition after an ACCEPT audit",
+        "kind": "decision",
+        "operation": "HANDLE",
+        "outcomes": [
+          "accept",
+          "request_repair",
+          "stop"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "owner_after_repair",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "human disposition after a repair finding",
+        "kind": "decision",
+        "operation": "HANDLE",
+        "outcomes": [
+          "request_repair",
+          "stop"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "owner_after_replan",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "human disposition after a buildability or replan finding",
+        "kind": "decision",
+        "operation": "HANDLE",
+        "outcomes": [
+          "request_replan",
+          "stop"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "accepted",
+      "type": "STAGE",
+      "properties": {
+        "label": "accepted",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "repair_requested",
+      "type": "STAGE",
+      "properties": {
+        "label": "repair requested",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "replan_requested",
+      "type": "STAGE",
+      "properties": {
+        "label": "replan requested",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "stopped",
+      "type": "STAGE",
+      "properties": {
+        "label": "stopped",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "halted",
+      "type": "STAGE",
+      "properties": {
+        "label": "halted",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "capabilities_package",
+      "type": "DATA",
+      "properties": {
+        "path": "capabilities/__init__.py",
+        "digest": "sha256:f8e79cbe60319643f38b5ea73b4b7a0db3fa5154c37844fa680c9cb452659a66"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "child_discussion",
+      "type": "DATA",
+      "properties": {
+        "path": "role-discussion.trug.json",
+        "digest": "sha256:72108d52390e94bbefe505db334da818228103243352f445379c929104f76786",
+        "usage": "child_rail"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "child_recommend",
+      "type": "DATA",
+      "properties": {
+        "path": "role-recommend.trug.json",
+        "digest": "sha256:7867be8fe6e6d8286dba58334a7797b4bd6f45e545a931e8903d8b60e91c2020",
+        "usage": "child_rail"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "child_propose",
+      "type": "DATA",
+      "properties": {
+        "path": "role-propose.trug.json",
+        "digest": "sha256:f04bf276b01f60a6b323f189e8d0113e3d258b008116462cd77a0fac884cc73d",
+        "usage": "child_rail"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "child_feasibility",
+      "type": "DATA",
+      "properties": {
+        "path": "role-feasibility.trug.json",
+        "digest": "sha256:f51195f310cdc4b4459bceee14405255eeab8a580b811b5f409939605b885d89",
+        "usage": "child_rail"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "child_spec",
+      "type": "DATA",
+      "properties": {
+        "path": "role-spec.trug.json",
+        "digest": "sha256:beade044d0480ddfda04c275746dab391ab04efead7a0d2b320675c7398fd35b",
+        "usage": "child_rail"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "child_code",
+      "type": "DATA",
+      "properties": {
+        "path": "role-code.trug.json",
+        "digest": "sha256:ab25afbc493be50ee2dbf4fba8f2a50c221cfec43178b7161c2c3f5b535ab485",
+        "usage": "child_rail"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "child_audit",
+      "type": "DATA",
+      "properties": {
+        "path": "role-audit.trug.json",
+        "digest": "sha256:29f5d2c64b33d6837988cda07d2d97c675017e8839f823f28caa73c7a6a6f765",
+        "usage": "child_rail"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    }
+  ],
+  "edges": [
+    {
+      "from_id": "route_input",
+      "to_id": "discussion",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "exploration_requested"
+      }
+    },
+    {
+      "from_id": "route_input",
+      "to_id": "propose",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "proposal_ready"
+      }
+    },
+    {
+      "from_id": "route_input",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "invalid_request"
+      }
+    },
+    {
+      "from_id": "discussion",
+      "to_id": "recommend",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "completed"
+      }
+    },
+    {
+      "from_id": "recommend",
+      "to_id": "propose",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "completed"
+      }
+    },
+    {
+      "from_id": "propose",
+      "to_id": "feasibility",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "completed"
+      }
+    },
+    {
+      "from_id": "feasibility",
+      "to_id": "spec",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "completed"
+      }
+    },
+    {
+      "from_id": "spec",
+      "to_id": "code",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "completed"
+      }
+    },
+    {
+      "from_id": "code",
+      "to_id": "audit",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "buildable"
+      }
+    },
+    {
+      "from_id": "code",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "contradictory_specifications"
+      }
+    },
+    {
+      "from_id": "code",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "unmeasurable_specification"
+      }
+    },
+    {
+      "from_id": "code",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "impossible_under_frozen_inputs_or_environment"
+      }
+    },
+    {
+      "from_id": "code",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "unavailable_authority_or_capability"
+      }
+    },
+    {
+      "from_id": "code",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "needs_input"
+      }
+    },
+    {
+      "from_id": "code",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "refused"
+      }
+    },
+    {
+      "from_id": "code",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "inconclusive"
+      }
+    },
+    {
+      "from_id": "audit",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "accept"
+      }
+    },
+    {
+      "from_id": "audit",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "repair_required"
+      }
+    },
+    {
+      "from_id": "audit",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "replan_required"
+      }
+    },
+    {
+      "from_id": "audit",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "needs_input"
+      }
+    },
+    {
+      "from_id": "audit",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "refused"
+      }
+    },
+    {
+      "from_id": "audit",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "inconclusive"
+      }
+    },
+    {
+      "from_id": "discussion",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "needs_input"
+      }
+    },
+    {
+      "from_id": "discussion",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "refused"
+      }
+    },
+    {
+      "from_id": "discussion",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "inconclusive"
+      }
+    },
+    {
+      "from_id": "recommend",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "needs_input"
+      }
+    },
+    {
+      "from_id": "recommend",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "refused"
+      }
+    },
+    {
+      "from_id": "recommend",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "inconclusive"
+      }
+    },
+    {
+      "from_id": "propose",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "needs_input"
+      }
+    },
+    {
+      "from_id": "propose",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "refused"
+      }
+    },
+    {
+      "from_id": "propose",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "inconclusive"
+      }
+    },
+    {
+      "from_id": "feasibility",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "needs_input"
+      }
+    },
+    {
+      "from_id": "feasibility",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "refused"
+      }
+    },
+    {
+      "from_id": "feasibility",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "inconclusive"
+      }
+    },
+    {
+      "from_id": "spec",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "needs_input"
+      }
+    },
+    {
+      "from_id": "spec",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "refused"
+      }
+    },
+    {
+      "from_id": "spec",
+      "to_id": "prepare_review",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "inconclusive"
+      }
+    },
+    {
+      "from_id": "discussion",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "failed"
+      }
+    },
+    {
+      "from_id": "recommend",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "failed"
+      }
+    },
+    {
+      "from_id": "propose",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "failed"
+      }
+    },
+    {
+      "from_id": "feasibility",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "failed"
+      }
+    },
+    {
+      "from_id": "spec",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "failed"
+      }
+    },
+    {
+      "from_id": "code",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "failed"
+      }
+    },
+    {
+      "from_id": "audit",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "failed"
+      }
+    },
+    {
+      "from_id": "prepare_review",
+      "to_id": "owner_after_accept",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "accept_ready"
+      }
+    },
+    {
+      "from_id": "prepare_review",
+      "to_id": "owner_after_repair",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "repair_ready"
+      }
+    },
+    {
+      "from_id": "prepare_review",
+      "to_id": "owner_after_replan",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "replan_ready"
+      }
+    },
+    {
+      "from_id": "prepare_review",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "evidence_invalid"
+      }
+    },
+    {
+      "from_id": "owner_after_accept",
+      "to_id": "accepted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "accept"
+      }
+    },
+    {
+      "from_id": "owner_after_accept",
+      "to_id": "repair_requested",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "request_repair"
+      }
+    },
+    {
+      "from_id": "owner_after_accept",
+      "to_id": "stopped",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "stop"
+      }
+    },
+    {
+      "from_id": "owner_after_repair",
+      "to_id": "repair_requested",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "request_repair"
+      }
+    },
+    {
+      "from_id": "owner_after_repair",
+      "to_id": "stopped",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "stop"
+      }
+    },
+    {
+      "from_id": "owner_after_replan",
+      "to_id": "replan_requested",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "request_replan"
+      }
+    },
+    {
+      "from_id": "owner_after_replan",
+      "to_id": "stopped",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "stop"
+      }
+    },
+    {
+      "from_id": "route_input",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "discussion",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "recommend",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "propose",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "feasibility",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "spec",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "code",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "audit",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "prepare_review",
+      "to_id": "orchestration_runtime",
+      "relation": "TO"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "orchestration_runtime",
+      "relation": "MAY"
+    },
+    {
+      "from_id": "owner",
+      "to_id": "programme",
+      "relation": "GOVERNS"
+    },
+    {
+      "from_id": "role_worker",
+      "to_id": "role_contract",
+      "relation": "IMPLEMENTS"
+    },
+    {
+      "from_id": "role_worker",
+      "to_id": "orchestrator",
+      "relation": "ON_BEHALF_OF"
+    },
+    {
+      "from_id": "project_request",
+      "to_id": "route_input",
+      "relation": "BINDS"
+    },
+    {
+      "from_id": "review_packet",
+      "to_id": "prepare_review",
+      "relation": "BINDS"
+    },
+    {
+      "from_id": "discussion",
+      "to_id": "role_contract",
+      "relation": "SUBJECT_TO"
+    },
+    {
+      "from_id": "recommend",
+      "to_id": "role_contract",
+      "relation": "SUBJECT_TO"
+    },
+    {
+      "from_id": "propose",
+      "to_id": "role_contract",
+      "relation": "SUBJECT_TO"
+    },
+    {
+      "from_id": "feasibility",
+      "to_id": "role_contract",
+      "relation": "SUBJECT_TO"
+    },
+    {
+      "from_id": "spec",
+      "to_id": "role_contract",
+      "relation": "SUBJECT_TO"
+    },
+    {
+      "from_id": "code",
+      "to_id": "role_contract",
+      "relation": "SUBJECT_TO"
+    },
+    {
+      "from_id": "audit",
+      "to_id": "role_contract",
+      "relation": "SUBJECT_TO"
+    }
+  ]
+}

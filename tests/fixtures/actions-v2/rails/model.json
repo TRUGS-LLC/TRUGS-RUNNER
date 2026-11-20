@@ -1,0 +1,277 @@
+{
+  "name": "v2-fixture",
+  "version": "1.0.0",
+  "type": "PROJECT",
+  "dimension": "control",
+  "dimensions": {
+    "control": {
+      "description": "fixture"
+    }
+  },
+  "nodes": [
+    {
+      "id": "root",
+      "type": "PIPELINE",
+      "properties": {
+        "entry": "act",
+        "actor": "actor",
+        "max_steps": 5,
+        "state": {
+          "count": 0
+        },
+        "state_rules": {
+          "count": {
+            "schema": {
+              "type": "integer"
+            },
+            "merge": "replace"
+          }
+        },
+        "step_protocol_version": 2
+      },
+      "parent_id": null,
+      "contains": [
+        "actor",
+        "act",
+        "done",
+        "gate",
+        "input",
+        "state",
+        "endpoint",
+        "file",
+        "skill",
+        "prompt"
+      ],
+      "metric_level": "BASE_PIPELINE",
+      "dimension": "control"
+    },
+    {
+      "id": "actor",
+      "type": "PARTY",
+      "properties": {},
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_PARTY",
+      "dimension": "control"
+    },
+    {
+      "id": "act",
+      "type": "PARTY",
+      "properties": {
+        "kind": "observation",
+        "action_kind": "model",
+        "gate_id": "gate",
+        "command_surface": {
+          "model": "offline-model",
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "file"
+          ],
+          "skills": [
+            "skill"
+          ],
+          "instruction_files": [
+            "prompt"
+          ],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "bind-data",
+            "bind-state",
+            "bind-input"
+          ]
+        }
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_PARTY",
+      "dimension": "control"
+    },
+    {
+      "id": "done",
+      "type": "PARTY",
+      "properties": {
+        "kind": "terminal"
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_PARTY",
+      "dimension": "control"
+    },
+    {
+      "id": "gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "case",
+              "outcome": "done",
+              "edge": "route",
+              "predicate": {
+                "all": [
+                  {
+                    "field_equals": {
+                      "left": {
+                        "source": "result",
+                        "path": []
+                      },
+                      "right": {
+                        "source": "input",
+                        "path": [
+                          "data"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "field_equals": {
+                      "left": {
+                        "source": "post_state",
+                        "path": []
+                      },
+                      "right": {
+                        "source": "pre_state",
+                        "path": []
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "input",
+      "type": "RECORD",
+      "properties": {},
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "state",
+      "type": "RECORD",
+      "properties": {},
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "endpoint",
+      "type": "ENDPOINT",
+      "properties": {
+        "path": "endpoint.json",
+        "digest": "sha256:7ecf79a5a06ebc80e5df90be31cf5a0a1f03d12d4e174a1a0802ccedd9a79cdf"
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "file",
+      "type": "DATA",
+      "properties": {
+        "path": "file.txt",
+        "digest": "sha256:9d709bba0358da8fdf5600bb3692fa32d0aa2a19a08152cf4307e0b4240e71ac"
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "skill",
+      "type": "DATA",
+      "properties": {
+        "path": "skill.txt",
+        "digest": "sha256:b6f364815f0ac655fb8baa37821a82b4fb0744d1eaf3f5b67afdc294bf601ac2"
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "prompt",
+      "type": "DATA",
+      "properties": {
+        "path": "prompt.txt",
+        "digest": "sha256:ef0843f2780a1d0ba333297ae7e4d3cc1009c4e38bc6406cfded358837a8621d"
+      },
+      "parent_id": "root",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    }
+  ],
+  "edges": [
+    {
+      "from_id": "actor",
+      "to_id": "endpoint",
+      "relation": "MAY"
+    },
+    {
+      "from_id": "act",
+      "to_id": "endpoint",
+      "relation": "TO"
+    },
+    {
+      "id": "route",
+      "from_id": "act",
+      "to_id": "done",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "done"
+      }
+    },
+    {
+      "id": "bind-data",
+      "from_id": "file",
+      "to_id": "act",
+      "relation": "BINDS",
+      "properties": {
+        "name": "data",
+        "source": "data",
+        "path": [
+          "value"
+        ]
+      }
+    },
+    {
+      "id": "bind-state",
+      "from_id": "state",
+      "to_id": "act",
+      "relation": "BINDS",
+      "properties": {
+        "name": "state",
+        "source": "state",
+        "path": [
+          "count"
+        ]
+      }
+    },
+    {
+      "id": "bind-input",
+      "from_id": "input",
+      "to_id": "act",
+      "relation": "BINDS",
+      "properties": {
+        "name": "run_input",
+        "source": "run_input",
+        "path": []
+      }
+    }
+  ]
+}

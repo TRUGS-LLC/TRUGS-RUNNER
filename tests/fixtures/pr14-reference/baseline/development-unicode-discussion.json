@@ -1,0 +1,166 @@
+[
+  {
+    "module": "development_orchestration",
+    "arguments": [
+      "role",
+      "discussion",
+      "--input",
+      "<CASE>/development-orchestration/fixtures/unicode/discussion.json",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "issues": [],
+      "limitations": [
+        "A deterministic fixture produced this discussion turn; no model was measured."
+      ],
+      "protocol": "executable-trug.role.v1",
+      "request_id": "sha256:dbab2d9a1385e0d1c9d91c9178bc2e5ab7120226987d3985997f4510ff1577bb",
+      "result": {
+        "facts": [
+          "The candidate is represented as inert JSON text changes.",
+          "The example runs without a live model or repository write."
+        ],
+        "inferences": [
+          "A deterministic fixture can prove the orchestration mechanics."
+        ],
+        "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+        "open_questions": [],
+        "preferences": [
+          "Keep the example small and independently checkable."
+        ]
+      },
+      "role": "discussion",
+      "status": "completed"
+    },
+    "stderr": "",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "development_orchestration_discussion_role",
+          "path": "<CASE>/development-orchestration/role-discussion.trug.json",
+          "install_root": "<CASE>/development-orchestration",
+          "source_sha256": "sha256:051b4bd6a2ea48434740f74fd95b271ab71df34fc69a792e02d34be0fb732aba"
+        },
+        "word": "{\"context\":[{\"id\":\"unicode-policy\",\"kind\":\"json\",\"value\":{\"ascii\":\"plain\",\"bmp\":\"café Ελληνικά\",\"combining\":\"é\",\"literal_backslash_u\":\"\\\\ud800 \\\\udfff \\\\ud83d\\\\ude00\",\"nested\":[{\"ключ\":\"значение\"}],\"non_bmp\":\"😀 𝄞\"}}],\"input\":{\"facts\":[\"The candidate is represented as inert JSON text changes.\",\"The example runs without a live model or repository write.\"],\"inferences\":[\"A deterministic fixture can prove the orchestration mechanics.\"],\"open_questions\":[],\"preferences\":[\"Keep the example small and independently checkable.\"]},\"limits\":{\"max_output_bytes\":1048576},\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:dbab2d9a1385e0d1c9d91c9178bc2e5ab7120226987d3985997f4510ff1577bb\",\"role\":\"discussion\",\"subject\":\"public-greeting-example\",\"task\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\"}",
+        "state": {
+          "expected_role": "discussion",
+          "error": {},
+          "request": {
+            "context": [
+              {
+                "id": "unicode-policy",
+                "kind": "json",
+                "value": {
+                  "ascii": "plain",
+                  "bmp": "café Ελληνικά",
+                  "combining": "é",
+                  "literal_backslash_u": "\\ud800 \\udfff \\ud83d\\ude00",
+                  "nested": [
+                    {
+                      "ключ": "значение"
+                    }
+                  ],
+                  "non_bmp": "😀 𝄞"
+                }
+              }
+            ],
+            "input": {
+              "facts": [
+                "The candidate is represented as inert JSON text changes.",
+                "The example runs without a live model or repository write."
+              ],
+              "inferences": [
+                "A deterministic fixture can prove the orchestration mechanics."
+              ],
+              "open_questions": [],
+              "preferences": [
+                "Keep the example small and independently checkable."
+              ]
+            },
+            "limits": {
+              "max_output_bytes": 1048576
+            },
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:dbab2d9a1385e0d1c9d91c9178bc2e5ab7120226987d3985997f4510ff1577bb",
+            "role": "discussion",
+            "subject": "public-greeting-example",
+            "task": "Produce a small Python greeting function that exactly satisfies the supplied checks."
+          },
+          "response": {
+            "issues": [],
+            "limitations": [
+              "A deterministic fixture produced this discussion turn; no model was measured."
+            ],
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:dbab2d9a1385e0d1c9d91c9178bc2e5ab7120226987d3985997f4510ff1577bb",
+            "result": {
+              "facts": [
+                "The candidate is represented as inert JSON text changes.",
+                "The example runs without a live model or repository write."
+              ],
+              "inferences": [
+                "A deterministic fixture can prove the orchestration mechanics."
+              ],
+              "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+              "open_questions": [],
+              "preferences": [
+                "Keep the example small and independently checkable."
+              ]
+            },
+            "role": "discussion",
+            "status": "completed"
+          }
+        },
+        "cursor": "completed",
+        "phase": "terminal",
+        "steps": 3,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "load_request",
+            "outcome": "request_loaded",
+            "to": "execute_role",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9"
+          },
+          {
+            "seq": 2,
+            "from": "execute_role",
+            "outcome": "response_returned",
+            "to": "validate_response",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9",
+            "digest": "sha256:bf8d004577d33c1f11675d8736399fe36a27dadd41b189b9e725b2909e6b56e7"
+          },
+          {
+            "seq": 3,
+            "from": "validate_response",
+            "outcome": "completed",
+            "to": "completed",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:bf8d004577d33c1f11675d8736399fe36a27dadd41b189b9e725b2909e6b56e7",
+            "digest": "sha256:c79c97e5a35ed6de934fd437ee584c3de2f4a3edbf32aef668c9d3c804feb0e9"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "load_request": 1,
+          "execute_role": 1,
+          "validate_response": 1
+        },
+        "started_at": "<TIME>"
+      }
+    }
+  }
+]

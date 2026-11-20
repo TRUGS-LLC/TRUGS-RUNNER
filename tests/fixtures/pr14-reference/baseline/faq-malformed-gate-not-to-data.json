@@ -1,0 +1,17 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "run",
+      "<CASE>/faq-answer/faq-answer.trug.json",
+      "--word",
+      "How do I reset my password?",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "graph is inadmissible:\n  gate 'choose_answer'->'oracle' gates 'answer' a second time from 'choose_answer'\n  gate 'choose_answer'->'oracle' does not end at pinned DATA\n  data 'oracle' cannot gate a choice: data is not UTF-8 JSON: Expecting value: line 1 column 1 (char 0)\n",
+    "files": {}
+  }
+]

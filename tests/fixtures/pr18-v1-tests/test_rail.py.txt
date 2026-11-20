@@ -1,0 +1,511 @@
+# Copyright 2026 TRUGS LLC
+# SPDX-License-Identifier: Apache-2.0
+
+"""Checks on the interlocking that bounds what an actor's action can effect."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+
+import pytest
+from conftest import LocalOperations, captured_root
+from record_builder import candidate_transition_prefix
+from test_record_execute import candidate_run
+from test_record_start import value
+
+from executable_trug import runner
+
+rail = LocalOperations()
+from executable_trug.record import read_record
+from executable_trug.record_schema import RecordError
+
+
+def _start(working_graph, tmp_path, word="Rr"):
+    graph, install_root = working_graph
+    run_dir = tmp_path / "run"
+    rail.start(graph, install_root, word, run_dir)
+    return run_dir
+
+
+# AGENT SHALL VALIDATE RECORD run SUBJECT_TO INTERFACE entry.
+def test_a_run_begins_at_the_entry_the_graph_declares(working_graph, tmp_path) -> None:
+    """The cursor starts at the graph's entry with the declared initial state."""
+
+    run_dir = _start(working_graph, tmp_path)
+    view = rail.surface(run_dir)
+    assert view["cursor"] == "receive_character"
+    assert view["programme_state"] == {"index": 0}
+    assert view["word"] == "Rr"
+    assert view["phase"] == "running"
+
+
+# AGENT SHALL VALIDATE RECORD surface SUBJECT_TO INTERFACE capability.
+def test_the_surface_offers_only_the_capability_at_the_cursor(
+    working_graph, tmp_path
+) -> None:
+    """One capability is disclosed; the programme's other six are not."""
+
+    run_dir = _start(working_graph, tmp_path)
+    view = rail.surface(run_dir)
+    assert view["capability"]["id"] == "read_character"
+    disclosed = json.dumps(view)
+    for hidden in ("record_r", "record_not_r", "oracle", "dispatch_agent"):
+        assert hidden not in disclosed
+
+
+# AGENT SHALL VALIDATE RECORD observation OR THROW EXCEPTION.
+def test_a_transition_requires_an_observation_first(working_graph, tmp_path) -> None:
+    """An observation node refuses before its capability has run."""
+    run, head = candidate_run(working_graph)
+    before = read_record(run)
+    after, detail = _transition_refused(
+        run, head, "character_received", "observation_required"
+    )
+    assert after.position == before.position
+    assert detail["requested_outcome"] == "character_received"
+
+
+# AGENT SHALL VALIDATE RECORD outcome SUBJECT_TO INTERFACE observation.
+def test_an_observation_node_admits_only_what_was_observed(
+    working_graph, tmp_path
+) -> None:
+    """Only the committed observed outcome advances an observation node."""
+    run, head = candidate_run(working_graph)
+    executed = runner.execute(run, head)
+    assert executed["observed_outcome"] == "character_received"
+    after, detail = _transition_refused(
+        run, executed["head"], "input_exhausted", "observation_outcome_mismatch"
+    )
+    assert detail["observed_outcome"] == "character_received"
+    assert detail["requested_outcome"] == "input_exhausted"
+    assert (
+        runner.transition(run, after.head, "character_received")["position"]["cursor"]
+        == "dispatch_worker"
+    )
+
+
+# AGENT SHALL VALIDATE RECORD outcome OR THROW EXCEPTION.
+def test_an_unauthored_outcome_is_refused(working_graph, tmp_path) -> None:
+    """An invented outcome is refused regardless of the committed observation."""
+    run, head = candidate_run(working_graph)
+    executed = runner.execute(run, head)
+    _, detail = _transition_refused(
+        run, executed["head"], "invented_outcome", "outcome_not_authored"
+    )
+    assert detail["requested_outcome"] == "invented_outcome"
+    assert "invented_outcome" not in detail["authored_outcomes"]
+
+
+# AGENT SHALL VALIDATE RECORD decision SUBJECT_TO INTERFACE selection.
+def test_a_decision_node_is_selected_not_executed(working_graph, tmp_path) -> None:
+    """An authored decision is selected, with no capability invocation."""
+    run, head = _candidate_decision(working_graph)
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, head)
+    assert caught.value.reason == "execution_not_available"
+    head = caught.value.evidence["head"]
+    assert runner.surface(run, head)["capability"] is None
+    before = read_record(run)
+    result = runner.transition(run, head, "retry")
+    after = read_record(run)
+    assert result["position"]["cursor"] == "dispatch_worker"
+    assert after.position["returns"] == {"decide_recovery": 1}
+    assert after.position["invocations"] == before.position["invocations"]
+    assert after.entries[-1]["data"]["selected"] is True
+    assert after.entries[-1]["data"]["observation_digest"] is None
+
+
+# AGENT SHALL VALIDATE RECORD bound SUBJECT_TO INTERFACE decision.
+def test_a_spent_bound_withdraws_the_returning_outcome(working_graph, tmp_path) -> None:
+    """Three actual returning routes spend the bound; give_up still terminates."""
+    run, head = _candidate_decision(working_graph)
+    for _ in range(3):
+        head = runner.transition(run, head, "retry")["head"]
+        executed = runner.execute(run, head)
+        head = runner.transition(run, executed["head"], "dispatch_failed")["head"]
+    assert runner.surface(run, head)["allowed_outcomes"] == ["give_up"]
+    after, detail = _transition_refused(run, head, "retry", "return_bound_exhausted")
+    assert detail["bound"] == 3 and detail["returns"] == 3
+    assert (
+        runner.transition(run, after.head, "give_up")["position"]["phase"] == "terminal"
+    )
+
+
+# AGENT SHALL VALIDATE RECORD capability OR THROW EXCEPTION.
+def test_a_capability_returning_an_unauthored_outcome_is_refused(
+    working_graph, tmp_path
+):
+    body = 'import json; print(json.dumps({"outcome": "wat"}))'
+    run, head = candidate_run(working_graph, body)
+    _candidate_result_refused(run, head, "capability_result_refused")
+
+
+# AGENT SHALL VALIDATE RECORD state OR THROW EXCEPTION.
+def test_a_capability_may_not_set_an_undeclared_state_key(working_graph, tmp_path):
+    body = 'import json; print(json.dumps({"outcome": "character_received", "state": {"cursor": "passed"}}))'
+    run, head = candidate_run(working_graph, body)
+    detail = _candidate_result_refused(run, head, "state_result_invalid")
+    assert detail["key"] == "cursor" and detail["failing_value"] == "passed"
+
+
+# AGENT SHALL VALIDATE RECORD digest SUBJECT_TO INTERFACE run.
+def test_a_capability_substituted_mid_run_is_refused(working_graph, tmp_path) -> None:
+    """The fingerprint comparison reports a changed capability before execution."""
+
+    run_dir = _start(working_graph, tmp_path)
+    target = captured_root(run_dir) / "capabilities" / "read_character.py"
+    original = target.read_bytes()
+    changed = bytes([original[0] ^ 1]) + original[1:]
+    assert len(changed) == len(original)
+    target.chmod(0o644)
+    target.write_bytes(changed)
+    target.chmod(0o444)
+    before = read_record(run_dir, validate_actions=False)
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run_dir, before.head)
+    assert caught.value.evidence["recorded"] is False
+    assert read_record(run_dir, validate_actions=False).head == before.head
+    check = caught.value.evidence["snapshot_check"]
+    assert check["check"] == "file_digest"
+    assert check["relative_path"] == "tree/capabilities/read_character.py"
+    assert check["expected"] == "sha256:" + hashlib.sha256(original).hexdigest()
+    assert check["observed"] == "sha256:" + hashlib.sha256(changed).hexdigest()
+
+
+# AGENT SHALL VALIDATE ALL RECORD event.
+def test_each_step_records_one_chained_event(working_graph, tmp_path) -> None:
+    """Each route has one transition in the unified chain, without a second chain."""
+    run, head = candidate_run(working_graph)
+    for outcome in ("character_received", "worker_returned"):
+        executed = runner.execute(run, head)
+        head = runner.transition(run, executed["head"], outcome)["head"]
+    view = read_record(run, head)
+    events = [e for e in view.entries if e["kind"] == "transition"]
+    assert [e["seq"] for e in events] == [3, 6]
+    assert [e["data"]["position"]["steps"] for e in events] == [1, 2]
+    assert view.entries[0]["previous"] is None
+    assert events[0]["previous"] == view.entries[2]["digest"]
+    assert events[1]["previous"] == view.entries[5]["digest"]
+    assert events[0]["data"]["to"] == "dispatch_worker"
+    assert events[0]["data"]["selected"] is False
+    for prior, entry in zip(view.entries, view.entries[1:]):
+        assert entry["previous"] == prior["digest"]
+
+
+# AGENT SHALL VALIDATE RECORD run SUBJECT_TO INTERFACE terminal.
+def test_a_terminal_cursor_refuses_further_work(working_graph, tmp_path) -> None:
+    """A real terminal prefix refuses both execute and transition without append."""
+    from test_record_transition import terminal_run
+
+    run, head = terminal_run(working_graph)
+    head = runner.transition(run, head, "audit_passed")["head"]
+    before = read_record(run)
+    for action in (
+        lambda: runner.execute(run, head),
+        lambda: runner.transition(run, head, "anything"),
+    ):
+        with pytest.raises(RecordError) as caught:
+            action()
+        assert caught.value.reason == "run_not_running"
+        assert caught.value.evidence["status"] == "terminal"
+        assert caught.value.evidence["head"] == head
+    assert read_record(run).entries == before.entries
+
+
+def _repin(graph, install_root, mutate=None, capability=None, body=None):
+    """Rewrite the graph (and optionally one capability), and re-pin what changed."""
+
+    document = json.loads(graph.read_text())
+    if capability is not None:
+        target = install_root / "capabilities" / f"{capability}.py"
+        target.write_text(body)
+        for node in document["nodes"]:
+            if node["id"] == capability:
+                node["properties"]["digest"] = (
+                    "sha256:" + hashlib.sha256(target.read_bytes()).hexdigest()
+                )
+    if mutate is not None:
+        mutate(document)
+    graph.write_text(json.dumps(document, indent=2))
+
+
+def _set_permission(relation):
+    def mutate(document):
+        document["edges"] = [
+            edge
+            for edge in document["edges"]
+            if not (
+                edge["from_id"] == "orchestrator" and edge["to_id"] == "read_character"
+            )
+        ]
+        if relation is not None:
+            document["edges"].append(
+                {
+                    "from_id": "orchestrator",
+                    "to_id": "read_character",
+                    "relation": relation,
+                }
+            )
+
+    return mutate
+
+
+# A read_character that leaves a mark wherever it runs, so a refusal can be shown
+# to have invoked nothing.
+MARKING = (
+    "import json, pathlib, sys\n"
+    "request = json.load(sys.stdin)\n"
+    "pathlib.Path(request['evidence_dir'], 'ran.txt').write_text('ran')\n"
+    "print(json.dumps({'outcome': 'character_received'}))\n"
+)
+
+
+def _refused_without_effect(run_dir, before):
+    after = rail.read_state(run_dir)
+    for key in ("state", "cursor", "phase", "steps", "observation", "events"):
+        assert after[key] == before[key], key
+    assert list((run_dir / "evidence").iterdir()) == []
+    return after["refusals"]
+
+
+# AGENT SHALL VALIDATE RECORD permission SUBJECT_TO INTERFACE refusal.
+def test_a_shall_not_invocation_is_refused_and_takes_no_effect(working_graph, tmp_path):
+    run, head = candidate_run(working_graph, MARKING, _set_permission("SHALL_NOT"))
+    first = _candidate_permission_refused(run, head, True)
+    second = _candidate_permission_refused(run, first.head, True)
+    assert second.entries[-1]["previous"] == first.entries[-1]["digest"]
+
+
+# AGENT SHALL VALIDATE RECORD permission SUBJECT_TO INTERFACE silence.
+def test_an_invocation_no_modal_permits_is_refused(working_graph, tmp_path):
+    run, head = candidate_run(working_graph, MARKING, _set_permission(None))
+    _candidate_permission_refused(run, head, False)
+
+
+# AGENT SHALL VALIDATE RECORD permission SUBJECT_TO INTERFACE invocation.
+def test_a_permitted_invocation_runs(working_graph, tmp_path):
+    run, head = candidate_run(working_graph, MARKING)
+    result = runner.execute(run, head)
+    assert result["observed_outcome"] == "character_received"
+    view = read_record(run)
+    manifest = value(view, view.entries[-1]["data"]["evidence_manifest_ref"])
+    assert manifest[0]["path"] == "ran.txt"
+    assert value(view, manifest[0]["object_ref"]) == b"ran"
+    assert not any(e["kind"] == "refusal" for e in view.entries)
+
+
+# AGENT SHALL VALIDATE RECORD budget SUBJECT_TO INTERFACE halt.
+def test_the_step_budget_halts_the_run(working_graph, tmp_path):
+    def tiny(document):
+        document["nodes"][0]["properties"]["max_steps"] = 2
+
+    run, head = candidate_run(working_graph, mutate=tiny)
+    result = runner.execute(run, head)
+    head = candidate_transition_prefix(run, result["head"], "character_received")
+    result = runner.execute(run, head)
+    head = candidate_transition_prefix(run, result["head"], "worker_returned")
+    before = read_record(run)
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, head)
+    assert caught.value.reason == "step_budget_exceeded"
+    after = read_record(run)
+    assert after.position["steps"] == 2
+    assert sum(e["kind"] == "transition" for e in after.entries) == 2
+    assert after.position["invocations"] == before.position["invocations"]
+    assert after.entries[-1]["kind"] == "halt"
+    assert after.position["phase"] == "halted"
+    assert after.position["halt_node"] == before.position["cursor"]
+    assert [e for e in after.entries if e["kind"] == "transition"] == [
+        e for e in before.entries if e["kind"] == "transition"
+    ]
+    assert after.position["halt_reason"] == "step_budget_exceeded"
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, after.head)
+    assert caught.value.reason == "run_not_running"
+    assert read_record(run).head == after.head
+
+
+# AGENT developer SHALL IMPLEMENT FUNCTION candidate_result_refused.
+def _candidate_result_refused(run, head, reason):
+    before = read_record(run)
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, head)
+    assert caught.value.reason == reason
+    after = read_record(run)
+    assert len(after.entries) == len(before.entries) + 2
+    assert after.state == before.state
+    assert after.position["cursor"] == before.position["cursor"]
+    assert (
+        after.position["pending_observation"] == before.position["pending_observation"]
+    )
+    assert after.position["pending_intent"] is None
+    assert after.position["phase"] == "halted"
+    assert after.position["halt_reason"] == reason
+    assert after.position["halt_node"] == before.position["cursor"]
+    assert [e for e in after.entries if e["kind"] == "transition"] == [
+        e for e in before.entries if e["kind"] == "transition"
+    ]
+    refusal = after.entries[-1]
+    assert refusal["kind"] == "refusal"
+    assert refusal["data"]["node"] == before.position["cursor"]
+    assert refusal["data"]["intent_digest"] == after.entries[-2]["digest"]
+    detail = value(after, refusal["data"]["detail_ref"])
+    assert (
+        detail["response_ref"]
+        and detail["diagnostics_ref"]
+        and detail["evidence_manifest_ref"]
+    )
+    assert (
+        value(after, detail["diagnostics_ref"])["intent_digest"]
+        == refusal["data"]["intent_digest"]
+    )
+    return detail
+
+
+# AGENT developer SHALL IMPLEMENT FUNCTION candidate_permission_refused.
+def _candidate_permission_refused(run, head, forbidden):
+    before = read_record(run)
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, head)
+    assert caught.value.reason == "permission_refused"
+    after = read_record(run)
+    assert after.position == before.position and after.state == before.state
+    assert [e for e in after.entries if e["kind"] == "transition"] == [
+        e for e in before.entries if e["kind"] == "transition"
+    ]
+    assert len(after.entries) == len(before.entries) + 1
+    refusal = after.entries[-1]
+    assert refusal["kind"] == "refusal"
+    assert refusal["data"]["node"] == "receive_character"
+    assert refusal["previous"] == before.head["entry_digest"]
+    detail = value(after, refusal["data"]["detail_ref"])
+    assert detail == {
+        "actor": "orchestrator",
+        "capability": "read_character",
+        "forbidden": forbidden,
+    }
+    assert list((run / "content/evidence").iterdir()) == []
+    return after
+
+
+def _transition_refused(run, head, outcome, reason):
+    before = read_record(run)
+    with pytest.raises(RecordError) as caught:
+        runner.transition(run, head, outcome)
+    assert caught.value.reason == reason
+    after = read_record(run, caught.value.evidence["head"])
+    assert after.position == before.position and after.state == before.state
+    assert after.entries[:-1] == before.entries
+    entry = after.entries[-1]
+    assert entry["kind"] == "refusal"
+    assert entry["data"]["attempted_operation"] == "transition"
+    assert entry["data"]["node"] == before.position["cursor"]
+    assert entry["data"]["reason_code"] == reason
+    return after, value(after, entry["data"]["detail_ref"])
+
+
+def _candidate_decision(working_graph):
+    def fail_dispatch(document):
+        _, root = working_graph
+        endpoint = next(n for n in document["nodes"] if n["id"] == "dispatch_agent")
+        path = root / endpoint["properties"]["path"]
+        path.write_text(
+            'import json; print(json.dumps({"outcome": "dispatch_failed"}))'
+        )
+        endpoint["properties"]["digest"] = (
+            "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+        )
+
+    run, head = candidate_run(working_graph, mutate=fail_dispatch)
+    for outcome in ("character_received", "dispatch_failed"):
+        executed = runner.execute(run, head)
+        head = runner.transition(run, executed["head"], outcome)["head"]
+    return run, head
+
+
+# AGENT SHALL VALIDATE RECORD test_letter_recovery_person_map_preserves_routes.
+def test_letter_recovery_person_map_preserves_routes(tmp_path):
+    from letter_v2 import advance, drive, start
+
+    for choice in ["retry", "give_up", None, True, "RETRY", {"outcome": "retry"}]:
+        run, view, adapter, _root = start(tmp_path / str(choice), worker="")
+        view = drive(run, view, adapter)
+        assert (
+            view["position"]["cursor"] == "decide_recovery" and view["pending_person"]
+        )
+        before = read_record(run)
+        for _ in range(2):
+            paused = advance(run, view, adapter)
+            assert (
+                paused["head"] == before.head
+                and read_record(run).entries == before.entries
+            )
+        with pytest.raises(RecordError) as caught:
+            advance(
+                run, view, adapter, person_input={"source": "model", "value": "retry"}
+            )
+        assert (
+            caught.value.reason == "person_input_invalid"
+            and caught.value.evidence["citations"]
+        )
+        assert read_record(run).head == before.head
+        selected = advance(
+            run, view, adapter, person_input={"source": "person", "value": choice}
+        )
+        assert selected["position"]["cursor"] == (
+            "dispatch_worker" if choice == "retry" else "halted"
+        )
+        after = read_record(run)
+        assert after.entries[-1]["data"]["selected"] is True
+        assert (
+            after.entries[-1]["data"]["observation_digest"]
+            == after.entries[-2]["digest"]
+        )
+        assert after.position["steps"] == before.position["steps"] + 1
+        if choice == "retry":
+            for _ in range(2):
+                selected = drive(run, selected, adapter)
+                selected = advance(
+                    run,
+                    selected,
+                    adapter,
+                    person_input={"source": "person", "value": "retry"},
+                )
+            selected = drive(run, selected, adapter)
+            assert selected["position"]["returns"]["decide_recovery"] == 3
+            selected = advance(
+                run,
+                selected,
+                adapter,
+                person_input={"source": "person", "value": "retry"},
+            )
+            assert selected["position"]["cursor"] == "halted"
+            assert read_record(run).entries[-1]["data"]["outcome"] == "limit"
+
+
+@pytest.mark.parametrize("field", ["run_id", "graph_sha256"])
+# AGENT SHALL VALIDATE RECORD letter_workspace_identity.
+def test_letter_workspace_identity_is_verified_on_replay(tmp_path, field):
+    from test_actions_record import rewrite_last, v2_record
+    from test_record_start import value
+
+    builder, _ = v2_record(tmp_path, through="intent")
+    entry = builder.entries[-1]
+    start = builder.entries[0]
+    request = value(read_record(builder.run), entry["data"]["request_ref"])
+    request["evidence_workspace_ref"].update(
+        run_id=start["run_id"],
+        graph_sha256=start["data"]["program"]["rail_bytes_sha256"],
+    )
+    entry["data"]["request_ref"] = builder.object(request)
+    rewrite_last(builder, entry)
+    assert read_record(builder.run).entries[-1] == entry
+    request["evidence_workspace_ref"][field] = "forged"
+    entry["data"]["request_ref"] = builder.object(request)
+    rewrite_last(builder, entry)
+    with pytest.raises(RecordError) as caught:
+        read_record(builder.run)
+    assert caught.value.reason == "invalid_record_schema"
+    assert caught.value.evidence["field"] == "actions_v2.request.workspace_identity"
+    assert caught.value.evidence["citations"]

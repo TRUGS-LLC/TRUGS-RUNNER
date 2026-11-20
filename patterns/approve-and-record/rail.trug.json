@@ -1,0 +1,531 @@
+{
+  "dimension": "control",
+  "dimensions": {
+    "control": {
+      "description": "Authored rail"
+    }
+  },
+  "edges": [
+    {
+      "from_id": "draft",
+      "id": "draft-route-review",
+      "properties": {
+        "on": "review"
+      },
+      "relation": "ROUTES",
+      "to_id": "approve"
+    },
+    {
+      "from_id": "actor",
+      "relation": "MAY",
+      "to_id": "draft-endpoint"
+    },
+    {
+      "from_id": "draft",
+      "relation": "TO",
+      "to_id": "draft-endpoint"
+    },
+    {
+      "from_id": "bound-input",
+      "id": "draft-input-text",
+      "properties": {
+        "name": "text",
+        "path": [],
+        "source": "run_input"
+      },
+      "relation": "BINDS",
+      "to_id": "draft"
+    },
+    {
+      "from_id": "approve",
+      "id": "approve-route-accept",
+      "properties": {
+        "on": "accept"
+      },
+      "relation": "ROUTES",
+      "to_id": "record"
+    },
+    {
+      "from_id": "approve",
+      "id": "approve-route-deny",
+      "properties": {
+        "on": "deny"
+      },
+      "relation": "RETURNS_TO",
+      "to_id": "draft"
+    },
+    {
+      "from_id": "approve",
+      "id": "approve-route-limit",
+      "properties": {
+        "on": "limit"
+      },
+      "relation": "ROUTES",
+      "to_id": "refused"
+    },
+    {
+      "from_id": "actor",
+      "relation": "MAY",
+      "to_id": "approve-endpoint"
+    },
+    {
+      "from_id": "approve",
+      "relation": "TO",
+      "to_id": "approve-endpoint"
+    },
+    {
+      "from_id": "bound-input",
+      "id": "approve-input-text",
+      "properties": {
+        "name": "text",
+        "path": [
+          "text"
+        ],
+        "source": "state"
+      },
+      "relation": "BINDS",
+      "to_id": "approve"
+    },
+    {
+      "from_id": "record",
+      "id": "record-route-recorded",
+      "properties": {
+        "on": "recorded"
+      },
+      "relation": "ROUTES",
+      "to_id": "recorded"
+    },
+    {
+      "from_id": "actor",
+      "relation": "MAY",
+      "to_id": "record-endpoint"
+    },
+    {
+      "from_id": "record",
+      "relation": "TO",
+      "to_id": "record-endpoint"
+    },
+    {
+      "from_id": "bound-input",
+      "id": "record-input-text",
+      "properties": {
+        "name": "text",
+        "path": [
+          "text"
+        ],
+        "source": "state"
+      },
+      "relation": "BINDS",
+      "to_id": "record"
+    }
+  ],
+  "name": "approve-and-record",
+  "nodes": [
+    {
+      "contains": [
+        "actor",
+        "bound-input",
+        "draft-endpoint",
+        "draft",
+        "draft-gate",
+        "approve-endpoint",
+        "approve",
+        "approve-gate",
+        "record-endpoint",
+        "record",
+        "record-gate",
+        "recorded",
+        "refused"
+      ],
+      "dimension": "control",
+      "id": "root",
+      "metric_level": "BASE_PIPELINE",
+      "parent_id": null,
+      "properties": {
+        "actor": "actor",
+        "entry": "draft",
+        "max_steps": 100,
+        "state": {
+          "text": ""
+        },
+        "state_rules": {
+          "text": {
+            "merge": "replace",
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "step_protocol_version": 2
+      },
+      "type": "PIPELINE"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "actor",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {},
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "bound-input",
+      "metric_level": "BASE_RECORD",
+      "parent_id": "root",
+      "properties": {},
+      "type": "RECORD"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "draft-endpoint",
+      "metric_level": "BASE_ENDPOINT",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:2677186cbd973ad286728be15d3e72b7509b78a16c05e47d42ee9b1b42ee8712",
+        "path": "endpoints/draft.py"
+      },
+      "type": "ENDPOINT"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "draft",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "action_kind": "program",
+        "command_surface": {
+          "bindings": [
+            "draft-input-text"
+          ],
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [],
+          "harness": null,
+          "instruction_files": [],
+          "memory": [],
+          "model": null,
+          "skills": [],
+          "tools": []
+        },
+        "gate_id": "draft-gate",
+        "kind": "observation",
+        "result_schema": {
+          "type": "string"
+        }
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "draft-gate",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "edge": "draft-route-review",
+              "id": "draft-case-review",
+              "outcome": "review",
+              "predicate": {
+                "schema_valid": {
+                  "field": {
+                    "path": [],
+                    "source": "result"
+                  },
+                  "schema": {
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "approve-endpoint",
+      "metric_level": "BASE_ENDPOINT",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:d45ae56ef4863c70b4adcf79acdd8652c631815c4145392d2931fee9e6d3944f",
+        "path": "endpoints/approve.json"
+      },
+      "type": "ENDPOINT"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "approve",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "action_kind": "person",
+        "bound": 1,
+        "command_surface": {
+          "bindings": [
+            "approve-input-text"
+          ],
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [],
+          "harness": null,
+          "instruction_files": [],
+          "memory": [],
+          "model": null,
+          "skills": [],
+          "tools": []
+        },
+        "gate_id": "approve-gate",
+        "kind": "decision",
+        "result_schema": true
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "approve-gate",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "edge": "approve-route-accept",
+              "id": "approve-case-accept",
+              "outcome": "accept",
+              "predicate": {
+                "equals": {
+                  "constant": {
+                    "value": "ACCEPT"
+                  },
+                  "field": {
+                    "path": [],
+                    "source": "person_input"
+                  }
+                }
+              }
+            },
+            {
+              "edge": "approve-route-deny",
+              "id": "approve-case-deny",
+              "outcome": "deny",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [
+                          "return_counts",
+                          "approve"
+                        ],
+                        "source": "runner_evidence"
+                      },
+                      "schema": {
+                        "value": {
+                          "maximum": 0,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [],
+                        "source": "person_input"
+                      },
+                      "schema": {
+                        "value": {
+                          "not": {
+                            "const": "ACCEPT"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "edge": "approve-route-limit",
+              "id": "approve-case-limit",
+              "outcome": "limit",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [
+                          "return_counts",
+                          "approve"
+                        ],
+                        "source": "runner_evidence"
+                      },
+                      "schema": {
+                        "value": {
+                          "maximum": 1,
+                          "minimum": 1,
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [],
+                        "source": "person_input"
+                      },
+                      "schema": {
+                        "value": {
+                          "not": {
+                            "const": "ACCEPT"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "record-endpoint",
+      "metric_level": "BASE_ENDPOINT",
+      "parent_id": "root",
+      "properties": {
+        "digest": "sha256:e6749eacf1333c22c0c767d9157bff7b7923d3481cc1c2054c8c4400661ee755",
+        "path": "endpoints/record.py"
+      },
+      "type": "ENDPOINT"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "record",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "action_kind": "program",
+        "command_surface": {
+          "bindings": [
+            "record-input-text"
+          ],
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            {
+              "path": "ledger.txt",
+              "run_artifact": "ledger"
+            }
+          ],
+          "harness": null,
+          "instruction_files": [],
+          "memory": [],
+          "model": null,
+          "skills": [],
+          "tools": []
+        },
+        "gate_id": "record-gate",
+        "kind": "observation",
+        "result_schema": {
+          "const": "recorded"
+        }
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "record-gate",
+      "metric_level": "BASE_DATA",
+      "parent_id": "root",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "edge": "record-route-recorded",
+              "id": "record-case-recorded",
+              "outcome": "recorded",
+              "predicate": {
+                "all": [
+                  {
+                    "schema_valid": {
+                      "field": {
+                        "path": [],
+                        "source": "result"
+                      },
+                      "schema": {
+                        "value": {
+                          "const": "recorded"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "in": {
+                      "field": {
+                        "path": [],
+                        "source": "result"
+                      },
+                      "set": {
+                        "value": [
+                          "recorded"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "type": "DATA"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "recorded",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "kind": "terminal"
+      },
+      "type": "PARTY"
+    },
+    {
+      "contains": [],
+      "dimension": "control",
+      "id": "refused",
+      "metric_level": "BASE_PARTY",
+      "parent_id": "root",
+      "properties": {
+        "kind": "terminal"
+      },
+      "type": "PARTY"
+    }
+  ],
+  "type": "PROJECT",
+  "version": "1.0.0"
+}

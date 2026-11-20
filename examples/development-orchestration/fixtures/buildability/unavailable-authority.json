@@ -1,0 +1,78 @@
+{
+  "request_id": "sha256:cb3353250c6b823c396e4e7589359132fbb4606ee13b2ee48515eb7742fcd6d6",
+  "protocol": "executable-trug.role.v1",
+  "role": "code",
+  "subject": "public-greeting-example",
+  "task": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+  "context": [],
+  "limits": {
+    "max_output_bytes": 1048576
+  },
+  "input": {
+    "contract": {
+      "kind": "spec",
+      "items": [
+        {
+          "id": "S1",
+          "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+          "check": {
+            "kind": "file_text_equals",
+            "path": "src/hello.py",
+            "expected": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n"
+          },
+          "requires": {
+            "frozen_inputs": [
+              "objective"
+            ],
+            "environment": [
+              "python>=3.11"
+            ],
+            "capabilities": [
+              "propose_text_change"
+            ],
+            "authority": [
+              "local_fixture_candidate",
+              "deploy-production"
+            ]
+          }
+        },
+        {
+          "id": "S2",
+          "proposition": "The proposed module defines greet.",
+          "check": {
+            "kind": "file_contains",
+            "path": "src/hello.py",
+            "expected": "def greet"
+          },
+          "requires": {
+            "frozen_inputs": [],
+            "environment": [],
+            "capabilities": [],
+            "authority": []
+          }
+        }
+      ]
+    },
+    "environment": {
+      "frozen_inputs": [
+        "objective"
+      ],
+      "environment": [
+        "python>=3.11"
+      ],
+      "capabilities": [
+        "propose_text_change"
+      ],
+      "authority": [
+        "local_fixture_candidate"
+      ]
+    },
+    "fixture_changes": [
+      {
+        "path": "src/hello.py",
+        "operation": "create",
+        "content": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n"
+      }
+    ]
+  }
+}

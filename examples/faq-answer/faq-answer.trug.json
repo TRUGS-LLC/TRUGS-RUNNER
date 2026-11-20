@@ -1,0 +1,537 @@
+{
+  "name": "faq_answer_control_surface",
+  "version": "0.1.0",
+  "type": "PROJECT",
+  "dimension": "control",
+  "dimensions": {
+    "control": {
+      "description": "the control surface of one run",
+      "base_level": "BASE"
+    }
+  },
+  "capabilities": {
+    "extensions": [],
+    "vocabularies": [
+      "core_v2.0.0"
+    ],
+    "profiles": [
+      "executable-trug.control-surface.v1"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "programme",
+      "type": "PIPELINE",
+      "properties": {
+        "label": "answer one question from the FAQ TRUG",
+        "entry": "choose_answer",
+        "max_steps": 10,
+        "actor": "orchestrator",
+        "state": {
+          "answer": null
+        },
+        "state_rules": {
+          "answer": {
+            "schema": {
+              "type": [
+                "null",
+                "string"
+              ]
+            },
+            "merge": "replace"
+          }
+        },
+        "step_protocol_version": 2
+      },
+      "parent_id": null,
+      "contains": [
+        "orchestrator",
+        "faq_worker",
+        "faq",
+        "ask_worker",
+        "oracle",
+        "choose_answer",
+        "check_answer",
+        "passed",
+        "failed",
+        "faq_choices",
+        "protocol_helper",
+        "input_question",
+        "answer_state",
+        "choose_answer-gate",
+        "check_answer-gate"
+      ],
+      "metric_level": "HECTO_PIPELINE",
+      "dimension": "control"
+    },
+    {
+      "id": "orchestrator",
+      "type": "PARTY",
+      "properties": {
+        "label": "the actor that supplies motion"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_PARTY",
+      "dimension": "control"
+    },
+    {
+      "id": "faq_worker",
+      "type": "AGENT",
+      "properties": {
+        "label": "proposes one FAQ entry for the question"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_AGENT",
+      "dimension": "control"
+    },
+    {
+      "id": "faq",
+      "type": "DATA",
+      "properties": {
+        "label": "the FAQ TRUG the choice is gated against",
+        "path": "faq.trug.json",
+        "digest": "sha256:5b25f130d8e5766e0f4fef78288c1bfdbfa6072e725f652eb477bdff8329f1cf"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "ask_worker",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "ask_worker",
+        "path": "capabilities/ask_worker.py",
+        "digest": "sha256:071a945a3793ef992ac9c6bebb353560698ce3565ad27767b23217f130901409"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "oracle",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "oracle",
+        "path": "audit/oracle.py",
+        "digest": "sha256:f676dff86cf56fe287d173c31aff94b3626b283d2a7655d4317ffe98d9c143ea"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "choose_answer",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "choose answer",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "answer_proposed",
+          "dispatch_failed"
+        ],
+        "action_kind": "program",
+        "gate_id": "choose_answer-gate",
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "choose_answer-question",
+            "choose_answer-entries"
+          ]
+        },
+        "safe_to_repeat": false
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "check_answer",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "check answer",
+        "kind": "observation",
+        "operation": "VALIDATE",
+        "outcomes": [
+          "audit_passed",
+          "audit_failed",
+          "audit_unavailable"
+        ],
+        "action_kind": "program",
+        "gate_id": "check_answer-gate",
+        "command_surface": {
+          "model": null,
+          "harness": null,
+          "environment": "host",
+          "environment_requirement": "needs",
+          "files": [
+            "protocol_helper"
+          ],
+          "skills": [],
+          "instruction_files": [],
+          "memory": [],
+          "tools": [],
+          "bindings": [
+            "check_answer-question",
+            "check_answer-entries",
+            "check_answer-answer",
+            "check_answer-dataset-nodes"
+          ]
+        },
+        "safe_to_repeat": true
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "passed",
+      "type": "STAGE",
+      "properties": {
+        "label": "the chosen answer is the FAQ entry for the question",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "failed",
+      "type": "STAGE",
+      "properties": {
+        "label": "the run did not pass",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "faq_choices",
+      "type": "DATA",
+      "properties": {
+        "path": "faq-choices.json",
+        "digest": "sha256:4aded51bd9456d32893afdaaebec94e9233d54612c559dccc50a8830ec3e6b05"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "protocol_helper",
+      "type": "DATA",
+      "properties": {
+        "path": "capabilities/protocol.py",
+        "digest": "sha256:31bc268c7a869120676c1fa3601a8b360abafd0d82224d62baec3a959797be03"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "input_question",
+      "type": "RECORD",
+      "properties": {},
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "answer_state",
+      "type": "RECORD",
+      "properties": {},
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "choose_answer-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "choose_answer-answer_proposed-case",
+              "outcome": "answer_proposed",
+              "edge": "choose_answer-answer_proposed",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "answer_proposed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "choose_answer-dispatch_failed-case",
+              "outcome": "dispatch_failed",
+              "edge": "choose_answer-dispatch_failed",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "dispatch_failed"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "check_answer-gate",
+      "type": "DATA",
+      "properties": {
+        "route_gate": {
+          "cases": [
+            {
+              "id": "check_answer-audit_passed-case",
+              "outcome": "audit_passed",
+              "edge": "check_answer-audit_passed",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "audit_passed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "check_answer-audit_failed-case",
+              "outcome": "audit_failed",
+              "edge": "check_answer-audit_failed",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "audit_failed"
+                  }
+                }
+              }
+            },
+            {
+              "id": "check_answer-audit_unavailable-case",
+              "outcome": "audit_unavailable",
+              "edge": "check_answer-audit_unavailable",
+              "predicate": {
+                "equals": {
+                  "field": {
+                    "source": "result",
+                    "path": [
+                      "status"
+                    ]
+                  },
+                  "constant": {
+                    "value": "audit_unavailable"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    }
+  ],
+  "edges": [
+    {
+      "from_id": "choose_answer",
+      "to_id": "check_answer",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "answer_proposed"
+      },
+      "id": "choose_answer-answer_proposed"
+    },
+    {
+      "from_id": "choose_answer",
+      "to_id": "failed",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "dispatch_failed"
+      },
+      "id": "choose_answer-dispatch_failed"
+    },
+    {
+      "from_id": "check_answer",
+      "to_id": "passed",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "audit_passed"
+      },
+      "id": "check_answer-audit_passed"
+    },
+    {
+      "from_id": "check_answer",
+      "to_id": "failed",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "audit_failed"
+      },
+      "id": "check_answer-audit_failed"
+    },
+    {
+      "from_id": "check_answer",
+      "to_id": "failed",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "audit_unavailable"
+      },
+      "id": "check_answer-audit_unavailable"
+    },
+    {
+      "from_id": "choose_answer",
+      "to_id": "ask_worker",
+      "relation": "TO"
+    },
+    {
+      "from_id": "check_answer",
+      "to_id": "oracle",
+      "relation": "TO"
+    },
+    {
+      "from_id": "choose_answer",
+      "to_id": "faq",
+      "relation": "SUBJECT_TO",
+      "properties": {
+        "key": "answer",
+        "requires": "answer",
+        "type": "RECORD"
+      }
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "ask_worker",
+      "relation": "MAY"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "oracle",
+      "relation": "MAY"
+    },
+    {
+      "id": "choose_answer-question",
+      "from_id": "input_question",
+      "to_id": "choose_answer",
+      "relation": "BINDS",
+      "properties": {
+        "name": "question",
+        "source": "run_input",
+        "path": []
+      }
+    },
+    {
+      "id": "choose_answer-entries",
+      "from_id": "faq_choices",
+      "to_id": "choose_answer",
+      "relation": "BINDS",
+      "properties": {
+        "name": "entries",
+        "source": "data",
+        "path": []
+      }
+    },
+    {
+      "id": "check_answer-question",
+      "from_id": "input_question",
+      "to_id": "check_answer",
+      "relation": "BINDS",
+      "properties": {
+        "name": "question",
+        "source": "run_input",
+        "path": []
+      }
+    },
+    {
+      "id": "check_answer-entries",
+      "from_id": "faq_choices",
+      "to_id": "check_answer",
+      "relation": "BINDS",
+      "properties": {
+        "name": "entries",
+        "source": "data",
+        "path": []
+      }
+    },
+    {
+      "id": "check_answer-answer",
+      "from_id": "answer_state",
+      "to_id": "check_answer",
+      "relation": "BINDS",
+      "properties": {
+        "name": "answer",
+        "source": "state",
+        "path": [
+          "answer"
+        ]
+      }
+    },
+    {
+      "id": "check_answer-dataset-nodes",
+      "from_id": "faq",
+      "to_id": "check_answer",
+      "relation": "BINDS",
+      "properties": {
+        "name": "dataset_nodes",
+        "source": "data",
+        "path": [
+          "nodes"
+        ]
+      }
+    }
+  ]
+}

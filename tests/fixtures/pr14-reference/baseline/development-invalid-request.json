@@ -1,0 +1,24 @@
+[
+  {
+    "module": "development_orchestration",
+    "arguments": [
+      "role",
+      "discussion",
+      "--input",
+      "<CASE>/request.json",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 2,
+    "stdout": {
+      "error": {
+        "kind": "invalid_request",
+        "message": "request is missing ['context', 'input', 'limits', 'request_id', 'role', 'subject', 'task']"
+      },
+      "protocol": "executable-trug.error.v1",
+      "status": "failed"
+    },
+    "stderr": "",
+    "files": {}
+  }
+]

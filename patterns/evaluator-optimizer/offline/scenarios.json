@@ -1,0 +1,290 @@
+{
+  "sample_names": [
+    "early-accept",
+    "feedback-accept",
+    "limit-deny-accept",
+    "limit-accept-end",
+    "restart-accept",
+    "restart-limit-end",
+    "stop-evaluate",
+    "stop-pause",
+    "exact-tokens"
+  ],
+  "samples": [
+    {
+      "expected_cursor": "accepted",
+      "expected_routes": [
+        "review",
+        "accept"
+      ],
+      "expected_stop_reason": null,
+      "input": "write a note",
+      "person_inputs": [
+        {
+          "source": "person",
+          "value": "ACCEPT"
+        }
+      ]
+    },
+    {
+      "expected_cursor": "accepted",
+      "expected_routes": [
+        "review",
+        "deny",
+        "review",
+        "accept"
+      ],
+      "expected_stop_reason": null,
+      "input": "write a note",
+      "person_inputs": [
+        {
+          "source": "person",
+          "value": {
+            "completed_rounds": -100,
+            "instruction": "Revise Café: 水\nKeep the meaning."
+          }
+        },
+        {
+          "source": "person",
+          "value": "ACCEPT"
+        }
+      ]
+    },
+    {
+      "expected_cursor": "accepted",
+      "expected_routes": [
+        "review",
+        "deny",
+        "review",
+        "deny",
+        "review",
+        "deny_limit",
+        "review",
+        "accept"
+      ],
+      "expected_stop_reason": null,
+      "input": "write a note",
+      "person_inputs": [
+        {
+          "source": "person",
+          "value": "DENY"
+        },
+        {
+          "source": "person",
+          "value": "DENY"
+        },
+        {
+          "source": "person",
+          "value": "DENY"
+        },
+        {
+          "source": "person",
+          "value": "ACCEPT"
+        }
+      ]
+    },
+    {
+      "expected_cursor": "ended",
+      "expected_routes": [
+        "review",
+        "deny",
+        "review",
+        "deny",
+        "review",
+        "accept_limit",
+        "review",
+        "refuse"
+      ],
+      "expected_stop_reason": null,
+      "input": "write a note",
+      "person_inputs": [
+        {
+          "source": "person",
+          "value": "DENY"
+        },
+        {
+          "source": "person",
+          "value": "DENY"
+        },
+        {
+          "source": "person",
+          "value": "ACCEPT"
+        },
+        {
+          "source": "person",
+          "value": "END"
+        }
+      ]
+    },
+    {
+      "expected_cursor": "accepted",
+      "expected_routes": [
+        "review",
+        "deny",
+        "review",
+        "deny",
+        "review",
+        "deny_limit",
+        "review",
+        "restart",
+        "review",
+        "accept"
+      ],
+      "expected_stop_reason": null,
+      "input": "write a note",
+      "person_inputs": [
+        {
+          "source": "person",
+          "value": "DENY"
+        },
+        {
+          "source": "person",
+          "value": "DENY"
+        },
+        {
+          "source": "person",
+          "value": "DENY"
+        },
+        {
+          "source": "person",
+          "value": "DISCUSS"
+        },
+        {
+          "source": "person",
+          "value": "ACCEPT"
+        }
+      ]
+    },
+    {
+      "expected_cursor": "ended",
+      "expected_routes": [
+        "review",
+        "deny",
+        "review",
+        "deny",
+        "review",
+        "deny_limit",
+        "review",
+        "restart",
+        "review",
+        "deny",
+        "review",
+        "deny",
+        "review",
+        "deny_limit",
+        "review",
+        "refuse"
+      ],
+      "expected_stop_reason": null,
+      "input": "write a note",
+      "person_inputs": [
+        {
+          "source": "person",
+          "value": "DENY"
+        },
+        {
+          "source": "person",
+          "value": "DENY"
+        },
+        {
+          "source": "person",
+          "value": "DENY"
+        },
+        {
+          "source": "person",
+          "value": "DISCUSS"
+        },
+        {
+          "source": "person",
+          "value": "DENY"
+        },
+        {
+          "source": "person",
+          "value": "DENY"
+        },
+        {
+          "source": "person",
+          "value": "DENY"
+        },
+        {
+          "source": "person",
+          "value": null
+        }
+      ]
+    },
+    {
+      "expected_cursor": "evaluate",
+      "expected_routes": [
+        "review"
+      ],
+      "expected_stop_reason": "person_input_required",
+      "input": "write a note",
+      "person_inputs": []
+    },
+    {
+      "expected_cursor": "pause",
+      "expected_routes": [
+        "review",
+        "deny",
+        "review",
+        "deny",
+        "review",
+        "deny_limit",
+        "review"
+      ],
+      "expected_stop_reason": "person_input_required",
+      "input": "write a note",
+      "person_inputs": [
+        {
+          "source": "person",
+          "value": "DENY"
+        },
+        {
+          "source": "person",
+          "value": "DENY"
+        },
+        {
+          "source": "person",
+          "value": "DENY"
+        }
+      ]
+    },
+    {
+      "expected_cursor": "ended",
+      "expected_routes": [
+        "review",
+        "deny",
+        "review",
+        "deny",
+        "review",
+        "deny_limit",
+        "review",
+        "refuse"
+      ],
+      "expected_stop_reason": null,
+      "input": "write a note",
+      "person_inputs": [
+        {
+          "source": "person",
+          "value": "accept"
+        },
+        {
+          "source": "person",
+          "value": null
+        },
+        {
+          "source": "person",
+          "value": {
+            "value": "ACCEPT"
+          }
+        },
+        {
+          "source": "person",
+          "value": {
+            "value": "ACCEPT"
+          }
+        }
+      ]
+    }
+  ]
+}

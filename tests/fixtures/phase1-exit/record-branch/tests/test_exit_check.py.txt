@@ -1,0 +1,245 @@
+# Copyright 2026 TRUGS LLC
+# SPDX-License-Identifier: Apache-2.0
+
+"""Exercise the live-check driver offline with a deterministic dispatch substitute."""
+
+import importlib.util
+import json
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+HERE = ROOT / "skeleton"
+
+
+@pytest.fixture
+def comparator(monkeypatch):
+    monkeypatch.syspath_prepend(str(HERE))
+    spec = importlib.util.spec_from_file_location(
+        "compare_exit", HERE / "compare_exit.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.fixture
+def offline_exit(tmp_path):
+    root = tmp_path / "fixture"
+    skeleton = root / "skeleton"
+    skeleton.mkdir(parents=True)
+    (root / "src").symlink_to(ROOT / "src", target_is_directory=True)
+    (root / "examples").symlink_to(ROOT / "examples", target_is_directory=True)
+    for name in (
+        "run_skeleton.sh",
+        "run_exit_check.sh",
+        "compare_exit.py",
+        "recheck.py",
+        "pair_worker.py",
+        "allow_hook.py",
+        "allow_hook.json",
+    ):
+        shutil.copyfile(HERE / name, skeleton / name)
+    dispatch = skeleton / "dispatch.sh"
+    dispatch.write_text(
+        '#!/usr/bin/env bash\nexec python3 "$TEST_ROOT/examples/faq-answer/workers/deterministic_worker.py"\n'
+    )
+    dispatch.chmod(0o755)
+    # Keep the actual shell driver, paired command construction and execution loop.
+    # Substitute only external container/forwarder/model operations.
+    net = skeleton / "net"
+    net.mkdir()
+    for name, body in (
+        ("up.sh", 'mkdir -p "$1"; printf "/offline/model.sock\\n"'),
+        ("down.sh", 'printf "offline forwarder cleanup\\n"'),
+    ):
+        script = net / name
+        script.write_text("#!/usr/bin/env bash\nset -euo pipefail\n" + body + "\n")
+        script.chmod(0o755)
+    isolation = skeleton / "isolation_check.sh"
+    isolation.write_text(
+        "#!/usr/bin/env bash\nprintf 'offline isolation substitute\\n'\n"
+    )
+    isolation.chmod(0o755)
+    bin_dir = root / "bin"
+    bin_dir.mkdir()
+    docker = bin_dir / "docker"
+    docker.write_text('#!/usr/bin/env bash\n[[ "$1" == build ]] || exit 91\n')
+    docker.chmod(0o755)
+    results = tmp_path / "results"
+    completed = subprocess.run(
+        ["bash", str(skeleton / "run_exit_check.sh"), str(results)],
+        env={
+            **os.environ,
+            "PATH": str(bin_dir) + os.pathsep + os.environ["PATH"],
+            "TEST_ROOT": str(ROOT),
+            "TEST_SKELETON": str(skeleton),
+            "PYTHONPATH": str(ROOT / "src"),
+            "EXECUTABLE_TRUG_HOOK_CONFIG": "/inherited/config/must/be/ignored",
+        },
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert completed.returncode == 0, completed.stdout + completed.stderr
+    return results
+
+
+def test_offline_exit_driver_rechecks_four_pairs_and_replays_responses(offline_exit):
+    report = json.loads((offline_exit / "comparison.json").read_text())
+    assert report["equal"] and report["errors"] == []
+    assert len(report["runs"]) == 4
+    assert report["not_compared"]
+    for mode in ("no-plugin", "do-nothing"):
+        directory = offline_exit / mode
+        assert (directory / "run-exits.tsv").read_text() == "".join(
+            f"question-{i}\t0\n" for i in range(1, 5)
+        )
+        assert "offline forwarder cleanup" in (directory / "cleanup.log").read_text()
+        assert all(
+            (directory / f"question-{i}.recheck.log").is_file() for i in range(1, 5)
+        )
+    for pair in report["runs"].values():
+        assert pair["normalized_record_differences"] == []
+        assert pair["normalized_trace_differences"] == []
+        assert pair["worker_stderr_equal"]
+        assert pair["publication_counts"] == {"plain": 7, "plugin": 8}
+        assert pair["live_response_equal"]
+        assert "$.prototype_hooks" in pair["raw_record_differences"]
+        assert pair["oracle"]["plain"]["outcome"] == "audit_passed"
+
+
+def test_comparator_rejects_unexpected_differences_and_invalid_originals(
+    offline_exit, comparator
+):
+    plain = offline_exit / "no-plugin/question-1"
+    enabled = offline_exit / "do-nothing/question-1"
+    path = enabled / "run.json"
+    original = json.loads(path.read_bytes())
+    assert comparator.compare(plain, enabled)["equal"]
+    modified = json.loads(json.dumps(original))
+    modified["invocations"]["choose_answer"] += 1
+    path.write_text(json.dumps(modified))
+    with pytest.raises(ValueError, match="terminal publication"):
+        comparator.compare(plain, enabled)
+    modified = json.loads(json.dumps(original))
+    modified["prototype_hooks"]["outcomes"][0]["outcome"] = "refuse"
+    path.write_text(json.dumps(modified))
+    with pytest.raises(ValueError, match="unexpected plug-in"):
+        comparator.compare(plain, enabled)
+    modified = json.loads(json.dumps(original))
+    modified["events"][0]["at"] = "altered-without-updating-digest"
+    path.write_text(json.dumps(modified))
+    with pytest.raises(ValueError, match="original record validation"):
+        comparator.compare(plain, enabled)
+    path.write_text(json.dumps(original))
+    (enabled / ".prototype-hook.py").write_text("changed captured bytes")
+    with pytest.raises(ValueError, match="captured plug-in bytes"):
+        comparator.compare(plain, enabled)
+
+
+def test_pair_wrapper_retains_changed_second_live_response_but_replays_first(tmp_path):
+    dispatch = tmp_path / "dispatch"
+    dispatch.write_text(
+        "#!/usr/bin/env bash\ncat >/dev/null\nprintf 'CHOICE: first\\n'\n"
+    )
+    dispatch.chmod(0o755)
+    env = {**os.environ, "SKELETON_RUN_ID": "question-1"}
+
+    def invoke(mode, prompt="same prompt"):
+        return subprocess.run(
+            [
+                sys.executable,
+                str(HERE / "pair_worker.py"),
+                mode,
+                str(tmp_path),
+                str(dispatch),
+            ],
+            input=prompt,
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+    assert invoke("capture").stdout == "CHOICE: first\n"
+    dispatch.write_text(
+        "#!/usr/bin/env bash\ncat >/dev/null\nprintf 'CHOICE: different\\n'\n"
+    )
+    result = invoke("replay")
+    assert result.returncode == 0 and result.stdout == "CHOICE: first\n"
+    assert (tmp_path / "question-1.live.stdout").read_text() == "CHOICE: different\n"
+    result = invoke("replay", "changed prompt")
+    assert result.returncode != 0 and result.stdout == ""
+    assert "prompts differ" in result.stderr
+
+
+@pytest.mark.parametrize(
+    "surface",
+    [
+        "request",
+        "accepted_evidence",
+        "intermediate_state",
+        "result_bytes",
+        "capability_stderr",
+        "worker_stderr",
+        "evidence_file",
+    ],
+)
+def test_comparator_detects_transient_and_diagnostic_differences(
+    offline_exit, comparator, surface
+):
+    plain = offline_exit / "no-plugin/question-1"
+    enabled = offline_exit / "do-nothing/question-1"
+    original_record = (enabled / "run.json").read_bytes()
+    trace_path = enabled / "exit-trace.jsonl"
+    events = [json.loads(line) for line in trace_path.read_text().splitlines()]
+    if surface == "worker_stderr":
+        (enabled / "worker.stderr").write_bytes(b"new worker diagnostic\r\n")
+    elif surface == "evidence_file":
+        (enabled / "evidence" / "extra.bin").write_bytes(b"extra evidence\x00")
+    else:
+        if surface == "request":
+            next(e for e in events if e["kind"] == "request")["request"]["word"] = (
+                "changed bound input"
+            )
+        elif surface == "intermediate_state":
+            events[0]["state"]["state"]["answer"] = "changed intermediate value"
+        else:
+            result = next(e for e in events if e["kind"] == "accepted_result")
+            if surface == "accepted_evidence":
+                result["result"]["evidence"]["choice"] = "changed evidence"
+            elif surface == "result_bytes":
+                result["stdout"] += " "
+            else:
+                result["stderr"] = "changed capability diagnostic"
+        trace_path.write_text("".join(json.dumps(e) + "\n" for e in events))
+    report = comparator.compare(plain, enabled)
+    assert not report["equal"]
+    assert (enabled / "run.json").read_bytes() == original_record
+
+
+def test_comparator_fails_closed_without_trace(offline_exit, comparator):
+    enabled = offline_exit / "do-nothing/question-1"
+    (enabled / "exit-trace.jsonl").unlink()
+    with pytest.raises(OSError):
+        comparator.compare(offline_exit / "no-plugin/question-1", enabled)
+
+
+def test_comparator_rejects_extra_intermediate_hook_metadata(offline_exit, comparator):
+    plain = offline_exit / "no-plugin/question-1"
+    enabled = offline_exit / "do-nothing/question-1"
+    original_record = (enabled / "run.json").read_bytes()
+    trace_path = enabled / "exit-trace.jsonl"
+    events = [json.loads(line) for line in trace_path.read_text().splitlines()]
+    publication = next(e for e in events if e["kind"] == "publication")
+    publication["state"]["prototype_hooks"]["unexpected_contribution"] = "extra"
+    trace_path.write_text("".join(json.dumps(e) + "\n" for e in events))
+    with pytest.raises(ValueError, match="unexpected trace hook metadata"):
+        comparator.compare(plain, enabled)
+    assert (enabled / "run.json").read_bytes() == original_record

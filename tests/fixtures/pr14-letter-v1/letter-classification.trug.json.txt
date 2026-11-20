@@ -1,0 +1,596 @@
+{
+  "name": "letter_classification_control_surface",
+  "version": "0.1.0",
+  "type": "PROJECT",
+  "dimension": "control",
+  "dimensions": {
+    "control": {
+      "description": "the control surface of one run",
+      "base_level": "BASE"
+    }
+  },
+  "capabilities": {
+    "extensions": [],
+    "vocabularies": [
+      "core_v2.0.0"
+    ],
+    "profiles": [
+      "executable-trug.control-surface.v1"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "programme",
+      "type": "PIPELINE",
+      "properties": {
+        "label": "letter classification control surface",
+        "entry": "receive_character",
+        "max_steps": 10000,
+        "actor": "orchestrator",
+        "state": {
+          "index": 0
+        },
+        "state_rules": {
+          "index": {
+            "schema": {
+              "type": "integer"
+            },
+            "merge": "replace"
+          }
+        }
+      },
+      "parent_id": null,
+      "contains": [
+        "owner",
+        "orchestrator",
+        "letter_worker",
+        "letter_contract",
+        "input_word",
+        "program_receipt",
+        "dispatch_agent",
+        "record_r",
+        "record_not_r",
+        "check_receipt",
+        "oracle",
+        "receive_character",
+        "dispatch_worker",
+        "check_execution",
+        "decide_recovery",
+        "advance_character",
+        "run_oracle",
+        "passed",
+        "failed",
+        "halted",
+        "read_character",
+        "advance_index",
+        "contract_text",
+        "receipt_helper"
+      ],
+      "metric_level": "HECTO_PIPELINE",
+      "dimension": "control"
+    },
+    {
+      "id": "owner",
+      "type": "PRINCIPAL",
+      "properties": {
+        "label": "the principal the run serves"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_PRINCIPAL",
+      "dimension": "control"
+    },
+    {
+      "id": "orchestrator",
+      "type": "PARTY",
+      "properties": {
+        "label": "the actor that supplies motion"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_PARTY",
+      "dimension": "control"
+    },
+    {
+      "id": "letter_worker",
+      "type": "AGENT",
+      "properties": {
+        "label": "one ephemeral classifying agent"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "DEKA_AGENT",
+      "dimension": "control"
+    },
+    {
+      "id": "letter_contract",
+      "type": "INTERFACE",
+      "properties": {
+        "label": "the worker's role contract"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_INTERFACE",
+      "dimension": "control"
+    },
+    {
+      "id": "input_word",
+      "type": "RECORD",
+      "properties": {
+        "label": "the word supplied at invocation"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "program_receipt",
+      "type": "RECORD",
+      "properties": {
+        "label": "evidence that one result program ran"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "control"
+    },
+    {
+      "id": "dispatch_agent",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "dispatch_agent",
+        "path": "capabilities/dispatch_agent.py",
+        "digest": "sha256:b18346a8c8970a01c2dd990519646cafa24636329a0b3928cd635a4c2edcd6ab"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "record_r",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "record_r",
+        "path": "result-programs/record_r.py",
+        "digest": "sha256:86d7db72f0ac0f8df43fcca7ff1240b798aa262001c8abc08dc7a4d8a8b363fa"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "record_not_r",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "record_not_r",
+        "path": "result-programs/record_not_r.py",
+        "digest": "sha256:25bf2e6e971577eebaf4bf5f6f92e6c35e0a5e22cb60c05eaebd276bd9841811"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "check_receipt",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "check_receipt",
+        "path": "capabilities/check_receipt.py",
+        "digest": "sha256:7ec75be32ca9339372f06620e38ea74203e85011d359e299fbd2f5ac88a3ef1a"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "oracle",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "oracle",
+        "path": "audit/oracle.py",
+        "digest": "sha256:ab1137255bce665484be8187b5d60e1c42f22eaa85d1236093c4eab4d6129941"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "receive_character",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "receive character",
+        "kind": "observation",
+        "operation": "RECEIVE",
+        "outcomes": [
+          "character_received",
+          "input_exhausted"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "dispatch_worker",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "dispatch worker",
+        "kind": "observation",
+        "operation": "DELEGATE",
+        "outcomes": [
+          "worker_returned",
+          "dispatch_failed"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "check_execution",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "check execution",
+        "kind": "observation",
+        "operation": "VALIDATE",
+        "outcomes": [
+          "program_ran",
+          "program_missing"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "decide_recovery",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "decide recovery",
+        "kind": "decision",
+        "operation": "HANDLE",
+        "bound": 3,
+        "outcomes": [
+          "retry",
+          "give_up"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "advance_character",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "advance character",
+        "kind": "observation",
+        "operation": "UPDATE",
+        "outcomes": [
+          "advanced"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "run_oracle",
+      "type": "TRANSFORM",
+      "properties": {
+        "label": "run oracle",
+        "kind": "observation",
+        "operation": "VALIDATE",
+        "outcomes": [
+          "audit_passed",
+          "audit_failed",
+          "audit_unavailable"
+        ]
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_TRANSFORM",
+      "dimension": "control"
+    },
+    {
+      "id": "passed",
+      "type": "STAGE",
+      "properties": {
+        "label": "the run is correct",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "failed",
+      "type": "STAGE",
+      "properties": {
+        "label": "the run is incorrect",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "halted",
+      "type": "STAGE",
+      "properties": {
+        "label": "the rail refused to continue",
+        "kind": "terminal"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_STAGE",
+      "dimension": "control"
+    },
+    {
+      "id": "read_character",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "read_character",
+        "path": "capabilities/read_character.py",
+        "digest": "sha256:cfe567827c7f36c8d0813df0b00037760d643d31db0c6d39bcd638bb6d6064de"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "advance_index",
+      "type": "ENDPOINT",
+      "properties": {
+        "label": "advance_index",
+        "path": "capabilities/advance_index.py",
+        "digest": "sha256:d8083910c8d90149e4e427c83f485cc911a18470a2310655378cf6e8c8b2b756"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_ENDPOINT",
+      "dimension": "control"
+    },
+    {
+      "id": "contract_text",
+      "type": "DATA",
+      "properties": {
+        "path": "CONTRACT.trl",
+        "digest": "sha256:9b17d976bdc085c381bfb9228ad064982a5cea8c42a9b889cf5c44df3bc5093a"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    },
+    {
+      "id": "receipt_helper",
+      "type": "DATA",
+      "properties": {
+        "path": "result-programs/_receipt.py",
+        "digest": "sha256:99433b4f1ea0874df902eabed6dcadcec091a9768b861c71956e9de31581e852"
+      },
+      "parent_id": "programme",
+      "contains": [],
+      "metric_level": "BASE_DATA",
+      "dimension": "control"
+    }
+  ],
+  "edges": [
+    {
+      "from_id": "receive_character",
+      "to_id": "dispatch_worker",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "character_received"
+      }
+    },
+    {
+      "from_id": "receive_character",
+      "to_id": "run_oracle",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "input_exhausted"
+      }
+    },
+    {
+      "from_id": "dispatch_worker",
+      "to_id": "check_execution",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "worker_returned"
+      }
+    },
+    {
+      "from_id": "dispatch_worker",
+      "to_id": "decide_recovery",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "dispatch_failed"
+      }
+    },
+    {
+      "from_id": "check_execution",
+      "to_id": "advance_character",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "program_ran"
+      }
+    },
+    {
+      "from_id": "check_execution",
+      "to_id": "decide_recovery",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "program_missing"
+      }
+    },
+    {
+      "from_id": "decide_recovery",
+      "to_id": "dispatch_worker",
+      "relation": "RETURNS_TO",
+      "properties": {
+        "on": "retry"
+      }
+    },
+    {
+      "from_id": "decide_recovery",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "give_up"
+      }
+    },
+    {
+      "from_id": "advance_character",
+      "to_id": "receive_character",
+      "relation": "RETURNS_TO",
+      "properties": {
+        "on": "advanced"
+      }
+    },
+    {
+      "from_id": "run_oracle",
+      "to_id": "passed",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "audit_passed"
+      }
+    },
+    {
+      "from_id": "run_oracle",
+      "to_id": "failed",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "audit_failed"
+      }
+    },
+    {
+      "from_id": "run_oracle",
+      "to_id": "halted",
+      "relation": "ROUTES",
+      "properties": {
+        "on": "audit_unavailable"
+      }
+    },
+    {
+      "from_id": "dispatch_worker",
+      "to_id": "dispatch_agent",
+      "relation": "TO"
+    },
+    {
+      "from_id": "check_execution",
+      "to_id": "check_receipt",
+      "relation": "TO"
+    },
+    {
+      "from_id": "run_oracle",
+      "to_id": "oracle",
+      "relation": "TO"
+    },
+    {
+      "from_id": "letter_worker",
+      "to_id": "record_r",
+      "relation": "SHALL_NOT"
+    },
+    {
+      "from_id": "letter_worker",
+      "to_id": "record_not_r",
+      "relation": "SHALL_NOT"
+    },
+    {
+      "from_id": "letter_worker",
+      "to_id": "oracle",
+      "relation": "SHALL_NOT"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "record_r",
+      "relation": "SHALL_NOT"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "record_not_r",
+      "relation": "SHALL_NOT"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "oracle",
+      "relation": "MAY"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "dispatch_agent",
+      "relation": "MAY"
+    },
+    {
+      "from_id": "owner",
+      "to_id": "programme",
+      "relation": "GOVERNS"
+    },
+    {
+      "from_id": "letter_worker",
+      "to_id": "letter_contract",
+      "relation": "IMPLEMENTS"
+    },
+    {
+      "from_id": "letter_worker",
+      "to_id": "orchestrator",
+      "relation": "ON_BEHALF_OF"
+    },
+    {
+      "from_id": "input_word",
+      "to_id": "programme",
+      "relation": "BINDS"
+    },
+    {
+      "from_id": "program_receipt",
+      "to_id": "check_execution",
+      "relation": "BINDS"
+    },
+    {
+      "from_id": "dispatch_worker",
+      "to_id": "letter_contract",
+      "relation": "SUBJECT_TO"
+    },
+    {
+      "from_id": "receive_character",
+      "to_id": "read_character",
+      "relation": "TO"
+    },
+    {
+      "from_id": "advance_character",
+      "to_id": "advance_index",
+      "relation": "TO"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "read_character",
+      "relation": "MAY"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "advance_index",
+      "relation": "MAY"
+    },
+    {
+      "from_id": "orchestrator",
+      "to_id": "check_receipt",
+      "relation": "MAY"
+    }
+  ]
+}

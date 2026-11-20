@@ -1,0 +1,319 @@
+{
+  "spec_basis": [
+    "Actions §§2–5,8–12",
+    "Views §5",
+    "R §12.4",
+    "J §9",
+    "S §8",
+    "Plan PR15 and §6 FAQ rows"
+  ],
+  "original_assertions": {
+    "test_the_example_is_small": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Historical v1 cardinality stays an assertion on its retained graph; v2 adds captured bindings and route-gate declarations."
+    },
+    "test_a_correct_worker_passes_for_every_entry": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [
+        "test_faq_v2_every_captured_entry"
+      ],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_a_choice_outside_the_faq_trug_is_refused": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [
+        "test_faq_v2_domain_membership_and_wrong_authorized_choice"
+      ],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_a_wrong_choice_inside_the_faq_trug_is_caught_by_the_oracle": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [
+        "test_faq_v2_domain_membership_and_wrong_authorized_choice"
+      ],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_a_question_the_faq_does_not_hold_does_not_pass": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [
+        "test_faq_v2_domain_membership_and_wrong_authorized_choice"
+      ],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_a_changed_faq_trug_fails_admission": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [
+        "test_faq_v2_captured_edit_refuses_without_work",
+        "test_faq_request_contains_exact_selected_dataset_fields"
+      ],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_gated_data_must_be_a_trug": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_a_gate_must_leave_an_observation_node_for_pinned_data": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_a_gate_on_an_undeclared_state_key_is_refused": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [
+        "test_faq_v2_malformed_gate_retains_failed_start_and_zero_invocation"
+      ],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_a_non_string_proposal_is_refused": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [
+        "test_faq_v2_schema_membership_and_atomic_patch_refusals"
+      ],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_a_node_without_the_required_property_is_refused": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [
+        "test_faq_v2_schema_membership_and_atomic_patch_refusals"
+      ],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_a_gate_must_declare_what_it_admits": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [
+        "test_faq_v2_malformed_gate_retains_failed_start_and_zero_invocation"
+      ],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_a_refused_choice_is_never_acted_on_by_the_rail": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [
+        "test_faq_v2_domain_membership_and_wrong_authorized_choice"
+      ],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_a_crash_between_invocation_and_commit_is_never_repeated": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [
+        "test_faq_budget_and_unresolved_safe_unsafe_branches",
+        "test_faq_v2_driver_recovers_real_interruption_with_exact_head"
+      ],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_no_capability_runs_past_the_step_budget": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [
+        "test_faq_v2_budget_checks_oracle_before_invocation_with_positive_control"
+      ],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_a_malformed_gate_is_refused_at_admission": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [
+        "test_faq_v2_malformed_gate_retains_failed_start_and_zero_invocation"
+      ],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_a_keyless_gate_cannot_let_an_off_faq_choice_through": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [
+        "test_faq_v2_malformed_gate_retains_failed_start_and_zero_invocation"
+      ],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_a_gated_key_cannot_be_set_by_an_ungated_node": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [
+        "test_faq_v2_schema_membership_and_atomic_patch_refusals"
+      ],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_a_real_refused_worker_keeps_prompt_transcript_and_stderr": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [
+        "test_faq_v2_domain_membership_and_wrong_authorized_choice",
+        "test_faq_incomplete_worker_response_retains_diagnostics"
+      ],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    },
+    "test_safe_v2_interruption_exhausts_budget_without_replacing_unsafe_case": {
+      "disposition": "Retained unchanged; AST test enforces every original test body.",
+      "v2_exercises": [
+        "test_faq_budget_and_unresolved_safe_unsafe_branches",
+        "test_faq_v2_budget_checks_oracle_before_invocation_with_positive_control"
+      ],
+      "spec_rows": [
+        "R §12.4",
+        "J §9",
+        "S §8",
+        "Actions §12",
+        "Plan PR15/§6 FAQ"
+      ],
+      "reason": "Preserve original admission/domain/integrity assertions and supplement changed v2 behavior."
+    }
+  },
+  "v2_cases": {
+    "correct-*": "test_faq_v2_every_captured_entry",
+    "wrong,off-faq,unknown": "test_faq_v2_domain_membership_and_wrong_authorized_choice",
+    "non-string,missing-property,wrong-type,ungated-patch,atomic": "test_faq_v2_schema_membership_and_atomic_patch_refusals",
+    "budget": "test_faq_v2_budget_checks_oracle_before_invocation_with_positive_control",
+    "unresolved,safe-repeat,safe-budget": "test_faq_budget_and_unresolved_safe_unsafe_branches",
+    "oracle-unavailable": "test_faq_v2_oracle_unavailable_retains_domain_outcome",
+    "malformed-*": "test_faq_v2_malformed_gate_retains_failed_start_and_zero_invocation",
+    "binary-diagnostics,incomplete-worker": "test_faq_incomplete_worker_response_retains_diagnostics",
+    "installed-edit,exact-binding,no-answer-disclosure": "test_faq_request_contains_exact_selected_dataset_fields",
+    "captured-edit": "test_faq_v2_captured_edit_refuses_without_work",
+    "driver-recover,retry,abandon,safe-oracle,stale": "test_faq_v2_driver_recovers_real_interruption_with_exact_head"
+  },
+  "reviewed_changes": [
+    "Observation outcome accepted; result.status retains prior domain outcome; deterministic route gate maps status.",
+    "Schema diagnosis may precede value gate diagnosis.",
+    "Malformed gate-not-to-data duplicate also reports duplicate answer key before invalid target; retained v1 target diagnostic assertion stays.",
+    "Initial off-dataset state failed-start reports gate_initial_choice with expected admitted ids and observed value.",
+    "Work charges intents including unresolved and retry, never gate transitions.",
+    "Nonzero worker exit with a choice is dispatch_failed; retain transcript, stderr and exit code.",
+    "Selected FAQ ids/questions are a separately pinned DATA projection checked against the original dataset."
+  ],
+  "deferred": [
+    "Native child and fan-out: later authorized stage"
+  ],
+  "completed": [
+    "PR17: immutable original comparison and reviewed v2 baselines",
+    "PR18: one v2 execution path; prior live v1 tests retained in fixtures/pr18-v1-tests and mapped by baseline/v2-classes.json"
+  ]
+}

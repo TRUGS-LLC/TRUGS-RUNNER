@@ -1,0 +1,8 @@
+{
+  "action_id": "pause",
+  "action_kind": "person",
+  "prompt": "Review the summary; accept, discuss again or refuse.",
+  "response_contract": {
+    "description": "Submit a JSON value for the declared gate."
+  }
+}

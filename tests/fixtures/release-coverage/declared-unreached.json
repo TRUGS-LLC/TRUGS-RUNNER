@@ -1,0 +1,218 @@
+[
+  {
+    "rail": "letter-classification",
+    "kind": "gate case",
+    "name": "advance_character/limit",
+    "reason": "limit requires return_counts.advance_character = 10000; max_steps is 10000, but each return requires read_character, dispatch, check_execution and advance_character (at least 40004 action invocations for this limit). A 10001-character input prefix is retained; completing it cannot reach the predicate within the captured budget."
+  },
+  {
+    "rail": "letter-classification",
+    "kind": "gate case",
+    "name": "run_oracle/audit_unavailable",
+    "reason": "the pinned oracle emits audit_unavailable only if listing the evidence directory raises OSError. Ordinary word/worker inputs do not select that failure; missing or failing executable files produce step_response_incomplete, not this gate outcome. The wrong-type input stops before the oracle. No oracle substitution or filesystem fault seam is declared."
+  },
+  {
+    "rail": "faq-answer",
+    "kind": "gate case",
+    "name": "check_answer/audit_unavailable",
+    "reason": "the pinned oracle catches malformed captured entries/dataset_nodes, which are supplied from pinned definitions, not the question or worker. The null-question probe does not change those bindings. Removing/failing the oracle stops invocation without an observation; it cannot select audit_unavailable. There is no caller-selected oracle seam."
+  },
+  {
+    "rail": "development-ladder",
+    "kind": "terminal",
+    "name": "invalid",
+    "reason": "code1 through code6 and feasibility emit only guarded valid packets; an invalid schedule raises before a final response, retaining step_response_incomplete rather than taking a bad case. All later cycles and feasibility are exercised by the unchanged human schedule. No external program-result override exists; substituting a bad packet needs a changed pinned program or engine seam. Terminal invalid is reached only by these bad cases."
+  },
+  {
+    "rail": "development-ladder",
+    "kind": "gate case",
+    "name": "audit3/accepted",
+    "reason": "no pinned schedule supplies candidate P at cycle 3; all schedules reaching it supply T or N. The requested third/fifth schedules are absent from the captured catalogue and halt code1 without a gate transition. Existing isolated ladder tests alter and repin the catalogue; that changes the example identity and is excluded here."
+  },
+  {
+    "rail": "development-ladder",
+    "kind": "gate case",
+    "name": "audit5/accepted",
+    "reason": "no pinned schedule supplies candidate P at cycle 5; all schedules reaching it supply T or N. The requested third/fifth schedules are absent from the captured catalogue and halt code1 without a gate transition. Existing isolated ladder tests alter and repin the catalogue; that changes the example identity and is excluded here."
+  },
+  {
+    "rail": "development-ladder",
+    "kind": "gate case",
+    "name": "code1/bad",
+    "reason": "code1 through code6 and feasibility emit only guarded valid packets; an invalid schedule raises before a final response, retaining step_response_incomplete rather than taking a bad case. All later cycles and feasibility are exercised by the unchanged human schedule. No external program-result override exists; substituting a bad packet needs a changed pinned program or engine seam."
+  },
+  {
+    "rail": "development-ladder",
+    "kind": "gate case",
+    "name": "code2/bad",
+    "reason": "code1 through code6 and feasibility emit only guarded valid packets; an invalid schedule raises before a final response, retaining step_response_incomplete rather than taking a bad case. All later cycles and feasibility are exercised by the unchanged human schedule. No external program-result override exists; substituting a bad packet needs a changed pinned program or engine seam."
+  },
+  {
+    "rail": "development-ladder",
+    "kind": "gate case",
+    "name": "code3/bad",
+    "reason": "code1 through code6 and feasibility emit only guarded valid packets; an invalid schedule raises before a final response, retaining step_response_incomplete rather than taking a bad case. All later cycles and feasibility are exercised by the unchanged human schedule. No external program-result override exists; substituting a bad packet needs a changed pinned program or engine seam."
+  },
+  {
+    "rail": "development-ladder",
+    "kind": "gate case",
+    "name": "code4/bad",
+    "reason": "code1 through code6 and feasibility emit only guarded valid packets; an invalid schedule raises before a final response, retaining step_response_incomplete rather than taking a bad case. All later cycles and feasibility are exercised by the unchanged human schedule. No external program-result override exists; substituting a bad packet needs a changed pinned program or engine seam."
+  },
+  {
+    "rail": "development-ladder",
+    "kind": "gate case",
+    "name": "code5/bad",
+    "reason": "code1 through code6 and feasibility emit only guarded valid packets; an invalid schedule raises before a final response, retaining step_response_incomplete rather than taking a bad case. All later cycles and feasibility are exercised by the unchanged human schedule. No external program-result override exists; substituting a bad packet needs a changed pinned program or engine seam."
+  },
+  {
+    "rail": "development-ladder",
+    "kind": "gate case",
+    "name": "code6/bad",
+    "reason": "code1 through code6 and feasibility emit only guarded valid packets; an invalid schedule raises before a final response, retaining step_response_incomplete rather than taking a bad case. All later cycles and feasibility are exercised by the unchanged human schedule. No external program-result override exists; substituting a bad packet needs a changed pinned program or engine seam."
+  },
+  {
+    "rail": "development-ladder",
+    "kind": "gate case",
+    "name": "feasibility/bad",
+    "reason": "code1 through code6 and feasibility emit only guarded valid packets; an invalid schedule raises before a final response, retaining step_response_incomplete rather than taking a bad case. All later cycles and feasibility are exercised by the unchanged human schedule. No external program-result override exists; substituting a bad packet needs a changed pinned program or engine seam."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "audit/failed",
+    "reason": "audit is reached only after valid specs and buildable code. The parent sets independence_asserted=True. Malformed specs/changes fail at spec/code; contradictory or unmeasurable obligations exit at code to review, before audit. The audit role has no external program or response override. A failing child executable would require changing a captured program; no input-only audit failure was reached."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "audit/inconclusive",
+    "reason": "the pinned audit role handler always receives independence_asserted=True from the parent and returns completed ACCEPT/REPAIR_REQUIRED on buildable inputs. REPLAN_REQUIRED inputs exit at code before audit. Supplying status=inconclusive as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "audit/needs_input",
+    "reason": "the pinned audit role handler always receives independence_asserted=True from the parent and returns completed ACCEPT/REPAIR_REQUIRED on buildable inputs. REPLAN_REQUIRED inputs exit at code before audit. Supplying status=needs_input as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "audit/refused",
+    "reason": "the pinned audit role handler always receives independence_asserted=True from the parent and returns completed ACCEPT/REPAIR_REQUIRED on buildable inputs. REPLAN_REQUIRED inputs exit at code before audit. Supplying status=refused as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "audit/replan_required",
+    "reason": "audit is reached only after valid specs and buildable code. The parent sets independence_asserted=True. Malformed specs/changes fail at spec/code; contradictory or unmeasurable obligations exit at code to review, before audit. The audit role has no external program or response override. A failing child executable would require changing a captured program; no input-only audit failure was reached."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "code/inconclusive",
+    "reason": "the pinned code role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=inconclusive as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "code/needs_input",
+    "reason": "the pinned code role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=needs_input as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "code/refused",
+    "reason": "the pinned code role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=refused as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "discussion/inconclusive",
+    "reason": "the pinned discussion role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=inconclusive as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "discussion/needs_input",
+    "reason": "the pinned discussion role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=needs_input as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "discussion/refused",
+    "reason": "the pinned discussion role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=refused as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "feasibility/needs_input",
+    "reason": "the pinned feasibility role handler returns completed or inconclusive (UNKNOWN surfaces), never refused or needs_input. Supplying status=needs_input as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "feasibility/refused",
+    "reason": "the pinned feasibility role handler returns completed or inconclusive (UNKNOWN surfaces), never refused or needs_input. Supplying status=refused as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "prepare_review/evidence_invalid",
+    "reason": "every input-derived workflow prefix is constructed and checked by the pinned parent against its child records before prepare_review. Review input is state, not caller input. Ordinary malformed projects fail earlier. Producing evidence_invalid requires changing a child record/workflow or a filesystem fault after production; no input seam supplies it and records are never tampered with."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "propose/inconclusive",
+    "reason": "the pinned propose role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=inconclusive as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "propose/needs_input",
+    "reason": "the pinned propose role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=needs_input as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "propose/refused",
+    "reason": "the pinned propose role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=refused as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "recommend/inconclusive",
+    "reason": "the pinned recommend role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=inconclusive as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "recommend/needs_input",
+    "reason": "the pinned recommend role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=needs_input as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "recommend/refused",
+    "reason": "the pinned recommend role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=refused as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "spec/inconclusive",
+    "reason": "the pinned spec role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=inconclusive as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "spec/needs_input",
+    "reason": "the pinned spec role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=needs_input as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  },
+  {
+    "rail": "development-orchestration",
+    "kind": "gate case",
+    "name": "spec/refused",
+    "reason": "the pinned spec role handler always returns completed for valid role input; malformed input becomes failed. Supplying status=refused as input is rejected by closed input validation before this disposition; no response-producing fixture can be selected without changing pinned definitions. The worker-command adapter is not consumed by these roles."
+  }
+]

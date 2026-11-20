@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"synthetic-thread","model":"offline-model"}
+{"type":"turn.started"}
+{"type":"item.started","item":{"id":"tool","type":"command_execution","command":"synthetic command","status":"in_progress"}}
+{"type":"item.completed","item":{"id":"tool","type":"command_execution","command":"synthetic command","aggregated_output":"synthetic output","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"answer","type":"agent_message","text":"{\"result\":7}"}}
+{"type":"turn.completed","usage":{"input_tokens":3,"output_tokens":1,"cached_input_tokens":2}}

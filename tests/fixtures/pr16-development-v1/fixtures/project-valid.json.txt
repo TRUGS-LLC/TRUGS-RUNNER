@@ -1,0 +1,121 @@
+{
+  "protocol": "executable-trug.development-project.v1",
+  "subject": "public-greeting-example",
+  "objective": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+  "explore": true,
+  "discussion": {
+    "facts": [
+      "The candidate is represented as inert JSON text changes.",
+      "The example runs without a live model or repository write."
+    ],
+    "inferences": [
+      "A deterministic fixture can prove the orchestration mechanics."
+    ],
+    "preferences": [
+      "Keep the example small and independently checkable."
+    ],
+    "open_questions": []
+  },
+  "recommendation": {
+    "question": "What is the smallest useful implementation?",
+    "primary": "Create one typed greeting function and check its exact bytes.",
+    "confidence_percent": 92,
+    "strongest_alternative": {
+      "option": "Build a multi-file web application.",
+      "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+    },
+    "next_action": "Form a bounded proposal for the one-file candidate."
+  },
+  "proposal": {
+    "mode": "greenfield",
+    "scope": [
+      "Represent one proposed Python file as data."
+    ],
+    "reused_materials": [
+      "The executable TRUG rail and role protocol."
+    ],
+    "out_of_scope": [
+      "Writing to a repository.",
+      "Calling a live model."
+    ],
+    "assumptions": [
+      "Python 3.11 or newer is available."
+    ],
+    "success_description": "The audit role independently finds every specification satisfied."
+  },
+  "surfaces": [
+    {
+      "name": "executable TRUG rail",
+      "kind": "runtime",
+      "status": "EXISTS",
+      "evidence": "The installed public runtime admits and runs the graph."
+    },
+    {
+      "name": "greeting candidate",
+      "kind": "artifact",
+      "status": "ABSENT",
+      "evidence": "The fixture begins with no proposed greeting file."
+    }
+  ],
+  "specifications": [
+    {
+      "id": "S1",
+      "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+      "check": {
+        "kind": "file_text_equals",
+        "path": "src/hello.py",
+        "expected": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n"
+      },
+      "requires": {
+        "frozen_inputs": [
+          "objective"
+        ],
+        "environment": [
+          "python>=3.11"
+        ],
+        "capabilities": [
+          "propose_text_change"
+        ],
+        "authority": [
+          "local_fixture_candidate"
+        ]
+      }
+    },
+    {
+      "id": "S2",
+      "proposition": "The proposed module defines greet.",
+      "check": {
+        "kind": "file_contains",
+        "path": "src/hello.py",
+        "expected": "def greet"
+      },
+      "requires": {
+        "frozen_inputs": [],
+        "environment": [],
+        "capabilities": [],
+        "authority": []
+      }
+    }
+  ],
+  "environment": {
+    "frozen_inputs": [
+      "objective"
+    ],
+    "environment": [
+      "python>=3.11"
+    ],
+    "capabilities": [
+      "propose_text_change"
+    ],
+    "authority": [
+      "local_fixture_candidate"
+    ]
+  },
+  "fixture_changes": [
+    {
+      "path": "src/hello.py",
+      "operation": "create",
+      "content": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n"
+    }
+  ]
+}

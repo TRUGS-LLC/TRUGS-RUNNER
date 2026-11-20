@@ -1,0 +1,23 @@
+{
+  "files": [
+    {
+      "original_path": "ThreeToe-plan.txt",
+      "path": "ThreeToe-plan.txt",
+      "sha256": "1214f54a3b563101ce82fa179f6f8e784e1c022a632cd63c61da188567c257f4",
+      "length": 5623
+    },
+    {
+      "original_path": "tests/test_threetoe.py",
+      "path": "tests/test_threetoe.py",
+      "sha256": "20d7d1a078426352825ba057622f22f74852000a5485e5d4cb590140baa66842",
+      "length": 15414
+    },
+    {
+      "original_path": "tictactoe.py",
+      "path": "tictactoe.py",
+      "sha256": "61fdfdf810cfa9281d54f2f3f8fa88c49b5d0bb70507d7acca29e6d7b2b1d402",
+      "length": 12937
+    }
+  ],
+  "developer": "Original developer: Arek Starr LLC."
+}

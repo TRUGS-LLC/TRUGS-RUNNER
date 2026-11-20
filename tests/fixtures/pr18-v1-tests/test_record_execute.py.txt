@@ -1,0 +1,698 @@
+# Copyright 2026 TRUGS LLC
+# SPDX-License-Identifier: Apache-2.0
+
+"""Candidate execution: durable intent, atomic completion and snapshot launch."""
+
+import errno
+import os
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import pytest
+from test_record_start import author_rules, value
+
+from executable_trug import runner
+from executable_trug.identity import bytes_sha256
+from executable_trug.json_codec import clone, dumps, loads
+from executable_trug.record import OperationWriter, read_record
+from executable_trug.record_schema import RecordError
+
+MARKER = """import json, pathlib, sys
+request = json.load(sys.stdin)
+pathlib.Path(request['evidence_dir'], 'ran').write_bytes(b'ran')
+print(json.dumps({'outcome': 'character_received', 'state': {'index': 1}}))
+"""
+
+
+# AGENT developer SHALL IMPLEMENT FUNCTION candidate_run.
+def candidate_run(working_graph, body=MARKER, mutate=None, word="R", rules=None):
+    graph, root = working_graph
+    document = loads(graph.read_text())
+    endpoint = next(n for n in document["nodes"] if n["id"] == "read_character")
+    path = root / endpoint["properties"]["path"]
+    path.write_text(body)
+    endpoint["properties"]["digest"] = bytes_sha256(path.read_bytes())
+    if mutate:
+        mutate(document)
+    graph.write_text(dumps(document))
+    author_rules(graph)
+    if rules is not None:
+        document = loads(graph.read_text())
+        next(n["properties"] for n in document["nodes"] if n["parent_id"] is None)[
+            "state_rules"
+        ] = rules
+        graph.write_text(dumps(document))
+    run = root / "run"
+    result = runner.start(graph, root, word, run, snapshot_store=root / "store")
+    return run, result["head"]
+
+
+# AGENT SHALL VALIDATE RECORD test_observation_state_and_cleared_intent_publish_together.
+def test_observation_state_and_cleared_intent_publish_together(
+    working_graph, monkeypatch
+):
+    run, head = candidate_run(working_graph)
+    original = OperationWriter.append
+    publications = []
+
+    def append(writer, kind, data, *args):
+        before = read_record(run)
+        if kind == "step_intent":
+            assert not (run / "content/evidence/ran").exists()
+            assert before.position["pending_intent"] is None
+            request = loads(
+                (
+                    run
+                    / "content/objects"
+                    / (data["request_ref"]["object_id"] + ".blob")
+                ).read_text()
+            )
+            assert request["state"] == {"index": 0}
+            assert (
+                request["graph_sha256"]
+                == before.entries[0]["data"]["program"]["rail_bytes_sha256"]
+            )
+        elif kind == "observation":
+            assert (run / "content/evidence/ran").read_bytes() == b"ran"
+            assert before.position["pending_intent"] == data["intent_digest"]
+            assert before.state == {"index": 0}
+            assert before.position["pending_observation"] is None
+            assert data["position"]["pending_intent"] is None
+            assert data["position"]["pending_observation"] == "self"
+            assert data["diagnostics_ref"] and data["evidence_manifest_ref"]
+        publications.append(kind)
+        return original(writer, kind, data, *args)
+
+    monkeypatch.setattr(OperationWriter, "append", append)
+    result = runner.execute(run, head)
+    view = read_record(run, result["head"])
+    assert publications == ["step_intent", "observation"]
+    assert view.state == {"index": 1}
+    assert view.position["pending_intent"] is None
+    assert view.position["pending_observation"] == view.entries[-1]["digest"]
+    assert view.position["invocations"] == {"receive_character": 1}
+    assert result["sequence_interval"] == [1, 2]
+    observation = view.entries[-1]["data"]
+    assert observation["response_ref"]["codec"] == "json-utf8-v1"
+    assert value(view, observation["response_ref"]) == {
+        "outcome": "character_received",
+        "state": {"index": 1},
+    }
+    diagnostics = value(view, observation["diagnostics_ref"])
+    assert diagnostics["intent_digest"] == observation["intent_digest"]
+    manifest = value(view, observation["evidence_manifest_ref"])
+    assert manifest[0]["path"] == "ran"
+    assert value(view, manifest[0]["object_ref"]) == b"ran"
+    # Re-reading completion never applies the patch again or executes.
+    assert read_record(run).state == {"index": 1}
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, result["head"])
+    assert caught.value.reason == "execution_not_available"
+    assert read_record(run).position == view.position
+
+
+@pytest.mark.parametrize("fault", ["file_fsync", "destination_fsync", "diagnostic"])
+# AGENT SHALL VALIDATE RECORD test_completion_failure_does_not_infer_from_diagnostic_object.
+def test_completion_failure_does_not_infer_from_diagnostic_object(
+    working_graph, monkeypatch, fault
+):
+    run, head = candidate_run(working_graph)
+    original_fsync = os.fsync
+    original_object = OperationWriter.object
+    hits = []
+
+    def fsync(fd):
+        target = os.readlink(f"/proc/self/fd/{fd}")
+        visible = list((run / "record/entries").iterdir())
+        selected = (
+            fault == "file_fsync"
+            and str(run / "record/staging") + "/" in target
+            and len(visible) == 2
+            or fault == "destination_fsync"
+            and target == str(run / "record/entries")
+            and len(visible) == 3
+        )
+        if selected:
+            hits.append(target)
+            raise OSError(errno.EIO, "completion flush failed")
+        return original_fsync(fd)
+
+    def object_(writer, source, *args):
+        if fault == "diagnostic" and b'"stderr_base64"' in source:
+            hits.append("diagnostic")
+            raise RecordError(
+                "record_write_failed",
+                stage="content",
+                os_code=errno.ENOSPC,
+                head=writer.head,
+                recorded=False,
+            )
+        return original_object(writer, source, *args)
+
+    monkeypatch.setattr(os, "fsync", fsync)
+    monkeypatch.setattr(OperationWriter, "object", object_)
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, head)
+    assert hits and caught.value.reason == (
+        "durability_unknown" if fault == "destination_fsync" else "record_write_failed"
+    )
+    assert caught.value.evidence["head"]["sequence"] == 1
+    monkeypatch.setattr(os, "fsync", original_fsync)
+    monkeypatch.setattr(OperationWriter, "object", original_object)
+    view = read_record(run)
+    assert (run / "content/evidence/ran").read_bytes() == b"ran"
+    if fault == "destination_fsync":
+        assert view.entries[-1]["kind"] == "observation"
+        assert view.position["pending_intent"] is None
+    else:
+        assert view.state == {"index": 0}
+        assert view.entries[-1]["kind"] == "step_intent"
+        assert view.position["pending_intent"] is not None
+        if fault != "diagnostic":
+            assert any(
+                b'"stderr_base64"' in p.read_bytes()
+                for p in (run / "content/objects").iterdir()
+            )
+    # No missing acknowledgement permits another process invocation.
+    with pytest.raises(RecordError):
+        runner.execute(run, view.head, processes_stopped=True)
+    assert read_record(run).position["invocations"] == {"receive_character": 1}
+
+
+# AGENT SHALL VALIDATE RECORD test_unresolved_intent_never_reinvokes_by_default.
+def test_unresolved_intent_never_reinvokes_by_default(working_graph, monkeypatch):
+    run, head = candidate_run(working_graph)
+    original = OperationWriter.append
+
+    def crash(writer, kind, data, *args):
+        if kind == "observation":
+            raise RuntimeError("runner interrupted")
+        return original(writer, kind, data, *args)
+
+    monkeypatch.setattr(OperationWriter, "append", crash)
+    with pytest.raises(RuntimeError, match="interrupted"):
+        runner.execute(run, head)
+    monkeypatch.setattr(OperationWriter, "append", original)
+    before = read_record(run)
+    marker = run / "content/evidence/ran"
+    marker.write_bytes(b"first invocation only")
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, before.head)
+    assert caught.value.reason == "process_quiescence_unknown"
+    assert read_record(run).head == before.head
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, before.head, processes_stopped=True)
+    assert caught.value.reason == "invocation_unresolved"
+    after = read_record(run)
+    assert after.entries[-1]["kind"] == "halt"
+    assert after.position["pending_intent"] == before.position["pending_intent"]
+    assert (
+        after.state == before.state
+        and after.position["invocations"] == before.position["invocations"]
+    )
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, after.head, processes_stopped=True)
+    assert caught.value.reason == "run_not_running"
+    assert read_record(run).head == after.head
+    assert marker.read_bytes() == b"first invocation only"
+
+
+# AGENT SHALL VALIDATE RECORD test_snapshot_launch_has_no_install_fallback_or_bytecode.
+def test_snapshot_launch_has_no_install_fallback_or_bytecode(
+    working_graph, monkeypatch
+):
+    graph, root = working_graph
+    body = """import json, os, pathlib, sys
+request = json.load(sys.stdin)
+try:
+    import live_only
+except ModuleNotFoundError:
+    pass
+else:
+    raise RuntimeError('live installation fallback')
+import captured_helper
+assert captured_helper.VALUE == 'captured'
+assert sys.dont_write_bytecode
+assert os.environ['PYTHONDONTWRITEBYTECODE'] == '1'
+pathlib.Path(request['evidence_dir'], 'launch').write_text(str(pathlib.Path.cwd()))
+print(json.dumps({'outcome': 'character_received'}))
+"""
+    helper = root / "captured_helper.py"
+    helper.write_text("VALUE = 'captured'\n")
+    (root / "capabilities/live_only.py").write_text("VALUE = 'live'\n")
+
+    def declare(document):
+        # Captured helpers are DATA dependencies, never arbitrary copied files.
+        endpoint = next(n for n in document["nodes"] if n["id"] == "read_character")
+        node = clone(endpoint)
+        node.update(id="helper", type="DATA", metric_level="BASE_DATA")
+        node["properties"] = {
+            "path": "captured_helper.py",
+            "digest": bytes_sha256(helper.read_bytes()),
+        }
+        document["nodes"].append(node)
+        parent = next(n for n in document["nodes"] if n["id"] == node["parent_id"])
+        parent["contains"].append("helper")
+
+    run, head = candidate_run(working_graph, body, declare)
+    before = read_record(run)
+    binding = before.entries[0]["data"]["program"]
+    tree = Path(binding["snapshot_store"]) / binding["snapshot_id"] / "tree"
+    helper.write_text("VALUE = 'changed'\n")
+    (root / "capabilities/read_character.py").write_text(
+        "raise RuntimeError('installed changed')"
+    )
+    graph.write_text("invalid installed graph")
+    monkeypatch.setenv("PYTHONPATH", str(root / "capabilities"))
+    from executable_trug import process
+
+    original = process.collect_process
+
+    def collect(argv, request, **kwargs):
+        assert argv[1] == "-B"
+        assert kwargs["cwd"] == tree
+        assert kwargs["env"]["PYTHONPATH"].split(os.pathsep)[0] == str(tree)
+        return original(argv, request, **kwargs)
+
+    monkeypatch.setattr(process, "collect_process", collect)
+    result = runner.execute(run, head)
+    assert result["observed_outcome"] == "character_received"
+    assert (run / "content/evidence/launch").read_text() == str(tree)
+    assert not list(tree.rglob("__pycache__"))
+    assert (
+        runner.surface(run, result["head"])["observed_outcome"] == "character_received"
+    )
+
+
+# AGENT SHALL VALIDATE RECORD test_process_survives_runner_lock_release_quiescence_unknown.
+def test_process_survives_runner_lock_release_quiescence_unknown(working_graph):
+    body = """import json, pathlib, subprocess, sys, time
+request = json.load(sys.stdin)
+child = subprocess.Popen([sys.executable, '-B', '-c', 'import time; time.sleep(120)'])
+pathlib.Path(request['evidence_dir'], 'pids').write_text(str(__import__('os').getpid()) + ' ' + str(child.pid))
+time.sleep(120)
+"""
+    run, head = candidate_run(working_graph, body)
+    script = "from executable_trug.runner import execute; from executable_trug.json_codec import loads; import sys; execute(sys.argv[1], loads(sys.argv[2]))"
+    process = subprocess.Popen(
+        [sys.executable, "-B", "-c", script, str(run), dumps(head)],
+        env={
+            **os.environ,
+            "PYTHONPATH": str(Path(runner.__file__).resolve().parents[1]),
+        },
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    pids = []
+    try:
+        marker = run / "content/evidence/pids"
+        deadline = time.monotonic() + 15
+        while (
+            not marker.exists()
+            and process.poll() is None
+            and time.monotonic() < deadline
+        ):
+            time.sleep(0.02)
+        assert marker.exists(), process.poll()
+        pids = [int(p) for p in marker.read_text().split()]
+        process.kill()
+        process.communicate(timeout=10)
+        # Actual managed child is alive after the runner dies and releases flock.
+        for pid in pids:
+            os.kill(pid, 0)
+        view = read_record(run)
+        with pytest.raises(RecordError) as caught:
+            runner.execute(run, view.head)
+        assert caught.value.reason == "process_quiescence_unknown"
+        assert read_record(run).head == view.head
+        with OperationWriter(run, view.head) as writer:
+            assert writer.view.position["pending_intent"] is not None
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.communicate(timeout=10)
+        if pids:
+            try:
+                os.killpg(pids[0], signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+
+
+@pytest.mark.parametrize(
+    "returned",
+    [
+        None,
+        False,
+        0,
+        [],
+        "not JSON",
+        {"outcome": "invented"},
+        {"outcome": "character_received", "state": None},
+        {"outcome": "character_received", "state": False},
+        {"outcome": "character_received", "state": 0},
+        {"outcome": "character_received", "state": {"index": "bad"}},
+        {"outcome": "character_received", "state": {"unknown": 4}},
+    ],
+)
+# AGENT SHALL VALIDATE RECORD test_refused_completion_retains_capture_and_old_state.
+def test_refused_completion_retains_capture_and_old_state(working_graph, returned):
+    from test_rail import _candidate_result_refused
+
+    body = (
+        "import sys; sys.stderr.buffer.write(b'\\xffdiagnostic'); print("
+        + repr(dumps(returned))
+        + ")"
+    )
+    run, head = candidate_run(working_graph, body)
+    reason = (
+        "state_result_invalid"
+        if isinstance(returned, dict)
+        and returned.get("outcome") == "character_received"
+        else "capability_result_refused"
+    )
+    detail = _candidate_result_refused(run, head, reason)
+    view = read_record(run)
+    assert value(view, detail["response_ref"]) == (dumps(returned) + "\n").encode()
+    assert value(view, detail["diagnostics_ref"])["stderr_base64"] == "/2RpYWdub3N0aWM="
+
+
+# AGENT SHALL VALIDATE RECORD test_nonzero_exit_does_not_override_captured_outcome.
+def test_nonzero_exit_does_not_override_captured_outcome(working_graph):
+    run, head = candidate_run(
+        working_graph, MARKER + "sys.stderr.buffer.write(b'\\xffstderr'); sys.exit(7)\n"
+    )
+    result = runner.execute(run, head)
+    assert result["observed_outcome"] == "character_received"
+    view = read_record(run)
+    assert value(view, view.entries[-1]["data"]["diagnostics_ref"])["exit_code"] == 7
+    assert view.state == {"index": 1}
+
+
+@pytest.mark.parametrize(
+    "phase", ["fresh", "observed", "halted", "terminal", "failed_start"]
+)
+# AGENT SHALL VALIDATE RECORD test_execute_compares_head_before_every_operation_path.
+def test_execute_compares_head_before_every_operation_path(working_graph, phase):
+    from record_builder import candidate_transition_prefix
+
+    body = (
+        "print(" + repr(dumps({"outcome": "input_exhausted"})) + ")"
+        if phase == "terminal"
+        else MARKER
+    )
+    run, old = candidate_run(working_graph, body)
+    if phase == "observed":
+        runner.execute(run, old)
+    elif phase == "halted":
+        with OperationWriter(run, old) as writer:
+            try:
+                runner._execution_halt(
+                    writer, "operator_halt", {"reason": "test fixture"}
+                )
+            except RecordError as exc:
+                assert exc.reason == "operator_halt"
+    elif phase == "terminal":
+        result = runner.execute(run, old)
+        head = candidate_transition_prefix(run, result["head"], "input_exhausted")
+        result = runner.execute(run, head)
+        candidate_transition_prefix(run, result["head"], "audit_passed")
+    elif phase == "failed_start":
+        from record_builder import RecordBuilder
+
+        run = run.parent / "failed"
+        builder = RecordBuilder(run)
+        builder.start(failed=True)
+    elif phase == "fresh":
+        old = None
+    view = read_record(run)
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, old)
+    assert caught.value.reason == "stale_head"
+    assert caught.value.evidence["observed"] == view.head
+    assert read_record(run).entries == view.entries
+    assert not (run / "content/evidence/ran").exists() or phase == "observed"
+
+
+@pytest.mark.parametrize("fault", ["request", "intent"])
+# AGENT SHALL VALIDATE RECORD test_pre_intent_storage_failure_never_launches.
+def test_pre_intent_storage_failure_never_launches(working_graph, monkeypatch, fault):
+    run, head = candidate_run(working_graph)
+    original_append = OperationWriter.append
+    hits = []
+
+    def append(writer, kind, data, *args):
+        if kind == "step_intent":
+            hits.append(kind)
+            raise RecordError(
+                "record_write_failed",
+                stage="entry",
+                os_code=errno.ENOSPC,
+                head=writer.head,
+                recorded=False,
+            )
+        return original_append(writer, kind, data, *args)
+
+    def object_(writer, source, *args):
+        hits.append("request")
+        raise RecordError(
+            "record_write_failed",
+            stage="content",
+            os_code=errno.ENOSPC,
+            head=writer.head,
+            recorded=False,
+        )
+
+    monkeypatch.setattr(
+        OperationWriter,
+        "append" if fault == "intent" else "object",
+        append if fault == "intent" else object_,
+    )
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, head)
+    assert hits and caught.value.reason == "record_write_failed"
+    assert caught.value.evidence["head"] == head
+    assert read_record(run).head == head
+    assert not (run / "content/evidence/ran").exists()
+
+
+@pytest.mark.parametrize("recording_failure", [False, True])
+# AGENT SHALL VALIDATE RECORD test_execute_snapshot_refusal_preserves_position_and_both_failures.
+def test_execute_snapshot_refusal_preserves_position_and_both_failures(
+    working_graph, monkeypatch, recording_failure
+):
+    run, head = candidate_run(working_graph)
+    before = read_record(run)
+    binding = before.entries[0]["data"]["program"]
+    target = (
+        Path(binding["snapshot_store"])
+        / binding["snapshot_id"]
+        / "tree"
+        / binding["rail_path"]
+    )
+    target.chmod(0o644)
+    target.write_bytes(target.read_bytes() + b"\n")
+    target.chmod(0o444)
+    if recording_failure:
+
+        def fail(writer, kind, data, *args):
+            raise RecordError(
+                "record_write_failed",
+                stage="entry",
+                os_code=errno.ENOSPC,
+                head=writer.head,
+                recorded=False,
+            )
+
+        monkeypatch.setattr(OperationWriter, "append", fail)
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, head)
+    after = read_record(run)
+    assert after.position == before.position and after.state == before.state
+    assert not (run / "content/evidence/ran").exists()
+    assert caught.value.reason == "snapshot_readmission_refused"
+    assert after.head == before.head
+    assert after.entries == before.entries
+    check = caught.value.evidence["snapshot_check"]
+    assert check["relative_path"] == "tree/" + binding["rail_path"]
+    assert check["expected"] != check["observed"]
+
+
+# AGENT SHALL VALIDATE RECORD test_append_state_is_completed_once_without_replay_merge.
+def test_append_state_is_completed_once_without_replay_merge(working_graph):
+    def state(document):
+        document["nodes"][0]["properties"]["state"] = {"index": [1]}
+
+    body = 'print(\'{"outcome":"character_received","state":{"index":[2]}}\')'
+    rules = {
+        "index": {
+            "schema": {"type": "array", "items": {"type": "integer"}, "maxItems": 2},
+            "merge": "append",
+        }
+    }
+    run, head = candidate_run(working_graph, body, state, rules=rules)
+    result = runner.execute(run, head)
+    assert result["programme_state"] == {"index": [1, 2]}
+    assert read_record(run).state == read_record(run).state == {"index": [1, 2]}
+    before = read_record(run)
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, result["head"])
+    assert caught.value.reason == "execution_not_available"
+    assert read_record(run).position == before.position
+
+
+# AGENT SHALL VALIDATE RECORD test_unencodable_state_is_a_classified_completion_refusal.
+def test_unencodable_state_is_a_classified_completion_refusal(working_graph):
+    from test_rail import _candidate_result_refused
+
+    def state(document):
+        document["nodes"][0]["properties"]["state"] = {"index": "initial"}
+
+    body = 'print(\'{"outcome":"character_received","state":{"index":"\\\\ud800"}}\')'
+    rules = {"index": {"schema": {"type": "string"}, "merge": "replace"}}
+    run, head = candidate_run(working_graph, body, state, rules=rules)
+    detail = _candidate_result_refused(run, head, "invalid_content_encoding")
+    assert detail["response_ref"] and detail["diagnostics_ref"]
+    assert read_record(run).state == {"index": "initial"}
+
+
+# AGENT SHALL VALIDATE RECORD test_completion_refusal_write_failure_preserves_intent_and_all_capture.
+def test_completion_refusal_write_failure_preserves_intent_and_all_capture(
+    working_graph, monkeypatch
+):
+    run, head = candidate_run(working_graph, 'print(\'{"outcome":"invented"}\')')
+    original = OperationWriter.append
+
+    def fail(writer, kind, data, *args):
+        if kind == "refusal":
+            raise RecordError(
+                "record_write_failed",
+                stage="entry",
+                os_code=errno.ENOSPC,
+                head=writer.head,
+                recorded=False,
+            )
+        return original(writer, kind, data, *args)
+
+    monkeypatch.setattr(OperationWriter, "append", fail)
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, head)
+    assert caught.value.reason == "record_write_failed"
+    detail = caught.value.evidence["refusal_failure"]["detail"]
+    assert (
+        detail["response_ref"]
+        and detail["diagnostics_ref"]
+        and detail["evidence_manifest_ref"]
+    )
+    assert (
+        caught.value.evidence["refusal_failure"]["reason_code"]
+        == "capability_result_refused"
+    )
+    view = read_record(run)
+    assert view.entries[-1]["kind"] == "step_intent"
+    assert view.position["pending_intent"] is not None
+    assert view.position["phase"] == "running" and view.state == {"index": 0}
+
+
+# AGENT SHALL VALIDATE RECORD test_capture_failure_is_linked_to_atomic_completion_refusal.
+@pytest.mark.parametrize("fault", ["missing", "evidence", "timeout"])
+def test_capture_failure_is_linked_to_atomic_completion_refusal(
+    working_graph, monkeypatch, fault
+):
+    from executable_trug import process
+
+    body = MARKER
+    if fault == "evidence":
+        body = (
+            MARKER
+            + "pathlib.Path(request['evidence_dir'], 'link').symlink_to('/tmp')\n"
+        )
+    elif fault == "timeout":
+        body = "import sys, time; sys.stderr.buffer.write(b'partial'); sys.stderr.flush(); time.sleep(30)"
+        monkeypatch.setattr(runner, "CAPABILITY_TIMEOUT", 0.15)
+    run, head = candidate_run(working_graph, body)
+    if fault == "missing":
+        original = process.collect_process
+
+        def collect(*args, **kwargs):
+            capture = original(*args, **kwargs)
+            return process.ProcessCapture(capture.stdout, None)
+
+        monkeypatch.setattr(process, "collect_process", collect)
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, head)
+    assert (
+        caught.value.reason
+        == {
+            "missing": "missing_capture",
+            "evidence": "evidence_capture_failed",
+            "timeout": "capability_result_refused",
+        }[fault]
+    )
+    view = read_record(run)
+    assert view.entries[-1]["kind"] == "refusal"
+    assert (
+        view.position["pending_intent"] is None and view.position["phase"] == "halted"
+    )
+    assert view.state == {"index": 0}
+    detail = value(view, view.entries[-1]["data"]["detail_ref"])
+    assert detail["response_ref"]
+    if fault == "missing":
+        assert detail["diagnostics_ref"] is None and detail["evidence_manifest_ref"]
+    else:
+        assert detail["diagnostics_ref"]
+        assert (
+            value(view, detail["diagnostics_ref"])["intent_digest"]
+            == view.entries[1]["digest"]
+        )
+    if fault == "timeout":
+        assert detail["failure_code"] == "timeout"
+        assert value(view, detail["diagnostics_ref"])["timed_out"] is True
+
+
+# AGENT SHALL VALIDATE RECORD test_recorded_state_is_validated_even_without_pending_links.
+def test_recorded_state_is_validated_even_without_pending_links(working_graph):
+    from record_builder import RecordBuilder
+
+    from executable_trug.record_schema import entry_digest
+
+    run, _ = candidate_run(working_graph)
+    builder = RecordBuilder(run)
+    builder.entries = clone(read_record(run).entries)
+    genesis = builder.entries[0]
+    genesis["data"]["position"]["state_ref"] = builder.object(
+        {"index": "invalid integer"}
+    )
+    # Deliberate semantically invalid but canonical/content-consistent fixture.
+    genesis["digest"] = entry_digest(
+        {k: v for k, v in genesis.items() if k != "digest"}
+    )
+    builder.write(genesis)
+    before = read_record(run)
+    assert before.position["pending_observation"] is None
+    assert before.position["pending_intent"] is None
+    with pytest.raises(RecordError) as caught:
+        runner.execute(run, before.head)
+    assert caught.value.reason == "state_invalid"
+    after = read_record(run)
+    assert after.position == before.position
+    assert not (run / "content/evidence/ran").exists()
+    detail = value(after, after.entries[-1]["data"]["detail_ref"])
+    assert detail["key"] == "index" and detail["failing_value"] == "invalid integer"
+    assert detail["schema_location"] and detail["diagnostics"]
+
+
+# AGENT SHALL VALIDATE RECORD test_state_patch_is_atomic_when_a_later_key_fails.
+def test_state_patch_is_atomic_when_a_later_key_fails(working_graph):
+    from test_rail import _candidate_result_refused
+
+    def state(document):
+        document["nodes"][0]["properties"]["state"] = {"index": 0, "second": 0}
+
+    body = 'print(\'{"outcome":"character_received","state":{"index":1,"second":"invalid"}}\')'
+    run, head = candidate_run(working_graph, body, state)
+    detail = _candidate_result_refused(run, head, "state_result_invalid")
+    assert detail["key"] == "second"
+    assert read_record(run).state == {"index": 0, "second": 0}

@@ -1,0 +1,16 @@
+{
+  "representation_version": 3,
+  "verification": [
+    {
+      "reason": "file_size",
+      "field": null
+    }
+  ],
+  "comparison": null,
+  "operations": [
+    {
+      "operation": "continue",
+      "error": "snapshot_readmission_refused"
+    }
+  ]
+}

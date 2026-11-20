@@ -1,0 +1,912 @@
+[
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "execute",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "cursor": "load_request",
+      "observed_outcome": "request_loaded",
+      "state": {
+        "expected_role": "recommend",
+        "error": {},
+        "request": {
+          "context": [
+            {
+              "id": "role:discussion",
+              "kind": "role_response",
+              "value": {
+                "response": {
+                  "issues": [],
+                  "limitations": [
+                    "A deterministic fixture produced this discussion turn; no model was measured."
+                  ],
+                  "protocol": "executable-trug.role.v1",
+                  "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+                  "result": {
+                    "facts": [
+                      "The candidate is represented as inert JSON text changes.",
+                      "The example runs without a live model or repository write."
+                    ],
+                    "inferences": [
+                      "A deterministic fixture can prove the orchestration mechanics."
+                    ],
+                    "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                    "open_questions": [],
+                    "preferences": [
+                      "Keep the example small and independently checkable."
+                    ]
+                  },
+                  "role": "discussion",
+                  "status": "completed"
+                },
+                "role": "discussion"
+              }
+            }
+          ],
+          "input": {
+            "confidence_percent": 92,
+            "next_action": "Form a bounded proposal for the one-file candidate.",
+            "primary": "Create one typed greeting function and check its exact bytes.",
+            "question": "What is the smallest useful implementation?",
+            "strongest_alternative": {
+              "option": "Build a multi-file web application.",
+              "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+            }
+          },
+          "limits": {
+            "max_output_bytes": 1048576
+          },
+          "protocol": "executable-trug.role.v1",
+          "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+          "role": "recommend",
+          "subject": "public-greeting-example",
+          "task": "Produce a small Python greeting function that exactly satisfies the supplied checks."
+        },
+        "response": {}
+      }
+    },
+    "stderr": "",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "development_orchestration_recommend_role",
+          "path": "<CASE>/development-orchestration/role-recommend.trug.json",
+          "install_root": "<CASE>/development-orchestration",
+          "source_sha256": "sha256:1c39180ea1e89db6be8bb814e36d8ec0c98c89798452bbdccc1795490c0ecc33"
+        },
+        "word": "{\n  \"request_id\": \"sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4\",\n  \"protocol\": \"executable-trug.role.v1\",\n  \"role\": \"recommend\",\n  \"subject\": \"public-greeting-example\",\n  \"task\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n  \"context\": [\n    {\n      \"id\": \"role:discussion\",\n      \"kind\": \"role_response\",\n      \"value\": {\n        \"role\": \"discussion\",\n        \"response\": {\n          \"protocol\": \"executable-trug.role.v1\",\n          \"request_id\": \"sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412\",\n          \"role\": \"discussion\",\n          \"status\": \"completed\",\n          \"result\": {\n            \"message\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n            \"facts\": [\n              \"The candidate is represented as inert JSON text changes.\",\n              \"The example runs without a live model or repository write.\"\n            ],\n            \"inferences\": [\n              \"A deterministic fixture can prove the orchestration mechanics.\"\n            ],\n            \"preferences\": [\n              \"Keep the example small and independently checkable.\"\n            ],\n            \"open_questions\": []\n          },\n          \"issues\": [],\n          \"limitations\": [\n            \"A deterministic fixture produced this discussion turn; no model was measured.\"\n          ]\n        }\n      }\n    }\n  ],\n  \"limits\": {\n    \"max_output_bytes\": 1048576\n  },\n  \"input\": {\n    \"question\": \"What is the smallest useful implementation?\",\n    \"primary\": \"Create one typed greeting function and check its exact bytes.\",\n    \"confidence_percent\": 92,\n    \"strongest_alternative\": {\n      \"option\": \"Build a multi-file web application.\",\n      \"why_it_loses\": \"It adds unrelated behavior to a control-plane demonstration.\"\n    },\n    \"next_action\": \"Form a bounded proposal for the one-file candidate.\"\n  }\n}\n",
+        "state": {
+          "expected_role": "recommend",
+          "error": {},
+          "request": {
+            "context": [
+              {
+                "id": "role:discussion",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [
+                      "A deterministic fixture produced this discussion turn; no model was measured."
+                    ],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+                    "result": {
+                      "facts": [
+                        "The candidate is represented as inert JSON text changes.",
+                        "The example runs without a live model or repository write."
+                      ],
+                      "inferences": [
+                        "A deterministic fixture can prove the orchestration mechanics."
+                      ],
+                      "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                      "open_questions": [],
+                      "preferences": [
+                        "Keep the example small and independently checkable."
+                      ]
+                    },
+                    "role": "discussion",
+                    "status": "completed"
+                  },
+                  "role": "discussion"
+                }
+              }
+            ],
+            "input": {
+              "confidence_percent": 92,
+              "next_action": "Form a bounded proposal for the one-file candidate.",
+              "primary": "Create one typed greeting function and check its exact bytes.",
+              "question": "What is the smallest useful implementation?",
+              "strongest_alternative": {
+                "option": "Build a multi-file web application.",
+                "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+              }
+            },
+            "limits": {
+              "max_output_bytes": 1048576
+            },
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+            "role": "recommend",
+            "subject": "public-greeting-example",
+            "task": "Produce a small Python greeting function that exactly satisfies the supplied checks."
+          },
+          "response": {}
+        },
+        "cursor": "load_request",
+        "phase": "running",
+        "steps": 0,
+        "returns": {},
+        "observation": {
+          "node": "load_request",
+          "outcome": "request_loaded",
+          "capability": "role_runtime",
+          "digest": "sha256:c27ab0a5c3425996e83d4d59954c70e00d0d390d69512066083ef422de468e39",
+          "exit_code": 0,
+          "evidence": {
+            "request_sha256": "sha256:d61c11a8c8693fb9ba30a7fdf6123ec47a650ea2599a9123f940fb2090372981",
+            "role": "recommend"
+          },
+          "at": "<TIME>"
+        },
+        "events": [],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "load_request": 1
+        },
+        "started_at": "<TIME>"
+      }
+    }
+  },
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "transition",
+      "--outcome",
+      "request_loaded",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "cursor": "execute_role",
+      "phase": "running",
+      "steps": 1
+    },
+    "stderr": "",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "development_orchestration_recommend_role",
+          "path": "<CASE>/development-orchestration/role-recommend.trug.json",
+          "install_root": "<CASE>/development-orchestration",
+          "source_sha256": "sha256:1c39180ea1e89db6be8bb814e36d8ec0c98c89798452bbdccc1795490c0ecc33"
+        },
+        "word": "{\n  \"request_id\": \"sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4\",\n  \"protocol\": \"executable-trug.role.v1\",\n  \"role\": \"recommend\",\n  \"subject\": \"public-greeting-example\",\n  \"task\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n  \"context\": [\n    {\n      \"id\": \"role:discussion\",\n      \"kind\": \"role_response\",\n      \"value\": {\n        \"role\": \"discussion\",\n        \"response\": {\n          \"protocol\": \"executable-trug.role.v1\",\n          \"request_id\": \"sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412\",\n          \"role\": \"discussion\",\n          \"status\": \"completed\",\n          \"result\": {\n            \"message\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n            \"facts\": [\n              \"The candidate is represented as inert JSON text changes.\",\n              \"The example runs without a live model or repository write.\"\n            ],\n            \"inferences\": [\n              \"A deterministic fixture can prove the orchestration mechanics.\"\n            ],\n            \"preferences\": [\n              \"Keep the example small and independently checkable.\"\n            ],\n            \"open_questions\": []\n          },\n          \"issues\": [],\n          \"limitations\": [\n            \"A deterministic fixture produced this discussion turn; no model was measured.\"\n          ]\n        }\n      }\n    }\n  ],\n  \"limits\": {\n    \"max_output_bytes\": 1048576\n  },\n  \"input\": {\n    \"question\": \"What is the smallest useful implementation?\",\n    \"primary\": \"Create one typed greeting function and check its exact bytes.\",\n    \"confidence_percent\": 92,\n    \"strongest_alternative\": {\n      \"option\": \"Build a multi-file web application.\",\n      \"why_it_loses\": \"It adds unrelated behavior to a control-plane demonstration.\"\n    },\n    \"next_action\": \"Form a bounded proposal for the one-file candidate.\"\n  }\n}\n",
+        "state": {
+          "expected_role": "recommend",
+          "error": {},
+          "request": {
+            "context": [
+              {
+                "id": "role:discussion",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [
+                      "A deterministic fixture produced this discussion turn; no model was measured."
+                    ],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+                    "result": {
+                      "facts": [
+                        "The candidate is represented as inert JSON text changes.",
+                        "The example runs without a live model or repository write."
+                      ],
+                      "inferences": [
+                        "A deterministic fixture can prove the orchestration mechanics."
+                      ],
+                      "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                      "open_questions": [],
+                      "preferences": [
+                        "Keep the example small and independently checkable."
+                      ]
+                    },
+                    "role": "discussion",
+                    "status": "completed"
+                  },
+                  "role": "discussion"
+                }
+              }
+            ],
+            "input": {
+              "confidence_percent": 92,
+              "next_action": "Form a bounded proposal for the one-file candidate.",
+              "primary": "Create one typed greeting function and check its exact bytes.",
+              "question": "What is the smallest useful implementation?",
+              "strongest_alternative": {
+                "option": "Build a multi-file web application.",
+                "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+              }
+            },
+            "limits": {
+              "max_output_bytes": 1048576
+            },
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+            "role": "recommend",
+            "subject": "public-greeting-example",
+            "task": "Produce a small Python greeting function that exactly satisfies the supplied checks."
+          },
+          "response": {}
+        },
+        "cursor": "execute_role",
+        "phase": "running",
+        "steps": 1,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "load_request",
+            "outcome": "request_loaded",
+            "to": "execute_role",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "load_request": 1
+        },
+        "started_at": "<TIME>"
+      }
+    }
+  },
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "execute",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "cursor": "execute_role",
+      "observed_outcome": "response_returned",
+      "state": {
+        "expected_role": "recommend",
+        "error": {},
+        "request": {
+          "context": [
+            {
+              "id": "role:discussion",
+              "kind": "role_response",
+              "value": {
+                "response": {
+                  "issues": [],
+                  "limitations": [
+                    "A deterministic fixture produced this discussion turn; no model was measured."
+                  ],
+                  "protocol": "executable-trug.role.v1",
+                  "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+                  "result": {
+                    "facts": [
+                      "The candidate is represented as inert JSON text changes.",
+                      "The example runs without a live model or repository write."
+                    ],
+                    "inferences": [
+                      "A deterministic fixture can prove the orchestration mechanics."
+                    ],
+                    "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                    "open_questions": [],
+                    "preferences": [
+                      "Keep the example small and independently checkable."
+                    ]
+                  },
+                  "role": "discussion",
+                  "status": "completed"
+                },
+                "role": "discussion"
+              }
+            }
+          ],
+          "input": {
+            "confidence_percent": 92,
+            "next_action": "Form a bounded proposal for the one-file candidate.",
+            "primary": "Create one typed greeting function and check its exact bytes.",
+            "question": "What is the smallest useful implementation?",
+            "strongest_alternative": {
+              "option": "Build a multi-file web application.",
+              "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+            }
+          },
+          "limits": {
+            "max_output_bytes": 1048576
+          },
+          "protocol": "executable-trug.role.v1",
+          "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+          "role": "recommend",
+          "subject": "public-greeting-example",
+          "task": "Produce a small Python greeting function that exactly satisfies the supplied checks."
+        },
+        "response": {
+          "issues": [],
+          "limitations": [
+            "This is a recommendation, not a human decision."
+          ],
+          "protocol": "executable-trug.role.v1",
+          "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+          "result": {
+            "basis": [
+              "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+              "The candidate is represented as inert JSON text changes.",
+              "The example runs without a live model or repository write."
+            ],
+            "confidence_label": "High",
+            "confidence_percent": 92,
+            "next_action": "Form a bounded proposal for the one-file candidate.",
+            "primary": "Create one typed greeting function and check its exact bytes.",
+            "question": "What is the smallest useful implementation?",
+            "strongest_alternative": {
+              "option": "Build a multi-file web application.",
+              "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+            }
+          },
+          "role": "recommend",
+          "status": "completed"
+        }
+      }
+    },
+    "stderr": "",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "development_orchestration_recommend_role",
+          "path": "<CASE>/development-orchestration/role-recommend.trug.json",
+          "install_root": "<CASE>/development-orchestration",
+          "source_sha256": "sha256:1c39180ea1e89db6be8bb814e36d8ec0c98c89798452bbdccc1795490c0ecc33"
+        },
+        "word": "{\n  \"request_id\": \"sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4\",\n  \"protocol\": \"executable-trug.role.v1\",\n  \"role\": \"recommend\",\n  \"subject\": \"public-greeting-example\",\n  \"task\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n  \"context\": [\n    {\n      \"id\": \"role:discussion\",\n      \"kind\": \"role_response\",\n      \"value\": {\n        \"role\": \"discussion\",\n        \"response\": {\n          \"protocol\": \"executable-trug.role.v1\",\n          \"request_id\": \"sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412\",\n          \"role\": \"discussion\",\n          \"status\": \"completed\",\n          \"result\": {\n            \"message\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n            \"facts\": [\n              \"The candidate is represented as inert JSON text changes.\",\n              \"The example runs without a live model or repository write.\"\n            ],\n            \"inferences\": [\n              \"A deterministic fixture can prove the orchestration mechanics.\"\n            ],\n            \"preferences\": [\n              \"Keep the example small and independently checkable.\"\n            ],\n            \"open_questions\": []\n          },\n          \"issues\": [],\n          \"limitations\": [\n            \"A deterministic fixture produced this discussion turn; no model was measured.\"\n          ]\n        }\n      }\n    }\n  ],\n  \"limits\": {\n    \"max_output_bytes\": 1048576\n  },\n  \"input\": {\n    \"question\": \"What is the smallest useful implementation?\",\n    \"primary\": \"Create one typed greeting function and check its exact bytes.\",\n    \"confidence_percent\": 92,\n    \"strongest_alternative\": {\n      \"option\": \"Build a multi-file web application.\",\n      \"why_it_loses\": \"It adds unrelated behavior to a control-plane demonstration.\"\n    },\n    \"next_action\": \"Form a bounded proposal for the one-file candidate.\"\n  }\n}\n",
+        "state": {
+          "expected_role": "recommend",
+          "error": {},
+          "request": {
+            "context": [
+              {
+                "id": "role:discussion",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [
+                      "A deterministic fixture produced this discussion turn; no model was measured."
+                    ],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+                    "result": {
+                      "facts": [
+                        "The candidate is represented as inert JSON text changes.",
+                        "The example runs without a live model or repository write."
+                      ],
+                      "inferences": [
+                        "A deterministic fixture can prove the orchestration mechanics."
+                      ],
+                      "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                      "open_questions": [],
+                      "preferences": [
+                        "Keep the example small and independently checkable."
+                      ]
+                    },
+                    "role": "discussion",
+                    "status": "completed"
+                  },
+                  "role": "discussion"
+                }
+              }
+            ],
+            "input": {
+              "confidence_percent": 92,
+              "next_action": "Form a bounded proposal for the one-file candidate.",
+              "primary": "Create one typed greeting function and check its exact bytes.",
+              "question": "What is the smallest useful implementation?",
+              "strongest_alternative": {
+                "option": "Build a multi-file web application.",
+                "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+              }
+            },
+            "limits": {
+              "max_output_bytes": 1048576
+            },
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+            "role": "recommend",
+            "subject": "public-greeting-example",
+            "task": "Produce a small Python greeting function that exactly satisfies the supplied checks."
+          },
+          "response": {
+            "issues": [],
+            "limitations": [
+              "This is a recommendation, not a human decision."
+            ],
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+            "result": {
+              "basis": [
+                "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                "The candidate is represented as inert JSON text changes.",
+                "The example runs without a live model or repository write."
+              ],
+              "confidence_label": "High",
+              "confidence_percent": 92,
+              "next_action": "Form a bounded proposal for the one-file candidate.",
+              "primary": "Create one typed greeting function and check its exact bytes.",
+              "question": "What is the smallest useful implementation?",
+              "strongest_alternative": {
+                "option": "Build a multi-file web application.",
+                "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+              }
+            },
+            "role": "recommend",
+            "status": "completed"
+          }
+        },
+        "cursor": "execute_role",
+        "phase": "running",
+        "steps": 1,
+        "returns": {},
+        "observation": {
+          "node": "execute_role",
+          "outcome": "response_returned",
+          "capability": "role_runtime",
+          "digest": "sha256:c27ab0a5c3425996e83d4d59954c70e00d0d390d69512066083ef422de468e39",
+          "exit_code": 0,
+          "evidence": {
+            "response_sha256": "sha256:922fb247d3a70ce7b2b2db8e0e896df4db681c8ad1bae0db8cf7cb6c97f92779",
+            "status": "completed"
+          },
+          "at": "<TIME>"
+        },
+        "events": [
+          {
+            "seq": 1,
+            "from": "load_request",
+            "outcome": "request_loaded",
+            "to": "execute_role",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "load_request": 1,
+          "execute_role": 1
+        },
+        "started_at": "<TIME>"
+      }
+    }
+  },
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "transition",
+      "--outcome",
+      "response_returned",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 0,
+    "stdout": {
+      "cursor": "validate_response",
+      "phase": "running",
+      "steps": 2
+    },
+    "stderr": "",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "development_orchestration_recommend_role",
+          "path": "<CASE>/development-orchestration/role-recommend.trug.json",
+          "install_root": "<CASE>/development-orchestration",
+          "source_sha256": "sha256:1c39180ea1e89db6be8bb814e36d8ec0c98c89798452bbdccc1795490c0ecc33"
+        },
+        "word": "{\n  \"request_id\": \"sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4\",\n  \"protocol\": \"executable-trug.role.v1\",\n  \"role\": \"recommend\",\n  \"subject\": \"public-greeting-example\",\n  \"task\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n  \"context\": [\n    {\n      \"id\": \"role:discussion\",\n      \"kind\": \"role_response\",\n      \"value\": {\n        \"role\": \"discussion\",\n        \"response\": {\n          \"protocol\": \"executable-trug.role.v1\",\n          \"request_id\": \"sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412\",\n          \"role\": \"discussion\",\n          \"status\": \"completed\",\n          \"result\": {\n            \"message\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n            \"facts\": [\n              \"The candidate is represented as inert JSON text changes.\",\n              \"The example runs without a live model or repository write.\"\n            ],\n            \"inferences\": [\n              \"A deterministic fixture can prove the orchestration mechanics.\"\n            ],\n            \"preferences\": [\n              \"Keep the example small and independently checkable.\"\n            ],\n            \"open_questions\": []\n          },\n          \"issues\": [],\n          \"limitations\": [\n            \"A deterministic fixture produced this discussion turn; no model was measured.\"\n          ]\n        }\n      }\n    }\n  ],\n  \"limits\": {\n    \"max_output_bytes\": 1048576\n  },\n  \"input\": {\n    \"question\": \"What is the smallest useful implementation?\",\n    \"primary\": \"Create one typed greeting function and check its exact bytes.\",\n    \"confidence_percent\": 92,\n    \"strongest_alternative\": {\n      \"option\": \"Build a multi-file web application.\",\n      \"why_it_loses\": \"It adds unrelated behavior to a control-plane demonstration.\"\n    },\n    \"next_action\": \"Form a bounded proposal for the one-file candidate.\"\n  }\n}\n",
+        "state": {
+          "expected_role": "recommend",
+          "error": {},
+          "request": {
+            "context": [
+              {
+                "id": "role:discussion",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [
+                      "A deterministic fixture produced this discussion turn; no model was measured."
+                    ],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+                    "result": {
+                      "facts": [
+                        "The candidate is represented as inert JSON text changes.",
+                        "The example runs without a live model or repository write."
+                      ],
+                      "inferences": [
+                        "A deterministic fixture can prove the orchestration mechanics."
+                      ],
+                      "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                      "open_questions": [],
+                      "preferences": [
+                        "Keep the example small and independently checkable."
+                      ]
+                    },
+                    "role": "discussion",
+                    "status": "completed"
+                  },
+                  "role": "discussion"
+                }
+              }
+            ],
+            "input": {
+              "confidence_percent": 92,
+              "next_action": "Form a bounded proposal for the one-file candidate.",
+              "primary": "Create one typed greeting function and check its exact bytes.",
+              "question": "What is the smallest useful implementation?",
+              "strongest_alternative": {
+                "option": "Build a multi-file web application.",
+                "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+              }
+            },
+            "limits": {
+              "max_output_bytes": 1048576
+            },
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+            "role": "recommend",
+            "subject": "public-greeting-example",
+            "task": "Produce a small Python greeting function that exactly satisfies the supplied checks."
+          },
+          "response": {
+            "issues": [],
+            "limitations": [
+              "This is a recommendation, not a human decision."
+            ],
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+            "result": {
+              "basis": [
+                "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                "The candidate is represented as inert JSON text changes.",
+                "The example runs without a live model or repository write."
+              ],
+              "confidence_label": "High",
+              "confidence_percent": 92,
+              "next_action": "Form a bounded proposal for the one-file candidate.",
+              "primary": "Create one typed greeting function and check its exact bytes.",
+              "question": "What is the smallest useful implementation?",
+              "strongest_alternative": {
+                "option": "Build a multi-file web application.",
+                "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+              }
+            },
+            "role": "recommend",
+            "status": "completed"
+          }
+        },
+        "cursor": "validate_response",
+        "phase": "running",
+        "steps": 2,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "load_request",
+            "outcome": "request_loaded",
+            "to": "execute_role",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9"
+          },
+          {
+            "seq": 2,
+            "from": "execute_role",
+            "outcome": "response_returned",
+            "to": "validate_response",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9",
+            "digest": "sha256:bf8d004577d33c1f11675d8736399fe36a27dadd41b189b9e725b2909e6b56e7"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "load_request": 1,
+          "execute_role": 1
+        },
+        "started_at": "<TIME>"
+      }
+    }
+  },
+  {
+    "module": "executable_trug",
+    "arguments": [
+      "resume",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 21,
+    "stdout": {
+      "protocol_version": 1,
+      "run_id": "<RUN:run.json>",
+      "phase": "terminal",
+      "cursor": "response_invalid",
+      "kind": "terminal",
+      "operation": null,
+      "capability": null,
+      "allowed_outcomes": [],
+      "observed_outcome": null,
+      "steps": 3,
+      "halt_reason": null,
+      "halt_node": null,
+      "intent": null,
+      "word": "{\n  \"request_id\": \"sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4\",\n  \"protocol\": \"executable-trug.role.v1\",\n  \"role\": \"recommend\",\n  \"subject\": \"public-greeting-example\",\n  \"task\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n  \"context\": [\n    {\n      \"id\": \"role:discussion\",\n      \"kind\": \"role_response\",\n      \"value\": {\n        \"role\": \"discussion\",\n        \"response\": {\n          \"protocol\": \"executable-trug.role.v1\",\n          \"request_id\": \"sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412\",\n          \"role\": \"discussion\",\n          \"status\": \"completed\",\n          \"result\": {\n            \"message\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n            \"facts\": [\n              \"The candidate is represented as inert JSON text changes.\",\n              \"The example runs without a live model or repository write.\"\n            ],\n            \"inferences\": [\n              \"A deterministic fixture can prove the orchestration mechanics.\"\n            ],\n            \"preferences\": [\n              \"Keep the example small and independently checkable.\"\n            ],\n            \"open_questions\": []\n          },\n          \"issues\": [],\n          \"limitations\": [\n            \"A deterministic fixture produced this discussion turn; no model was measured.\"\n          ]\n        }\n      }\n    }\n  ],\n  \"limits\": {\n    \"max_output_bytes\": 1048576\n  },\n  \"input\": {\n    \"question\": \"What is the smallest useful implementation?\",\n    \"primary\": \"Create one typed greeting function and check its exact bytes.\",\n    \"confidence_percent\": 92,\n    \"strongest_alternative\": {\n      \"option\": \"Build a multi-file web application.\",\n      \"why_it_loses\": \"It adds unrelated behavior to a control-plane demonstration.\"\n    },\n    \"next_action\": \"Form a bounded proposal for the one-file candidate.\"\n  }\n}\n",
+      "programme_state": {
+        "expected_role": "recommend",
+        "error": {
+          "kind": "response_invalid",
+          "message": "response has unknown fields ['unknown']"
+        },
+        "request": {
+          "context": [
+            {
+              "id": "role:discussion",
+              "kind": "role_response",
+              "value": {
+                "response": {
+                  "issues": [],
+                  "limitations": [
+                    "A deterministic fixture produced this discussion turn; no model was measured."
+                  ],
+                  "protocol": "executable-trug.role.v1",
+                  "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+                  "result": {
+                    "facts": [
+                      "The candidate is represented as inert JSON text changes.",
+                      "The example runs without a live model or repository write."
+                    ],
+                    "inferences": [
+                      "A deterministic fixture can prove the orchestration mechanics."
+                    ],
+                    "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                    "open_questions": [],
+                    "preferences": [
+                      "Keep the example small and independently checkable."
+                    ]
+                  },
+                  "role": "discussion",
+                  "status": "completed"
+                },
+                "role": "discussion"
+              }
+            }
+          ],
+          "input": {
+            "confidence_percent": 92,
+            "next_action": "Form a bounded proposal for the one-file candidate.",
+            "primary": "Create one typed greeting function and check its exact bytes.",
+            "question": "What is the smallest useful implementation?",
+            "strongest_alternative": {
+              "option": "Build a multi-file web application.",
+              "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+            }
+          },
+          "limits": {
+            "max_output_bytes": 1048576
+          },
+          "protocol": "executable-trug.role.v1",
+          "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+          "role": "recommend",
+          "subject": "public-greeting-example",
+          "task": "Produce a small Python greeting function that exactly satisfies the supplied checks."
+        },
+        "response": {
+          "issues": [],
+          "limitations": [
+            "This is a recommendation, not a human decision."
+          ],
+          "protocol": "executable-trug.role.v1",
+          "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+          "result": {
+            "basis": [
+              "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+              "The candidate is represented as inert JSON text changes.",
+              "The example runs without a live model or repository write."
+            ],
+            "confidence_label": "High",
+            "confidence_percent": 92,
+            "next_action": "Form a bounded proposal for the one-file candidate.",
+            "primary": "Create one typed greeting function and check its exact bytes.",
+            "question": "What is the smallest useful implementation?",
+            "strongest_alternative": {
+              "option": "Build a multi-file web application.",
+              "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+            }
+          },
+          "role": "recommend",
+          "status": "completed",
+          "unknown": true
+        }
+      }
+    },
+    "stderr": "",
+    "files": {
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "development_orchestration_recommend_role",
+          "path": "<CASE>/development-orchestration/role-recommend.trug.json",
+          "install_root": "<CASE>/development-orchestration",
+          "source_sha256": "sha256:1c39180ea1e89db6be8bb814e36d8ec0c98c89798452bbdccc1795490c0ecc33"
+        },
+        "word": "{\n  \"request_id\": \"sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4\",\n  \"protocol\": \"executable-trug.role.v1\",\n  \"role\": \"recommend\",\n  \"subject\": \"public-greeting-example\",\n  \"task\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n  \"context\": [\n    {\n      \"id\": \"role:discussion\",\n      \"kind\": \"role_response\",\n      \"value\": {\n        \"role\": \"discussion\",\n        \"response\": {\n          \"protocol\": \"executable-trug.role.v1\",\n          \"request_id\": \"sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412\",\n          \"role\": \"discussion\",\n          \"status\": \"completed\",\n          \"result\": {\n            \"message\": \"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\n            \"facts\": [\n              \"The candidate is represented as inert JSON text changes.\",\n              \"The example runs without a live model or repository write.\"\n            ],\n            \"inferences\": [\n              \"A deterministic fixture can prove the orchestration mechanics.\"\n            ],\n            \"preferences\": [\n              \"Keep the example small and independently checkable.\"\n            ],\n            \"open_questions\": []\n          },\n          \"issues\": [],\n          \"limitations\": [\n            \"A deterministic fixture produced this discussion turn; no model was measured.\"\n          ]\n        }\n      }\n    }\n  ],\n  \"limits\": {\n    \"max_output_bytes\": 1048576\n  },\n  \"input\": {\n    \"question\": \"What is the smallest useful implementation?\",\n    \"primary\": \"Create one typed greeting function and check its exact bytes.\",\n    \"confidence_percent\": 92,\n    \"strongest_alternative\": {\n      \"option\": \"Build a multi-file web application.\",\n      \"why_it_loses\": \"It adds unrelated behavior to a control-plane demonstration.\"\n    },\n    \"next_action\": \"Form a bounded proposal for the one-file candidate.\"\n  }\n}\n",
+        "state": {
+          "expected_role": "recommend",
+          "error": {
+            "kind": "response_invalid",
+            "message": "response has unknown fields ['unknown']"
+          },
+          "request": {
+            "context": [
+              {
+                "id": "role:discussion",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [
+                      "A deterministic fixture produced this discussion turn; no model was measured."
+                    ],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+                    "result": {
+                      "facts": [
+                        "The candidate is represented as inert JSON text changes.",
+                        "The example runs without a live model or repository write."
+                      ],
+                      "inferences": [
+                        "A deterministic fixture can prove the orchestration mechanics."
+                      ],
+                      "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                      "open_questions": [],
+                      "preferences": [
+                        "Keep the example small and independently checkable."
+                      ]
+                    },
+                    "role": "discussion",
+                    "status": "completed"
+                  },
+                  "role": "discussion"
+                }
+              }
+            ],
+            "input": {
+              "confidence_percent": 92,
+              "next_action": "Form a bounded proposal for the one-file candidate.",
+              "primary": "Create one typed greeting function and check its exact bytes.",
+              "question": "What is the smallest useful implementation?",
+              "strongest_alternative": {
+                "option": "Build a multi-file web application.",
+                "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+              }
+            },
+            "limits": {
+              "max_output_bytes": 1048576
+            },
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+            "role": "recommend",
+            "subject": "public-greeting-example",
+            "task": "Produce a small Python greeting function that exactly satisfies the supplied checks."
+          },
+          "response": {
+            "issues": [],
+            "limitations": [
+              "This is a recommendation, not a human decision."
+            ],
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+            "result": {
+              "basis": [
+                "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                "The candidate is represented as inert JSON text changes.",
+                "The example runs without a live model or repository write."
+              ],
+              "confidence_label": "High",
+              "confidence_percent": 92,
+              "next_action": "Form a bounded proposal for the one-file candidate.",
+              "primary": "Create one typed greeting function and check its exact bytes.",
+              "question": "What is the smallest useful implementation?",
+              "strongest_alternative": {
+                "option": "Build a multi-file web application.",
+                "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+              }
+            },
+            "role": "recommend",
+            "status": "completed",
+            "unknown": true
+          }
+        },
+        "cursor": "response_invalid",
+        "phase": "terminal",
+        "steps": 3,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "load_request",
+            "outcome": "request_loaded",
+            "to": "execute_role",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9"
+          },
+          {
+            "seq": 2,
+            "from": "execute_role",
+            "outcome": "response_returned",
+            "to": "validate_response",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9",
+            "digest": "sha256:bf8d004577d33c1f11675d8736399fe36a27dadd41b189b9e725b2909e6b56e7"
+          },
+          {
+            "seq": 3,
+            "from": "validate_response",
+            "outcome": "response_invalid",
+            "to": "response_invalid",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:bf8d004577d33c1f11675d8736399fe36a27dadd41b189b9e725b2909e6b56e7",
+            "digest": "sha256:1cf32549b6ba8fef0b18da558b820e567f26975265fb2b19fa4ecf4343fcdf14"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "load_request": 1,
+          "execute_role": 1,
+          "validate_response": 1
+        },
+        "started_at": "<TIME>"
+      }
+    }
+  }
+]

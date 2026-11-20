@@ -1,0 +1,18 @@
+[
+  {
+    "id": "reset_password",
+    "question": "How do I reset my password?"
+  },
+  {
+    "id": "opening_hours",
+    "question": "When are you open?"
+  },
+  {
+    "id": "refund_policy",
+    "question": "Can I get a refund?"
+  },
+  {
+    "id": "contact_support",
+    "question": "How do I reach a person?"
+  }
+]

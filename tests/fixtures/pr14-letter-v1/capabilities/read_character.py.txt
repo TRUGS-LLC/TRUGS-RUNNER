@@ -1,0 +1,24 @@
+# Copyright 2026 TRUGS LLC
+# SPDX-License-Identifier: Apache-2.0
+
+"""Expose the character at the cursor, or report the input exhausted.
+
+AGENT developer SHALL IMPLEMENT FUNCTION read_character.
+"""
+
+import json
+import sys
+
+request = json.load(sys.stdin)
+index = request["state"]["index"]
+word = request["word"]
+
+if index < len(word):
+    reply = {
+        "outcome": "character_received",
+        "evidence": {"index": index, "character": word[index]},
+    }
+else:
+    reply = {"outcome": "input_exhausted", "evidence": {"length": len(word)}}
+
+print(json.dumps(reply))

@@ -1,0 +1,70 @@
+{
+  "name": "faq",
+  "version": "0.1.0",
+  "type": "PROJECT",
+  "dimension": "faq",
+  "dimensions": {
+    "faq": {
+      "description": "the answers a worker may choose from",
+      "base_level": "BASE"
+    }
+  },
+  "capabilities": {
+    "extensions": [],
+    "vocabularies": [
+      "core_v2.0.0"
+    ],
+    "profiles": []
+  },
+  "nodes": [
+    {
+      "id": "reset_password",
+      "type": "RECORD",
+      "properties": {
+        "question": "How do I reset my password?",
+        "answer": "Use the Forgot password link on the sign-in page."
+      },
+      "parent_id": null,
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "faq"
+    },
+    {
+      "id": "opening_hours",
+      "type": "RECORD",
+      "properties": {
+        "question": "When are you open?",
+        "answer": "Monday to Friday, 09:00 to 17:00."
+      },
+      "parent_id": null,
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "faq"
+    },
+    {
+      "id": "refund_policy",
+      "type": "RECORD",
+      "properties": {
+        "question": "Can I get a refund?",
+        "answer": "Refunds are available within 30 days of purchase."
+      },
+      "parent_id": null,
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "faq"
+    },
+    {
+      "id": "contact_support",
+      "type": "RECORD",
+      "properties": {
+        "question": "How do I reach a person?",
+        "answer": "Reply to this message and a person will follow up."
+      },
+      "parent_id": null,
+      "contains": [],
+      "metric_level": "BASE_RECORD",
+      "dimension": "faq"
+    }
+  ],
+  "edges": []
+}

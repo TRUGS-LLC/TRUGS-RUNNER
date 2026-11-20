@@ -1,0 +1,61 @@
+{
+  "representation_version": 3,
+  "runs": {
+    "run": {
+      "entries": [
+        {
+          "at": "<TIME>",
+          "data": {
+            "attempted_operation": "start",
+            "candidate": {
+              "rail_id": "tci1-sha256-be2ea85cbe90b1f943851f514e8f4db92373d83c0036c1d61a408f3594fb7028",
+              "rail_path": "faq-answer.trug.json",
+              "snapshot_id": null
+            },
+            "detail_ref": {
+              "object_id": "tci1-sha256-c73f7c8d072dff768143f9825f08cbf54a27b122efae27a9f0d8c77abf216894",
+              "codec": "json-utf8-v1",
+              "byte_length": 631,
+              "media_type": "application/json"
+            },
+            "parent": null,
+            "reason_code": "snapshot_start_refused"
+          },
+          "digest": "tci1-sha256-50a6564b3fc047e3984551bbc1355d04fa0aa58879632309dce55c41ecb4719a",
+          "extensions": {},
+          "format": "executable-trug.run-record",
+          "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+          "kind": "failed_start",
+          "operation_id": "<OP:run:0>",
+          "previous": null,
+          "record_version": 1,
+          "run_id": "<RUN:run>",
+          "seq": 0
+        }
+      ],
+      "head": {
+        "run_id": "<RUN:run>",
+        "record_version": 1,
+        "sequence": 0,
+        "entry_digest": "tci1-sha256-50a6564b3fc047e3984551bbc1355d04fa0aa58879632309dce55c41ecb4719a"
+      },
+      "content_status": "available",
+      "published_objects": [
+        "tci1-sha256-c73f7c8d072dff768143f9825f08cbf54a27b122efae27a9f0d8c77abf216894"
+      ]
+    }
+  },
+  "objects": {
+    "tci1-sha256-c73f7c8d072dff768143f9825f08cbf54a27b122efae27a9f0d8c77abf216894": {
+      "bytes_base64": "eyJtZXNzYWdlIjoic25hcHNob3QgY2FwdHVyZSByZWZ1c2VkOiBzbmFwc2hvdCBhZG1pc3Npb24gcmVmdXNlZDogY2hlY2s9J3JhaWxfYWRtaXNzaW9uJywgcmVsYXRpdmVfcGF0aD0ndHJlZS8uJywgbWlzc2luZ19vcl91bnJlYWRhYmxlPVwiZ2F0ZSAnY2hvb3NlX2Fuc3dlcictPidmYXEnIGNhcnJpZXMgWyd0eXBlcyddLCB3aGljaCBhIGdhdGUgZG9lcyBub3QgcmVhZDsgYSBnYXRlIGNhcnJpZXMgb25seSBbJ2tleScsICdyZXF1aXJlcycsICd0eXBlJ11cIiIsImNoZWNrIjoicmFpbF9hZG1pc3Npb24iLCJyZWxhdGl2ZV9wYXRoIjoidHJlZS8uIiwiZXhwZWN0ZWQiOm51bGwsIm9ic2VydmVkIjpudWxsLCJtaXNzaW5nX29yX3VucmVhZGFibGUiOiJnYXRlICdjaG9vc2VfYW5zd2VyJy0+J2ZhcScgY2FycmllcyBbJ3R5cGVzJ10sIHdoaWNoIGEgZ2F0ZSBkb2VzIG5vdCByZWFkOyBhIGdhdGUgY2FycmllcyBvbmx5IFsna2V5JywgJ3JlcXVpcmVzJywgJ3R5cGUnXSIsImNpdGF0aW9ucyI6WyJTUEVDL1NQRUMtMjYxMDA1LWFjdGlvbnMtZ2F0ZXMtYW5kLXN0ZXAtcHJvdG9jb2wubWQgwqfCpzIsNSw4IiwiU1BFQy9TUEVDLTI2MTAwMy1zbmFwc2hvdC1pZGVudGl0eS1waW5uaW5nLm1kIMKnwqcy4oCTNSJdfQ==",
+      "byte_length": 631
+    }
+  },
+  "operations": [
+    {
+      "operation": "start",
+      "error": "snapshot_start_refused"
+    }
+  ],
+  "returned_heads": []
+}

@@ -1,0 +1,106 @@
+{
+  "representation_version": 2,
+  "checkpoints": [
+    {
+      "module": "executable_trug",
+      "arguments": [
+        "run",
+        "<CASE>/faq-answer/faq-answer.trug.json",
+        "--word",
+        "How do I reset my password?",
+        "--run-dir",
+        "<CASE>/run"
+      ],
+      "exit_code": 2,
+      "stdout": {
+        "error": "snapshot_start_refused",
+        "evidence": {
+          "head": {
+            "run_id": "<RUN:run>",
+            "record_version": 1,
+            "sequence": 0,
+            "entry_digest": "tci1-sha256-5b43fd4f8240cbd5f65855984134a40218674fc7c85a8d74e0a28ac7211123f0"
+          },
+          "sequence_interval": [
+            0,
+            0
+          ],
+          "recorded": true,
+          "candidate_found": null,
+          "run_locator": "<CASE>/run",
+          "candidate": {
+            "snapshot_id": null,
+            "rail_id": "tci1-sha256-ab7161574eb8d89e9b621084175c433d1c58de3058a1e6ee7c6a0c87ac86348a",
+            "rail_path": "faq-answer.trug.json"
+          },
+          "detail": {
+            "message": "snapshot capture refused: snapshot admission refused: check='rail_admission', relative_path='tree/faq-answer.trug.json', missing_or_unreadable=\"graph is inadmissible:\\n  edge 'check_answer'->'faq' (DEPENDS_ON) ends at DATA but is not a gate; the rail would ignore it\"",
+            "check": "rail_admission",
+            "relative_path": "tree/faq-answer.trug.json",
+            "expected": null,
+            "observed": null,
+            "missing_or_unreadable": "graph is inadmissible:\n  edge 'check_answer'->'faq' (DEPENDS_ON) ends at DATA but is not a gate; the rail would ignore it"
+          },
+          "position": null
+        }
+      },
+      "stderr": "",
+      "files": {
+        "representation_version": 2,
+        "runs": {
+          "run": {
+            "entries": [
+              {
+                "at": "<TIME>",
+                "data": {
+                  "attempted_operation": "start",
+                  "candidate": {
+                    "rail_id": "tci1-sha256-ab7161574eb8d89e9b621084175c433d1c58de3058a1e6ee7c6a0c87ac86348a",
+                    "rail_path": "faq-answer.trug.json",
+                    "snapshot_id": null
+                  },
+                  "detail_ref": {
+                    "object_id": "tci1-sha256-1cfca5f8f9a730eca13480fbf962165ea250e46a52980d38b9b8691fbcd73b62",
+                    "codec": "json-utf8-v1",
+                    "byte_length": 534,
+                    "media_type": "application/json"
+                  },
+                  "parent": null,
+                  "reason_code": "snapshot_start_refused"
+                },
+                "digest": "tci1-sha256-5b43fd4f8240cbd5f65855984134a40218674fc7c85a8d74e0a28ac7211123f0",
+                "extensions": {},
+                "format": "executable-trug.run-record",
+                "identity_profile": "trugs-tools/2.2.0:tci1:byte-envelope-v1",
+                "kind": "failed_start",
+                "operation_id": "<OP:run:0>",
+                "previous": null,
+                "record_version": 1,
+                "run_id": "<RUN:run>",
+                "seq": 0
+              }
+            ],
+            "head": {
+              "run_id": "<RUN:run>",
+              "record_version": 1,
+              "sequence": 0,
+              "entry_digest": "tci1-sha256-5b43fd4f8240cbd5f65855984134a40218674fc7c85a8d74e0a28ac7211123f0"
+            },
+            "content_status": "available",
+            "snapshot_failure": null,
+            "published_objects": [
+              "tci1-sha256-1cfca5f8f9a730eca13480fbf962165ea250e46a52980d38b9b8691fbcd73b62"
+            ]
+          }
+        },
+        "objects": {
+          "tci1-sha256-1cfca5f8f9a730eca13480fbf962165ea250e46a52980d38b9b8691fbcd73b62": {
+            "bytes_base64": "eyJtZXNzYWdlIjoic25hcHNob3QgY2FwdHVyZSByZWZ1c2VkOiBzbmFwc2hvdCBhZG1pc3Npb24gcmVmdXNlZDogY2hlY2s9J3JhaWxfYWRtaXNzaW9uJywgcmVsYXRpdmVfcGF0aD0ndHJlZS9mYXEtYW5zd2VyLnRydWcuanNvbicsIG1pc3Npbmdfb3JfdW5yZWFkYWJsZT1cImdyYXBoIGlzIGluYWRtaXNzaWJsZTpcXG4gIGVkZ2UgJ2NoZWNrX2Fuc3dlcictPidmYXEnIChERVBFTkRTX09OKSBlbmRzIGF0IERBVEEgYnV0IGlzIG5vdCBhIGdhdGU7IHRoZSByYWlsIHdvdWxkIGlnbm9yZSBpdFwiIiwiY2hlY2siOiJyYWlsX2FkbWlzc2lvbiIsInJlbGF0aXZlX3BhdGgiOiJ0cmVlL2ZhcS1hbnN3ZXIudHJ1Zy5qc29uIiwiZXhwZWN0ZWQiOm51bGwsIm9ic2VydmVkIjpudWxsLCJtaXNzaW5nX29yX3VucmVhZGFibGUiOiJncmFwaCBpcyBpbmFkbWlzc2libGU6XG4gIGVkZ2UgJ2NoZWNrX2Fuc3dlcictPidmYXEnIChERVBFTkRTX09OKSBlbmRzIGF0IERBVEEgYnV0IGlzIG5vdCBhIGdhdGU7IHRoZSByYWlsIHdvdWxkIGlnbm9yZSBpdCJ9",
+            "byte_length": 534
+          }
+        },
+        "receipt_checks": {}
+      }
+    }
+  ]
+}

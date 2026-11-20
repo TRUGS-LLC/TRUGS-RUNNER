@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+# Copyright 2026 TRUGS LLC
+# SPDX-License-Identifier: Apache-2.0
+
+"""Run the offline release proof and print the test's record-derived table."""
+
+import argparse
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests")]
+
+from test_release_coverage import (
+    collect_coverage,
+    coverage_findings,
+    coverage_table,
+    write_json,
+)
+
+
+# AGENT developer SHALL IMPLEMENT FUNCTION main.
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--work-dir", type=Path, help="fresh directory retaining runs and coverage.json"
+    )
+    args = parser.parse_args()
+    with TemporaryDirectory(prefix="release-coverage-") as temporary:
+        root = args.work_dir or Path(temporary)
+        if args.work_dir:
+            root.mkdir(parents=True, exist_ok=False)
+        rows = collect_coverage(root)
+        write_json(root / "coverage.json", rows)
+        print(coverage_table(rows))
+        findings = coverage_findings(rows)
+        if findings:
+            print("\n".join(findings), file=sys.stderr)
+        return int(bool(findings))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

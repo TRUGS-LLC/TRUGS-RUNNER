@@ -1,0 +1,24 @@
+{
+  "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+  "protocol": "executable-trug.role.v1",
+  "role": "discussion",
+  "subject": "public-greeting-example",
+  "task": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+  "context": [],
+  "limits": {
+    "max_output_bytes": 1048576
+  },
+  "input": {
+    "facts": [
+      "The candidate is represented as inert JSON text changes.",
+      "The example runs without a live model or repository write."
+    ],
+    "inferences": [
+      "A deterministic fixture can prove the orchestration mechanics."
+    ],
+    "preferences": [
+      "Keep the example small and independently checkable."
+    ],
+    "open_questions": []
+  }
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "expected_cursor": "finished",
+    "expected_routes": [
+      "ok",
+      "finished"
+    ],
+    "expected_stop_reason": null,
+    "input": "ok",
+    "person_inputs": []
+  },
+  {
+    "expected_cursor": "refused",
+    "expected_routes": [
+      "refused"
+    ],
+    "expected_stop_reason": null,
+    "input": "unknown",
+    "person_inputs": []
+  }
+]

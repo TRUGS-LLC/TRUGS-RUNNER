@@ -1,0 +1,41 @@
+{
+  "request_id": "sha256:dbab2d9a1385e0d1c9d91c9178bc2e5ab7120226987d3985997f4510ff1577bb",
+  "protocol": "executable-trug.role.v1",
+  "role": "discussion",
+  "subject": "public-greeting-example",
+  "task": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+  "context": [
+    {
+      "id": "unicode-policy",
+      "kind": "json",
+      "value": {
+        "ascii": "plain",
+        "bmp": "caf\u00e9 \u0395\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ac",
+        "non_bmp": "\ud83d\ude00 \ud834\udd1e",
+        "combining": "e\u0301",
+        "literal_backslash_u": "\\ud800 \\udfff \\ud83d\\ude00",
+        "nested": [
+          {
+            "\u043a\u043b\u044e\u0447": "\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435"
+          }
+        ]
+      }
+    }
+  ],
+  "limits": {
+    "max_output_bytes": 1048576
+  },
+  "input": {
+    "facts": [
+      "The candidate is represented as inert JSON text changes.",
+      "The example runs without a live model or repository write."
+    ],
+    "inferences": [
+      "A deterministic fixture can prove the orchestration mechanics."
+    ],
+    "preferences": [
+      "Keep the example small and independently checkable."
+    ],
+    "open_questions": []
+  }
+}

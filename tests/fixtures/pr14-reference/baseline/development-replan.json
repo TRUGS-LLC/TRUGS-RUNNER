@@ -1,0 +1,2586 @@
+[
+  {
+    "module": "development_orchestration",
+    "arguments": [
+      "orchestrate",
+      "--input",
+      "<CASE>/project.json",
+      "--run-dir",
+      "<CASE>/run"
+    ],
+    "exit_code": 3,
+    "stdout": {
+      "allowed_outcomes": [
+        "request_replan",
+        "stop"
+      ],
+      "cursor": "owner_after_replan",
+      "events": [
+        {
+          "at": "<TIME>",
+          "from": "route_input",
+          "outcome": "exploration_requested",
+          "previous": null,
+          "selected": false,
+          "seq": 1,
+          "to": "discussion",
+          "digest": "sha256:f22cc4711fcceb938b38276bdf21a9cf4a9f313576d6aab12c46748704085799"
+        },
+        {
+          "at": "<TIME>",
+          "from": "discussion",
+          "outcome": "completed",
+          "previous": "sha256:f22cc4711fcceb938b38276bdf21a9cf4a9f313576d6aab12c46748704085799",
+          "selected": false,
+          "seq": 2,
+          "to": "recommend",
+          "digest": "sha256:96eec7e2105e92570b8281bb70640c9f78859f772c2c16dcf452d8938c377d20"
+        },
+        {
+          "at": "<TIME>",
+          "from": "recommend",
+          "outcome": "completed",
+          "previous": "sha256:96eec7e2105e92570b8281bb70640c9f78859f772c2c16dcf452d8938c377d20",
+          "selected": false,
+          "seq": 3,
+          "to": "propose",
+          "digest": "sha256:808342ece8242fd5b59ddd17cbb7653b0de9c95ffe3a29f9b78afa83e4e0e093"
+        },
+        {
+          "at": "<TIME>",
+          "from": "propose",
+          "outcome": "completed",
+          "previous": "sha256:808342ece8242fd5b59ddd17cbb7653b0de9c95ffe3a29f9b78afa83e4e0e093",
+          "selected": false,
+          "seq": 4,
+          "to": "feasibility",
+          "digest": "sha256:e12c9fa2cffbbdd296439410ff0ffc6ea2cf28088c06fee6fedf38be054bca14"
+        },
+        {
+          "at": "<TIME>",
+          "from": "feasibility",
+          "outcome": "completed",
+          "previous": "sha256:e12c9fa2cffbbdd296439410ff0ffc6ea2cf28088c06fee6fedf38be054bca14",
+          "selected": false,
+          "seq": 5,
+          "to": "spec",
+          "digest": "sha256:ebda12c199268fe5289f0071424ef003743517d3d94cb0f2ba8f74855f76cd39"
+        },
+        {
+          "at": "<TIME>",
+          "from": "spec",
+          "outcome": "completed",
+          "previous": "sha256:ebda12c199268fe5289f0071424ef003743517d3d94cb0f2ba8f74855f76cd39",
+          "selected": false,
+          "seq": 6,
+          "to": "code",
+          "digest": "sha256:f20ea3a04546622d268c828259ed5d3b0f35bcddc2f734186e4aaae25ade7db0"
+        },
+        {
+          "at": "<TIME>",
+          "from": "code",
+          "outcome": "contradictory_specifications",
+          "previous": "sha256:f20ea3a04546622d268c828259ed5d3b0f35bcddc2f734186e4aaae25ade7db0",
+          "selected": false,
+          "seq": 7,
+          "to": "prepare_review",
+          "digest": "sha256:ba65210f1cc1c229d9e8fa87a2bd19c4926c54217d251de36282a46f5618bb21"
+        },
+        {
+          "at": "<TIME>",
+          "from": "prepare_review",
+          "outcome": "replan_ready",
+          "previous": "sha256:ba65210f1cc1c229d9e8fa87a2bd19c4926c54217d251de36282a46f5618bb21",
+          "selected": false,
+          "seq": 8,
+          "to": "owner_after_replan",
+          "digest": "sha256:0bd481f1fb0ff6ed4f20ae50d9ecefed647e9d003274c46689a4ca7252e80ac6"
+        }
+      ],
+      "protocol": "executable-trug.development-run.v1",
+      "review": {
+        "nonclaims": [
+          "This packet is not a human decision.",
+          "An ACCEPT audit response is not owner acceptance.",
+          "The trace is trust-local and proves neither authorship nor custody."
+        ],
+        "protocol": "executable-trug.development-review.v1",
+        "recommended_gate": "replan_ready",
+        "responses": [
+          {
+            "role": "discussion",
+            "sha256": "sha256:c0fa8d411e580127243d6b8d22267808297e2e7e1e140b47f9dec9773585db09",
+            "terminal": "completed"
+          },
+          {
+            "role": "recommend",
+            "sha256": "sha256:922fb247d3a70ce7b2b2db8e0e896df4db681c8ad1bae0db8cf7cb6c97f92779",
+            "terminal": "completed"
+          },
+          {
+            "role": "propose",
+            "sha256": "sha256:881f3c71cf6f8f4c731011aa2a250908a90d62c483a9b7322102e6468a1ed3ae",
+            "terminal": "completed"
+          },
+          {
+            "role": "feasibility",
+            "sha256": "sha256:6eb6ec567ad47927f7827afd00232c798594caeba174af647e8003b7bfbc60c0",
+            "terminal": "completed"
+          },
+          {
+            "role": "spec",
+            "sha256": "sha256:af72a882511899e0f076b2a746f42baa344b3fcbb86d1831d9b7535b21387cce",
+            "terminal": "completed"
+          },
+          {
+            "role": "code",
+            "sha256": "sha256:5ef8dc3fa41b686187ddfa4d1c48adba57e57efea022035e09e10bf08ce91b2c",
+            "terminal": "contradictory_specifications"
+          }
+        ],
+        "role_order": [
+          "discussion",
+          "recommend",
+          "propose",
+          "feasibility",
+          "spec",
+          "code"
+        ],
+        "subject": "public-greeting-example"
+      },
+      "status": "awaiting_human",
+      "steps": 8,
+      "workflow": {
+        "project": {
+          "discussion": {
+            "facts": [
+              "The candidate is represented as inert JSON text changes.",
+              "The example runs without a live model or repository write."
+            ],
+            "inferences": [
+              "A deterministic fixture can prove the orchestration mechanics."
+            ],
+            "open_questions": [],
+            "preferences": [
+              "Keep the example small and independently checkable."
+            ]
+          },
+          "environment": {
+            "authority": [
+              "local_fixture_candidate"
+            ],
+            "capabilities": [
+              "propose_text_change"
+            ],
+            "environment": [
+              "python>=3.11"
+            ],
+            "frozen_inputs": [
+              "objective"
+            ]
+          },
+          "explore": true,
+          "fixture_changes": [
+            {
+              "content": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+              "operation": "create",
+              "path": "src/hello.py"
+            }
+          ],
+          "objective": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+          "proposal": {
+            "assumptions": [
+              "Python 3.11 or newer is available."
+            ],
+            "mode": "greenfield",
+            "out_of_scope": [
+              "Writing to a repository.",
+              "Calling a live model."
+            ],
+            "reused_materials": [
+              "The executable TRUG rail and role protocol."
+            ],
+            "scope": [
+              "Represent one proposed Python file as data."
+            ],
+            "success_description": "The audit role independently finds every specification satisfied."
+          },
+          "protocol": "executable-trug.development-project.v1",
+          "recommendation": {
+            "confidence_percent": 92,
+            "next_action": "Form a bounded proposal for the one-file candidate.",
+            "primary": "Create one typed greeting function and check its exact bytes.",
+            "question": "What is the smallest useful implementation?",
+            "strongest_alternative": {
+              "option": "Build a multi-file web application.",
+              "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+            }
+          },
+          "specifications": [
+            {
+              "check": {
+                "expected": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+                "kind": "file_text_equals",
+                "path": "src/hello.py"
+              },
+              "id": "S1",
+              "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+              "requires": {
+                "authority": [
+                  "local_fixture_candidate"
+                ],
+                "capabilities": [
+                  "propose_text_change"
+                ],
+                "environment": [
+                  "python>=3.11"
+                ],
+                "frozen_inputs": [
+                  "objective"
+                ]
+              }
+            },
+            {
+              "check": {
+                "expected": "def greet",
+                "kind": "file_contains",
+                "path": "src/hello.py"
+              },
+              "id": "S2",
+              "proposition": "The proposed module defines greet.",
+              "requires": {
+                "authority": [],
+                "capabilities": [],
+                "environment": [],
+                "frozen_inputs": []
+              }
+            },
+            {
+              "check": {
+                "expected": "incompatible bytes\n",
+                "kind": "file_text_equals",
+                "path": "src/hello.py"
+              },
+              "id": "S-CONFLICT",
+              "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+              "requires": {
+                "authority": [
+                  "local_fixture_candidate"
+                ],
+                "capabilities": [
+                  "propose_text_change"
+                ],
+                "environment": [
+                  "python>=3.11"
+                ],
+                "frozen_inputs": [
+                  "objective"
+                ]
+              }
+            }
+          ],
+          "subject": "public-greeting-example",
+          "surfaces": [
+            {
+              "evidence": "The installed public runtime admits and runs the graph.",
+              "kind": "runtime",
+              "name": "executable TRUG rail",
+              "status": "EXISTS"
+            },
+            {
+              "evidence": "The fixture begins with no proposed greeting file.",
+              "kind": "artifact",
+              "name": "greeting candidate",
+              "status": "ABSENT"
+            }
+          ]
+        },
+        "responses": {
+          "code": {
+            "issues": [],
+            "limitations": [
+              "Changes are inert JSON proposals. This fixture performs no repository or filesystem write."
+            ],
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:285bc6676a3c0ae1f9a5b9bf0ecb3b165b7d8f7fad92ff2bd238a7a29309af23",
+            "result": {
+              "buildability": "CONTRADICTORY_SPECIFICATIONS",
+              "changes": [],
+              "checks": [
+                {
+                  "expected": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+                  "kind": "file_text_equals",
+                  "path": "src/hello.py"
+                },
+                {
+                  "expected": "def greet",
+                  "kind": "file_contains",
+                  "path": "src/hello.py"
+                },
+                {
+                  "expected": "incompatible bytes\n",
+                  "kind": "file_text_equals",
+                  "path": "src/hello.py"
+                }
+              ],
+              "findings": [
+                "S-CONFLICT: 'src/hello.py' is required to equal incompatible values",
+                "S2: 'src/hello.py' exact text cannot contain the required text"
+              ]
+            },
+            "role": "code",
+            "status": "completed"
+          },
+          "discussion": {
+            "issues": [],
+            "limitations": [
+              "A deterministic fixture produced this discussion turn; no model was measured."
+            ],
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+            "result": {
+              "facts": [
+                "The candidate is represented as inert JSON text changes.",
+                "The example runs without a live model or repository write."
+              ],
+              "inferences": [
+                "A deterministic fixture can prove the orchestration mechanics."
+              ],
+              "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+              "open_questions": [],
+              "preferences": [
+                "Keep the example small and independently checkable."
+              ]
+            },
+            "role": "discussion",
+            "status": "completed"
+          },
+          "feasibility": {
+            "issues": [],
+            "limitations": [],
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:d5fa7d4dec5e0eac0ff5927e5ef3a598e1c00e0c828d1e8a7aa7d8a3b30ea4f5",
+            "result": {
+              "already_exists": [
+                "executable TRUG rail"
+              ],
+              "must_build": [
+                "greeting candidate"
+              ],
+              "reconciled_objective": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+              "search_mode": "caller_asserted",
+              "surfaces": [
+                {
+                  "evidence": "The installed public runtime admits and runs the graph.",
+                  "kind": "runtime",
+                  "name": "executable TRUG rail",
+                  "reuse": true,
+                  "status": "EXISTS"
+                },
+                {
+                  "evidence": "The fixture begins with no proposed greeting file.",
+                  "kind": "artifact",
+                  "name": "greeting candidate",
+                  "reuse": false,
+                  "status": "ABSENT"
+                }
+              ],
+              "unresolved": []
+            },
+            "role": "feasibility",
+            "status": "completed"
+          },
+          "propose": {
+            "issues": [],
+            "limitations": [],
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:5b2ff48eee72e50aed267dadf7882f4a40c024fbc867685442716aa0c632754b",
+            "result": {
+              "assumptions": [
+                "Python 3.11 or newer is available."
+              ],
+              "description": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+              "mode": "greenfield",
+              "nonclaims": [
+                "This proposal is not authority, code, acceptance, or a security claim."
+              ],
+              "out_of_scope": [
+                "Writing to a repository.",
+                "Calling a live model."
+              ],
+              "reused_materials": [
+                "The executable TRUG rail and role protocol."
+              ],
+              "scope": [
+                "Represent one proposed Python file as data."
+              ],
+              "success_description": "The audit role independently finds every specification satisfied."
+            },
+            "role": "propose",
+            "status": "completed"
+          },
+          "recommend": {
+            "issues": [],
+            "limitations": [
+              "This is a recommendation, not a human decision."
+            ],
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+            "result": {
+              "basis": [
+                "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                "The candidate is represented as inert JSON text changes.",
+                "The example runs without a live model or repository write."
+              ],
+              "confidence_label": "High",
+              "confidence_percent": 92,
+              "next_action": "Form a bounded proposal for the one-file candidate.",
+              "primary": "Create one typed greeting function and check its exact bytes.",
+              "question": "What is the smallest useful implementation?",
+              "strongest_alternative": {
+                "option": "Build a multi-file web application.",
+                "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+              }
+            },
+            "role": "recommend",
+            "status": "completed"
+          },
+          "spec": {
+            "issues": [],
+            "limitations": [
+              "Specification structure was checked; semantic buildability is deliberately deferred to code."
+            ],
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:87268a89f70a3b578992c9a942463ce7e541eb5547b0456698ae43dcaa0d2946",
+            "result": {
+              "reconciled_objective": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+              "specifications": [
+                {
+                  "check": {
+                    "expected": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+                    "kind": "file_text_equals",
+                    "path": "src/hello.py"
+                  },
+                  "id": "S1",
+                  "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+                  "requires": {
+                    "authority": [
+                      "local_fixture_candidate"
+                    ],
+                    "capabilities": [
+                      "propose_text_change"
+                    ],
+                    "environment": [
+                      "python>=3.11"
+                    ],
+                    "frozen_inputs": [
+                      "objective"
+                    ]
+                  }
+                },
+                {
+                  "check": {
+                    "expected": "def greet",
+                    "kind": "file_contains",
+                    "path": "src/hello.py"
+                  },
+                  "id": "S2",
+                  "proposition": "The proposed module defines greet.",
+                  "requires": {
+                    "authority": [],
+                    "capabilities": [],
+                    "environment": [],
+                    "frozen_inputs": []
+                  }
+                },
+                {
+                  "check": {
+                    "expected": "incompatible bytes\n",
+                    "kind": "file_text_equals",
+                    "path": "src/hello.py"
+                  },
+                  "id": "S-CONFLICT",
+                  "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+                  "requires": {
+                    "authority": [
+                      "local_fixture_candidate"
+                    ],
+                    "capabilities": [
+                      "propose_text_change"
+                    ],
+                    "environment": [
+                      "python>=3.11"
+                    ],
+                    "frozen_inputs": [
+                      "objective"
+                    ]
+                  }
+                }
+              ]
+            },
+            "role": "spec",
+            "status": "completed"
+          }
+        },
+        "trace": [
+          {
+            "child_run": "roles/01-discussion",
+            "request_sha256": "sha256:e88bde3de81519ec60c675d6f5ca1308bd4b065300a55c5a5b0945009fe3320a",
+            "response_sha256": "sha256:c0fa8d411e580127243d6b8d22267808297e2e7e1e140b47f9dec9773585db09",
+            "role": "discussion",
+            "terminal": "completed"
+          },
+          {
+            "child_run": "roles/02-recommend",
+            "request_sha256": "sha256:d61c11a8c8693fb9ba30a7fdf6123ec47a650ea2599a9123f940fb2090372981",
+            "response_sha256": "sha256:922fb247d3a70ce7b2b2db8e0e896df4db681c8ad1bae0db8cf7cb6c97f92779",
+            "role": "recommend",
+            "terminal": "completed"
+          },
+          {
+            "child_run": "roles/03-propose",
+            "request_sha256": "sha256:27a0b8af862204a4079b23831eecab5ae34f902755d4886ea7958b9a246cc3df",
+            "response_sha256": "sha256:881f3c71cf6f8f4c731011aa2a250908a90d62c483a9b7322102e6468a1ed3ae",
+            "role": "propose",
+            "terminal": "completed"
+          },
+          {
+            "child_run": "roles/04-feasibility",
+            "request_sha256": "sha256:1baf0128e2f7c0688fd56bfbe780b0d40691b2e54bbe043abaa3040daac00194",
+            "response_sha256": "sha256:6eb6ec567ad47927f7827afd00232c798594caeba174af647e8003b7bfbc60c0",
+            "role": "feasibility",
+            "terminal": "completed"
+          },
+          {
+            "child_run": "roles/05-spec",
+            "request_sha256": "sha256:cd9b39c2cc02fbaca13102274c9853946578ea9fcc8869a70207ecaf8425d50b",
+            "response_sha256": "sha256:af72a882511899e0f076b2a746f42baa344b3fcbb86d1831d9b7535b21387cce",
+            "role": "spec",
+            "terminal": "completed"
+          },
+          {
+            "child_run": "roles/06-code",
+            "request_sha256": "sha256:74821739758df08c3ac80cfd3ec51c408268caf8617b4aaf5025a0c38e0d2397",
+            "response_sha256": "sha256:5ef8dc3fa41b686187ddfa4d1c48adba57e57efea022035e09e10bf08ce91b2c",
+            "role": "code",
+            "terminal": "contradictory_specifications"
+          }
+        ]
+      }
+    },
+    "stderr": "",
+    "files": {
+      "roles/01-discussion/run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:roles/01-discussion/run.json>",
+        "program": {
+          "name": "development_orchestration_discussion_role",
+          "path": "<CASE>/development-orchestration/role-discussion.trug.json",
+          "install_root": "<CASE>/development-orchestration",
+          "source_sha256": "sha256:051b4bd6a2ea48434740f74fd95b271ab71df34fc69a792e02d34be0fb732aba"
+        },
+        "word": "{\"context\":[],\"input\":{\"facts\":[\"The candidate is represented as inert JSON text changes.\",\"The example runs without a live model or repository write.\"],\"inferences\":[\"A deterministic fixture can prove the orchestration mechanics.\"],\"open_questions\":[],\"preferences\":[\"Keep the example small and independently checkable.\"]},\"limits\":{\"max_output_bytes\":1048576},\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412\",\"role\":\"discussion\",\"subject\":\"public-greeting-example\",\"task\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\"}",
+        "state": {
+          "expected_role": "discussion",
+          "error": {},
+          "request": {
+            "context": [],
+            "input": {
+              "facts": [
+                "The candidate is represented as inert JSON text changes.",
+                "The example runs without a live model or repository write."
+              ],
+              "inferences": [
+                "A deterministic fixture can prove the orchestration mechanics."
+              ],
+              "open_questions": [],
+              "preferences": [
+                "Keep the example small and independently checkable."
+              ]
+            },
+            "limits": {
+              "max_output_bytes": 1048576
+            },
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+            "role": "discussion",
+            "subject": "public-greeting-example",
+            "task": "Produce a small Python greeting function that exactly satisfies the supplied checks."
+          },
+          "response": {
+            "issues": [],
+            "limitations": [
+              "A deterministic fixture produced this discussion turn; no model was measured."
+            ],
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+            "result": {
+              "facts": [
+                "The candidate is represented as inert JSON text changes.",
+                "The example runs without a live model or repository write."
+              ],
+              "inferences": [
+                "A deterministic fixture can prove the orchestration mechanics."
+              ],
+              "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+              "open_questions": [],
+              "preferences": [
+                "Keep the example small and independently checkable."
+              ]
+            },
+            "role": "discussion",
+            "status": "completed"
+          }
+        },
+        "cursor": "completed",
+        "phase": "terminal",
+        "steps": 3,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "load_request",
+            "outcome": "request_loaded",
+            "to": "execute_role",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9"
+          },
+          {
+            "seq": 2,
+            "from": "execute_role",
+            "outcome": "response_returned",
+            "to": "validate_response",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9",
+            "digest": "sha256:bf8d004577d33c1f11675d8736399fe36a27dadd41b189b9e725b2909e6b56e7"
+          },
+          {
+            "seq": 3,
+            "from": "validate_response",
+            "outcome": "completed",
+            "to": "completed",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:bf8d004577d33c1f11675d8736399fe36a27dadd41b189b9e725b2909e6b56e7",
+            "digest": "sha256:c79c97e5a35ed6de934fd437ee584c3de2f4a3edbf32aef668c9d3c804feb0e9"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "load_request": 1,
+          "execute_role": 1,
+          "validate_response": 1
+        },
+        "started_at": "<TIME>"
+      },
+      "roles/02-recommend/run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:roles/02-recommend/run.json>",
+        "program": {
+          "name": "development_orchestration_recommend_role",
+          "path": "<CASE>/development-orchestration/role-recommend.trug.json",
+          "install_root": "<CASE>/development-orchestration",
+          "source_sha256": "sha256:1c39180ea1e89db6be8bb814e36d8ec0c98c89798452bbdccc1795490c0ecc33"
+        },
+        "word": "{\"context\":[{\"id\":\"role:discussion\",\"kind\":\"role_response\",\"value\":{\"response\":{\"issues\":[],\"limitations\":[\"A deterministic fixture produced this discussion turn; no model was measured.\"],\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412\",\"result\":{\"facts\":[\"The candidate is represented as inert JSON text changes.\",\"The example runs without a live model or repository write.\"],\"inferences\":[\"A deterministic fixture can prove the orchestration mechanics.\"],\"message\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\"open_questions\":[],\"preferences\":[\"Keep the example small and independently checkable.\"]},\"role\":\"discussion\",\"status\":\"completed\"},\"role\":\"discussion\"}}],\"input\":{\"confidence_percent\":92,\"next_action\":\"Form a bounded proposal for the one-file candidate.\",\"primary\":\"Create one typed greeting function and check its exact bytes.\",\"question\":\"What is the smallest useful implementation?\",\"strongest_alternative\":{\"option\":\"Build a multi-file web application.\",\"why_it_loses\":\"It adds unrelated behavior to a control-plane demonstration.\"}},\"limits\":{\"max_output_bytes\":1048576},\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4\",\"role\":\"recommend\",\"subject\":\"public-greeting-example\",\"task\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\"}",
+        "state": {
+          "expected_role": "recommend",
+          "error": {},
+          "request": {
+            "context": [
+              {
+                "id": "role:discussion",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [
+                      "A deterministic fixture produced this discussion turn; no model was measured."
+                    ],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+                    "result": {
+                      "facts": [
+                        "The candidate is represented as inert JSON text changes.",
+                        "The example runs without a live model or repository write."
+                      ],
+                      "inferences": [
+                        "A deterministic fixture can prove the orchestration mechanics."
+                      ],
+                      "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                      "open_questions": [],
+                      "preferences": [
+                        "Keep the example small and independently checkable."
+                      ]
+                    },
+                    "role": "discussion",
+                    "status": "completed"
+                  },
+                  "role": "discussion"
+                }
+              }
+            ],
+            "input": {
+              "confidence_percent": 92,
+              "next_action": "Form a bounded proposal for the one-file candidate.",
+              "primary": "Create one typed greeting function and check its exact bytes.",
+              "question": "What is the smallest useful implementation?",
+              "strongest_alternative": {
+                "option": "Build a multi-file web application.",
+                "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+              }
+            },
+            "limits": {
+              "max_output_bytes": 1048576
+            },
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+            "role": "recommend",
+            "subject": "public-greeting-example",
+            "task": "Produce a small Python greeting function that exactly satisfies the supplied checks."
+          },
+          "response": {
+            "issues": [],
+            "limitations": [
+              "This is a recommendation, not a human decision."
+            ],
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+            "result": {
+              "basis": [
+                "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                "The candidate is represented as inert JSON text changes.",
+                "The example runs without a live model or repository write."
+              ],
+              "confidence_label": "High",
+              "confidence_percent": 92,
+              "next_action": "Form a bounded proposal for the one-file candidate.",
+              "primary": "Create one typed greeting function and check its exact bytes.",
+              "question": "What is the smallest useful implementation?",
+              "strongest_alternative": {
+                "option": "Build a multi-file web application.",
+                "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+              }
+            },
+            "role": "recommend",
+            "status": "completed"
+          }
+        },
+        "cursor": "completed",
+        "phase": "terminal",
+        "steps": 3,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "load_request",
+            "outcome": "request_loaded",
+            "to": "execute_role",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9"
+          },
+          {
+            "seq": 2,
+            "from": "execute_role",
+            "outcome": "response_returned",
+            "to": "validate_response",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9",
+            "digest": "sha256:bf8d004577d33c1f11675d8736399fe36a27dadd41b189b9e725b2909e6b56e7"
+          },
+          {
+            "seq": 3,
+            "from": "validate_response",
+            "outcome": "completed",
+            "to": "completed",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:bf8d004577d33c1f11675d8736399fe36a27dadd41b189b9e725b2909e6b56e7",
+            "digest": "sha256:c79c97e5a35ed6de934fd437ee584c3de2f4a3edbf32aef668c9d3c804feb0e9"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "load_request": 1,
+          "execute_role": 1,
+          "validate_response": 1
+        },
+        "started_at": "<TIME>"
+      },
+      "roles/03-propose/run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:roles/03-propose/run.json>",
+        "program": {
+          "name": "development_orchestration_propose_role",
+          "path": "<CASE>/development-orchestration/role-propose.trug.json",
+          "install_root": "<CASE>/development-orchestration",
+          "source_sha256": "sha256:000cd6346a90b69443f7aba85113aad2dd6ccda0b5458ff4e97efa323ca0b39d"
+        },
+        "word": "{\"context\":[{\"id\":\"role:discussion\",\"kind\":\"role_response\",\"value\":{\"response\":{\"issues\":[],\"limitations\":[\"A deterministic fixture produced this discussion turn; no model was measured.\"],\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412\",\"result\":{\"facts\":[\"The candidate is represented as inert JSON text changes.\",\"The example runs without a live model or repository write.\"],\"inferences\":[\"A deterministic fixture can prove the orchestration mechanics.\"],\"message\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\"open_questions\":[],\"preferences\":[\"Keep the example small and independently checkable.\"]},\"role\":\"discussion\",\"status\":\"completed\"},\"role\":\"discussion\"}},{\"id\":\"role:recommend\",\"kind\":\"role_response\",\"value\":{\"response\":{\"issues\":[],\"limitations\":[\"This is a recommendation, not a human decision.\"],\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4\",\"result\":{\"basis\":[\"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\"The candidate is represented as inert JSON text changes.\",\"The example runs without a live model or repository write.\"],\"confidence_label\":\"High\",\"confidence_percent\":92,\"next_action\":\"Form a bounded proposal for the one-file candidate.\",\"primary\":\"Create one typed greeting function and check its exact bytes.\",\"question\":\"What is the smallest useful implementation?\",\"strongest_alternative\":{\"option\":\"Build a multi-file web application.\",\"why_it_loses\":\"It adds unrelated behavior to a control-plane demonstration.\"}},\"role\":\"recommend\",\"status\":\"completed\"},\"role\":\"recommend\"}}],\"input\":{\"assumptions\":[\"Python 3.11 or newer is available.\"],\"mode\":\"greenfield\",\"out_of_scope\":[\"Writing to a repository.\",\"Calling a live model.\"],\"reused_materials\":[\"The executable TRUG rail and role protocol.\"],\"scope\":[\"Represent one proposed Python file as data.\"],\"success_description\":\"The audit role independently finds every specification satisfied.\"},\"limits\":{\"max_output_bytes\":1048576},\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:5b2ff48eee72e50aed267dadf7882f4a40c024fbc867685442716aa0c632754b\",\"role\":\"propose\",\"subject\":\"public-greeting-example\",\"task\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\"}",
+        "state": {
+          "expected_role": "propose",
+          "error": {},
+          "request": {
+            "context": [
+              {
+                "id": "role:discussion",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [
+                      "A deterministic fixture produced this discussion turn; no model was measured."
+                    ],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+                    "result": {
+                      "facts": [
+                        "The candidate is represented as inert JSON text changes.",
+                        "The example runs without a live model or repository write."
+                      ],
+                      "inferences": [
+                        "A deterministic fixture can prove the orchestration mechanics."
+                      ],
+                      "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                      "open_questions": [],
+                      "preferences": [
+                        "Keep the example small and independently checkable."
+                      ]
+                    },
+                    "role": "discussion",
+                    "status": "completed"
+                  },
+                  "role": "discussion"
+                }
+              },
+              {
+                "id": "role:recommend",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [
+                      "This is a recommendation, not a human decision."
+                    ],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+                    "result": {
+                      "basis": [
+                        "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                        "The candidate is represented as inert JSON text changes.",
+                        "The example runs without a live model or repository write."
+                      ],
+                      "confidence_label": "High",
+                      "confidence_percent": 92,
+                      "next_action": "Form a bounded proposal for the one-file candidate.",
+                      "primary": "Create one typed greeting function and check its exact bytes.",
+                      "question": "What is the smallest useful implementation?",
+                      "strongest_alternative": {
+                        "option": "Build a multi-file web application.",
+                        "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+                      }
+                    },
+                    "role": "recommend",
+                    "status": "completed"
+                  },
+                  "role": "recommend"
+                }
+              }
+            ],
+            "input": {
+              "assumptions": [
+                "Python 3.11 or newer is available."
+              ],
+              "mode": "greenfield",
+              "out_of_scope": [
+                "Writing to a repository.",
+                "Calling a live model."
+              ],
+              "reused_materials": [
+                "The executable TRUG rail and role protocol."
+              ],
+              "scope": [
+                "Represent one proposed Python file as data."
+              ],
+              "success_description": "The audit role independently finds every specification satisfied."
+            },
+            "limits": {
+              "max_output_bytes": 1048576
+            },
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:5b2ff48eee72e50aed267dadf7882f4a40c024fbc867685442716aa0c632754b",
+            "role": "propose",
+            "subject": "public-greeting-example",
+            "task": "Produce a small Python greeting function that exactly satisfies the supplied checks."
+          },
+          "response": {
+            "issues": [],
+            "limitations": [],
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:5b2ff48eee72e50aed267dadf7882f4a40c024fbc867685442716aa0c632754b",
+            "result": {
+              "assumptions": [
+                "Python 3.11 or newer is available."
+              ],
+              "description": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+              "mode": "greenfield",
+              "nonclaims": [
+                "This proposal is not authority, code, acceptance, or a security claim."
+              ],
+              "out_of_scope": [
+                "Writing to a repository.",
+                "Calling a live model."
+              ],
+              "reused_materials": [
+                "The executable TRUG rail and role protocol."
+              ],
+              "scope": [
+                "Represent one proposed Python file as data."
+              ],
+              "success_description": "The audit role independently finds every specification satisfied."
+            },
+            "role": "propose",
+            "status": "completed"
+          }
+        },
+        "cursor": "completed",
+        "phase": "terminal",
+        "steps": 3,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "load_request",
+            "outcome": "request_loaded",
+            "to": "execute_role",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9"
+          },
+          {
+            "seq": 2,
+            "from": "execute_role",
+            "outcome": "response_returned",
+            "to": "validate_response",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9",
+            "digest": "sha256:bf8d004577d33c1f11675d8736399fe36a27dadd41b189b9e725b2909e6b56e7"
+          },
+          {
+            "seq": 3,
+            "from": "validate_response",
+            "outcome": "completed",
+            "to": "completed",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:bf8d004577d33c1f11675d8736399fe36a27dadd41b189b9e725b2909e6b56e7",
+            "digest": "sha256:c79c97e5a35ed6de934fd437ee584c3de2f4a3edbf32aef668c9d3c804feb0e9"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "load_request": 1,
+          "execute_role": 1,
+          "validate_response": 1
+        },
+        "started_at": "<TIME>"
+      },
+      "roles/04-feasibility/run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:roles/04-feasibility/run.json>",
+        "program": {
+          "name": "development_orchestration_feasibility_role",
+          "path": "<CASE>/development-orchestration/role-feasibility.trug.json",
+          "install_root": "<CASE>/development-orchestration",
+          "source_sha256": "sha256:12894bb4e30f728b94dc4a9e1577dd53e412319cb99567089d4fd39d5fa24216"
+        },
+        "word": "{\"context\":[{\"id\":\"role:discussion\",\"kind\":\"role_response\",\"value\":{\"response\":{\"issues\":[],\"limitations\":[\"A deterministic fixture produced this discussion turn; no model was measured.\"],\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412\",\"result\":{\"facts\":[\"The candidate is represented as inert JSON text changes.\",\"The example runs without a live model or repository write.\"],\"inferences\":[\"A deterministic fixture can prove the orchestration mechanics.\"],\"message\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\"open_questions\":[],\"preferences\":[\"Keep the example small and independently checkable.\"]},\"role\":\"discussion\",\"status\":\"completed\"},\"role\":\"discussion\"}},{\"id\":\"role:recommend\",\"kind\":\"role_response\",\"value\":{\"response\":{\"issues\":[],\"limitations\":[\"This is a recommendation, not a human decision.\"],\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4\",\"result\":{\"basis\":[\"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\"The candidate is represented as inert JSON text changes.\",\"The example runs without a live model or repository write.\"],\"confidence_label\":\"High\",\"confidence_percent\":92,\"next_action\":\"Form a bounded proposal for the one-file candidate.\",\"primary\":\"Create one typed greeting function and check its exact bytes.\",\"question\":\"What is the smallest useful implementation?\",\"strongest_alternative\":{\"option\":\"Build a multi-file web application.\",\"why_it_loses\":\"It adds unrelated behavior to a control-plane demonstration.\"}},\"role\":\"recommend\",\"status\":\"completed\"},\"role\":\"recommend\"}},{\"id\":\"role:propose\",\"kind\":\"role_response\",\"value\":{\"response\":{\"issues\":[],\"limitations\":[],\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:5b2ff48eee72e50aed267dadf7882f4a40c024fbc867685442716aa0c632754b\",\"result\":{\"assumptions\":[\"Python 3.11 or newer is available.\"],\"description\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\"mode\":\"greenfield\",\"nonclaims\":[\"This proposal is not authority, code, acceptance, or a security claim.\"],\"out_of_scope\":[\"Writing to a repository.\",\"Calling a live model.\"],\"reused_materials\":[\"The executable TRUG rail and role protocol.\"],\"scope\":[\"Represent one proposed Python file as data.\"],\"success_description\":\"The audit role independently finds every specification satisfied.\"},\"role\":\"propose\",\"status\":\"completed\"},\"role\":\"propose\"}}],\"input\":{\"declared_surfaces\":[{\"evidence\":\"The installed public runtime admits and runs the graph.\",\"kind\":\"runtime\",\"name\":\"executable TRUG rail\",\"status\":\"EXISTS\"},{\"evidence\":\"The fixture begins with no proposed greeting file.\",\"kind\":\"artifact\",\"name\":\"greeting candidate\",\"status\":\"ABSENT\"}],\"search_mode\":\"caller_asserted\"},\"limits\":{\"max_output_bytes\":1048576},\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:d5fa7d4dec5e0eac0ff5927e5ef3a598e1c00e0c828d1e8a7aa7d8a3b30ea4f5\",\"role\":\"feasibility\",\"subject\":\"public-greeting-example\",\"task\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\"}",
+        "state": {
+          "expected_role": "feasibility",
+          "error": {},
+          "request": {
+            "context": [
+              {
+                "id": "role:discussion",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [
+                      "A deterministic fixture produced this discussion turn; no model was measured."
+                    ],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+                    "result": {
+                      "facts": [
+                        "The candidate is represented as inert JSON text changes.",
+                        "The example runs without a live model or repository write."
+                      ],
+                      "inferences": [
+                        "A deterministic fixture can prove the orchestration mechanics."
+                      ],
+                      "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                      "open_questions": [],
+                      "preferences": [
+                        "Keep the example small and independently checkable."
+                      ]
+                    },
+                    "role": "discussion",
+                    "status": "completed"
+                  },
+                  "role": "discussion"
+                }
+              },
+              {
+                "id": "role:recommend",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [
+                      "This is a recommendation, not a human decision."
+                    ],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+                    "result": {
+                      "basis": [
+                        "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                        "The candidate is represented as inert JSON text changes.",
+                        "The example runs without a live model or repository write."
+                      ],
+                      "confidence_label": "High",
+                      "confidence_percent": 92,
+                      "next_action": "Form a bounded proposal for the one-file candidate.",
+                      "primary": "Create one typed greeting function and check its exact bytes.",
+                      "question": "What is the smallest useful implementation?",
+                      "strongest_alternative": {
+                        "option": "Build a multi-file web application.",
+                        "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+                      }
+                    },
+                    "role": "recommend",
+                    "status": "completed"
+                  },
+                  "role": "recommend"
+                }
+              },
+              {
+                "id": "role:propose",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:5b2ff48eee72e50aed267dadf7882f4a40c024fbc867685442716aa0c632754b",
+                    "result": {
+                      "assumptions": [
+                        "Python 3.11 or newer is available."
+                      ],
+                      "description": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                      "mode": "greenfield",
+                      "nonclaims": [
+                        "This proposal is not authority, code, acceptance, or a security claim."
+                      ],
+                      "out_of_scope": [
+                        "Writing to a repository.",
+                        "Calling a live model."
+                      ],
+                      "reused_materials": [
+                        "The executable TRUG rail and role protocol."
+                      ],
+                      "scope": [
+                        "Represent one proposed Python file as data."
+                      ],
+                      "success_description": "The audit role independently finds every specification satisfied."
+                    },
+                    "role": "propose",
+                    "status": "completed"
+                  },
+                  "role": "propose"
+                }
+              }
+            ],
+            "input": {
+              "declared_surfaces": [
+                {
+                  "evidence": "The installed public runtime admits and runs the graph.",
+                  "kind": "runtime",
+                  "name": "executable TRUG rail",
+                  "status": "EXISTS"
+                },
+                {
+                  "evidence": "The fixture begins with no proposed greeting file.",
+                  "kind": "artifact",
+                  "name": "greeting candidate",
+                  "status": "ABSENT"
+                }
+              ],
+              "search_mode": "caller_asserted"
+            },
+            "limits": {
+              "max_output_bytes": 1048576
+            },
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:d5fa7d4dec5e0eac0ff5927e5ef3a598e1c00e0c828d1e8a7aa7d8a3b30ea4f5",
+            "role": "feasibility",
+            "subject": "public-greeting-example",
+            "task": "Produce a small Python greeting function that exactly satisfies the supplied checks."
+          },
+          "response": {
+            "issues": [],
+            "limitations": [],
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:d5fa7d4dec5e0eac0ff5927e5ef3a598e1c00e0c828d1e8a7aa7d8a3b30ea4f5",
+            "result": {
+              "already_exists": [
+                "executable TRUG rail"
+              ],
+              "must_build": [
+                "greeting candidate"
+              ],
+              "reconciled_objective": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+              "search_mode": "caller_asserted",
+              "surfaces": [
+                {
+                  "evidence": "The installed public runtime admits and runs the graph.",
+                  "kind": "runtime",
+                  "name": "executable TRUG rail",
+                  "reuse": true,
+                  "status": "EXISTS"
+                },
+                {
+                  "evidence": "The fixture begins with no proposed greeting file.",
+                  "kind": "artifact",
+                  "name": "greeting candidate",
+                  "reuse": false,
+                  "status": "ABSENT"
+                }
+              ],
+              "unresolved": []
+            },
+            "role": "feasibility",
+            "status": "completed"
+          }
+        },
+        "cursor": "completed",
+        "phase": "terminal",
+        "steps": 3,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "load_request",
+            "outcome": "request_loaded",
+            "to": "execute_role",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9"
+          },
+          {
+            "seq": 2,
+            "from": "execute_role",
+            "outcome": "response_returned",
+            "to": "validate_response",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9",
+            "digest": "sha256:bf8d004577d33c1f11675d8736399fe36a27dadd41b189b9e725b2909e6b56e7"
+          },
+          {
+            "seq": 3,
+            "from": "validate_response",
+            "outcome": "completed",
+            "to": "completed",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:bf8d004577d33c1f11675d8736399fe36a27dadd41b189b9e725b2909e6b56e7",
+            "digest": "sha256:c79c97e5a35ed6de934fd437ee584c3de2f4a3edbf32aef668c9d3c804feb0e9"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "load_request": 1,
+          "execute_role": 1,
+          "validate_response": 1
+        },
+        "started_at": "<TIME>"
+      },
+      "roles/05-spec/run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:roles/05-spec/run.json>",
+        "program": {
+          "name": "development_orchestration_spec_role",
+          "path": "<CASE>/development-orchestration/role-spec.trug.json",
+          "install_root": "<CASE>/development-orchestration",
+          "source_sha256": "sha256:495c4af6138c71e00dd115b899b3abf91f554d008f8e7f3338f7e1a42fca5edb"
+        },
+        "word": "{\"context\":[{\"id\":\"role:discussion\",\"kind\":\"role_response\",\"value\":{\"response\":{\"issues\":[],\"limitations\":[\"A deterministic fixture produced this discussion turn; no model was measured.\"],\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412\",\"result\":{\"facts\":[\"The candidate is represented as inert JSON text changes.\",\"The example runs without a live model or repository write.\"],\"inferences\":[\"A deterministic fixture can prove the orchestration mechanics.\"],\"message\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\"open_questions\":[],\"preferences\":[\"Keep the example small and independently checkable.\"]},\"role\":\"discussion\",\"status\":\"completed\"},\"role\":\"discussion\"}},{\"id\":\"role:recommend\",\"kind\":\"role_response\",\"value\":{\"response\":{\"issues\":[],\"limitations\":[\"This is a recommendation, not a human decision.\"],\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4\",\"result\":{\"basis\":[\"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\"The candidate is represented as inert JSON text changes.\",\"The example runs without a live model or repository write.\"],\"confidence_label\":\"High\",\"confidence_percent\":92,\"next_action\":\"Form a bounded proposal for the one-file candidate.\",\"primary\":\"Create one typed greeting function and check its exact bytes.\",\"question\":\"What is the smallest useful implementation?\",\"strongest_alternative\":{\"option\":\"Build a multi-file web application.\",\"why_it_loses\":\"It adds unrelated behavior to a control-plane demonstration.\"}},\"role\":\"recommend\",\"status\":\"completed\"},\"role\":\"recommend\"}},{\"id\":\"role:propose\",\"kind\":\"role_response\",\"value\":{\"response\":{\"issues\":[],\"limitations\":[],\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:5b2ff48eee72e50aed267dadf7882f4a40c024fbc867685442716aa0c632754b\",\"result\":{\"assumptions\":[\"Python 3.11 or newer is available.\"],\"description\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\"mode\":\"greenfield\",\"nonclaims\":[\"This proposal is not authority, code, acceptance, or a security claim.\"],\"out_of_scope\":[\"Writing to a repository.\",\"Calling a live model.\"],\"reused_materials\":[\"The executable TRUG rail and role protocol.\"],\"scope\":[\"Represent one proposed Python file as data.\"],\"success_description\":\"The audit role independently finds every specification satisfied.\"},\"role\":\"propose\",\"status\":\"completed\"},\"role\":\"propose\"}},{\"id\":\"role:feasibility\",\"kind\":\"role_response\",\"value\":{\"response\":{\"issues\":[],\"limitations\":[],\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:d5fa7d4dec5e0eac0ff5927e5ef3a598e1c00e0c828d1e8a7aa7d8a3b30ea4f5\",\"result\":{\"already_exists\":[\"executable TRUG rail\"],\"must_build\":[\"greeting candidate\"],\"reconciled_objective\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\"search_mode\":\"caller_asserted\",\"surfaces\":[{\"evidence\":\"The installed public runtime admits and runs the graph.\",\"kind\":\"runtime\",\"name\":\"executable TRUG rail\",\"reuse\":true,\"status\":\"EXISTS\"},{\"evidence\":\"The fixture begins with no proposed greeting file.\",\"kind\":\"artifact\",\"name\":\"greeting candidate\",\"reuse\":false,\"status\":\"ABSENT\"}],\"unresolved\":[]},\"role\":\"feasibility\",\"status\":\"completed\"},\"role\":\"feasibility\"}}],\"input\":{\"reconciled_objective\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\"specifications\":[{\"check\":{\"expected\":\"def greet(name: str) -> str:\\n    return f\\\"Hello, {name}!\\\"\\n\",\"kind\":\"file_text_equals\",\"path\":\"src/hello.py\"},\"id\":\"S1\",\"proposition\":\"The proposed src/hello.py bytes equal the requested implementation.\",\"requires\":{\"authority\":[\"local_fixture_candidate\"],\"capabilities\":[\"propose_text_change\"],\"environment\":[\"python>=3.11\"],\"frozen_inputs\":[\"objective\"]}},{\"check\":{\"expected\":\"def greet\",\"kind\":\"file_contains\",\"path\":\"src/hello.py\"},\"id\":\"S2\",\"proposition\":\"The proposed module defines greet.\",\"requires\":{\"authority\":[],\"capabilities\":[],\"environment\":[],\"frozen_inputs\":[]}},{\"check\":{\"expected\":\"incompatible bytes\\n\",\"kind\":\"file_text_equals\",\"path\":\"src/hello.py\"},\"id\":\"S-CONFLICT\",\"proposition\":\"The proposed src/hello.py bytes equal the requested implementation.\",\"requires\":{\"authority\":[\"local_fixture_candidate\"],\"capabilities\":[\"propose_text_change\"],\"environment\":[\"python>=3.11\"],\"frozen_inputs\":[\"objective\"]}}]},\"limits\":{\"max_output_bytes\":1048576},\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:87268a89f70a3b578992c9a942463ce7e541eb5547b0456698ae43dcaa0d2946\",\"role\":\"spec\",\"subject\":\"public-greeting-example\",\"task\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\"}",
+        "state": {
+          "expected_role": "spec",
+          "error": {},
+          "request": {
+            "context": [
+              {
+                "id": "role:discussion",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [
+                      "A deterministic fixture produced this discussion turn; no model was measured."
+                    ],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+                    "result": {
+                      "facts": [
+                        "The candidate is represented as inert JSON text changes.",
+                        "The example runs without a live model or repository write."
+                      ],
+                      "inferences": [
+                        "A deterministic fixture can prove the orchestration mechanics."
+                      ],
+                      "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                      "open_questions": [],
+                      "preferences": [
+                        "Keep the example small and independently checkable."
+                      ]
+                    },
+                    "role": "discussion",
+                    "status": "completed"
+                  },
+                  "role": "discussion"
+                }
+              },
+              {
+                "id": "role:recommend",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [
+                      "This is a recommendation, not a human decision."
+                    ],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+                    "result": {
+                      "basis": [
+                        "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                        "The candidate is represented as inert JSON text changes.",
+                        "The example runs without a live model or repository write."
+                      ],
+                      "confidence_label": "High",
+                      "confidence_percent": 92,
+                      "next_action": "Form a bounded proposal for the one-file candidate.",
+                      "primary": "Create one typed greeting function and check its exact bytes.",
+                      "question": "What is the smallest useful implementation?",
+                      "strongest_alternative": {
+                        "option": "Build a multi-file web application.",
+                        "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+                      }
+                    },
+                    "role": "recommend",
+                    "status": "completed"
+                  },
+                  "role": "recommend"
+                }
+              },
+              {
+                "id": "role:propose",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:5b2ff48eee72e50aed267dadf7882f4a40c024fbc867685442716aa0c632754b",
+                    "result": {
+                      "assumptions": [
+                        "Python 3.11 or newer is available."
+                      ],
+                      "description": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                      "mode": "greenfield",
+                      "nonclaims": [
+                        "This proposal is not authority, code, acceptance, or a security claim."
+                      ],
+                      "out_of_scope": [
+                        "Writing to a repository.",
+                        "Calling a live model."
+                      ],
+                      "reused_materials": [
+                        "The executable TRUG rail and role protocol."
+                      ],
+                      "scope": [
+                        "Represent one proposed Python file as data."
+                      ],
+                      "success_description": "The audit role independently finds every specification satisfied."
+                    },
+                    "role": "propose",
+                    "status": "completed"
+                  },
+                  "role": "propose"
+                }
+              },
+              {
+                "id": "role:feasibility",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:d5fa7d4dec5e0eac0ff5927e5ef3a598e1c00e0c828d1e8a7aa7d8a3b30ea4f5",
+                    "result": {
+                      "already_exists": [
+                        "executable TRUG rail"
+                      ],
+                      "must_build": [
+                        "greeting candidate"
+                      ],
+                      "reconciled_objective": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                      "search_mode": "caller_asserted",
+                      "surfaces": [
+                        {
+                          "evidence": "The installed public runtime admits and runs the graph.",
+                          "kind": "runtime",
+                          "name": "executable TRUG rail",
+                          "reuse": true,
+                          "status": "EXISTS"
+                        },
+                        {
+                          "evidence": "The fixture begins with no proposed greeting file.",
+                          "kind": "artifact",
+                          "name": "greeting candidate",
+                          "reuse": false,
+                          "status": "ABSENT"
+                        }
+                      ],
+                      "unresolved": []
+                    },
+                    "role": "feasibility",
+                    "status": "completed"
+                  },
+                  "role": "feasibility"
+                }
+              }
+            ],
+            "input": {
+              "reconciled_objective": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+              "specifications": [
+                {
+                  "check": {
+                    "expected": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+                    "kind": "file_text_equals",
+                    "path": "src/hello.py"
+                  },
+                  "id": "S1",
+                  "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+                  "requires": {
+                    "authority": [
+                      "local_fixture_candidate"
+                    ],
+                    "capabilities": [
+                      "propose_text_change"
+                    ],
+                    "environment": [
+                      "python>=3.11"
+                    ],
+                    "frozen_inputs": [
+                      "objective"
+                    ]
+                  }
+                },
+                {
+                  "check": {
+                    "expected": "def greet",
+                    "kind": "file_contains",
+                    "path": "src/hello.py"
+                  },
+                  "id": "S2",
+                  "proposition": "The proposed module defines greet.",
+                  "requires": {
+                    "authority": [],
+                    "capabilities": [],
+                    "environment": [],
+                    "frozen_inputs": []
+                  }
+                },
+                {
+                  "check": {
+                    "expected": "incompatible bytes\n",
+                    "kind": "file_text_equals",
+                    "path": "src/hello.py"
+                  },
+                  "id": "S-CONFLICT",
+                  "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+                  "requires": {
+                    "authority": [
+                      "local_fixture_candidate"
+                    ],
+                    "capabilities": [
+                      "propose_text_change"
+                    ],
+                    "environment": [
+                      "python>=3.11"
+                    ],
+                    "frozen_inputs": [
+                      "objective"
+                    ]
+                  }
+                }
+              ]
+            },
+            "limits": {
+              "max_output_bytes": 1048576
+            },
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:87268a89f70a3b578992c9a942463ce7e541eb5547b0456698ae43dcaa0d2946",
+            "role": "spec",
+            "subject": "public-greeting-example",
+            "task": "Produce a small Python greeting function that exactly satisfies the supplied checks."
+          },
+          "response": {
+            "issues": [],
+            "limitations": [
+              "Specification structure was checked; semantic buildability is deliberately deferred to code."
+            ],
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:87268a89f70a3b578992c9a942463ce7e541eb5547b0456698ae43dcaa0d2946",
+            "result": {
+              "reconciled_objective": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+              "specifications": [
+                {
+                  "check": {
+                    "expected": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+                    "kind": "file_text_equals",
+                    "path": "src/hello.py"
+                  },
+                  "id": "S1",
+                  "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+                  "requires": {
+                    "authority": [
+                      "local_fixture_candidate"
+                    ],
+                    "capabilities": [
+                      "propose_text_change"
+                    ],
+                    "environment": [
+                      "python>=3.11"
+                    ],
+                    "frozen_inputs": [
+                      "objective"
+                    ]
+                  }
+                },
+                {
+                  "check": {
+                    "expected": "def greet",
+                    "kind": "file_contains",
+                    "path": "src/hello.py"
+                  },
+                  "id": "S2",
+                  "proposition": "The proposed module defines greet.",
+                  "requires": {
+                    "authority": [],
+                    "capabilities": [],
+                    "environment": [],
+                    "frozen_inputs": []
+                  }
+                },
+                {
+                  "check": {
+                    "expected": "incompatible bytes\n",
+                    "kind": "file_text_equals",
+                    "path": "src/hello.py"
+                  },
+                  "id": "S-CONFLICT",
+                  "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+                  "requires": {
+                    "authority": [
+                      "local_fixture_candidate"
+                    ],
+                    "capabilities": [
+                      "propose_text_change"
+                    ],
+                    "environment": [
+                      "python>=3.11"
+                    ],
+                    "frozen_inputs": [
+                      "objective"
+                    ]
+                  }
+                }
+              ]
+            },
+            "role": "spec",
+            "status": "completed"
+          }
+        },
+        "cursor": "completed",
+        "phase": "terminal",
+        "steps": 3,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "load_request",
+            "outcome": "request_loaded",
+            "to": "execute_role",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9"
+          },
+          {
+            "seq": 2,
+            "from": "execute_role",
+            "outcome": "response_returned",
+            "to": "validate_response",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9",
+            "digest": "sha256:bf8d004577d33c1f11675d8736399fe36a27dadd41b189b9e725b2909e6b56e7"
+          },
+          {
+            "seq": 3,
+            "from": "validate_response",
+            "outcome": "completed",
+            "to": "completed",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:bf8d004577d33c1f11675d8736399fe36a27dadd41b189b9e725b2909e6b56e7",
+            "digest": "sha256:c79c97e5a35ed6de934fd437ee584c3de2f4a3edbf32aef668c9d3c804feb0e9"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "load_request": 1,
+          "execute_role": 1,
+          "validate_response": 1
+        },
+        "started_at": "<TIME>"
+      },
+      "roles/06-code/run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:roles/06-code/run.json>",
+        "program": {
+          "name": "development_orchestration_code_role",
+          "path": "<CASE>/development-orchestration/role-code.trug.json",
+          "install_root": "<CASE>/development-orchestration",
+          "source_sha256": "sha256:6cc678cfa6e79cb292193ed886c7718acbf1b60b2538b043844ecb9391037879"
+        },
+        "word": "{\"context\":[{\"id\":\"role:discussion\",\"kind\":\"role_response\",\"value\":{\"response\":{\"issues\":[],\"limitations\":[\"A deterministic fixture produced this discussion turn; no model was measured.\"],\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412\",\"result\":{\"facts\":[\"The candidate is represented as inert JSON text changes.\",\"The example runs without a live model or repository write.\"],\"inferences\":[\"A deterministic fixture can prove the orchestration mechanics.\"],\"message\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\"open_questions\":[],\"preferences\":[\"Keep the example small and independently checkable.\"]},\"role\":\"discussion\",\"status\":\"completed\"},\"role\":\"discussion\"}},{\"id\":\"role:recommend\",\"kind\":\"role_response\",\"value\":{\"response\":{\"issues\":[],\"limitations\":[\"This is a recommendation, not a human decision.\"],\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4\",\"result\":{\"basis\":[\"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\"The candidate is represented as inert JSON text changes.\",\"The example runs without a live model or repository write.\"],\"confidence_label\":\"High\",\"confidence_percent\":92,\"next_action\":\"Form a bounded proposal for the one-file candidate.\",\"primary\":\"Create one typed greeting function and check its exact bytes.\",\"question\":\"What is the smallest useful implementation?\",\"strongest_alternative\":{\"option\":\"Build a multi-file web application.\",\"why_it_loses\":\"It adds unrelated behavior to a control-plane demonstration.\"}},\"role\":\"recommend\",\"status\":\"completed\"},\"role\":\"recommend\"}},{\"id\":\"role:propose\",\"kind\":\"role_response\",\"value\":{\"response\":{\"issues\":[],\"limitations\":[],\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:5b2ff48eee72e50aed267dadf7882f4a40c024fbc867685442716aa0c632754b\",\"result\":{\"assumptions\":[\"Python 3.11 or newer is available.\"],\"description\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\"mode\":\"greenfield\",\"nonclaims\":[\"This proposal is not authority, code, acceptance, or a security claim.\"],\"out_of_scope\":[\"Writing to a repository.\",\"Calling a live model.\"],\"reused_materials\":[\"The executable TRUG rail and role protocol.\"],\"scope\":[\"Represent one proposed Python file as data.\"],\"success_description\":\"The audit role independently finds every specification satisfied.\"},\"role\":\"propose\",\"status\":\"completed\"},\"role\":\"propose\"}},{\"id\":\"role:feasibility\",\"kind\":\"role_response\",\"value\":{\"response\":{\"issues\":[],\"limitations\":[],\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:d5fa7d4dec5e0eac0ff5927e5ef3a598e1c00e0c828d1e8a7aa7d8a3b30ea4f5\",\"result\":{\"already_exists\":[\"executable TRUG rail\"],\"must_build\":[\"greeting candidate\"],\"reconciled_objective\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\"search_mode\":\"caller_asserted\",\"surfaces\":[{\"evidence\":\"The installed public runtime admits and runs the graph.\",\"kind\":\"runtime\",\"name\":\"executable TRUG rail\",\"reuse\":true,\"status\":\"EXISTS\"},{\"evidence\":\"The fixture begins with no proposed greeting file.\",\"kind\":\"artifact\",\"name\":\"greeting candidate\",\"reuse\":false,\"status\":\"ABSENT\"}],\"unresolved\":[]},\"role\":\"feasibility\",\"status\":\"completed\"},\"role\":\"feasibility\"}},{\"id\":\"role:spec\",\"kind\":\"role_response\",\"value\":{\"response\":{\"issues\":[],\"limitations\":[\"Specification structure was checked; semantic buildability is deliberately deferred to code.\"],\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:87268a89f70a3b578992c9a942463ce7e541eb5547b0456698ae43dcaa0d2946\",\"result\":{\"reconciled_objective\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\"specifications\":[{\"check\":{\"expected\":\"def greet(name: str) -> str:\\n    return f\\\"Hello, {name}!\\\"\\n\",\"kind\":\"file_text_equals\",\"path\":\"src/hello.py\"},\"id\":\"S1\",\"proposition\":\"The proposed src/hello.py bytes equal the requested implementation.\",\"requires\":{\"authority\":[\"local_fixture_candidate\"],\"capabilities\":[\"propose_text_change\"],\"environment\":[\"python>=3.11\"],\"frozen_inputs\":[\"objective\"]}},{\"check\":{\"expected\":\"def greet\",\"kind\":\"file_contains\",\"path\":\"src/hello.py\"},\"id\":\"S2\",\"proposition\":\"The proposed module defines greet.\",\"requires\":{\"authority\":[],\"capabilities\":[],\"environment\":[],\"frozen_inputs\":[]}},{\"check\":{\"expected\":\"incompatible bytes\\n\",\"kind\":\"file_text_equals\",\"path\":\"src/hello.py\"},\"id\":\"S-CONFLICT\",\"proposition\":\"The proposed src/hello.py bytes equal the requested implementation.\",\"requires\":{\"authority\":[\"local_fixture_candidate\"],\"capabilities\":[\"propose_text_change\"],\"environment\":[\"python>=3.11\"],\"frozen_inputs\":[\"objective\"]}}]},\"role\":\"spec\",\"status\":\"completed\"},\"role\":\"spec\"}}],\"input\":{\"contract\":{\"items\":[{\"check\":{\"expected\":\"def greet(name: str) -> str:\\n    return f\\\"Hello, {name}!\\\"\\n\",\"kind\":\"file_text_equals\",\"path\":\"src/hello.py\"},\"id\":\"S1\",\"proposition\":\"The proposed src/hello.py bytes equal the requested implementation.\",\"requires\":{\"authority\":[\"local_fixture_candidate\"],\"capabilities\":[\"propose_text_change\"],\"environment\":[\"python>=3.11\"],\"frozen_inputs\":[\"objective\"]}},{\"check\":{\"expected\":\"def greet\",\"kind\":\"file_contains\",\"path\":\"src/hello.py\"},\"id\":\"S2\",\"proposition\":\"The proposed module defines greet.\",\"requires\":{\"authority\":[],\"capabilities\":[],\"environment\":[],\"frozen_inputs\":[]}},{\"check\":{\"expected\":\"incompatible bytes\\n\",\"kind\":\"file_text_equals\",\"path\":\"src/hello.py\"},\"id\":\"S-CONFLICT\",\"proposition\":\"The proposed src/hello.py bytes equal the requested implementation.\",\"requires\":{\"authority\":[\"local_fixture_candidate\"],\"capabilities\":[\"propose_text_change\"],\"environment\":[\"python>=3.11\"],\"frozen_inputs\":[\"objective\"]}}],\"kind\":\"spec\"},\"environment\":{\"authority\":[\"local_fixture_candidate\"],\"capabilities\":[\"propose_text_change\"],\"environment\":[\"python>=3.11\"],\"frozen_inputs\":[\"objective\"]},\"fixture_changes\":[{\"content\":\"def greet(name: str) -> str:\\n    return f\\\"Hello, {name}!\\\"\\n\",\"operation\":\"create\",\"path\":\"src/hello.py\"}]},\"limits\":{\"max_output_bytes\":1048576},\"protocol\":\"executable-trug.role.v1\",\"request_id\":\"sha256:285bc6676a3c0ae1f9a5b9bf0ecb3b165b7d8f7fad92ff2bd238a7a29309af23\",\"role\":\"code\",\"subject\":\"public-greeting-example\",\"task\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\"}",
+        "state": {
+          "expected_role": "code",
+          "error": {},
+          "request": {
+            "context": [
+              {
+                "id": "role:discussion",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [
+                      "A deterministic fixture produced this discussion turn; no model was measured."
+                    ],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+                    "result": {
+                      "facts": [
+                        "The candidate is represented as inert JSON text changes.",
+                        "The example runs without a live model or repository write."
+                      ],
+                      "inferences": [
+                        "A deterministic fixture can prove the orchestration mechanics."
+                      ],
+                      "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                      "open_questions": [],
+                      "preferences": [
+                        "Keep the example small and independently checkable."
+                      ]
+                    },
+                    "role": "discussion",
+                    "status": "completed"
+                  },
+                  "role": "discussion"
+                }
+              },
+              {
+                "id": "role:recommend",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [
+                      "This is a recommendation, not a human decision."
+                    ],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+                    "result": {
+                      "basis": [
+                        "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                        "The candidate is represented as inert JSON text changes.",
+                        "The example runs without a live model or repository write."
+                      ],
+                      "confidence_label": "High",
+                      "confidence_percent": 92,
+                      "next_action": "Form a bounded proposal for the one-file candidate.",
+                      "primary": "Create one typed greeting function and check its exact bytes.",
+                      "question": "What is the smallest useful implementation?",
+                      "strongest_alternative": {
+                        "option": "Build a multi-file web application.",
+                        "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+                      }
+                    },
+                    "role": "recommend",
+                    "status": "completed"
+                  },
+                  "role": "recommend"
+                }
+              },
+              {
+                "id": "role:propose",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:5b2ff48eee72e50aed267dadf7882f4a40c024fbc867685442716aa0c632754b",
+                    "result": {
+                      "assumptions": [
+                        "Python 3.11 or newer is available."
+                      ],
+                      "description": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                      "mode": "greenfield",
+                      "nonclaims": [
+                        "This proposal is not authority, code, acceptance, or a security claim."
+                      ],
+                      "out_of_scope": [
+                        "Writing to a repository.",
+                        "Calling a live model."
+                      ],
+                      "reused_materials": [
+                        "The executable TRUG rail and role protocol."
+                      ],
+                      "scope": [
+                        "Represent one proposed Python file as data."
+                      ],
+                      "success_description": "The audit role independently finds every specification satisfied."
+                    },
+                    "role": "propose",
+                    "status": "completed"
+                  },
+                  "role": "propose"
+                }
+              },
+              {
+                "id": "role:feasibility",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:d5fa7d4dec5e0eac0ff5927e5ef3a598e1c00e0c828d1e8a7aa7d8a3b30ea4f5",
+                    "result": {
+                      "already_exists": [
+                        "executable TRUG rail"
+                      ],
+                      "must_build": [
+                        "greeting candidate"
+                      ],
+                      "reconciled_objective": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                      "search_mode": "caller_asserted",
+                      "surfaces": [
+                        {
+                          "evidence": "The installed public runtime admits and runs the graph.",
+                          "kind": "runtime",
+                          "name": "executable TRUG rail",
+                          "reuse": true,
+                          "status": "EXISTS"
+                        },
+                        {
+                          "evidence": "The fixture begins with no proposed greeting file.",
+                          "kind": "artifact",
+                          "name": "greeting candidate",
+                          "reuse": false,
+                          "status": "ABSENT"
+                        }
+                      ],
+                      "unresolved": []
+                    },
+                    "role": "feasibility",
+                    "status": "completed"
+                  },
+                  "role": "feasibility"
+                }
+              },
+              {
+                "id": "role:spec",
+                "kind": "role_response",
+                "value": {
+                  "response": {
+                    "issues": [],
+                    "limitations": [
+                      "Specification structure was checked; semantic buildability is deliberately deferred to code."
+                    ],
+                    "protocol": "executable-trug.role.v1",
+                    "request_id": "sha256:87268a89f70a3b578992c9a942463ce7e541eb5547b0456698ae43dcaa0d2946",
+                    "result": {
+                      "reconciled_objective": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                      "specifications": [
+                        {
+                          "check": {
+                            "expected": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+                            "kind": "file_text_equals",
+                            "path": "src/hello.py"
+                          },
+                          "id": "S1",
+                          "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+                          "requires": {
+                            "authority": [
+                              "local_fixture_candidate"
+                            ],
+                            "capabilities": [
+                              "propose_text_change"
+                            ],
+                            "environment": [
+                              "python>=3.11"
+                            ],
+                            "frozen_inputs": [
+                              "objective"
+                            ]
+                          }
+                        },
+                        {
+                          "check": {
+                            "expected": "def greet",
+                            "kind": "file_contains",
+                            "path": "src/hello.py"
+                          },
+                          "id": "S2",
+                          "proposition": "The proposed module defines greet.",
+                          "requires": {
+                            "authority": [],
+                            "capabilities": [],
+                            "environment": [],
+                            "frozen_inputs": []
+                          }
+                        },
+                        {
+                          "check": {
+                            "expected": "incompatible bytes\n",
+                            "kind": "file_text_equals",
+                            "path": "src/hello.py"
+                          },
+                          "id": "S-CONFLICT",
+                          "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+                          "requires": {
+                            "authority": [
+                              "local_fixture_candidate"
+                            ],
+                            "capabilities": [
+                              "propose_text_change"
+                            ],
+                            "environment": [
+                              "python>=3.11"
+                            ],
+                            "frozen_inputs": [
+                              "objective"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "role": "spec",
+                    "status": "completed"
+                  },
+                  "role": "spec"
+                }
+              }
+            ],
+            "input": {
+              "contract": {
+                "items": [
+                  {
+                    "check": {
+                      "expected": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+                      "kind": "file_text_equals",
+                      "path": "src/hello.py"
+                    },
+                    "id": "S1",
+                    "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+                    "requires": {
+                      "authority": [
+                        "local_fixture_candidate"
+                      ],
+                      "capabilities": [
+                        "propose_text_change"
+                      ],
+                      "environment": [
+                        "python>=3.11"
+                      ],
+                      "frozen_inputs": [
+                        "objective"
+                      ]
+                    }
+                  },
+                  {
+                    "check": {
+                      "expected": "def greet",
+                      "kind": "file_contains",
+                      "path": "src/hello.py"
+                    },
+                    "id": "S2",
+                    "proposition": "The proposed module defines greet.",
+                    "requires": {
+                      "authority": [],
+                      "capabilities": [],
+                      "environment": [],
+                      "frozen_inputs": []
+                    }
+                  },
+                  {
+                    "check": {
+                      "expected": "incompatible bytes\n",
+                      "kind": "file_text_equals",
+                      "path": "src/hello.py"
+                    },
+                    "id": "S-CONFLICT",
+                    "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+                    "requires": {
+                      "authority": [
+                        "local_fixture_candidate"
+                      ],
+                      "capabilities": [
+                        "propose_text_change"
+                      ],
+                      "environment": [
+                        "python>=3.11"
+                      ],
+                      "frozen_inputs": [
+                        "objective"
+                      ]
+                    }
+                  }
+                ],
+                "kind": "spec"
+              },
+              "environment": {
+                "authority": [
+                  "local_fixture_candidate"
+                ],
+                "capabilities": [
+                  "propose_text_change"
+                ],
+                "environment": [
+                  "python>=3.11"
+                ],
+                "frozen_inputs": [
+                  "objective"
+                ]
+              },
+              "fixture_changes": [
+                {
+                  "content": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+                  "operation": "create",
+                  "path": "src/hello.py"
+                }
+              ]
+            },
+            "limits": {
+              "max_output_bytes": 1048576
+            },
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:285bc6676a3c0ae1f9a5b9bf0ecb3b165b7d8f7fad92ff2bd238a7a29309af23",
+            "role": "code",
+            "subject": "public-greeting-example",
+            "task": "Produce a small Python greeting function that exactly satisfies the supplied checks."
+          },
+          "response": {
+            "issues": [],
+            "limitations": [
+              "Changes are inert JSON proposals. This fixture performs no repository or filesystem write."
+            ],
+            "protocol": "executable-trug.role.v1",
+            "request_id": "sha256:285bc6676a3c0ae1f9a5b9bf0ecb3b165b7d8f7fad92ff2bd238a7a29309af23",
+            "result": {
+              "buildability": "CONTRADICTORY_SPECIFICATIONS",
+              "changes": [],
+              "checks": [
+                {
+                  "expected": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+                  "kind": "file_text_equals",
+                  "path": "src/hello.py"
+                },
+                {
+                  "expected": "def greet",
+                  "kind": "file_contains",
+                  "path": "src/hello.py"
+                },
+                {
+                  "expected": "incompatible bytes\n",
+                  "kind": "file_text_equals",
+                  "path": "src/hello.py"
+                }
+              ],
+              "findings": [
+                "S-CONFLICT: 'src/hello.py' is required to equal incompatible values",
+                "S2: 'src/hello.py' exact text cannot contain the required text"
+              ]
+            },
+            "role": "code",
+            "status": "completed"
+          }
+        },
+        "cursor": "contradictory_specifications",
+        "phase": "terminal",
+        "steps": 3,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "load_request",
+            "outcome": "request_loaded",
+            "to": "execute_role",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9"
+          },
+          {
+            "seq": 2,
+            "from": "execute_role",
+            "outcome": "response_returned",
+            "to": "validate_response",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:e6ce2b4e434969732130f36fdbd813c8c951dc58851f0acacfcc4252e316e6b9",
+            "digest": "sha256:bf8d004577d33c1f11675d8736399fe36a27dadd41b189b9e725b2909e6b56e7"
+          },
+          {
+            "seq": 3,
+            "from": "validate_response",
+            "outcome": "contradictory_specifications",
+            "to": "contradictory_specifications",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:bf8d004577d33c1f11675d8736399fe36a27dadd41b189b9e725b2909e6b56e7",
+            "digest": "sha256:62efdfe4a952e4291a41463af0b70a6b9970c4fdea8967c37ca8a654a3e2c6af"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "load_request": 1,
+          "execute_role": 1,
+          "validate_response": 1
+        },
+        "started_at": "<TIME>"
+      },
+      "run.json": {
+        "protocol_version": 1,
+        "run_id": "<RUN:run.json>",
+        "program": {
+          "name": "development_orchestration_composed",
+          "path": "<CASE>/development-orchestration/development-orchestration.trug.json",
+          "install_root": "<CASE>/development-orchestration",
+          "source_sha256": "sha256:0ea7a931ec62a171e78d0621241503b2d73d7cdc02f12b0ce85851e7aed26876"
+        },
+        "word": "{\"discussion\":{\"facts\":[\"The candidate is represented as inert JSON text changes.\",\"The example runs without a live model or repository write.\"],\"inferences\":[\"A deterministic fixture can prove the orchestration mechanics.\"],\"open_questions\":[],\"preferences\":[\"Keep the example small and independently checkable.\"]},\"environment\":{\"authority\":[\"local_fixture_candidate\"],\"capabilities\":[\"propose_text_change\"],\"environment\":[\"python>=3.11\"],\"frozen_inputs\":[\"objective\"]},\"explore\":true,\"fixture_changes\":[{\"content\":\"def greet(name: str) -> str:\\n    return f\\\"Hello, {name}!\\\"\\n\",\"operation\":\"create\",\"path\":\"src/hello.py\"}],\"objective\":\"Produce a small Python greeting function that exactly satisfies the supplied checks.\",\"proposal\":{\"assumptions\":[\"Python 3.11 or newer is available.\"],\"mode\":\"greenfield\",\"out_of_scope\":[\"Writing to a repository.\",\"Calling a live model.\"],\"reused_materials\":[\"The executable TRUG rail and role protocol.\"],\"scope\":[\"Represent one proposed Python file as data.\"],\"success_description\":\"The audit role independently finds every specification satisfied.\"},\"protocol\":\"executable-trug.development-project.v1\",\"recommendation\":{\"confidence_percent\":92,\"next_action\":\"Form a bounded proposal for the one-file candidate.\",\"primary\":\"Create one typed greeting function and check its exact bytes.\",\"question\":\"What is the smallest useful implementation?\",\"strongest_alternative\":{\"option\":\"Build a multi-file web application.\",\"why_it_loses\":\"It adds unrelated behavior to a control-plane demonstration.\"}},\"specifications\":[{\"check\":{\"expected\":\"def greet(name: str) -> str:\\n    return f\\\"Hello, {name}!\\\"\\n\",\"kind\":\"file_text_equals\",\"path\":\"src/hello.py\"},\"id\":\"S1\",\"proposition\":\"The proposed src/hello.py bytes equal the requested implementation.\",\"requires\":{\"authority\":[\"local_fixture_candidate\"],\"capabilities\":[\"propose_text_change\"],\"environment\":[\"python>=3.11\"],\"frozen_inputs\":[\"objective\"]}},{\"check\":{\"expected\":\"def greet\",\"kind\":\"file_contains\",\"path\":\"src/hello.py\"},\"id\":\"S2\",\"proposition\":\"The proposed module defines greet.\",\"requires\":{\"authority\":[],\"capabilities\":[],\"environment\":[],\"frozen_inputs\":[]}},{\"check\":{\"expected\":\"incompatible bytes\\n\",\"kind\":\"file_text_equals\",\"path\":\"src/hello.py\"},\"id\":\"S-CONFLICT\",\"proposition\":\"The proposed src/hello.py bytes equal the requested implementation.\",\"requires\":{\"authority\":[\"local_fixture_candidate\"],\"capabilities\":[\"propose_text_change\"],\"environment\":[\"python>=3.11\"],\"frozen_inputs\":[\"objective\"]}}],\"subject\":\"public-greeting-example\",\"surfaces\":[{\"evidence\":\"The installed public runtime admits and runs the graph.\",\"kind\":\"runtime\",\"name\":\"executable TRUG rail\",\"status\":\"EXISTS\"},{\"evidence\":\"The fixture begins with no proposed greeting file.\",\"kind\":\"artifact\",\"name\":\"greeting candidate\",\"status\":\"ABSENT\"}]}",
+        "state": {
+          "workflow": {
+            "project": {
+              "discussion": {
+                "facts": [
+                  "The candidate is represented as inert JSON text changes.",
+                  "The example runs without a live model or repository write."
+                ],
+                "inferences": [
+                  "A deterministic fixture can prove the orchestration mechanics."
+                ],
+                "open_questions": [],
+                "preferences": [
+                  "Keep the example small and independently checkable."
+                ]
+              },
+              "environment": {
+                "authority": [
+                  "local_fixture_candidate"
+                ],
+                "capabilities": [
+                  "propose_text_change"
+                ],
+                "environment": [
+                  "python>=3.11"
+                ],
+                "frozen_inputs": [
+                  "objective"
+                ]
+              },
+              "explore": true,
+              "fixture_changes": [
+                {
+                  "content": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+                  "operation": "create",
+                  "path": "src/hello.py"
+                }
+              ],
+              "objective": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+              "proposal": {
+                "assumptions": [
+                  "Python 3.11 or newer is available."
+                ],
+                "mode": "greenfield",
+                "out_of_scope": [
+                  "Writing to a repository.",
+                  "Calling a live model."
+                ],
+                "reused_materials": [
+                  "The executable TRUG rail and role protocol."
+                ],
+                "scope": [
+                  "Represent one proposed Python file as data."
+                ],
+                "success_description": "The audit role independently finds every specification satisfied."
+              },
+              "protocol": "executable-trug.development-project.v1",
+              "recommendation": {
+                "confidence_percent": 92,
+                "next_action": "Form a bounded proposal for the one-file candidate.",
+                "primary": "Create one typed greeting function and check its exact bytes.",
+                "question": "What is the smallest useful implementation?",
+                "strongest_alternative": {
+                  "option": "Build a multi-file web application.",
+                  "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+                }
+              },
+              "specifications": [
+                {
+                  "check": {
+                    "expected": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+                    "kind": "file_text_equals",
+                    "path": "src/hello.py"
+                  },
+                  "id": "S1",
+                  "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+                  "requires": {
+                    "authority": [
+                      "local_fixture_candidate"
+                    ],
+                    "capabilities": [
+                      "propose_text_change"
+                    ],
+                    "environment": [
+                      "python>=3.11"
+                    ],
+                    "frozen_inputs": [
+                      "objective"
+                    ]
+                  }
+                },
+                {
+                  "check": {
+                    "expected": "def greet",
+                    "kind": "file_contains",
+                    "path": "src/hello.py"
+                  },
+                  "id": "S2",
+                  "proposition": "The proposed module defines greet.",
+                  "requires": {
+                    "authority": [],
+                    "capabilities": [],
+                    "environment": [],
+                    "frozen_inputs": []
+                  }
+                },
+                {
+                  "check": {
+                    "expected": "incompatible bytes\n",
+                    "kind": "file_text_equals",
+                    "path": "src/hello.py"
+                  },
+                  "id": "S-CONFLICT",
+                  "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+                  "requires": {
+                    "authority": [
+                      "local_fixture_candidate"
+                    ],
+                    "capabilities": [
+                      "propose_text_change"
+                    ],
+                    "environment": [
+                      "python>=3.11"
+                    ],
+                    "frozen_inputs": [
+                      "objective"
+                    ]
+                  }
+                }
+              ],
+              "subject": "public-greeting-example",
+              "surfaces": [
+                {
+                  "evidence": "The installed public runtime admits and runs the graph.",
+                  "kind": "runtime",
+                  "name": "executable TRUG rail",
+                  "status": "EXISTS"
+                },
+                {
+                  "evidence": "The fixture begins with no proposed greeting file.",
+                  "kind": "artifact",
+                  "name": "greeting candidate",
+                  "status": "ABSENT"
+                }
+              ]
+            },
+            "responses": {
+              "code": {
+                "issues": [],
+                "limitations": [
+                  "Changes are inert JSON proposals. This fixture performs no repository or filesystem write."
+                ],
+                "protocol": "executable-trug.role.v1",
+                "request_id": "sha256:285bc6676a3c0ae1f9a5b9bf0ecb3b165b7d8f7fad92ff2bd238a7a29309af23",
+                "result": {
+                  "buildability": "CONTRADICTORY_SPECIFICATIONS",
+                  "changes": [],
+                  "checks": [
+                    {
+                      "expected": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+                      "kind": "file_text_equals",
+                      "path": "src/hello.py"
+                    },
+                    {
+                      "expected": "def greet",
+                      "kind": "file_contains",
+                      "path": "src/hello.py"
+                    },
+                    {
+                      "expected": "incompatible bytes\n",
+                      "kind": "file_text_equals",
+                      "path": "src/hello.py"
+                    }
+                  ],
+                  "findings": [
+                    "S-CONFLICT: 'src/hello.py' is required to equal incompatible values",
+                    "S2: 'src/hello.py' exact text cannot contain the required text"
+                  ]
+                },
+                "role": "code",
+                "status": "completed"
+              },
+              "discussion": {
+                "issues": [],
+                "limitations": [
+                  "A deterministic fixture produced this discussion turn; no model was measured."
+                ],
+                "protocol": "executable-trug.role.v1",
+                "request_id": "sha256:9c80f82e5e2a88edcad79f566d590d115d6f45dcaaef9486390abac0c6248412",
+                "result": {
+                  "facts": [
+                    "The candidate is represented as inert JSON text changes.",
+                    "The example runs without a live model or repository write."
+                  ],
+                  "inferences": [
+                    "A deterministic fixture can prove the orchestration mechanics."
+                  ],
+                  "message": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                  "open_questions": [],
+                  "preferences": [
+                    "Keep the example small and independently checkable."
+                  ]
+                },
+                "role": "discussion",
+                "status": "completed"
+              },
+              "feasibility": {
+                "issues": [],
+                "limitations": [],
+                "protocol": "executable-trug.role.v1",
+                "request_id": "sha256:d5fa7d4dec5e0eac0ff5927e5ef3a598e1c00e0c828d1e8a7aa7d8a3b30ea4f5",
+                "result": {
+                  "already_exists": [
+                    "executable TRUG rail"
+                  ],
+                  "must_build": [
+                    "greeting candidate"
+                  ],
+                  "reconciled_objective": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                  "search_mode": "caller_asserted",
+                  "surfaces": [
+                    {
+                      "evidence": "The installed public runtime admits and runs the graph.",
+                      "kind": "runtime",
+                      "name": "executable TRUG rail",
+                      "reuse": true,
+                      "status": "EXISTS"
+                    },
+                    {
+                      "evidence": "The fixture begins with no proposed greeting file.",
+                      "kind": "artifact",
+                      "name": "greeting candidate",
+                      "reuse": false,
+                      "status": "ABSENT"
+                    }
+                  ],
+                  "unresolved": []
+                },
+                "role": "feasibility",
+                "status": "completed"
+              },
+              "propose": {
+                "issues": [],
+                "limitations": [],
+                "protocol": "executable-trug.role.v1",
+                "request_id": "sha256:5b2ff48eee72e50aed267dadf7882f4a40c024fbc867685442716aa0c632754b",
+                "result": {
+                  "assumptions": [
+                    "Python 3.11 or newer is available."
+                  ],
+                  "description": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                  "mode": "greenfield",
+                  "nonclaims": [
+                    "This proposal is not authority, code, acceptance, or a security claim."
+                  ],
+                  "out_of_scope": [
+                    "Writing to a repository.",
+                    "Calling a live model."
+                  ],
+                  "reused_materials": [
+                    "The executable TRUG rail and role protocol."
+                  ],
+                  "scope": [
+                    "Represent one proposed Python file as data."
+                  ],
+                  "success_description": "The audit role independently finds every specification satisfied."
+                },
+                "role": "propose",
+                "status": "completed"
+              },
+              "recommend": {
+                "issues": [],
+                "limitations": [
+                  "This is a recommendation, not a human decision."
+                ],
+                "protocol": "executable-trug.role.v1",
+                "request_id": "sha256:80c8e2a3b7e976f987a22010b6a5617cb76948ea64bd4286a453084b75958ad4",
+                "result": {
+                  "basis": [
+                    "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                    "The candidate is represented as inert JSON text changes.",
+                    "The example runs without a live model or repository write."
+                  ],
+                  "confidence_label": "High",
+                  "confidence_percent": 92,
+                  "next_action": "Form a bounded proposal for the one-file candidate.",
+                  "primary": "Create one typed greeting function and check its exact bytes.",
+                  "question": "What is the smallest useful implementation?",
+                  "strongest_alternative": {
+                    "option": "Build a multi-file web application.",
+                    "why_it_loses": "It adds unrelated behavior to a control-plane demonstration."
+                  }
+                },
+                "role": "recommend",
+                "status": "completed"
+              },
+              "spec": {
+                "issues": [],
+                "limitations": [
+                  "Specification structure was checked; semantic buildability is deliberately deferred to code."
+                ],
+                "protocol": "executable-trug.role.v1",
+                "request_id": "sha256:87268a89f70a3b578992c9a942463ce7e541eb5547b0456698ae43dcaa0d2946",
+                "result": {
+                  "reconciled_objective": "Produce a small Python greeting function that exactly satisfies the supplied checks.",
+                  "specifications": [
+                    {
+                      "check": {
+                        "expected": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\"\n",
+                        "kind": "file_text_equals",
+                        "path": "src/hello.py"
+                      },
+                      "id": "S1",
+                      "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+                      "requires": {
+                        "authority": [
+                          "local_fixture_candidate"
+                        ],
+                        "capabilities": [
+                          "propose_text_change"
+                        ],
+                        "environment": [
+                          "python>=3.11"
+                        ],
+                        "frozen_inputs": [
+                          "objective"
+                        ]
+                      }
+                    },
+                    {
+                      "check": {
+                        "expected": "def greet",
+                        "kind": "file_contains",
+                        "path": "src/hello.py"
+                      },
+                      "id": "S2",
+                      "proposition": "The proposed module defines greet.",
+                      "requires": {
+                        "authority": [],
+                        "capabilities": [],
+                        "environment": [],
+                        "frozen_inputs": []
+                      }
+                    },
+                    {
+                      "check": {
+                        "expected": "incompatible bytes\n",
+                        "kind": "file_text_equals",
+                        "path": "src/hello.py"
+                      },
+                      "id": "S-CONFLICT",
+                      "proposition": "The proposed src/hello.py bytes equal the requested implementation.",
+                      "requires": {
+                        "authority": [
+                          "local_fixture_candidate"
+                        ],
+                        "capabilities": [
+                          "propose_text_change"
+                        ],
+                        "environment": [
+                          "python>=3.11"
+                        ],
+                        "frozen_inputs": [
+                          "objective"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "role": "spec",
+                "status": "completed"
+              }
+            },
+            "trace": [
+              {
+                "child_run": "roles/01-discussion",
+                "request_sha256": "sha256:e88bde3de81519ec60c675d6f5ca1308bd4b065300a55c5a5b0945009fe3320a",
+                "response_sha256": "sha256:c0fa8d411e580127243d6b8d22267808297e2e7e1e140b47f9dec9773585db09",
+                "role": "discussion",
+                "terminal": "completed"
+              },
+              {
+                "child_run": "roles/02-recommend",
+                "request_sha256": "sha256:d61c11a8c8693fb9ba30a7fdf6123ec47a650ea2599a9123f940fb2090372981",
+                "response_sha256": "sha256:922fb247d3a70ce7b2b2db8e0e896df4db681c8ad1bae0db8cf7cb6c97f92779",
+                "role": "recommend",
+                "terminal": "completed"
+              },
+              {
+                "child_run": "roles/03-propose",
+                "request_sha256": "sha256:27a0b8af862204a4079b23831eecab5ae34f902755d4886ea7958b9a246cc3df",
+                "response_sha256": "sha256:881f3c71cf6f8f4c731011aa2a250908a90d62c483a9b7322102e6468a1ed3ae",
+                "role": "propose",
+                "terminal": "completed"
+              },
+              {
+                "child_run": "roles/04-feasibility",
+                "request_sha256": "sha256:1baf0128e2f7c0688fd56bfbe780b0d40691b2e54bbe043abaa3040daac00194",
+                "response_sha256": "sha256:6eb6ec567ad47927f7827afd00232c798594caeba174af647e8003b7bfbc60c0",
+                "role": "feasibility",
+                "terminal": "completed"
+              },
+              {
+                "child_run": "roles/05-spec",
+                "request_sha256": "sha256:cd9b39c2cc02fbaca13102274c9853946578ea9fcc8869a70207ecaf8425d50b",
+                "response_sha256": "sha256:af72a882511899e0f076b2a746f42baa344b3fcbb86d1831d9b7535b21387cce",
+                "role": "spec",
+                "terminal": "completed"
+              },
+              {
+                "child_run": "roles/06-code",
+                "request_sha256": "sha256:74821739758df08c3ac80cfd3ec51c408268caf8617b4aaf5025a0c38e0d2397",
+                "response_sha256": "sha256:5ef8dc3fa41b686187ddfa4d1c48adba57e57efea022035e09e10bf08ce91b2c",
+                "role": "code",
+                "terminal": "contradictory_specifications"
+              }
+            ]
+          },
+          "review": {
+            "nonclaims": [
+              "This packet is not a human decision.",
+              "An ACCEPT audit response is not owner acceptance.",
+              "The trace is trust-local and proves neither authorship nor custody."
+            ],
+            "protocol": "executable-trug.development-review.v1",
+            "recommended_gate": "replan_ready",
+            "responses": [
+              {
+                "role": "discussion",
+                "sha256": "sha256:c0fa8d411e580127243d6b8d22267808297e2e7e1e140b47f9dec9773585db09",
+                "terminal": "completed"
+              },
+              {
+                "role": "recommend",
+                "sha256": "sha256:922fb247d3a70ce7b2b2db8e0e896df4db681c8ad1bae0db8cf7cb6c97f92779",
+                "terminal": "completed"
+              },
+              {
+                "role": "propose",
+                "sha256": "sha256:881f3c71cf6f8f4c731011aa2a250908a90d62c483a9b7322102e6468a1ed3ae",
+                "terminal": "completed"
+              },
+              {
+                "role": "feasibility",
+                "sha256": "sha256:6eb6ec567ad47927f7827afd00232c798594caeba174af647e8003b7bfbc60c0",
+                "terminal": "completed"
+              },
+              {
+                "role": "spec",
+                "sha256": "sha256:af72a882511899e0f076b2a746f42baa344b3fcbb86d1831d9b7535b21387cce",
+                "terminal": "completed"
+              },
+              {
+                "role": "code",
+                "sha256": "sha256:5ef8dc3fa41b686187ddfa4d1c48adba57e57efea022035e09e10bf08ce91b2c",
+                "terminal": "contradictory_specifications"
+              }
+            ],
+            "role_order": [
+              "discussion",
+              "recommend",
+              "propose",
+              "feasibility",
+              "spec",
+              "code"
+            ],
+            "subject": "public-greeting-example"
+          },
+          "child_failure": {}
+        },
+        "cursor": "owner_after_replan",
+        "phase": "running",
+        "steps": 8,
+        "returns": {},
+        "observation": null,
+        "events": [
+          {
+            "seq": 1,
+            "from": "route_input",
+            "outcome": "exploration_requested",
+            "to": "discussion",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": null,
+            "digest": "sha256:f22cc4711fcceb938b38276bdf21a9cf4a9f313576d6aab12c46748704085799"
+          },
+          {
+            "seq": 2,
+            "from": "discussion",
+            "outcome": "completed",
+            "to": "recommend",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:f22cc4711fcceb938b38276bdf21a9cf4a9f313576d6aab12c46748704085799",
+            "digest": "sha256:96eec7e2105e92570b8281bb70640c9f78859f772c2c16dcf452d8938c377d20"
+          },
+          {
+            "seq": 3,
+            "from": "recommend",
+            "outcome": "completed",
+            "to": "propose",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:96eec7e2105e92570b8281bb70640c9f78859f772c2c16dcf452d8938c377d20",
+            "digest": "sha256:808342ece8242fd5b59ddd17cbb7653b0de9c95ffe3a29f9b78afa83e4e0e093"
+          },
+          {
+            "seq": 4,
+            "from": "propose",
+            "outcome": "completed",
+            "to": "feasibility",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:808342ece8242fd5b59ddd17cbb7653b0de9c95ffe3a29f9b78afa83e4e0e093",
+            "digest": "sha256:e12c9fa2cffbbdd296439410ff0ffc6ea2cf28088c06fee6fedf38be054bca14"
+          },
+          {
+            "seq": 5,
+            "from": "feasibility",
+            "outcome": "completed",
+            "to": "spec",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:e12c9fa2cffbbdd296439410ff0ffc6ea2cf28088c06fee6fedf38be054bca14",
+            "digest": "sha256:ebda12c199268fe5289f0071424ef003743517d3d94cb0f2ba8f74855f76cd39"
+          },
+          {
+            "seq": 6,
+            "from": "spec",
+            "outcome": "completed",
+            "to": "code",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:ebda12c199268fe5289f0071424ef003743517d3d94cb0f2ba8f74855f76cd39",
+            "digest": "sha256:f20ea3a04546622d268c828259ed5d3b0f35bcddc2f734186e4aaae25ade7db0"
+          },
+          {
+            "seq": 7,
+            "from": "code",
+            "outcome": "contradictory_specifications",
+            "to": "prepare_review",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:f20ea3a04546622d268c828259ed5d3b0f35bcddc2f734186e4aaae25ade7db0",
+            "digest": "sha256:ba65210f1cc1c229d9e8fa87a2bd19c4926c54217d251de36282a46f5618bb21"
+          },
+          {
+            "seq": 8,
+            "from": "prepare_review",
+            "outcome": "replan_ready",
+            "to": "owner_after_replan",
+            "selected": false,
+            "at": "<TIME>",
+            "previous": "sha256:ba65210f1cc1c229d9e8fa87a2bd19c4926c54217d251de36282a46f5618bb21",
+            "digest": "sha256:0bd481f1fb0ff6ed4f20ae50d9ecefed647e9d003274c46689a4ca7252e80ac6"
+          }
+        ],
+        "refusals": [],
+        "intent": null,
+        "invocations": {
+          "route_input": 1,
+          "discussion": 1,
+          "recommend": 1,
+          "propose": 1,
+          "feasibility": 1,
+          "spec": 1,
+          "code": 1,
+          "prepare_review": 1
+        },
+        "started_at": "<TIME>"
+      }
+    }
+  }
+]
