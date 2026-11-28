@@ -1,10 +1,38 @@
 # the TRUGS runner records and checks work against a fixed graph.
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/LICENSE)
 [![check](https://github.com/TRUGS-LLC/TRUGS-RUNNER/actions/workflows/check.yml/badge.svg)](https://github.com/TRUGS-LLC/TRUGS-RUNNER/actions/workflows/check.yml)
 [![run](https://github.com/TRUGS-LLC/TRUGS-RUNNER/actions/workflows/run.yml/badge.svg)](https://github.com/TRUGS-LLC/TRUGS-RUNNER/actions/workflows/run.yml)
 
 An agent can fail by leaving the declared path or by taking a permitted step that is wrong. A rail is a TRUG that a person orders in advance, declaring the steps, permissions and evidence needed to move on. The TRUGS runner validates and captures the rail once at the start and never lets a run change it. Gates admit evidence, not claims. A deterministic oracle decides completion by checking conditions written down in advance; it never judges the quality of the work.
+
+## Install
+
+You need Python 3.11 or later. The project's own checks run on Linux.
+
+To use the runner as a library, install the published package:
+
+```bash
+python3 -m pip install trugs-runner
+```
+
+The package installs two Python modules: `executable_trug`, the engine and its command line, which you run as
+`python3 -m executable_trug`, and `trugs_runner`, the library for building rails in Python. It also installs
+`jsonschema` and `trugs-tools`.
+
+The walkthrough below uses the examples in this repository, which are not part of the package. To follow it, clone
+the repository and install it into a new virtual environment:
+
+```bash
+git clone https://github.com/TRUGS-LLC/TRUGS-RUNNER.git
+cd TRUGS-RUNNER
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -e .
+python3 -m executable_trug --help
+```
+
+The last command prints the command's help, beginning `usage: executable-trug`.
 
 ## Run it
 
@@ -75,7 +103,7 @@ rather than an instrument. It checks *completion*: conditions written down in ad
 And it only ever checks conditions it can decide **without running what the agent
 produced**, because an artifact that has to be run to be judged authors every input to
 the verdict. This oracle reads receipts; it executes nothing the agent wrote. See
-[CONCEPTS.md](CONCEPTS.md).
+[CONCEPTS.md](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/CONCEPTS.md).
 
 ## Scope
 
@@ -110,7 +138,7 @@ The TRUGS runner offers and records; it does not confine.
   retained head establishes agreement with the stored latest-head tuple, without
   establishing prefix integrity. Someone able to replace all bytes and the caller's
   retained head can still rewrite the history consistently. The chain does not
-  authenticate who acted. See [Record §5](SPEC/SPEC-261003-run-record.md#5-covering-digest-sdk-verification-and-limits).
+  authenticate who acted. See [Record §5](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/SPEC/SPEC-261003-run-record.md#5-covering-digest-sdk-verification-and-limits).
 - **The actor is declared, not authenticated.** Every invocation is checked against
   the root's `actor`; the rail cannot tell which process is calling it. Modal edges
   naming any other actor — the worker's `SHALL_NOT` edges included — are not checked
@@ -140,16 +168,16 @@ The TRUGS runner offers and records; it does not confine.
 
 ## Pattern rails
 
-See the [examples index](examples/README.md) for all four examples and four pattern rails.
+See the [examples index](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/examples/README.md) for all four examples and four pattern rails.
 
-- [Approve and record](patterns/approve-and-record/) shows a person's exact acceptance governing a recording effect, with a custom node beside library nodes.
-- [Router](patterns/router/) checks a program worker's proposed route against captured choices before invoking its declared tool.
-- [Bounded tool loop](patterns/bounded-tool-loop/) alternates a program worker and a tool up to a declared return bound, then asks a person.
-- [Evaluator-optimizer](patterns/evaluator-optimizer/) binds a person's recorded feedback into the next model draft and reaches a summary and person pause at the round limit.
+- [Approve and record](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/patterns/approve-and-record/) shows a person's exact acceptance governing a recording effect, with a custom node beside library nodes.
+- [Router](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/patterns/router/) checks a program worker's proposed route against captured choices before invoking its declared tool.
+- [Bounded tool loop](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/patterns/bounded-tool-loop/) alternates a program worker and a tool up to a declared return bound, then asks a person.
+- [Evaluator-optimizer](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/patterns/evaluator-optimizer/) binds a person's recorded feedback into the next model draft and reaches a summary and person pause at the round limit.
 
 ## Reference
 
-See [COMMANDS.md](COMMANDS.md) for authoring, gateway, record and maintenance operations.
+See [COMMANDS.md](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/COMMANDS.md) for authoring, gateway, record and maintenance operations.
 The command blocks below are kept here as executable reference examples.
 
 ### Authoring and execution reference
@@ -234,7 +262,7 @@ python3 -c 'import json; from executable_trug.maintenance import erase; head = j
 
 ## What just happened
 
-The graph is [`letter-classification.trug.json`](examples/letter-classification/letter-classification.trug.json).
+The graph is [`letter-classification.trug.json`](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/examples/letter-classification/letter-classification.trug.json).
 For each character it ran this cycle:
 
 1. a capability read the next character
@@ -251,9 +279,9 @@ The worker needs no tools and no file access. It answers with one line.
 
 ## Make your own
 
-To compose library and custom nodes on one Python page, see [Author a rail](src/trugs_runner/README.md).
+To compose library and custom nodes on one Python page, see [Author a rail](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/src/trugs_runner/README.md).
 
-See [`examples/letter-classification/README.md`](examples/letter-classification/README.md)
+See [`examples/letter-classification/README.md`](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/examples/letter-classification/README.md)
 for the file layout and the steps. In short: author a graph using TRUGS nouns and
 prepositions, give every node its complete list of outcomes, name in the root's
 `actor` property the actor that drives the run and give it a `MAY` edge to each
@@ -263,7 +291,7 @@ write an oracle.
 If you cannot write a deterministic oracle for a step, the specifics have not been
 stated precisely enough yet — a fact about the specification, not about the step. If you
 can only write one by running what the agent produced, see
-[CONCEPTS.md](CONCEPTS.md) before you rely on its verdict.
+[CONCEPTS.md](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/CONCEPTS.md) before you rely on its verdict.
 
 ## Verify
 
@@ -293,7 +321,7 @@ carry (`requires`) and, optionally, its node type. A value proposed for that key
 the id of such a node in the data TRUG, or the rail refuses it, commits nothing of it,
 and halts the run. Changing the data TRUG makes the graph inadmissible until
 re-pinned.
-[`examples/faq-answer/`](examples/faq-answer/) shows one such choice — a question
+[`examples/faq-answer/`](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/examples/faq-answer/) shows one such choice — a question
 answered from an FAQ TRUG. A gate fails closed: admission refuses a malformed gate, or any other edge to
 `DATA`, rather than ignoring it.
 
@@ -318,7 +346,7 @@ A **route-gate halt** happens after the observation and admitted state have been
 committed. If the gate cannot select an admitted route, the run keeps that
 observation and state and records a halt without a transition or cursor move.
 The capability, and any worker it ran, have already acted in either case; effects
-outside the rail are not undone. See [Actions §12](SPEC/SPEC-261005-actions-gates-and-step-protocol.md).
+outside the rail are not undone. See [Actions §12](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/SPEC/SPEC-261005-actions-gates-and-step-protocol.md).
 
 Execution refusals report a reason and retained head; recorded refusals append to
 `record/entries/`. Parser and keyword errors report before starting work.
@@ -341,19 +369,19 @@ conflicting modals (`SHALL_NOT` and `MAY`, say) toward the same capability.
 A TRUG is defined by the [TRUGS specification](https://github.com/TRUGS-LLC/TRUGS);
 start with [GETTING_STARTED.md](https://github.com/TRUGS-LLC/TRUGS/blob/main/GETTING_STARTED.md).
 The validator and language come from [trugs-tools](https://github.com/TRUGS-LLC/TRUGS-TOOLS).
-The [design record](SPEC/README.md) names the eleven specifications.
+The [design record](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/SPEC/README.md) names the eleven specifications.
 
-[CONCEPTS.md](CONCEPTS.md) — what makes a graph an executable TRUG, the failure modes
+[CONCEPTS.md](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/CONCEPTS.md) — what makes a graph an executable TRUG, the failure modes
 it addresses, and why the oracle is deterministic.
 
-[`examples/faq-answer/`](examples/faq-answer/) — one executable TRUG choosing an
+[`examples/faq-answer/`](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/examples/faq-answer/) — one executable TRUG choosing an
 answer from a pinned FAQ TRUG, with the rail refusing a choice the FAQ does not hold.
 
-[`examples/development-orchestration/`](examples/development-orchestration/) — seven
+[`examples/development-orchestration/`](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/examples/development-orchestration/) — seven
 independently runnable development-role TRUGs composed into one provider-neutral,
 fixture-only lifecycle that pauses for a human decision.
 
 ## License
 
 Apache 2.0. Copyright 2026 TRUGS LLC — see
-[LICENSE](LICENSE) and [NOTICE](NOTICE).
+[LICENSE](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/LICENSE) and [NOTICE](https://github.com/TRUGS-LLC/TRUGS-RUNNER/blob/main/NOTICE).

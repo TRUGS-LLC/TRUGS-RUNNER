@@ -1,10 +1,17 @@
 [project]
 name = "trugs-runner"
-version = "0.1.0"
+version = "0.1.1"
 description = "The TRUGS runner offers and records actions against a fixed graph."
+readme = "README.md"
 license = {text = "Apache-2.0"}
 requires-python = ">=3.11"
-dependencies = ["jsonschema>=4.19,<5", "trugs-tools>=2.0.0,<3.0.0"]
+dependencies = ["jsonschema>=4.19,<5", "trugs-tools>=2.2.0,<3.0.0"]
+
+[project.urls]
+Homepage = "https://trugs.ai"
+Source = "https://github.com/TRUGS-LLC/TRUGS-RUNNER"
+Issues = "https://github.com/TRUGS-LLC/TRUGS-RUNNER/issues"
+Specification = "https://github.com/TRUGS-LLC/TRUGS"
 
 [project.optional-dependencies]
 # Pinned exactly: an unpinned linter makes the gate fail on its release

@@ -171,7 +171,8 @@ def test_all_documented_commands_use_pinned_offline_checks(locked, monkeypatch):
     ]:
         text = document.read_text()
         assert "--actions-v2" not in text
-        assert "pip install" not in text
+        if document != ROOT / "README.md":
+            assert "pip install" not in text
     for name in ("check.yml", "run.yml"):
         text = (ROOT / ".github/workflows" / name).read_text()
         assert "pip install" not in text

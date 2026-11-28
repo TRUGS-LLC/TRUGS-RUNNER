@@ -36,7 +36,8 @@ Only humans merge into `main`. Automated agents can open pull requests for revie
 
 ## Reporting vulnerabilities
 
-Security issues do not go in the public issue tracker.
+Security issues do not go in the public issue tracker. Report them privately, as [SECURITY.md](SECURITY.md)
+describes.
 
 ## Code of conduct
 
