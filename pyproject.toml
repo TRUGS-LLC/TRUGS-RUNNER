@@ -1,6 +1,6 @@
 [project]
 name = "trugs-runner"
-version = "0.1.1"
+version = "0.1.2"
 description = "The TRUGS runner offers and records actions against a fixed graph."
 readme = "README.md"
 license = {text = "Apache-2.0"}

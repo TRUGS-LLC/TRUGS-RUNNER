@@ -10,7 +10,10 @@ import re
 import shlex
 import subprocess
 import sys
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
+from typing import Any
 
 import pytest
 from support.gateway_exit import bundle, driver, layout, replay, verifier
@@ -20,7 +23,7 @@ from test_sol_provider import configured_fake
 from executable_trug.content import json_bytes
 from executable_trug.gateway_server import AttemptLease, GatewayServer
 from executable_trug.providers.local_vllm import HTTPTransport, LocalVllmProvider
-from executable_trug.providers.sol import SolProvider
+from executable_trug.providers.sol import ProcessCapture, SolProvider
 from executable_trug.record import read_record
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +36,44 @@ def checker():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+@contextmanager
+def deadline_capture(
+    monkeypatch: pytest.MonkeyPatch, provider: str, action: str, fake: Path | None
+) -> Iterator[None]:
+    with monkeypatch.context() as deadline_patch:
+        if provider == "sol" and action == "deadline":
+            assert fake is not None
+            ready = fake / "ready"
+            ready.unlink(missing_ok=True)
+            deadline_patch.setattr(
+                "executable_trug.providers.sol.ProcessCapture",
+                deadline_capture_type(ready),
+            )
+        yield
+
+
+def deadline_capture_type(ready: Path) -> type[ProcessCapture]:
+    class DeadlineCapture(ProcessCapture):
+        async def start(
+            self, argv: list[str], environment: dict[str, str], cwd: Path, source: bytes
+        ) -> None:
+            self.version_check = argv[1:] == ["--version"]
+            await super().start(argv, environment, cwd, source)
+
+        async def collect(self) -> Any:
+            if self.version_check:
+                return await super().collect()
+            # The ready marker follows partial stdout and stderr writes.
+            # A real deadline interrupts the real collector and cleanup.
+            async with asyncio.timeout(10):
+                while not ready.exists():
+                    await asyncio.sleep(0.005)
+            async with asyncio.timeout(0):
+                await super().collect()
+
+    return DeadlineCapture
 
 
 # AGENT developer SHALL IMPLEMENT FUNCTION scripted_transport.
@@ -70,7 +111,9 @@ def scripted_transport(
             if provider == "sol":
                 scenario = {"mode": "timeout"} if action == "deadline" else {}
                 (fake / "scenario.json").write_bytes(json_bytes(scenario))
-                timeout = 0.15 if action == "deadline" else 2
+                # Preparation must not consume the deadline probe. The test
+                # expires collection after the fake child has emitted output.
+                timeout = 30 if action == "deadline" else 2
                 self.server.providers["sol"] = SolProvider(timeout)
                 if wrong and action == "act":
                     raw = (
@@ -120,7 +163,10 @@ def scripted_transport(
                 )
                 return lease.completion()
 
-            return asyncio.run(invoke())
+            with deadline_capture(
+                monkeypatch, provider, action, fake if provider == "sol" else None
+            ):
+                return asyncio.run(invoke())
 
         # AGENT developer SHALL IMPLEMENT FUNCTION close.
         def close(self, cause):
@@ -955,7 +1001,7 @@ def test_gateway_check_commands_are_offline_by_default(tmp_path, monkeypatch):
     module = checker()
     readme = (ROOT / "README.md").read_text()
     live_examples = re.search(
-        r"<!-- PR8 gateway checker live -->\n```bash\n(.*?)```", readme, re.DOTALL
+        r"<!-- gateway checker live -->\n```bash\n(.*?)```", readme, re.DOTALL
     )[1].splitlines()
     # Execute the actual documented entry points with a test-only driver spy.
     observed = []
@@ -1009,7 +1055,7 @@ def test_gateway_check_commands_are_offline_by_default(tmp_path, monkeypatch):
     empty.mkdir()
     extracted = tmp_path / "extracted-command"
     offline_examples = re.search(
-        r"<!-- PR8 gateway checker offline -->\n```bash\n(.*?)```", readme, re.DOTALL
+        r"<!-- gateway checker offline -->\n```bash\n(.*?)```", readme, re.DOTALL
     )[1].splitlines()
     commands = [[], ["--help"], ["live", "--help"]]
     for line in offline_examples:

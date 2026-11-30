@@ -15,13 +15,18 @@ import selectors
 import signal
 import subprocess
 import sys
+from collections.abc import Callable
+from contextlib import suppress
 from dataclasses import dataclass
 from time import monotonic
+from typing import Any
 
 from .bindings import supply_boundary
 from .content import capture_evidence, json_bytes
 from .record_schema import RecordError
 
+# Retain at most 64 MiB of action stdout, including malformed transport.
+STDOUT_LIMIT = 64 * 1024 * 1024
 STDERR_LIMIT = 1024 * 1024
 FAILURE_REASON_LIMIT = 16 * 1024
 TIMEOUT_CLEANUP_SECONDS = 1.0
@@ -77,18 +82,121 @@ class ProcessCapture:
     diagnostics: dict | None
 
 
+class CaptureBuffers:
+    """Mutable collection workspace; only bounded immutable output escapes."""
+
+    def __init__(self, consumer: Callable[[bytes], None] | None) -> None:
+        self.stdout = bytearray()
+        self.stderr = bytearray()
+        self.seen = 0
+        self.supplied = 0
+        self.consumer = consumer
+        self.limit_error: RecordError | None = None
+
+    def keep_stdout(self, chunk: bytes) -> None:
+        from .step_protocol import detached_error, limit_exceeded
+
+        available = STDOUT_LIMIT - len(self.stdout)
+        kept = chunk[:available]
+        self.stdout.extend(kept)
+        if len(chunk) > available:
+            self.limit_error = limit_exceeded("STDOUT_LIMIT", STDOUT_LIMIT)
+        if self.consumer is not None and kept:
+            try:
+                self.consumer(kept)
+            except RecordError as exc:
+                if (
+                    exc.reason != "step_response_incomplete"
+                    or "limit" not in exc.evidence
+                ):
+                    raise
+                self.limit_error = detached_error(exc)
+
+    def read(self, pipe: Any, stderr_pipe: Any) -> bool:
+        chunk = os.read(pipe.fileno(), 65536)
+        if not chunk:
+            return False
+        if pipe is stderr_pipe:
+            self.seen += len(chunk)
+            self.stderr.extend(chunk[: max(0, STDERR_LIMIT - len(self.stderr))])
+        else:
+            self.keep_stdout(chunk)
+        return True
+
+
+def register_pipes(selector: Any, process: Any, request: bytes) -> None:
+    for pipe in (process.stdin, process.stdout, process.stderr):
+        os.set_blocking(pipe.fileno(), False)
+        if pipe is not process.stdin:
+            selector.register(pipe, selectors.EVENT_READ)
+        elif request:
+            selector.register(pipe, selectors.EVENT_WRITE)
+        else:
+            pipe.close()
+
+
+def transfer_ready(
+    selector: Any,
+    process: Any,
+    buffers: CaptureBuffers,
+    request: bytes,
+    remaining: float,
+    errors: list[str],
+) -> None:
+    for key, _ in selector.select(timeout=min(remaining, 0.05)):
+        pipe = key.fileobj
+        try:
+            if pipe is process.stdin:
+                buffers.supplied += os.write(
+                    pipe.fileno(),
+                    memoryview(request)[buffers.supplied : buffers.supplied + 65536],
+                )
+                if buffers.supplied < len(request):
+                    continue
+            elif buffers.read(pipe, process.stderr):
+                if buffers.limit_error is not None:
+                    return
+                continue
+        except BlockingIOError:
+            continue
+        except BrokenPipeError:
+            pass  # An early process exit is described by its status.
+        except OSError as exc:
+            errors.append(str(exc))
+        selector.unregister(pipe)
+        pipe.close()
+
+
+def stop_process(process: Any) -> None:
+    with suppress(ProcessLookupError):
+        os.killpg(process.pid, signal.SIGKILL)
+    # The direct child also gets a signal independently of its group.
+    if process.poll() is None:
+        process.kill()
+
+
+def finish_limit(process: Any, errors: list[str]) -> None:
+    stop_process(process)
+    try:
+        process.wait(timeout=TIMEOUT_CLEANUP_SECONDS)
+    except subprocess.TimeoutExpired:
+        errors.append("limit cleanup ended before process exit")
+
+
 # AGENT developer SHALL IMPLEMENT FUNCTION collect_process.
 def collect_process(
-    argv,
-    request,
+    argv: list[str],
+    request: bytes,
     *,
-    intent_digest,
-    timeout_seconds,
-    cwd=None,
-    env=None,
-    stdout_consumer=None,
-):
-    """Drain both pipes concurrently, including discarded stderr beyond the cap.
+    intent_digest: str,
+    timeout_seconds: float,
+    cwd: Any = None,
+    env: dict[str, str] | None = None,
+    stdout_consumer: Callable[[bytes], None] | None = None,
+) -> ProcessCapture:
+    """Capture bounded stdout and drain stderr concurrently, discarding its excess.
+
+    A stdout or consumer limit stops collection and terminates the action.
 
     A separate session lets timeout stop managed descendants holding pipe ends.
     Nonblocking pipes share a deadline; cleanup has a separate fixed bound even
@@ -115,81 +223,52 @@ def collect_process(
                 failure_reason=str(exc),
             ),
         )
-    stdout, stderr, errors = bytearray(), bytearray(), []
-    seen, supplied = 0, 0
+    buffers = CaptureBuffers(stdout_consumer)
+    errors: list[str] = []
     timed_out = False
     deadline = monotonic() + timeout_seconds
     with selectors.DefaultSelector() as selector:
         pipes = (process.stdin, process.stdout, process.stderr)
         try:
-            for pipe in pipes:
-                os.set_blocking(pipe.fileno(), False)
-                if pipe is process.stdin:
-                    if request:
-                        selector.register(pipe, selectors.EVENT_WRITE)
-                    else:
-                        pipe.close()
-                else:
-                    selector.register(pipe, selectors.EVENT_READ)
-            while selector.get_map() or process.poll() is None:
+            register_pipes(selector, process, request)
+            while buffers.limit_error is None and (
+                selector.get_map() or process.poll() is None
+            ):
                 remaining = deadline - monotonic()
                 if remaining <= 0:
                     if timed_out:
                         errors.append("timeout cleanup ended before capture completed")
                         break
                     timed_out = True
-                    try:
-                        os.killpg(process.pid, signal.SIGKILL)
-                    except ProcessLookupError:
-                        pass
-                    # The direct child also gets a signal independently of its group.
-                    if process.poll() is None:
-                        process.kill()
+                    stop_process(process)
                     deadline = monotonic() + TIMEOUT_CLEANUP_SECONDS
                     continue
-                for key, _ in selector.select(timeout=min(remaining, 0.05)):
-                    pipe = key.fileobj
-                    try:
-                        if pipe is process.stdin:
-                            supplied += os.write(
-                                pipe.fileno(),
-                                memoryview(request)[supplied : supplied + 65536],
-                            )
-                            if supplied < len(request):
-                                continue
-                        else:
-                            chunk = os.read(pipe.fileno(), 65536)
-                            if chunk:
-                                if pipe is process.stderr:
-                                    seen += len(chunk)
-                                    stderr.extend(
-                                        chunk[: max(0, STDERR_LIMIT - len(stderr))]
-                                    )
-                                else:
-                                    stdout.extend(chunk)
-                                    if stdout_consumer is not None:
-                                        stdout_consumer(chunk)
-                                continue
-                    except BlockingIOError:
-                        continue
-                    except BrokenPipeError:
-                        pass  # An early process exit is described by its status.
-                    except OSError as exc:
-                        errors.append(str(exc))
-                    selector.unregister(pipe)
-                    pipe.close()
+                transfer_ready(selector, process, buffers, request, remaining, errors)
         finally:
             for pipe in pipes:
                 pipe.close()
+            if buffers.limit_error is not None:
+                finish_limit(process, errors)
+    limit_error = buffers.limit_error
     code = process.poll()
-    failure_code = "timeout" if timed_out else "capture_failed" if errors else None
+    failure_code = (
+        "capture_limit_exceeded"
+        if limit_error is not None
+        else "timeout"
+        if timed_out
+        else "capture_failed"
+        if errors
+        else None
+    )
     reason = (
-        f"execution timed out after {timeout_seconds}s"
+        limit_error.evidence["detail"]
+        if limit_error is not None
+        else f"execution timed out after {timeout_seconds}s"
         if timed_out
         else "; ".join(errors)
     )
     return ProcessCapture(
-        bytes(stdout),
+        bytes(buffers.stdout),
         diagnostic(
             intent_digest=intent_digest,
             timeout_seconds=timeout_seconds,
@@ -200,9 +279,9 @@ def collect_process(
             timed_out=timed_out,
             failure_code=failure_code,
             failure_reason=reason,
-            stderr=bytes(stderr),
-            stderr_bytes_seen=seen,
-            capture_complete=not errors,
+            stderr=bytes(buffers.stderr),
+            stderr_bytes_seen=buffers.seen,
+            capture_complete=not errors and limit_error is None,
         ),
     )
 
@@ -288,12 +367,33 @@ def collect_step_process(
     Even malformed streams retain stdout and capped raw process diagnostics.
     This never merges state, completes an intent or chooses a route.
     """
-    from .step_protocol import StepStream, decode_response, validate_request
+    from .step_protocol import (
+        CONTENT_LIMIT,
+        StepStream,
+        decode_response,
+        detached_error,
+        limit_exceeded,
+        validate_request,
+    )
 
     selected = validate_request(
         request, request.get("invocation_token") if isinstance(request, dict) else None
     )
     stream = StepStream(selected["invocation_token"])
+
+    content_seen = 0
+
+    def consume(source: bytes) -> None:
+        nonlocal content_seen
+        if not streamed:
+            content_seen += len(source)
+            if content_seen > CONTENT_LIMIT:
+                raise limit_exceeded("CONTENT_LIMIT", CONTENT_LIMIT)
+            return
+        stream.feed(source)
+        if stream.error is not None and "limit" in stream.error.evidence:
+            raise detached_error(stream.error)
+
     capture = collect_process(
         argv,
         json_bytes(selected),
@@ -301,10 +401,20 @@ def collect_step_process(
         timeout_seconds=timeout_seconds,
         cwd=cwd,
         env=env,
-        stdout_consumer=stream.feed if streamed else None,
+        stdout_consumer=consume,
     )
     response, error = None, None
     try:
+        if (
+            capture.diagnostics is not None
+            and capture.diagnostics["failure_code"] == "capture_limit_exceeded"
+        ):
+            if stream.error is not None and "limit" in stream.error.evidence:
+                raise detached_error(stream.error)
+            raise RecordError(
+                "step_response_incomplete",
+                detail=capture.diagnostics["failure_reason"],
+            )
         response = (
             stream.finish()
             if streamed
@@ -317,7 +427,7 @@ def collect_step_process(
         ):
             raise RecordError("missing_capture", spec="SPEC-261003-run-record §6")
     except RecordError as exc:
-        response, error = None, exc
+        response, error = None, detached_error(exc)
     return StepCapture(capture, stream, response, error)
 
 
@@ -332,7 +442,17 @@ def publish_step_capture(writer, capture):
 
     refs = {}
     try:
-        refs.update(publish_capture(writer, capture.process))
+        try:
+            refs.update(publish_capture(writer, capture.process))
+        except RecordError as exc:
+            if (
+                exc.reason != "missing_capture"
+                or capture.process.diagnostics is None
+                or capture.process.diagnostics["failure_code"]
+                != "capture_limit_exceeded"
+            ):
+                raise
+            refs.update(exc.evidence)
         refs.update(publish_step_content(writer, capture))
     except RecordError as exc:
         exc.evidence.update(refs)

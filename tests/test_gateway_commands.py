@@ -106,7 +106,7 @@ def test_documented_gateway_commands_reach_same_runner_path(
             return result
 
         monkeypatch.setattr(runner, "continue_run", advance)
-        commands = documented("PR7 operator commands").splitlines()
+        commands = documented("gateway operator commands").splitlines()
         assert len(commands) == 3
         for verb, command in zip(("run", "test", "continue"), commands, strict=True):
             assert shlex.split(command)[3] == verb
@@ -189,7 +189,7 @@ def test_documented_gateway_daemon_start_and_stop(tmp_path, monkeypatch, request
     path = tmp_path / "gateway.json"
     path.write_text(json.dumps(config))
     monkeypatch.setenv("GATEWAY_CONFIG", str(path))
-    args = shlex.split(os.path.expandvars(documented("PR7 gateway daemon")))
+    args = shlex.split(os.path.expandvars(documented("gateway daemon")))
     assert args[:3] == ["python3", "-m", "executable_trug.gateway"]
     if mode == "parser":
         observed = []

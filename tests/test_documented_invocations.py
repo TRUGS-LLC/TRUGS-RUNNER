@@ -45,7 +45,7 @@ def _run(command, root, env, expected):
 @pytest.mark.parametrize(
     ("document", "expected"),
     [
-        ("README.md", [0, 0, 0, 0, 21]),  # pin, run, recover, continue, wrong worker
+        ("README.md", [0, 0, 21, 0, 0]),  # pin, run, wrong worker, recover, continue
         ("examples/faq-answer/README.md", [0, 0, 0, 2, 21]),
         ("examples/letter-classification/README.md", [0, 0]),
         ("examples/development-orchestration/README.md", [0, 0, 3, 0]),

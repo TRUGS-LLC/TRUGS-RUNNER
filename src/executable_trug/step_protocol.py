@@ -18,6 +18,7 @@ from __future__ import annotations
 import base64
 import binascii
 import math
+from typing import Any
 
 from .content import json_bytes
 from .json_codec import clone, loads
@@ -47,6 +48,25 @@ RESPONSE_FIELDS = frozenset(
     }
 )
 SPEC = "SPEC-261005-actions-gates-and-step-protocol §9"
+
+# Byte budgets leave headroom for ordinary action results and binary diagnostics.
+FRAME_LIMIT = 8 * 1024 * 1024
+CONTENT_LIMIT = 16 * 1024 * 1024
+
+
+def limit_exceeded(name: str, limit: int) -> RecordError:
+    return RecordError(
+        "step_response_incomplete",
+        spec=SPEC,
+        limit=name,
+        limit_bytes=limit,
+        detail=f"{name} exceeded ({limit} bytes)",
+    )
+
+
+def detached_error(error: RecordError) -> RecordError:
+    """Keep protocol reason and evidence without retaining exception stacks."""
+    return RecordError(error.reason, **error.evidence)
 
 
 # AGENT developer SHALL IMPLEMENT FUNCTION invalid.
@@ -155,10 +175,14 @@ def validate_response(value, token):
 # AGENT developer SHALL IMPLEMENT FUNCTION decode_response.
 def decode_response(source, token):
     """Explicit non-streamed response transport; never infer/upgrade a format."""
+    if len(source) > CONTENT_LIMIT:
+        raise limit_exceeded("CONTENT_LIMIT", CONTENT_LIMIT)
     try:
         value = loads(source.decode("utf-8"), reject_duplicates=True)
     except (ValueError, UnicodeError) as exc:
         raise invalid("malformed UTF-8 JSON response") from exc
+    if len(json_bytes(value)) > CONTENT_LIMIT:
+        raise limit_exceeded("CONTENT_LIMIT", CONTENT_LIMIT)
     return validate_response(value, token)
 
 
@@ -179,28 +203,46 @@ class StepStream:
             raise invalid("empty invocation token")
         self.token = token
         self.sequence = 0
-        self.chunks = []
+        self.chunks: list[Any] = []
+        self.content_bytes = 2  # Serialized empty chunk list, including brackets.
         self.diagnostics = bytearray()
         self.diagnostic_bytes_seen = 0
         self._buffer = bytearray()
-        self._final = None
-        self.error = None
+        self._final: dict[str, Any] | None = None
+        self.error: RecordError | None = None
         self._ended = False
 
     def feed(self, source):
         if self._ended:
             raise invalid("bytes after EOF")
         if self.error is not None:
-            return  # The process collector still drains/retains all raw bytes.
-        self._buffer.extend(source)
-        while b"\n" in self._buffer:
-            line, _, rest = self._buffer.partition(b"\n")
-            self._buffer = bytearray(rest)
-            try:
-                self._frame(bytes(line))
-            except RecordError as exc:
-                self.error = exc
+            return  # Raw transport capture has its own independent byte budget.
+        offset = 0
+        while offset < len(source):
+            newline = source.find(b"\n", offset)
+            end = len(source) if newline < 0 else newline
+            available = FRAME_LIMIT - len(self._buffer)
+            if end - offset > available:
+                self._buffer.extend(source[offset : offset + available])
+                self.error = limit_exceeded("FRAME_LIMIT", FRAME_LIMIT)
                 return
+            self._buffer.extend(source[offset:end])
+            if newline < 0:
+                return
+            line = bytes(self._buffer)
+            self._buffer.clear()
+            try:
+                self._frame(line)
+            except RecordError as exc:
+                self.error = detached_error(exc)
+                return
+            offset = newline + 1
+
+    def _retain(self, value: Any, separator: int = 0) -> None:
+        size = len(json_bytes(value)) + separator
+        if self.content_bytes + size > CONTENT_LIMIT:
+            raise limit_exceeded("CONTENT_LIMIT", CONTENT_LIMIT)
+        self.content_bytes += size
 
     def _frame(self, source):
         try:
@@ -232,9 +274,11 @@ class StepStream:
             raise invalid("frame after final")
         self.sequence += 1
         if kind == "final":
+            self._retain(frame["response"])
             self._final = validate_response(frame["response"], self.token)
         elif kind == "content":
             json_value(frame["content"])
+            self._retain(frame["content"], separator=int(bool(self.chunks)))
             self.chunks.append(clone(frame["content"]))
         else:
             try:
@@ -250,11 +294,13 @@ class StepStream:
         self._ended = True
         if self.error is None and self._buffer:
             try:
-                self._frame(bytes(self._buffer))
+                line = bytes(self._buffer)
+                self._buffer.clear()
+                self._frame(line)
             except RecordError as exc:
-                self.error = exc
+                self.error = detached_error(exc)
         if self.error is not None:
-            raise self.error
+            raise detached_error(self.error)
         if self._final is None:
             raise invalid("EOF without final", "step_response_incomplete")
         return clone(self._final)

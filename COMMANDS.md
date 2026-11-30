@@ -19,7 +19,7 @@ A person pause exits 0 and includes `pending_person`; it submits no choice.
 `start` performs no action. `continue` takes the complete external head JSON
 object, never a response envelope or an internally refreshed head. Only update
 that file from a returned head, or explicitly recover it from the verified stopped
-record using the [letter driver procedure](README.md#run-it). Person input files contain a closed
+record using the [letter driver procedure](README.md#when-a-run-is-interrupted). Person input files contain a closed
 `{"source":"person","value":...}` submission, with exact JSON values including
 null; initial input files contain any JSON value selected by the rail's BINDS.
 

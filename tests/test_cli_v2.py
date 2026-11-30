@@ -114,12 +114,12 @@ def test_cli_continue_requires_exact_external_head(tmp_path, capsys):
 # AGENT SHALL VALIDATE RECORD test_documented_v2_commands_and_negative_exits.
 def test_documented_v2_commands_and_negative_exits(tmp_path):
     readme = (REPO / "README.md").read_text()
-    script = readme.split("<!-- PR13 commands -->\n```bash\n", 1)[1].split("\n```", 1)[
-        0
-    ]
+    script = readme.split("<!-- authoring commands -->\n```bash\n", 1)[1].split(
+        "\n```", 1
+    )[0]
     script += (
         "\n"
-        + readme.split("<!-- PR18 maintenance commands -->\n```bash\n", 1)[1].split(
+        + readme.split("<!-- maintenance commands -->\n```bash\n", 1)[1].split(
             "\n```", 1
         )[0]
     )
